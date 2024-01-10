@@ -30,7 +30,7 @@ export function RenderInventories() {
             <ArrowUpRight size={20} />
           </span>
         </div>
-        <p className="text-sm px-3 text-neutral-500 w-full overflow-hidden text-ellipsis">
+        <p className="text-sm px-3 text-neutral-500 w-[300px] overflow-hidden text-ellipsis">
           {!inventory.description ? "No description." : inventory.description}
         </p>
       </div>
