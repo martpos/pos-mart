@@ -63,7 +63,7 @@ export default function SettingsInventory() {
           buttonBack: {
             render: true,
             route: `/inventory/${params.inventory_id}`,
-            text: `Back to ${inventory.name}`,
+            text: `Back to ${inventory?.name}`,
           },
           viewKeaworks: true,
         }}
