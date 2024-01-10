@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 import { ActionPanel, ActionPanelSkeleton } from "@/components/ActionPanel";
+import { ButtonLoader } from "@/components/ButtonLoader";
 import { LayoutPage } from "@/components/LayoutPage";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,7 +11,7 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 export default function Page({ params }: any) {
-  const { EditFolder, SearchAFolder } = useFolder();
+  const { EditFolder, SearchAFolder, updatingFolder } = useFolder();
   const [folder, setFolder] = useState<any>();
   const { data: session }: any = useSession();
   const { handleSubmit, register, setValue } = useForm();
@@ -77,7 +78,11 @@ export default function Page({ params }: any) {
               type="text"
               {...register("name", { required: true, maxLength: 32 })}
             />
-            <Button disabled={folder === undefined}>Save</Button>
+            <ButtonLoader
+              isLoading={updatingFolder}
+              baseText="Save"
+              loadingText="Saving"
+            />
           </div>
         </div>
         <div className="w-full">
@@ -92,7 +97,11 @@ export default function Page({ params }: any) {
               placeholder={folder?.description === "" ? "No description" : ""}
               {...register("description", { maxLength: 104 })}
             />
-            <Button disabled={folder === undefined}>Save</Button>
+            <ButtonLoader
+              isLoading={updatingFolder}
+              baseText="Save"
+              loadingText="Saving"
+            />
           </div>
         </div>
       </form>

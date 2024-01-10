@@ -1,7 +1,7 @@
 "use client";
 
 import { children } from "@/interface";
-import { createContext } from "react";
+import { createContext, useState } from "react";
 import {
   searchAllFolder,
   searchInventoryFolders,
@@ -10,6 +10,7 @@ import {
   searchAFolder,
 } from "@/endpoint/pos/folder";
 import { useSession } from "next-auth/react";
+import { useToast } from "@/components/ui/use-toast";
 
 const folderContext = createContext({});
 
@@ -26,6 +27,9 @@ interface TypeEditFolder {
 
 const FolderProvider = ({ children }: children) => {
   const { data: session }: any = useSession();
+  const { toast } = useToast();
+  const [creatingFolder, setCreatingFolder] = useState(false);
+  const [updatingFolder, setUpdatingFolder] = useState(false);
 
   const allFolders = async () => {
     const res = await searchAllFolder(session?.user?._id ?? session?.user?.id);
@@ -55,15 +59,22 @@ const FolderProvider = ({ children }: children) => {
   };
 
   const CreateFolder = async (data: TypeCreateFolder) => {
+    if (creatingFolder) return;
+    setCreatingFolder(true);
     const res = await createFolder({
       ...data,
       create_by: session?.user?._id ?? session?.user?.id,
     });
+    setCreatingFolder(false);
     return res;
   };
 
   const EditFolder = async (data: TypeEditFolder) => {
+    if (updatingFolder) return;
+    setUpdatingFolder(true);
     const res = await editFolder(data);
+    setUpdatingFolder(false);
+    toast({ title: "Successfully updated folder" });
     return res;
   };
 
@@ -75,6 +86,8 @@ const FolderProvider = ({ children }: children) => {
         CreateFolder,
         EditFolder,
         SearchAFolder,
+        creatingFolder,
+        updatingFolder,
       }}
     >
       {children}

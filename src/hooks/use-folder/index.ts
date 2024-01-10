@@ -22,6 +22,8 @@ interface Values {
   CreateFolder: (data: TypeCreateFolder) => Promise<any>;
   EditFolder: (data: TypeEditFolder) => Promise<any>;
   SearchAFolder: (folder_uuid: string) => Promise<any>;
+  creatingFolder: boolean;
+  updatingFolder: boolean;
 }
 
 export const useFolder = () => {

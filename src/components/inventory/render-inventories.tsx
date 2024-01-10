@@ -4,43 +4,58 @@
 import React from "react";
 import { useInventory } from "@/hooks";
 import { ArrowUpRight } from "lucide-react";
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Button } from "../ui/button";
+import { Skeleton } from "../ui/skeleton";
 import { useRouter } from "next/navigation";
 
 export function RenderInventories() {
-  const { inventories } = useInventory();
+  const { inventories, loadingInventory } = useInventory();
+  const skeleton = [1, 2, 3, 4, 5];
   const { push } = useRouter();
 
-  const inventory = inventories.map((inventory: any, i) => {
+  const inventory = inventories.map((inventory: any, i: any) => {
     return (
-      <div
-        onClick={() => {
-          push(`inventory/${inventory.uuid}`);
-        }}
+      <Card
         key={i}
-        className="w-full border rounded-md h-[100px] cursor-pointer hover:border-neutral-500"
+        onClick={() => {
+          push(`/inventory/${inventory.uuid}`);
+        }}
+        className="w-full cursor-pointer"
       >
-        <div className="w-full flex justify-between">
-          <div className="flex items-center pl-3 pt-3 gap-1">
-            <span className="text-neutral-500 text-2xl">{i + 1}.</span>
-            <h1 className="text-2xl w-[200px] overflow-hidden text-ellipsis first-letter:uppercase">
-              {inventory.name}
-            </h1>
-          </div>
-          <span className="w-[40px] h-[40px] flex items-center justify-center text-neutral-500 hover:text-blue-500 hover:translate-y-[-3px] hover:translate-x-[3px] duration-500">
-            <ArrowUpRight size={20} />
-          </span>
-        </div>
-        <p className="text-sm px-3 text-neutral-500 h-[50px] w-[300px] overflow-hidden text-ellipsis">
-          {!inventory.description ? "No description." : inventory.description}
-        </p>
-      </div>
+        <CardHeader className="p-2 pb-4">
+          <CardTitle className="flex justify-between items-center">
+            <p>{inventory.name}</p>
+            <Button className="text-sky-500" size="icon" variant="ghost">
+              <ArrowUpRight />
+            </Button>
+          </CardTitle>
+          <CardDescription className="">
+            {inventory.description === ""
+              ? "No description"
+              : inventory.description}
+          </CardDescription>
+        </CardHeader>
+      </Card>
     );
   });
 
   const loadingInventories = (
     <div className="w-full h-full max-w-[730px] px-3 pb-3">
-      <div className=" text-neutral-500 flex flex-col items-center justify-center gap-2 w-full h-full rounded-md">
-        <div className="text-center text-sm">Loading...</div>
+      <div className="flex flex-col items-center justify-center gap-2 w-full h-full rounded-md">
+        {skeleton.map((ske) => {
+          return (
+            <div key={ske} className="w-full p-2 pb-4 flex-col flex gap-2">
+              <Skeleton className="w-[200px] h-[24px]" />
+              <Skeleton className="w-full h-[60px]" />
+            </div>
+          );
+        })}
       </div>
     </div>
   );
@@ -59,5 +74,5 @@ export function RenderInventories() {
     </div>
   );
 
-  return viewInventories;
+  return loadingInventory ? viewInventories : loadingInventories;
 }

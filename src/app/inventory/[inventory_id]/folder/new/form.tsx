@@ -7,10 +7,11 @@ import { Label } from "@/components/ui/label";
 import { useForm } from "react-hook-form";
 import { useFolder } from "@/hooks";
 import { useParams, useRouter } from "next/navigation";
+import { ButtonLoader } from "@/components/ButtonLoader";
 
 export function FormNewFolder() {
   const { handleSubmit, register } = useForm();
-  const { CreateFolder } = useFolder();
+  const { CreateFolder, creatingFolder } = useFolder();
   const { push } = useRouter();
   const params = useParams();
 
@@ -49,7 +50,11 @@ export function FormNewFolder() {
             Cancel
           </Button>
         </Link>
-        <Button type="submit">Create Folder</Button>
+        <ButtonLoader
+          isLoading={creatingFolder}
+          baseText="Create Folder"
+          loadingText="Creating"
+        />
       </div>
     </form>
   );

@@ -9,7 +9,9 @@ interface ValuesInventory {
   updateDataInventory: (data: UpdateInventory) => Promise<any>;
   findByUuid: (uuid: string, create_by: string) => Promise<any>;
   inventories: [];
+  creatingInventory: boolean;
   loadingInventory: boolean;
+  updatingInventory: boolean;
 }
 
 export const useInventory = () => {

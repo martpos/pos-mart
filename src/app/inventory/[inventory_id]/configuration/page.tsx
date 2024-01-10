@@ -2,6 +2,7 @@
 "use client";
 
 import { ActionPanel } from "@/components/ActionPanel";
+import { ButtonLoader } from "@/components/ButtonLoader";
 import { LayoutPage } from "@/components/LayoutPage";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,7 +17,7 @@ import { useForm } from "react-hook-form";
 
 export default function SettingsInventory() {
   const params: any = useParams();
-  const { findByUuid, updateDataInventory } = useInventory();
+  const { findByUuid, updateDataInventory, updatingInventory } = useInventory();
   const { data: session }: any = useSession();
   const [inventory, setInventory] = useState<any>();
   const [fechDataInventory, setFechDataInventory] = useState<any>();
@@ -71,6 +72,7 @@ export default function SettingsInventory() {
       <LayoutPage>
         <form
           onSubmit={handleSubmit(async (data) => {
+            if (data.name === inventory?.name) return;
             if (inventory !== undefined) {
               await updateDataInventory({
                 name: data.name,
@@ -92,7 +94,11 @@ export default function SettingsInventory() {
                 type="text"
                 {...register("name", { required: true, maxLength: 32 })}
               />
-              <Button disabled={inventory === undefined}>Save</Button>
+              <ButtonLoader
+                isLoading={updatingInventory}
+                baseText="Save"
+                loadingText="Saving"
+              />
             </div>
           </div>
           <div className="w-full">
@@ -109,7 +115,11 @@ export default function SettingsInventory() {
                 }
                 {...register("description", { maxLength: 104 })}
               />
-              <Button disabled={inventory === undefined}>Save</Button>
+              <ButtonLoader
+                isLoading={updatingInventory}
+                baseText="Save"
+                loadingText="Saving"
+              />
             </div>
           </div>
         </form>

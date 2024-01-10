@@ -6,20 +6,21 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useForm } from "react-hook-form";
 import { useInventory } from "@/hooks";
+import { ButtonLoader } from "@/components/ButtonLoader";
 
 export function FormNewInventory() {
   const { handleSubmit, register } = useForm();
-  const { newInventory } = useInventory();
+  const { newInventory, creatingInventory } = useInventory();
 
   return (
     <form
+      className="w-full max-w-[730px] px-3 flex flex-col gap-5"
       onSubmit={handleSubmit(async (data) => {
-        const res = await newInventory({
+        await newInventory({
           name: data.name,
           description: data.description,
         });
       })}
-      className="w-full max-w-[730px] px-3 flex flex-col gap-5"
     >
       <div className="w-full">
         <Label>
@@ -35,15 +36,23 @@ export function FormNewInventory() {
         <Label>
           Inventory description <span className="opacity-70">(optional)</span>
         </Label>
-        <Input type="text" {...register("description")} />
+        <Input
+          type="text"
+          {...register("description", {
+            maxLength: 155,
+          })}
+        />
       </div>
       <div className="flex justify-between">
-        <Link href="/inventory">
-          <Button type="button" variant="destructive">
-            Cancel
-          </Button>
-        </Link>
-        <Button type="submit">Create Inventory</Button>
+        <Button asChild type="button" variant="secondary">
+          <Link href="/inventory">Cancel</Link>
+        </Button>
+        <ButtonLoader
+          isLoading={creatingInventory}
+          baseText="Create Inventory"
+          loadingText="Creating..."
+          type="submit"
+        />
       </div>
     </form>
   );

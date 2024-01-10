@@ -7,7 +7,7 @@ import { useInventory } from "@/hooks";
 export default function Page() {
   const { inventories, loadingInventory } = useInventory();
 
-  const loading = loadingInventory
+  const loading = !loadingInventory
     ? "Loading inventories..."
     : inventories.length === 0
     ? "No Inventories"
