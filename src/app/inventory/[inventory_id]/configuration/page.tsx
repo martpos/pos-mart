@@ -72,7 +72,6 @@ export default function SettingsInventory() {
       <LayoutPage>
         <form
           onSubmit={handleSubmit(async (data) => {
-            if (data.name === inventory?.name) return;
             if (inventory !== undefined) {
               await updateDataInventory({
                 name: data.name,
