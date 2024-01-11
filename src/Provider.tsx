@@ -8,6 +8,7 @@ import { SessionProvider } from "next-auth/react";
 import { Toaster } from "@/components/ui/toaster";
 import { FooterPage } from "./components/footer-page";
 import { InventoryProvider } from "./context/inventory";
+import { ProductProvider } from "./context/product";
 
 export function MartProvider({ children }: children) {
   const path = usePathname();
@@ -23,13 +24,15 @@ export function MartProvider({ children }: children) {
           <ProfileUserProvider>
             <InventoryProvider>
               <FolderProvider>
-                {path !== "/auth/login" && path !== "/auth/register" && (
-                  <HeaderPage />
-                )}
-                {children}
-                {path !== "/auth/login" && path !== "/auth/register" && (
-                  <FooterPage />
-                )}
+                <ProductProvider>
+                  {path !== "/auth/login" && path !== "/auth/register" && (
+                    <HeaderPage />
+                  )}
+                  {children}
+                  {path !== "/auth/login" && path !== "/auth/register" && (
+                    <FooterPage />
+                  )}
+                </ProductProvider>
               </FolderProvider>
             </InventoryProvider>
             <Toaster />
