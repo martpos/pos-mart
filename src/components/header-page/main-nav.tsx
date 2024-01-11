@@ -38,14 +38,6 @@ export function MainNav({
           Inventory
         </Link>
         <Link
-          href="/"
-          className={`break-normal text-sm font-medium ${
-            pn !== "/sales" && "text-muted-foreground"
-          } transition-colors hover:text-primary`}
-        >
-          Sales
-        </Link>
-        <Link
           href="/settings"
           className={`break-normal text-sm font-medium ${
             pn !== "/settings" && "text-muted-foreground"
