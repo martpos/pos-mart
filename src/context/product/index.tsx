@@ -1,9 +1,9 @@
 "use client";
 
-import { createProduct } from "@/endpoint/pos/product";
+import { createContext, useState } from "react";
+import { createProduct, searchFolderProducts } from "@/endpoint/pos/product";
 import { children } from "@/interface";
 import { useSession } from "next-auth/react";
-import { createContext, useState } from "react";
 
 export interface CreateProduct {
   name: string;
@@ -35,11 +35,22 @@ export const ProductProvider = ({ children }: children) => {
       create_by: session?.user?._id ?? session?.user?.id,
     });
     setCreatingProduct(false);
-    return res;
+    return res.data;
+  };
+
+  const SearchFolderProducts = async (folder_uuid: string) => {
+    if (session?.user === undefined) return;
+    const res = await searchFolderProducts({
+      folder_uuid,
+      create_by: session?.user?._id ?? session?.user?.id,
+    });
+    return res.data;
   };
 
   return (
-    <productContext.Provider value={{ Create, creatingProduct }}>
+    <productContext.Provider
+      value={{ Create, SearchFolderProducts, creatingProduct }}
+    >
       {children}
     </productContext.Provider>
   );

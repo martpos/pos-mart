@@ -3,6 +3,7 @@ import { productContext, CreateProduct } from "@/context/product";
 
 interface Values {
   Create: (data: CreateProduct) => Promise<any>;
+  SearchFolderProducts: (folder_id: string) => Promise<any>;
   creatingProduct: boolean;
 }
 

@@ -15,6 +15,15 @@ export interface Product {
   create_by: string;
 }
 
+interface TypeFolderProducts {
+  folder_uuid: string;
+  create_by: string;
+}
+
 export const createProduct = async (data: Product) => {
   return await pos.post("/product", data);
+};
+
+export const searchFolderProducts = async (data: TypeFolderProducts) => {
+  return await pos.post("/product/search/folderProducts", data);
 };
