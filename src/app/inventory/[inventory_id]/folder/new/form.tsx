@@ -23,7 +23,6 @@ export function FormNewFolder() {
           description: data.description,
           inventory_id: String(params.inventory_id),
         });
-        console.log(res);
         push(`/inventory/${params.inventory_id}`);
       })}
       className="w-full max-w-[730px] px-3 flex flex-col gap-5"
