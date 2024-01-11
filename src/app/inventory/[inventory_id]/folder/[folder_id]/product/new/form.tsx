@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useForm } from "react-hook-form";
-import { useFolder } from "@/hooks";
+import { useProduct } from "@/hooks";
 import { useParams, useRouter } from "next/navigation";
 import { ButtonLoader } from "@/components/ButtonLoader";
 
@@ -77,14 +77,27 @@ const InputProducts: Input[][] = [
 
 export function FormNewProduct() {
   const { handleSubmit, register } = useForm();
-  const { CreateFolder, creatingFolder } = useFolder();
+  const { Create, creatingProduct } = useProduct();
   const { push } = useRouter();
   const params = useParams();
 
   return (
     <form
       onSubmit={handleSubmit(async (data) => {
-        console.log(data);
+        await Create({
+          name: data.name,
+          code: data.code,
+          description: data.description,
+          category: data.category,
+          quantity: data.quantity,
+          initial_cost: data.initial_cost,
+          base_price: data.base_price,
+          taxes: data.taxes,
+          final_price: data.final_price,
+          folder_id: String(params.folder_id),
+          inventory_id: String(params.inventory_id),
+        });
+        push(`/inventory/${params.inventory_id}/folder/${params.folder_id}`);
       })}
       className="w-full max-w-[730px] px-3 flex flex-col gap-5"
     >
@@ -123,14 +136,16 @@ export function FormNewProduct() {
         );
       })}
       <div className="flex justify-between">
-        <Link href={`/inventory/${params.inventory_id}`}>
+        <Link
+          href={`/inventory/${params.inventory_id}/folder/${params.folder_id}`}
+        >
           <Button type="button" variant="destructive">
             Cancel
           </Button>
         </Link>
         <ButtonLoader
-          isLoading={creatingFolder}
-          baseText="Create Folder"
+          isLoading={creatingProduct}
+          baseText="Create Product"
           loadingText="Creating"
         />
       </div>
