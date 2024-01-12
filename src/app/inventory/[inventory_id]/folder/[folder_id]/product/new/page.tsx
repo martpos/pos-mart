@@ -15,13 +15,13 @@ export default function NewProductPage({ params }: any) {
   const [inventory, setInventory] = useState<any>();
 
   const { data: session }: any = useSession();
-  const { findByUuid } = useInventory();
+  const { getInventoryById } = useInventory();
   const { SearchAFolder } = useFolder();
   useEffect(() => {
     async function name() {
       const folder = await SearchAFolder(params.folder_id);
       setFolder(folder.data);
-      const inventory = await findByUuid(
+      const inventory = await getInventoryById(
         params.inventory_id,
         session?.user?._id ? session?.user?._id : session?.user?.id
       );
