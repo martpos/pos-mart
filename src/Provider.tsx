@@ -1,7 +1,7 @@
 "use client";
 import { AuthProvider, ProfileUserProvider, FolderProvider } from "./context";
 import { ThemeProvider } from "@/components/theme/theme-provider";
-import { children } from "./interface";
+import { children } from "./types";
 import { HeaderPage } from "./components/header-page";
 import { usePathname } from "next/navigation";
 import { SessionProvider } from "next-auth/react";

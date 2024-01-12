@@ -1,31 +1,26 @@
 import { pos } from "@/endpoint/config";
+import { TypeCreateInventoryEndpoint, TypeUpdateInventory } from "@/types";
 
 interface IDS {
   create_by: string;
-}
-
-interface Inventory {
-  name: string;
-  description?: string;
-}
-interface NewInventory extends IDS, Inventory {}
-export interface UpdateInventory extends Inventory {
-  uuid: string;
 }
 
 export const findAllInventories = async (data: IDS) => {
   return await pos.post("/inventory/alls", data);
 };
 
-export const findIdInventory = async (uuid: string, create_by: string) => {
-  return await pos.get(`/inventory/${uuid}/${create_by}`);
+export const findIdInventory = async (
+  inventory_id: string,
+  create_by: string
+) => {
+  return await pos.get(`/inventory/${inventory_id}/${create_by}`);
 };
 
-export const createInventory = async (data: NewInventory) => {
+export const createInventory = async (data: TypeCreateInventoryEndpoint) => {
   return await pos.post("/inventory", data);
 };
 
-export const updateInventory = async (data: UpdateInventory) => {
+export const updateInventory = async (data: TypeUpdateInventory) => {
   return await pos.put("/inventory", data);
 };
 

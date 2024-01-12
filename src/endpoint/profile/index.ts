@@ -1,4 +1,4 @@
-import { DataCredsProfile } from "@/interface";
+import { DataCredsProfile } from "@/types";
 import { profile } from "../config";
 import { UpdateDataProfile } from "./types";
 

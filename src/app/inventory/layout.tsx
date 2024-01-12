@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { children } from "@/interface";
+import { children } from "@/types";
 
 export const metadata: Metadata = {
   title: "Inventory - Mart",

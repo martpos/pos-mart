@@ -1,5 +1,5 @@
 "use client";
-import { RenderInventories } from "@/components/inventory/render-inventories";
+import { RenderInventories } from "@/app/inventory/render-inventories";
 import { ActionPanel } from "@/components/ActionPanel";
 import { LayoutPage } from "@/components/LayoutPage";
 import { useInventory } from "@/hooks";
@@ -7,22 +7,19 @@ import { useInventory } from "@/hooks";
 export default function Page() {
   const { inventories, loadingInventory } = useInventory();
 
-  const loading = !loadingInventory
-    ? "Loading inventories..."
-    : inventories.length === 0
-    ? "No Inventories"
-    : `Total ${inventories.length}`;
+  const count =
+    inventories?.totalDocs === 0
+      ? "No Inventories"
+      : `Total ${inventories?.totalDocs}`;
+
+  const countInventory = !loadingInventory ? "Loading inventories..." : count;
 
   return (
-    <div className="w-full flex flex-col items-center">
+    <LayoutPage>
       <ActionPanel
         title="Inventory"
         description="Create, edit and manage professionally."
-        keaworks={[
-          {
-            text: loading,
-          },
-        ]}
+        keaworks={[{ text: countInventory }]}
         preferences={{
           buttonBack: { render: true, route: "/", text: "Home" },
           buttonSecondary: {
@@ -34,9 +31,7 @@ export default function Page() {
           viewKeaworks: true,
         }}
       />
-      <LayoutPage>
-        <RenderInventories />
-      </LayoutPage>
-    </div>
+      <RenderInventories />
+    </LayoutPage>
   );
 }

@@ -1,3 +1,5 @@
+export * from "./inventory";
+
 import { ReactNode } from "react";
 
 export interface children {

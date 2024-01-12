@@ -2,7 +2,7 @@
 
 import { createContext, useState } from "react";
 import { createProduct, searchFolderProducts } from "@/endpoint/pos/product";
-import { children } from "@/interface";
+import { children } from "@/types";
 import { useSession } from "next-auth/react";
 
 export interface CreateProduct {

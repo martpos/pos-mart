@@ -10,13 +10,13 @@ import { ButtonLoader } from "@/components/ButtonLoader";
 
 export function FormNewInventory() {
   const { handleSubmit, register } = useForm();
-  const { newInventory, creatingInventory } = useInventory();
+  const { CreateInventory, creatingInventory } = useInventory();
 
   return (
     <form
       className="w-full max-w-[730px] px-3 flex flex-col gap-5"
       onSubmit={handleSubmit(async (data) => {
-        await newInventory({
+        await CreateInventory({
           name: data.name,
           description: data.description,
         });

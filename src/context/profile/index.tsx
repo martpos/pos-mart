@@ -7,7 +7,7 @@ import {
   apiGetProfileData,
   apiUpdateProfileData,
 } from "@/endpoint";
-import { DataCredsProfile, children } from "@/interface";
+import { DataCredsProfile, children } from "@/types";
 import { ToastAction } from "@radix-ui/react-toast";
 import { useSession } from "next-auth/react";
 import { createContext, createRef, useEffect, useState } from "react";

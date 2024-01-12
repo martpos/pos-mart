@@ -1,6 +1,6 @@
 "use client";
 
-import { children } from "@/interface";
+import { children } from "@/types";
 import { createContext, useState } from "react";
 import {
   searchAllFolder,

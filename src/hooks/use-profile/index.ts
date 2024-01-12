@@ -1,5 +1,5 @@
 import { ProfileUserContext } from "@/context";
-import { DataCredsProfile } from "@/interface";
+import { DataCredsProfile } from "@/types";
 import React, { RefObject, useContext } from "react";
 
 interface useProfileProps {

@@ -1,5 +1,5 @@
 import { MartProvider } from "../Provider";
-import { children } from "@/interface";
+import { children } from "@/types";
 import type { Metadata } from "next";
 import "@/sass/index.css";
 import "@/sass/tailwind.css";

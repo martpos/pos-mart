@@ -2,12 +2,16 @@
 "use client";
 
 import { createContext, useEffect, useState } from "react";
-import { Inventory, children } from "@/interface";
+import {
+  TypeCreateInventory,
+  TypeFetchInventories,
+  TypeUpdateInventory,
+  children,
+} from "@/types";
 import {
   findAllInventories,
   createInventory,
   updateInventory,
-  UpdateInventory,
   findIdInventory,
 } from "@/endpoint/pos/inventory";
 import { useSession } from "next-auth/react";
@@ -17,7 +21,7 @@ import { useToast } from "@/components/ui/use-toast";
 const InventoryContext = createContext({});
 
 const InventoryProvider = ({ children }: children) => {
-  const [inventories, setInventories] = useState([]);
+  const [inventories, setInventories] = useState<TypeFetchInventories>();
   const [loadingInventory, setLoadingInventory] = useState(false);
   const [creatingInventory, setCreatingInventory] = useState(false);
   const [updatingInventory, setUpdatngInventory] = useState(false);
@@ -25,42 +29,42 @@ const InventoryProvider = ({ children }: children) => {
   const { push } = useRouter();
   const { toast } = useToast();
 
-  const findAll = async () => {
-    const res = await findAllInventories({
-      create_by: session?.user?._id ? session?.user?._id : session?.user?.id,
-    });
+  const getInventories = async () => {
+    if (session?.user === undefined) return;
+    const id = session?.user?._id ?? session?.user?.id;
+    const res = await findAllInventories({ create_by: id });
     if (res.data.status === 204) {
-      setInventories(res.data.Inventory.docs);
+      setInventories(res.data.Inventory);
       setLoadingInventory(true);
     }
   };
 
-  const findByUuid = async (uuid: string, create_by: string) => {
-    const res = await findIdInventory(uuid, create_by);
+  const getInventoryById = async (inventory_id: string, create_by: string) => {
+    const res = await findIdInventory(inventory_id, create_by);
     return res.data;
   };
 
-  const newInventory = async (data: Inventory) => {
+  const CreateInventory = async (data: TypeCreateInventory) => {
     if (creatingInventory) return;
     setCreatingInventory(true);
     const res = await createInventory({
       ...data,
-      create_by: session?.user?._id ? session?.user?._id : session?.user?.id,
+      create_by: session?.user?._id ?? session?.user?.id,
     });
     if (res.data.status === 204) {
       setCreatingInventory(false);
-      findAll();
+      getInventories();
       toast({ title: res.data.message });
       push("/inventory");
     }
   };
 
-  const updateDataInventory = async (data: UpdateInventory) => {
+  const updateDataInventory = async (data: TypeUpdateInventory) => {
     if (updatingInventory) return;
     setUpdatngInventory(true);
     const res = await updateInventory(data);
     if (res.data.status === 204) {
-      findAll();
+      getInventories();
       toast({ title: res.data.message });
       setUpdatngInventory(false);
     }
@@ -68,19 +72,19 @@ const InventoryProvider = ({ children }: children) => {
 
   useEffect(() => {
     if (session?.user !== undefined) {
-      findAll();
+      getInventories();
     }
   }, [session?.user?._id, session?.user?.id]);
 
   return (
     <InventoryContext.Provider
       value={{
-        findAll,
-        newInventory,
+        getInventories,
+        CreateInventory,
         inventories,
         loadingInventory,
         updateDataInventory,
-        findByUuid,
+        getInventoryById,
         creatingInventory,
         updatingInventory,
       }}

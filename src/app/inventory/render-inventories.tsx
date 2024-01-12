@@ -10,8 +10,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Button } from "../ui/button";
-import { Skeleton } from "../ui/skeleton";
+import { Button } from "../../components/ui/button";
+import { Skeleton } from "../../components/ui/skeleton";
 import { useRouter } from "next/navigation";
 
 export function RenderInventories() {
@@ -19,31 +19,33 @@ export function RenderInventories() {
   const skeleton = [1, 2, 3, 4, 5];
   const { push } = useRouter();
 
-  const inventory = inventories.map((inventory: any, i: any) => {
-    return (
-      <Card
-        key={i}
-        onClick={() => {
-          push(`/inventory/${inventory.uuid}`);
-        }}
-        className="w-full cursor-pointer"
-      >
-        <CardHeader className="p-2 pb-4">
-          <CardTitle className="flex justify-between items-center">
-            <p>{inventory.name}</p>
-            <Button className="text-sky-500" size="icon" variant="ghost">
-              <ArrowUpRight />
-            </Button>
-          </CardTitle>
-          <CardDescription className="">
-            {inventory.description === ""
-              ? "No description"
-              : inventory.description}
-          </CardDescription>
-        </CardHeader>
-      </Card>
-    );
-  });
+  const inventory =
+    inventories?.docs &&
+    inventories?.docs.map((inventory: any, i: any) => {
+      return (
+        <Card
+          key={i}
+          onClick={() => {
+            push(`/inventory/${inventory.uuid}`);
+          }}
+          className="w-full cursor-pointer"
+        >
+          <CardHeader className="p-2 pb-4">
+            <CardTitle className="flex justify-between items-center">
+              <p>{inventory.name}</p>
+              <Button className="text-sky-500" size="icon" variant="ghost">
+                <ArrowUpRight />
+              </Button>
+            </CardTitle>
+            <CardDescription className="">
+              {inventory.description === ""
+                ? "No description"
+                : inventory.description}
+            </CardDescription>
+          </CardHeader>
+        </Card>
+      );
+    });
 
   const loadingInventories = (
     <div className="w-full h-full max-w-[730px] px-3 pb-3">
@@ -63,7 +65,7 @@ export function RenderInventories() {
   const viewInventories = (
     <div className="w-full h-full max-w-[730px] px-3 pb-3">
       <div className="flex flex-col items-center gap-2 w-full h-full rounded-md">
-        {inventories.length === 0 ? (
+        {inventories?.totalDocs === 0 ? (
           <p className="text-center text-sm h-[400px] w-full flex items-center justify-center text-neutral-500">
             You do not have inventories created. Create your first inventory!
           </p>

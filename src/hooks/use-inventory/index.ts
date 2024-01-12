@@ -1,14 +1,14 @@
 import { useContext } from "react";
 import { InventoryContext } from "@/context/inventory";
-import { Inventory } from "@/interface";
-import { UpdateInventory } from "@/endpoint";
+import { TypeCreateInventory } from "@/types";
+import { TypeFetchInventories } from "@/types";
 
 interface ValuesInventory {
-  findAll: () => Promise<any>;
-  newInventory: (data: Inventory) => Promise<any>;
-  updateDataInventory: (data: UpdateInventory) => Promise<any>;
-  findByUuid: (uuid: string, create_by: string) => Promise<any>;
-  inventories: [];
+  getInventories: () => Promise<any>;
+  CreateInventory: (data: TypeCreateInventory) => Promise<any>;
+  updateDataInventory: (data: TypeCreateInventory) => Promise<any>;
+  getInventoryById: (inventory_id: string, create_by: string) => Promise<any>;
+  inventories: TypeFetchInventories;
   creatingInventory: boolean;
   loadingInventory: boolean;
   updatingInventory: boolean;

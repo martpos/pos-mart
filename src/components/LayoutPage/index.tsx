@@ -1,4 +1,4 @@
-import { children } from "@/interface";
+import { children } from "@/types";
 import React from "react";
 
 export function LayoutPage({ children }: children) {

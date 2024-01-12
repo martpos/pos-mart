@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext } from "react";
-import { children } from "@/interface";
+import { children } from "@/types";
 import { apiRegister } from "@/endpoint";
 
 export const AuthContext = createContext({});
