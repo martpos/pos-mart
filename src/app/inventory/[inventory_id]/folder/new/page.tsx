@@ -10,13 +10,13 @@ import { useInventory } from "@/hooks";
 import { useSession } from "next-auth/react";
 
 export default function NewFolder({ params }: any) {
-  const { findByUuid } = useInventory();
+  const { getInventoryById} = useInventory();
   const [inventory, setInventory] = useState<any>();
   const { data: session }: any = useSession();
 
   useEffect(() => {
     async function name() {
-      const res = await findByUuid(
+      const res = await getInventoryById(
         params.inventory_id,
         session?.user?._id ? session?.user?._id : session?.user?.id
       );
