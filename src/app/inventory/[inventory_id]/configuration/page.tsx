@@ -74,9 +74,9 @@ export default function SettingsInventory() {
           onSubmit={handleSubmit(async (data) => {
             if (inventory !== undefined) {
               await updateDataInventory({
-                name: data.name,
-                description: data.description,
-                uuid: inventory.uuid,
+                name: String(data.name),
+                description: String(data.description),
+                uuid: String(params.inventory_id),
               });
             }
           })}
