@@ -17,7 +17,7 @@ import { useForm } from "react-hook-form";
 
 export default function SettingsInventory() {
   const params: any = useParams();
-  const { findByUuid, updateDataInventory, updatingInventory } = useInventory();
+  const { getInventoryById, updateDataInventory, updatingInventory } = useInventory();
   const { data: session }: any = useSession();
   const [inventory, setInventory] = useState<any>();
   const [fechDataInventory, setFechDataInventory] = useState<any>();
@@ -37,7 +37,7 @@ export default function SettingsInventory() {
 
   useEffect(() => {
     async function name() {
-      const res = await findByUuid(
+      const res = await getInventoryById(
         params.inventory_id,
         session?.user?._id ? session?.user?._id : session?.user?.id
       );
