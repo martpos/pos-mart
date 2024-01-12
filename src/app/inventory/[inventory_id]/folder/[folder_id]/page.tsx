@@ -17,7 +17,7 @@ export default function Page({ params }: any) {
   const { data: session }: any = useSession();
   const [folder, setFolder] = useState<any>();
   const [inventory, setInventory] = useState<any>();
-  const [products, setProducts] = useState<any>([]);
+  const [products, setProducts] = useState<any>();
 
   useEffect(() => {
     async function name() {
@@ -84,6 +84,7 @@ export default function Page({ params }: any) {
             No Folders
           </p>
         ) : (
+          products !== undefined &&
           products.map((product: any, i: any) => {
             return (
               <Button

@@ -39,7 +39,6 @@ export const ProductProvider = ({ children }: children) => {
   };
 
   const SearchFolderProducts = async (folder_uuid: string) => {
-    if (session?.user === undefined) return;
     const res = await searchFolderProducts({
       folder_uuid,
       create_by: session?.user?._id ?? session?.user?.id,
