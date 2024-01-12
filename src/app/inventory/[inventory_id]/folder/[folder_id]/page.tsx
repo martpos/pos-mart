@@ -12,7 +12,7 @@ import { useEffect, useState } from "react";
 
 export default function Page({ params }: any) {
   const { SearchAFolder } = useFolder();
-  const { findByUuid } = useInventory();
+  const { getInventoryById } = useInventory();
   const { SearchFolderProducts } = useProduct();
   const { data: session }: any = useSession();
   const [folder, setFolder] = useState<any>();
@@ -23,7 +23,7 @@ export default function Page({ params }: any) {
     async function name() {
       const folder = await SearchAFolder(params.folder_id);
       setFolder(folder.data);
-      const inventory = await findByUuid(
+      const inventory = await getInventoryById(
         params.inventory_id,
         session?.user?._id ? session?.user?._id : session?.user?.id
       );
