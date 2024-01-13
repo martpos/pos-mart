@@ -152,7 +152,7 @@ export function ActionPanel({
             </Button>
           )}
         </div>
-        <Separator className="my-3" />
+        <Separator />
       </div>
     </div>
   );

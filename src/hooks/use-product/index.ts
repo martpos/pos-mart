@@ -1,5 +1,9 @@
-import { useContext } from "react";
+/* eslint-disable react-hooks/exhaustive-deps */
+import { useContext, useEffect, useState } from "react";
 import { productContext, CreateProduct } from "@/context/product";
+import { useSession } from "next-auth/react";
+import { useParams } from "next/navigation";
+import { TypeFetchProducts, TypeProduct } from "@/types/product";
 
 interface Values {
   Create: (data: CreateProduct) => Promise<any>;
@@ -12,4 +16,26 @@ export const useProduct = () => {
   if (!context)
     throw new Error("useProduct must be used within a productContext");
   return context;
+};
+
+export const GetFolderProducts = () => {
+  const [products, setProducts] = useState<TypeProduct[]>([]);
+  const [dataProducts, setDataProducts] = useState<TypeFetchProducts>();
+
+  const { data: session }: any = useSession();
+  const { SearchFolderProducts } = useProduct();
+  const params: any = useParams();
+
+  useEffect(() => {
+    async function fetchFolder() {
+      const res = await SearchFolderProducts(params.folder_id);
+      setProducts(res.docs);
+      setDataProducts(res);
+    }
+    if (session?.user !== undefined) {
+      fetchFolder();
+    }
+  }, [session?.user?._id, session?.user?.id]);
+
+  return { products, dataProducts };
 };

@@ -1,26 +1,18 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
-import { LayoutPage } from "@/components/LayoutPage";
-import { useFolder, useInventory } from "@/hooks";
-import { useSession } from "next-auth/react";
-import { useEffect, useState } from "react";
+import { FetchingInventoryById, GetFoldersInventory } from "@/hooks";
+import { UnauthorizedInventory } from "@/components/Unauthorized";
 import { SkeletonInventoryId } from "./Skeleton";
+import { LayoutPage } from "@/components/LayoutPage";
 import { Inventory } from "./Inventory";
 import { Folders } from "./Folders";
 import { Products } from "./Products";
-import { UnauthorizedInventory } from "@/components/Unauthorized";
-import { TypeInventory, TypeFetchInventoryId } from "@/types";
 
 export default function InventoryIdPage({ params }: any) {
-  const [inventory, setInventory] = useState<TypeInventory>();
-  const [dataInventory, setDataInventory] = useState<TypeFetchInventoryId>();
-  const [folders, setFolders] = useState([]);
-  const [loadingInventory, setLoadingInventory] = useState(true);
-
-  const { getInventoryById } = useInventory();
-  const { SearchInventoryFolders } = useFolder();
-  const { data: session }: any = useSession();
+  const { folders, dataFolders, loadingFolders } = GetFoldersInventory();
+  const { inventory, loadingInventory, dataInventory } =
+    FetchingInventoryById();
 
   const loadingName = loadingInventory
     ? "Loading..."
@@ -28,35 +20,13 @@ export default function InventoryIdPage({ params }: any) {
     ? "No Name"
     : inventory?.name;
 
+  const countFolders = loadingFolders ? 0 : dataFolders?.totalDocs;
+
   const loadingDescription = loadingInventory
     ? "Loading..."
     : inventory?.description === ""
     ? "No Description"
     : inventory?.description;
-
-  useEffect(() => {
-    async function fetchInventoryId() {
-      const inventory_id = params.inventory_id;
-      const create_by = session?.user?._id ?? session?.user?.id;
-      const data = await getInventoryById(inventory_id, create_by);
-      setInventory(data.inventory);
-      setDataInventory(data);
-      setLoadingInventory(false);
-    }
-
-    async function fetchFolders() {
-      const InventoryFolders = await SearchInventoryFolders(
-        params.inventory_id,
-        session?.user?._id ? session?.user?._id : session?.user?.id
-      );
-      setFolders(InventoryFolders.folders);
-    }
-
-    if (session?.user !== undefined) {
-      fetchInventoryId();
-      fetchFolders();
-    }
-  }, [session?.user?._id, session?.user?.id]);
 
   return (
     <LayoutPage>
@@ -66,10 +36,10 @@ export default function InventoryIdPage({ params }: any) {
             <Inventory
               panel_title={String(loadingName)}
               panel_description={String(loadingDescription)}
-              count_folder={folders.length}
+              count_folder={Number(countFolders)}
               params={params}
             >
-              <Folders folders={folders} />
+              <Folders dataFolders={dataFolders} folders={folders} />
               <Products />
             </Inventory>
           )}

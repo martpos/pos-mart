@@ -1,5 +1,11 @@
-import { useContext } from "react";
+/* eslint-disable react-hooks/exhaustive-deps */
+"use client";
+
+import { useContext, useEffect, useState } from "react";
 import { folderContext } from "@/context/folder";
+import { useParams } from "next/navigation";
+import { useSession } from "next-auth/react";
+import { TypeFetchFolders, TypeFolder } from "@/types/folder";
 
 interface TypeCreateFolder {
   name: string;
@@ -31,4 +37,57 @@ export const useFolder = () => {
   if (!context)
     throw new Error("useFolder must be used within a folderContext");
   return context;
+};
+
+export const GetAFolder = () => {
+  const [folder, setFolder] = useState<TypeFolder>();
+  const { data: session }: any = useSession();
+  const { SearchAFolder } = useFolder();
+  const params: any = useParams();
+
+  useEffect(() => {
+    async function fetchFolder() {
+      const folder = await SearchAFolder(params.folder_id);
+      setFolder(folder.data);
+    }
+    if (session?.user !== undefined) {
+      fetchFolder();
+    }
+  }, [session?.user?._id, session?.user?.id]);
+
+  return {
+    folder,
+  };
+};
+
+export const GetFoldersInventory = () => {
+  const [dataFolders, setDataFolders] = useState<TypeFetchFolders>();
+  const [folders, seFolders] = useState<TypeFolder[]>([]);
+  const [loadingFolders, setLoadingFolders] = useState(false);
+
+  const { SearchInventoryFolders } = useFolder();
+  const params: any = useParams();
+  const { data: session }: any = useSession();
+
+  useEffect(() => {
+    async function fetchFolders() {
+      setLoadingFolders(true);
+      const res = await SearchInventoryFolders(
+        params.inventory_id,
+        session?.user?._id ? session?.user?._id : session?.user?.id
+      );
+      setDataFolders(res.data);
+      seFolders(res.folders);
+      setLoadingFolders(false);
+    }
+
+    if (session?.user !== undefined) {
+      fetchFolders();
+    }
+  }, [session?.user?._id, session?.user?.id]);
+  return {
+    dataFolders,
+    folders,
+    loadingFolders,
+  };
 };

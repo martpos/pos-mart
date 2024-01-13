@@ -4,7 +4,7 @@ import { ActionPanel } from "@/components/ActionPanel";
 import { LayoutPage } from "@/components/LayoutPage";
 import { useInventory } from "@/hooks";
 
-export default function Page() {
+export default function InventoriesPage() {
   const { inventories, loadingInventory } = useInventory();
 
   const count =

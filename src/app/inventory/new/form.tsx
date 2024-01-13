@@ -7,41 +7,23 @@ import { Label } from "@/components/ui/label";
 import { useForm } from "react-hook-form";
 import { useInventory } from "@/hooks";
 import { ButtonLoader } from "@/components/ButtonLoader";
+import { Inputs } from "./contanst";
 
 export function FormNewInventory() {
-  const { handleSubmit, register } = useForm();
   const { CreateInventory, creatingInventory } = useInventory();
+  const { handleSubmit, register } = useForm();
 
-  type TypeInput = "text" | "password" | "email" | "number";
-
-  interface Input {
-    title: string;
-    required: boolean;
-    type: TypeInput;
-    register: string;
-  }
-
-  const Inputs: Input[][] = [
-    [{ title: "Name", register: "name", required: true, type: "text" }],
-    [
-      {
-        title: "Description",
-        register: "description",
-        required: false,
-        type: "text",
-      },
-    ],
-  ];
+  const handleCreateInventory = handleSubmit(async (data) => {
+    await CreateInventory({
+      name: data.name,
+      description: data.description,
+    });
+  });
 
   return (
     <form
-      className="w-full max-w-[730px] px-3 pt-4 flex flex-col gap-4"
-      onSubmit={handleSubmit(async (data) => {
-        await CreateInventory({
-          name: data.name,
-          description: data.description,
-        });
-      })}
+      className="w-full p-3 flex flex-col gap-3"
+      onSubmit={handleCreateInventory}
     >
       {Inputs.map((inp, i) => {
         return (

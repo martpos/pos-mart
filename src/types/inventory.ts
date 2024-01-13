@@ -1,4 +1,4 @@
-import { TypeIdsBase } from "./ids";
+import { TypeDataBasic, TypeIdsBase } from "./base";
 
 export interface TypeFetchInventoryId {
   inventory: TypeInventory;
@@ -6,14 +6,7 @@ export interface TypeFetchInventoryId {
   status: number;
 }
 
-export interface TypeInventory extends TypeIdsBase {
-  name: string;
-  description: string;
-  creation_date: string;
-  create_by: string;
-  createdAt: string;
-  updatedAt: string;
-}
+export interface TypeInventory extends TypeIdsBase, TypeDataBasic {}
 
 export interface TypeCreateInventory {
   name: string;

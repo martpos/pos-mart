@@ -1,6 +1,12 @@
 export * from "./inventory";
+export * from "./inputs";
 
 import { ReactNode } from "react";
+
+export interface TypeParmams {
+  inventory_id?: string;
+  folder_id?: string;
+}
 
 export interface children {
   children: ReactNode;
