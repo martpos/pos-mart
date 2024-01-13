@@ -6,7 +6,6 @@ import { LayoutPage } from "@/components/LayoutPage";
 import { Button } from "@/components/ui/button";
 import { useFolder, useInventory, useProduct } from "@/hooks";
 import { ScrollArea } from "@radix-ui/react-scroll-area";
-import { Archive } from "lucide-react";
 import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
 

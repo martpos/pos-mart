@@ -5,6 +5,8 @@ import { ButtonLoader } from "@/components/ButtonLoader";
 import { LayoutPage } from "@/components/LayoutPage";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
 import { useFolder } from "@/hooks";
 import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
@@ -15,6 +17,27 @@ export default function Page({ params }: any) {
   const [folder, setFolder] = useState<any>();
   const { data: session }: any = useSession();
   const { handleSubmit, register, setValue } = useForm();
+
+  type TypeInput = "text" | "password" | "email" | "number";
+
+  interface Input {
+    title: string;
+    required: boolean;
+    type: TypeInput;
+    register: string;
+  }
+
+  const Inputs: Input[][] = [
+    [{ title: "Name", register: "name", required: true, type: "text" }],
+    [
+      {
+        title: "Description",
+        register: "description",
+        required: false,
+        type: "text",
+      },
+    ],
+  ];
 
   useEffect(() => {
     setValue("name", folder?.name);
@@ -65,46 +88,56 @@ export default function Page({ params }: any) {
             });
           }
         })}
-        className="w-full max-w-[730px] px-3 py-5 flex flex-col gap-7"
+        className="w-full max-w-[730px] px-3 py-4 flex flex-col gap-5"
       >
-        <div className="w-full">
-          <h2 className="text-lg">Name Folder</h2>
-          <p className="pb-5 text-sm text-neutral-500">
-            Enter an Folder name (required).
-          </p>
-          <div className="flex gap-6">
-            <Input
-              autoFocus
-              type="text"
-              {...register("name", { required: true, maxLength: 32 })}
-            />
-            <ButtonLoader
-              isLoading={updatingFolder}
-              baseText="Save"
-              loadingText="Saving"
-            />
-          </div>
-        </div>
-        <div className="w-full">
-          <h2 className="text-lg">Description Folder</h2>
-          <p className="pb-5 text-sm text-neutral-500">
-            Provide a brief and precise description (optional).
-          </p>
-          <div className="flex gap-6">
-            <Input
-              autoFocus
-              type="text"
-              placeholder={folder?.description === "" ? "No description" : ""}
-              {...register("description", { maxLength: 104 })}
-            />
-            <ButtonLoader
-              isLoading={updatingFolder}
-              baseText="Save"
-              loadingText="Saving"
-            />
-          </div>
-        </div>
+        {Inputs.map((inp, i) => {
+          return (
+            <div key={i} className="flex-col flex gap-2">
+              {i === 0 && <h2 className="text-neutral-500">General</h2>}
+              <div className="flex gap-3">
+                {Inputs[i].map((input, i) => {
+                  return (
+                    <div key={i} className="w-full">
+                      <Label>
+                        {input.title}{" "}
+                        {input.required ? (
+                          <span className="opacity-70 text-red-500">*</span>
+                        ) : (
+                          <span className="opacity-70">(optional)</span>
+                        )}
+                      </Label>
+                      <div className="flex gap-6">
+                        <Input
+                          type={input.type}
+                          {...register(input.register, {
+                            required: input.required,
+                          })}
+                        />
+                        <ButtonLoader
+                          isLoading={updatingFolder}
+                          baseText="Save"
+                          loadingText="Saving"
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
       </form>
+      <Separator />
+      <div className="px-3 flex flex-col gap-3 py-3">
+        <h2 className="text-neutral-500">
+          Deleted Folder: This action is irreversible. By deleting this Folder,
+          you will not You will be able to recover its content once it has been
+          deleted.
+        </h2>
+        <div>
+          <Button variant="destructive">Delete Inventory</Button>
+        </div>
+      </div>
     </LayoutPage>
   );
 }

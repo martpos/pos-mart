@@ -14,15 +14,39 @@ import { useSession } from "next-auth/react";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
+import { AlertCircle } from "lucide-react";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 export default function SettingsInventory() {
   const params: any = useParams();
-  const { getInventoryById, updateDataInventory, updatingInventory } = useInventory();
+  const { getInventoryById, updateDataInventory, updatingInventory } =
+    useInventory();
   const { data: session }: any = useSession();
   const [inventory, setInventory] = useState<any>();
   const [fechDataInventory, setFechDataInventory] = useState<any>();
   const [loadingInventory, setLoadingInventory] = useState(true);
   const { register, handleSubmit, setValue } = useForm();
+
+  type TypeInput = "text" | "password" | "email" | "number";
+
+  interface Input {
+    title: string;
+    required: boolean;
+    type: TypeInput;
+    register: string;
+  }
+
+  const Inputs: Input[][] = [
+    [{ title: "Name", register: "name", required: true, type: "text" }],
+    [
+      {
+        title: "Description",
+        register: "description",
+        required: false,
+        type: "text",
+      },
+    ],
+  ];
 
   const loadingName = loadingInventory
     ? "Loading..."
@@ -70,58 +94,68 @@ export default function SettingsInventory() {
         }}
       />
       <LayoutPage>
-        <form
-          onSubmit={handleSubmit(async (data) => {
-            if (inventory !== undefined) {
-              await updateDataInventory({
-                name: String(data.name),
-                description: String(data.description),
-                uuid: String(params.inventory_id),
-              });
-            }
-          })}
-          className="w-full max-w-[730px] px-3 py-5 flex flex-col gap-7"
-        >
-          <div className="w-full">
-            <h2 className="text-lg">Name Inventory</h2>
-            <p className="pb-5 text-sm text-neutral-500">
-              Enter an inventory name (required).
-            </p>
-            <div className="flex gap-6">
-              <Input
-                autoFocus
-                type="text"
-                {...register("name", { required: true, maxLength: 32 })}
-              />
-              <ButtonLoader
-                isLoading={updatingInventory}
-                baseText="Save"
-                loadingText="Saving"
-              />
+        <div className="flex-col flex gap-5">
+          <form
+            onSubmit={handleSubmit(async (data) => {
+              if (inventory !== undefined) {
+                await updateDataInventory({
+                  name: String(data.name),
+                  description: String(data.description),
+                  uuid: String(params.inventory_id),
+                });
+              }
+            })}
+            className="w-full px-3 flex flex-col gap-7"
+          >
+            {Inputs.map((inp, i) => {
+              return (
+                <div key={i} className="flex-col flex gap-2">
+                  {i === 0 && <h2 className="text-neutral-500">General</h2>}
+                  <div className="flex gap-3">
+                    {Inputs[i].map((input, i) => {
+                      return (
+                        <div key={i} className="w-full">
+                          <Label>
+                            {input.title}{" "}
+                            {input.required ? (
+                              <span className="opacity-70 text-red-500">*</span>
+                            ) : (
+                              <span className="opacity-70">(optional)</span>
+                            )}
+                          </Label>
+                          <div className="flex gap-6">
+                            <Input
+                              type={input.type}
+                              {...register(input.register, {
+                                required: input.required,
+                              })}
+                            />
+                            <ButtonLoader
+                              isLoading={updatingInventory}
+                              baseText="Save"
+                              loadingText="Saving"
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </form>
+          <Separator />
+          <div className="px-3 flex flex-col gap-3">
+            <h2 className="text-neutral-500">
+              Deleted Inventory: This action is irreversible. By deleting this
+              inventory, you will not You will be able to recover its content
+              once it has been deleted.
+            </h2>
+            <div>
+              <Button variant="destructive">Delete Inventory</Button>
             </div>
           </div>
-          <div className="w-full">
-            <h2 className="text-lg">Description Inventory</h2>
-            <p className="pb-5 text-sm text-neutral-500">
-              Provide a brief and precise description (optional).
-            </p>
-            <div className="flex gap-6">
-              <Input
-                autoFocus
-                type="text"
-                placeholder={
-                  inventory?.description === "" ? "No description" : ""
-                }
-                {...register("description", { maxLength: 104 })}
-              />
-              <ButtonLoader
-                isLoading={updatingInventory}
-                baseText="Save"
-                loadingText="Saving"
-              />
-            </div>
-          </div>
-        </form>
+        </div>
       </LayoutPage>
     </div>
   );
