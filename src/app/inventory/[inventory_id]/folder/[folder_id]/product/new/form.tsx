@@ -1,5 +1,6 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 "use client";
-import React from "react";
+import React, { useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -76,10 +77,24 @@ const InputProducts: Input[][] = [
 ];
 
 export function FormNewProduct() {
-  const { handleSubmit, register } = useForm();
+  const { handleSubmit, register, watch: watchForm, setValue } = useForm();
   const { Create, creatingProduct } = useProduct();
   const { push } = useRouter();
   const params = useParams();
+
+  const { taxes, base_price } = watchForm();
+
+  useEffect(() => {
+    if (base_price === "" || taxes === "") {
+      setValue("final_price", base_price);
+      return;
+    }
+
+    const increase = base_price * (taxes / 100);
+    const final_price = base_price + increase;
+
+    setValue("final_price", final_price);
+  }, [taxes, base_price]);
 
   return (
     <form
