@@ -8,9 +8,10 @@ import { FormNewFolder } from "./form";
 import { useEffect, useState } from "react";
 import { useInventory } from "@/hooks";
 import { useSession } from "next-auth/react";
+import { ActionPanelSmall } from "@/components/ActionPanel/ActionPanelSmall";
 
 export default function NewFolder({ params }: any) {
-  const { getInventoryById} = useInventory();
+  const { getInventoryById } = useInventory();
   const [inventory, setInventory] = useState<any>();
   const { data: session }: any = useSession();
 
@@ -29,20 +30,13 @@ export default function NewFolder({ params }: any) {
 
   return (
     <LayoutPage>
-      <ActionPanel
-        title={`Create a new folder`}
-        description="Folders streamline product organization, simplifying inventory management."
-        keaworks={[{ text: `Inventory ${inventory?.name ?? ""}` }]}
-        preferences={{
-          buttonBack: {
-            render: true,
-            route: `/inventory/${params.inventory_id}`,
-            text: `Back to ${inventory?.name ?? "..."}`,
-          },
-          viewKeaworks: true,
-        }}
-      />
-      <FormNewFolder />
+      <div className="flex-col flex gap-5">
+        <ActionPanelSmall
+          text="Create a new folder"
+          route={`/inventory/${params.inventory_id}`}
+        />
+        <FormNewFolder />
+      </div>
     </LayoutPage>
   );
 }

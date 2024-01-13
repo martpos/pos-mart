@@ -20,10 +20,18 @@ interface TypeFolderProducts {
   create_by: string;
 }
 
+export const searchFolderProducts = async (data: TypeFolderProducts) => {
+  return await pos.post("/product/search/folderProducts", data);
+};
+
 export const createProduct = async (data: Product) => {
   return await pos.post("/product", data);
 };
 
-export const searchFolderProducts = async (data: TypeFolderProducts) => {
-  return await pos.post("/product/search/folderProducts", data);
+export const updateProduct = async (data: Product) => {
+  return await pos.put("/product", data);
+};
+
+export const deleteProduct = async (product_uuid: string) => {
+  return await pos.delete(`/product/${product_uuid}`);
 };

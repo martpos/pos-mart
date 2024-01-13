@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { FormNewProduct } from "./form";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Separator } from "@/components/ui/separator";
+import { ActionPanelSmall } from "@/components/ActionPanel/ActionPanelSmall";
 
 export default function NewProductPage({ params }: any) {
   const [folder, setFolder] = useState<any>();
@@ -34,25 +35,13 @@ export default function NewProductPage({ params }: any) {
   return (
     <LayoutPage>
       {inventory !== undefined ? (
-        <>
-          <ActionPanel
-            title="Create a new product"
-            description={`This product will be created in the inventory (${inventory?.name}) inside the folder (${folder?.name})`}
-            preferences={{
-              buttonBack: {
-                render: true,
-                route: `/inventory/${inventory?.uuid}/folder/${folder?.uuid}`,
-                text: `Back to ${folder?.name}`,
-              },
-              viewKeaworks: true,
-            }}
-            keaworks={[
-              { text: `Inventory (${inventory?.name})` },
-              { text: `Folder (${folder?.name})` },
-            ]}
+        <div className="flex-col flex gap-3">
+          <ActionPanelSmall
+            text="Create a new product"
+            route={`/inventory/${inventory?.uuid}/folder/${folder?.uuid}`}
           />
           <FormNewProduct />
-        </>
+        </div>
       ) : (
         <>
           <ActionPanelSkeleton />

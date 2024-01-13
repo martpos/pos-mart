@@ -119,9 +119,6 @@ export function FormNewProduct() {
       })}
       className="w-full max-w-[730px] px-3 flex flex-col gap-5"
     >
-      <span className="italic opacity-70 w-full py-3 text-sm">
-        Required fields are marked with an asterisk (*).
-      </span>
       {InputProducts.map((inp, i) => {
         return (
           <div key={i} className="flex-col flex gap-2">

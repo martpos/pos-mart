@@ -25,7 +25,7 @@ export function FormNewFolder() {
         });
         push(`/inventory/${params.inventory_id}`);
       })}
-      className="w-full max-w-[730px] px-3 flex flex-col gap-5"
+      className="w-full max-w-[730px] px-3 flex flex-col gap-5 h-[500px]"
     >
       <div className="w-full">
         <Label>
