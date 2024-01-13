@@ -135,7 +135,7 @@ export default function Page({ params }: any) {
           deleted.
         </h2>
         <div>
-          <Button variant="destructive">Delete Inventory</Button>
+          <Button variant="destructive">Delete Folder</Button>
         </div>
       </div>
     </LayoutPage>
