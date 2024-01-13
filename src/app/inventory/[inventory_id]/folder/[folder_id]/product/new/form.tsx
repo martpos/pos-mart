@@ -85,7 +85,7 @@ export function FormNewProduct() {
   const { taxes, base_price } = watchForm();
 
   useEffect(() => {
-    if (base_price === "") {
+    if (base_price === "" || taxes === "") {
       setValue("final_price", base_price);
       return;
     }
