@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import Link from "next/link";
 
 interface Props {
   folders: TypeFolder[];
@@ -40,7 +41,11 @@ export function Folders({ folders, dataFolders }: Props) {
       </Alert>
       <div className="w-full py-3 flex justify-between items-center gap-3">
         <Input placeholder="Search" />
-        <Button variant="secondary">See all folders</Button>
+        <Button asChild>
+          <Link href={`/inventory/${params?.inventory_id}/folder/new`}>
+            Create Folder
+          </Link>
+        </Button>
       </div>
       <ScrollArea className="h-[500px]">
         {dataFolders?.totalDocs === 0 ? (
@@ -54,10 +59,9 @@ export function Folders({ folders, dataFolders }: Props) {
           folders !== undefined &&
           folders.map((folder: any, i: any) => {
             return (
-              <>
+              <div key={i} className="flex flex-col">
                 <Button
                   className=" w-full flex items-center my-1"
-                  key={i}
                   variant="ghost"
                   onClick={() => {
                     push(
@@ -68,7 +72,7 @@ export function Folders({ folders, dataFolders }: Props) {
                   <div className="w-full flex justify-start gap-1 items-center">
                     <div className="flex items-center w-full justify-start gap-2">
                       <div className="flex items-center justify-center text-neutral-500">
-                        <Folder className="text-amber-500 fill-amber-500" />
+                        <Folder className="text-amber-500 fill-amber-500 dark:text-amber-400 dark:fill-amber-400" />
                       </div>
                       <p>{folder.name}</p>
                     </div>
@@ -77,23 +81,12 @@ export function Folders({ folders, dataFolders }: Props) {
                     <MoreHorizontal />
                   </div>
                 </Button>
-                <Separator />
-              </>
+                {<Separator />}
+              </div>
             );
           })
         )}
       </ScrollArea>
-      <div className="h-[50px] items-center py-3 flex justify-between">
-        <p className="text-neutral-500 text-sm">Page 1 of 3</p>
-        <div className="flex gap-3 h-full items-center">
-          <Button variant="outline" size="sm">
-            Back
-          </Button>
-          <Button variant="outline" size="sm">
-            Next
-          </Button>
-        </div>
-      </div>
     </div>
   );
 }

@@ -3,10 +3,11 @@
 
 import { FetchingInventoryById, GetFoldersInventory } from "@/hooks";
 import { UnauthorizedInventory } from "@/components/Unauthorized";
-import { SkeletonInventoryId } from "./Skeleton";
 import { LayoutPage } from "@/components/LayoutPage";
+import { Button } from "@/components/ui/button";
 import { Inventory } from "./Inventory";
 import { Folders } from "./Folders";
+import { SkeletonInventoryId } from "./Skeleton";
 
 export default function InventoryIdPage({ params }: any) {
   const { folders, dataFolders, loadingFolders } = GetFoldersInventory();
@@ -39,6 +40,23 @@ export default function InventoryIdPage({ params }: any) {
               params={params}
             >
               <Folders dataFolders={dataFolders} folders={folders} />
+              <div className="h-[50px] items-center p-3 flex justify-between">
+                <p className="text-neutral-500 text-sm">
+                  Page {dataFolders?.page} of {dataFolders?.totalPages}
+                </p>
+                <div className="flex gap-3 h-full items-center">
+                  <Button
+                    disabled={dataFolders?.page === 1}
+                    variant="outline"
+                    size="sm"
+                  >
+                    Back
+                  </Button>
+                  <Button variant="outline" size="sm">
+                    Next
+                  </Button>
+                </div>
+              </div>
             </Inventory>
           )}
           {dataInventory?.status !== 204 && <UnauthorizedInventory />}

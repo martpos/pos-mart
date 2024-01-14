@@ -36,11 +36,6 @@ export function Inventory({
             icon: "Settings",
             route: `/inventory/${params?.inventory_id}/configuration`,
           },
-          buttonSecondary: {
-            render: true,
-            route: `/inventory/${params?.inventory_id}/folder/new`,
-            text: "Create Folder",
-          },
           iconTitle: {
             render: true,
             icon: "Box",

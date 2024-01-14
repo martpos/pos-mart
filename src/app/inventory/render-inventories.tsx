@@ -6,6 +6,7 @@ import { useInventory } from "@/hooks";
 import { ArrowUpRight } from "lucide-react";
 import {
   Card,
+  CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
@@ -13,6 +14,7 @@ import {
 import { Button } from "../../components/ui/button";
 import { Skeleton } from "../../components/ui/skeleton";
 import { useRouter } from "next/navigation";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 export function RenderInventories() {
   const { inventories, loadingInventory } = useInventory();
@@ -30,18 +32,15 @@ export function RenderInventories() {
           }}
           className="w-full cursor-pointer"
         >
-          <CardHeader className="p-2 pb-4">
-            <CardTitle className="flex justify-between items-center">
-              <p>{inventory.name}</p>
-              <Button className="text-sky-500" size="icon" variant="ghost">
-                <ArrowUpRight />
-              </Button>
+          <CardHeader className="p-2">
+            <CardTitle className="flex flex-col">
+              <h1>{inventory.name}</h1>
+              <span className="text-sm text-neutral-500 font-normal">
+                {inventory.description === ""
+                  ? "No description"
+                  : inventory.description}
+              </span>
             </CardTitle>
-            <CardDescription className="">
-              {inventory.description === ""
-                ? "No description"
-                : inventory.description}
-            </CardDescription>
           </CardHeader>
         </Card>
       );
@@ -63,7 +62,7 @@ export function RenderInventories() {
   );
 
   const viewInventories = (
-    <div className="w-full h-full max-w-[730px] px-3 pb-3">
+    <ScrollArea className="w-full h-[500px] max-w-[730px] px-3 pb-3">
       <div className="flex flex-col items-center gap-2 w-full h-full rounded-md">
         {inventories?.totalDocs === 0 ? (
           <p className="text-center text-sm h-[400px] w-full flex items-center justify-center text-neutral-500">
@@ -73,7 +72,7 @@ export function RenderInventories() {
           inventory
         )}
       </div>
-    </div>
+    </ScrollArea>
   );
 
   return loadingInventory ? viewInventories : loadingInventories;

@@ -14,16 +14,17 @@ export function ActionPanelSmall({
   const { push } = useRouter();
   return (
     <div>
-      <nav className="flex h-[70px] w-full px-1 items-center">
+      <nav className="flex flex-col h-[90px] w-full px-3 pt-2">
         <div
           onClick={() => {
             push(route);
           }}
-          className="w-[30px] text-neutral-500 h-[30px] flex justify-start items-center cursor-pointer"
+          className="text-neutral-500 h-[30px] flex items-center cursor-pointer"
         >
-          <ChevronLeft size={30} />
+          <ChevronLeft size={15} />
+          <span className="text-sm">Back</span>
         </div>
-        <h1 className="text-3xl font-bold">{text}</h1>
+        <h1 className="text-3xl font-semibold">{text}</h1>
       </nav>
       <Separator />
     </div>
