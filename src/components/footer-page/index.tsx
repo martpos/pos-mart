@@ -46,7 +46,7 @@ export function FooterPage() {
             width={35}
             height={35}
           />
-          <p className="text-mart text-[30px] translate="no" >MART</p>
+          <p className="text-mart text-[30px]" translate="no">MART</p>
         </div>
         <div className="flex gap-1 items-center pr-3">
           <Button
