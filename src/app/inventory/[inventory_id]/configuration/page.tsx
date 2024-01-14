@@ -34,10 +34,10 @@ export default function ConfigurationInventory({ params }: any) {
       <FormEditInventory inventory={inventory} />
       <Separator />
       <SectionDeleted
-        title="Deleted Inventory: This action is irreversible. By deleting this
+        title="Delete: This action is irreversible. By deleting this
           inventory, you will not You will be able to recover its content once
           it has been deleted."
-        textButton="Delete Inventory"
+        textButton="Delete this inventory"
       />
     </LayoutPage>
   );
