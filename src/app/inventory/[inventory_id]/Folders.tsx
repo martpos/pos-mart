@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { GetFoldersInventory } from "@/hooks";
@@ -9,11 +10,14 @@ import {
   ArrowUpRight,
   Folder,
   Fullscreen,
+  Info,
   Maximize,
+  MoreHorizontal,
   MoreVertical,
   Spade,
 } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 interface Props {
   folders: TypeFolder[];
@@ -25,15 +29,27 @@ export function Folders({ folders, dataFolders }: Props) {
   const params = useParams();
 
   return (
-    <div className="p-3 w-full">
-      <div className="w-full pb-3 flex justify-between items-center">
-        <h2 className="text-2xl text-neutral-500">Folders</h2>
+    <div className="px-3 w-full">
+      <Alert>
+        <AlertTitle>Note</AlertTitle>
+        <AlertDescription>
+          Folders optimize the organization of products in inventories,
+          facilitating access and efficient classification for more effective
+          control.
+        </AlertDescription>
+      </Alert>
+      <div className="w-full py-3 flex justify-between items-center gap-3">
+        <Input placeholder="Search" />
+        <Button variant="secondary">See all folders</Button>
       </div>
-      <ScrollArea className="h-[300px]">
+      <ScrollArea className="h-[500px]">
         {dataFolders?.totalDocs === 0 ? (
-          <p className="w-full h-[300px] flex items-center justify-center text-neutral-500">
-            No Folders
-          </p>
+          <div className="w-full h-[350px] gap-3 flex flex-col items-center justify-center ">
+            <p className=" text-center w-[80%] flex items-center justify-center text-neutral-500">
+              You have not created folders in this inventory yet, but you can do
+              so now by creating your first folder here.
+            </p>
+          </div>
         ) : (
           folders !== undefined &&
           folders.map((folder: any, i: any) => {
@@ -58,7 +74,7 @@ export function Folders({ folders, dataFolders }: Props) {
                     </div>
                   </div>
                   <div className="w-[40px] h-[40px] flex justify-center items-center text-neutral-500">
-                    <MoreVertical />
+                    <MoreHorizontal />
                   </div>
                 </Button>
                 <Separator />
@@ -67,6 +83,17 @@ export function Folders({ folders, dataFolders }: Props) {
           })
         )}
       </ScrollArea>
+      <div className="h-[50px] items-center py-3 flex justify-between">
+        <p className="text-neutral-500 text-sm">Page 1 of 3</p>
+        <div className="flex gap-3 h-full items-center">
+          <Button variant="outline" size="sm">
+            Back
+          </Button>
+          <Button variant="outline" size="sm">
+            Next
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }

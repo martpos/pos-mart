@@ -7,7 +7,6 @@ import { SkeletonInventoryId } from "./Skeleton";
 import { LayoutPage } from "@/components/LayoutPage";
 import { Inventory } from "./Inventory";
 import { Folders } from "./Folders";
-import { Products } from "./Products";
 
 export default function InventoryIdPage({ params }: any) {
   const { folders, dataFolders, loadingFolders } = GetFoldersInventory();
@@ -40,7 +39,6 @@ export default function InventoryIdPage({ params }: any) {
               params={params}
             >
               <Folders dataFolders={dataFolders} folders={folders} />
-              <Products />
             </Inventory>
           )}
           {dataInventory?.status !== 204 && <UnauthorizedInventory />}
