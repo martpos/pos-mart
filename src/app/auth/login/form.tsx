@@ -91,7 +91,8 @@ export function FormLogin({ className, ...props }: UserAuthFormProps) {
         size="lg"
         onClick={async () => {
           await signIn("google", {
-            redirect: false,
+            redirect: true,
+            callbackUrl: "https://mart-pos.vercel.app/auth/login",
           });
           push("/");
         }}
