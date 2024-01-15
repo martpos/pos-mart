@@ -110,8 +110,8 @@ export function FormRegister({ className, ...props }: UserAuthFormProps) {
         onClick={async () => {
           await signIn("google", {
             redirect: false,
+            callbackUrl: "https://mart-pos.vercel.app/",
           });
-          push("/");
         }}
         className="gap-2"
         variant="outline"
