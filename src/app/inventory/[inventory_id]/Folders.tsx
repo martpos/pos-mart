@@ -4,21 +4,16 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
-import { GetFoldersInventory } from "@/hooks";
 import { TypeFetchFolders, TypeFolder } from "@/types/folder";
-import {
-  ArrowUpRight,
-  Folder,
-  Fullscreen,
-  Info,
-  Maximize,
-  MoreHorizontal,
-  MoreVertical,
-  Spade,
-} from "lucide-react";
+import { Folder, MoreHorizontal } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import Link from "next/link";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 interface Props {
   folders: TypeFolder[];
@@ -31,14 +26,16 @@ export function Folders({ folders, dataFolders }: Props) {
 
   return (
     <div className="px-3 w-full">
-      <Alert>
-        <AlertTitle>Note</AlertTitle>
-        <AlertDescription>
-          Folders optimize the organization of products in inventories,
-          facilitating access and efficient classification for more effective
-          control.
-        </AlertDescription>
-      </Alert>
+      <Accordion collapsible>
+        <AccordionItem value="item-1">
+          <AccordionTrigger>Note</AccordionTrigger>
+          <AccordionContent>
+            Folders optimize the organization of products in inventories,
+            facilitating access and efficient classification for more effective
+            control.
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
       <div className="w-full py-3 flex justify-between items-center gap-3">
         <Input placeholder="Search" />
         <Button asChild>
