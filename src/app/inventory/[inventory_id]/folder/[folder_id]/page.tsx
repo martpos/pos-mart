@@ -41,11 +41,6 @@ export default function Page({ params }: any) {
                     route: `/inventory/${params.inventory_id}/folder/${params.folder_id}/edit`,
                     icon: "Pencil",
                   },
-                  buttonSecondary: {
-                    render: true,
-                    route: `/inventory/${params.inventory_id}/folder/${params.folder_id}/product/new`,
-                    text: "Create Product",
-                  },
                   iconTitle: {
                     render: true,
                     icon: "Folder",
