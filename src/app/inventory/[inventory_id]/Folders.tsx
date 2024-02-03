@@ -26,7 +26,7 @@ export function Folders({ folders, dataFolders }: Props) {
 
   return (
     <div className="px-3 w-full">
-      <Accordion collapsible>
+      <Accordion type="single" collapsible>
         <AccordionItem value="item-1">
           <AccordionTrigger>Note</AccordionTrigger>
           <AccordionContent>
