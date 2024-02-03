@@ -12,36 +12,36 @@ export function ProductDetails({ product }: Props) {
     <div className="flex-col flex gap-5">
       <section className="flex flex-col">
         <Label>Id</Label>
-        <span className="text-neutral-300">{product.uuid}</span>
+        <span>{product.uuid}</span>
       </section>
       <section className="flex flex-col">
         <Label>Name</Label>
-        <span className="text-neutral-300">{product.name}</span>
+        <span>{product.name}</span>
       </section>
       <section className="flex flex-col">
         <Label>Description</Label>
-        <span className="text-neutral-300">
+        <span>
           {product.description === "" ? "No Description" : product.description}
         </span>
       </section>
       <section className="flex flex-col">
         <Label>Category</Label>
-        <span className="text-neutral-300">
+        <span>
           {product.category === "" ? "No Category" : product.category}
         </span>
       </section>
       <section className="flex flex-col">
         <Label>Creation Date</Label>
-        <span className="text-neutral-300">{product.creation_date}</span>
+        <span>{product.creation_date}</span>
       </section>
       <Separator />
       <section className="flex flex-col">
         <Label>Code</Label>
-        <span className="text-neutral-300">{product.code}</span>
+        <span>{product.code}</span>
       </section>
       <section className="flex flex-col">
         <Label>Quantity</Label>
-        <span className="text-neutral-300">{product.quantity}</span>
+        <span>{product.quantity}</span>
       </section>
       <section className="flex flex-col">
         <Label>Taxes</Label>
@@ -50,15 +50,15 @@ export function ProductDetails({ product }: Props) {
       <Separator />
       <section className="flex flex-col">
         <Label>Initial Cost</Label>
-        <span className="text-neutral-300">{product.initial_cost}</span>
+        <span>{product.initial_cost}</span>
       </section>
       <section className="flex flex-col">
         <Label>Base Price</Label>
-        <span className="text-neutral-300">{product.base_price}</span>
+        <span>{product.base_price}</span>
       </section>
       <section className="flex flex-col">
         <Label>Final Price</Label>
-        <span className="text-neutral-300">{product.final_price}</span>
+        <span>{product.final_price}</span>
       </section>
     </div>
   );
