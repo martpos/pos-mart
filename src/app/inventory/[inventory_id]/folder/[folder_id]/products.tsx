@@ -1,15 +1,16 @@
 "use client";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { TypeFetchProducts, TypeProduct } from "@/types/product";
+import { MoreHorizontal } from "lucide-react";
+import { useParams } from "next/navigation";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
-import { Separator } from "@/components/ui/separator";
 import {
   Table,
   TableBody,
@@ -18,13 +19,18 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { TypeFetchProducts, TypeProduct } from "@/types/product";
-import { ScrollArea } from "@radix-ui/react-scroll-area";
-import { Folder, MoreHorizontal, MoreVertical } from "lucide-react";
-import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
-import React from "react";
-import { Dropdown } from "react-day-picker";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Separator } from "@/components/ui/separator";
+import { Label } from "@/components/ui/label";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { ProductDetails } from "./ProductDetails";
 
 interface Props {
   dataProducts: TypeFetchProducts | undefined;
@@ -32,7 +38,6 @@ interface Props {
 }
 
 export function Products({ dataProducts, products }: Props) {
-  const { push } = useRouter();
   const params: any = useParams();
 
   return (
@@ -47,7 +52,7 @@ export function Products({ dataProducts, products }: Props) {
           </Link>
         </Button>
       </div>
-      <div className="h-[665px] overflow-hidden">
+      <div className="h-[665px]">
         <Table>
           <TableHeader>
             <TableRow>
@@ -59,24 +64,37 @@ export function Products({ dataProducts, products }: Props) {
           </TableHeader>
           <TableBody>
             {products?.map((product: TypeProduct) => (
-              <TableRow className="h-[55px]" key={product._id}>
+              <TableRow key={product._id} className="cursor-pointer">
                 <TableCell className="first-letter:uppercase">
                   {product.name}
                 </TableCell>
                 <TableCell>{product.code}</TableCell>
                 <TableCell>{product.final_price}</TableCell>
-                <DropdownMenu>
-                  <DropdownMenuTrigger>
+                <Dialog>
+                  <DialogTrigger className="w-full">
                     <TableCell>
-                      <MoreHorizontal></MoreHorizontal>
+                      <MoreHorizontal />
                     </TableCell>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent>
-                    <DropdownMenuItem>See</DropdownMenuItem>
-                    <DropdownMenuItem>Edit</DropdownMenuItem>
-                    <DropdownMenuItem>Delete</DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                  </DialogTrigger>
+                  <DialogContent>
+                    <DialogHeader>
+                      <DialogTitle className="w-full flex justify-start text-2xl">
+                        Product Info
+                      </DialogTitle>
+                    </DialogHeader>
+                    <DialogDescription>
+                      <ScrollArea className="h-[400px] my-5">
+                        <ProductDetails product={product} />
+                      </ScrollArea>
+                      <div className="flex gap-2 justify-between w-full">
+                        <Button size="sm">Edit</Button>
+                        <Button size="sm" variant={"destructive"}>
+                          Delete
+                        </Button>
+                      </div>
+                    </DialogDescription>
+                  </DialogContent>
+                </Dialog>
               </TableRow>
             ))}
           </TableBody>

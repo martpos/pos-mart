@@ -20,11 +20,7 @@ export function Inventory({
       <ActionPanel
         title={panel_title}
         description={panel_description}
-        keaworks={[
-          { text: "Inventory" },
-          { text: `Folders ${count_folder}` },
-          { text: "Products 0" },
-        ]}
+        keaworks={[{ text: `Folders ${count_folder}` }, { text: "Products 0" }]}
         preferences={{
           buttonBack: {
             render: true,
