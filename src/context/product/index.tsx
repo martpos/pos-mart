@@ -1,9 +1,14 @@
 "use client";
 
 import { createContext, useState } from "react";
-import { createProduct, searchFolderProducts } from "@/endpoint/pos/product";
+import {
+  createProduct,
+  deleteProduct,
+  searchFolderProducts,
+} from "@/endpoint/pos/product";
 import { children } from "@/types";
 import { useSession } from "next-auth/react";
+import { toast } from "sonner";
 
 export interface CreateProduct {
   name: string;
@@ -38,6 +43,20 @@ export const ProductProvider = ({ children }: children) => {
     return res.data;
   };
 
+  const Delete = async ({ uuid }: { uuid: string }) => {
+    toast.promise(deleteProduct(uuid), {
+      loading: "Deleting product...",
+      success: () => {
+        return "Product deleted successfully";
+      },
+      action: {
+        label: "Undo",
+        onClick: () => {},
+      },
+      error: "Error deleting",
+    });
+  };
+
   const SearchFolderProducts = async (folder_uuid: string) => {
     const res = await searchFolderProducts({
       folder_uuid,
@@ -48,7 +67,7 @@ export const ProductProvider = ({ children }: children) => {
 
   return (
     <productContext.Provider
-      value={{ Create, SearchFolderProducts, creatingProduct }}
+      value={{ Create, Delete, SearchFolderProducts, creatingProduct }}
     >
       {children}
     </productContext.Provider>
