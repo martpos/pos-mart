@@ -3,6 +3,7 @@ import { children } from "@/types";
 import type { Metadata } from "next";
 import "@/sass/index.css";
 import "@/sass/tailwind.css";
+import { Toaster } from "@/components/ui/sonner";
 
 export const metadata: Metadata = {
   title: "Mart",
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: children) {
     <html lang="en" suppressHydrationWarning>
       <body>
         <MartProvider>{children}</MartProvider>
+        <Toaster />
       </body>
     </html>
   );
