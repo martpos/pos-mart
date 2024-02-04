@@ -22,10 +22,14 @@ export const useProduct = () => {
 export const GetFolderProducts = () => {
   const [products, setProducts] = useState<TypeProduct[]>([]);
   const [dataProducts, setDataProducts] = useState<TypeFetchProducts>();
-
+  const [refresh, setRefresh] = useState(false);
   const { data: session }: any = useSession();
-  const { SearchFolderProducts, Delete } = useProduct();
+  const { SearchFolderProducts } = useProduct();
   const params: any = useParams();
+
+  const refreshProducts = () => {
+    setRefresh(!refresh);
+  };
 
   useEffect(() => {
     async function fetchFolder() {
@@ -36,7 +40,7 @@ export const GetFolderProducts = () => {
     if (session?.user !== undefined) {
       fetchFolder();
     }
-  }, [session?.user?._id, session?.user?.id, Delete]);
+  }, [session?.user?._id, session?.user?.id, refresh, refreshProducts]);
 
-  return { products, dataProducts };
+  return { products, dataProducts, refreshProducts };
 };
