@@ -7,6 +7,7 @@ import { TypeFetchProducts, TypeProduct } from "@/types/product";
 
 interface Values {
   Create: (data: CreateProduct) => Promise<any>;
+  Delete: ({ uuid }: { uuid: string }) => Promise<any>;
   SearchFolderProducts: (folder_id: string) => Promise<any>;
   creatingProduct: boolean;
 }
@@ -23,7 +24,7 @@ export const GetFolderProducts = () => {
   const [dataProducts, setDataProducts] = useState<TypeFetchProducts>();
 
   const { data: session }: any = useSession();
-  const { SearchFolderProducts } = useProduct();
+  const { SearchFolderProducts, Delete } = useProduct();
   const params: any = useParams();
 
   useEffect(() => {
@@ -35,7 +36,7 @@ export const GetFolderProducts = () => {
     if (session?.user !== undefined) {
       fetchFolder();
     }
-  }, [session?.user?._id, session?.user?.id]);
+  }, [session?.user?._id, session?.user?.id, Delete]);
 
   return { products, dataProducts };
 };
