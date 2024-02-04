@@ -11,7 +11,7 @@ import { UnauthorizedInventory } from "@/components/Unauthorized";
 export default function Page({ params }: any) {
   const { inventory, dataInventory } = FetchingInventoryById();
   const { folder } = GetAFolder();
-  const { products, dataProducts } = GetFolderProducts();
+  const { dataProducts } = GetFolderProducts();
 
   return (
     <LayoutPage>
@@ -50,7 +50,7 @@ export default function Page({ params }: any) {
                 }}
               />
 
-              <Products dataProducts={dataProducts} products={products} />
+              <Products />
             </>
           )}
           {dataInventory?.status !== 204 && <UnauthorizedInventory />}
