@@ -65,7 +65,7 @@ const InputProducts: Input[][] = [
       title: "Taxes",
       register: "taxes",
       required: false,
-      type: "number",
+      type: "text",
     },
     {
       title: "Final price",
