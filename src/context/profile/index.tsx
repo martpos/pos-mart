@@ -8,7 +8,6 @@ import {
   apiUpdateProfileData,
 } from "@/endpoint";
 import { DataCredsProfile, children } from "@/types";
-import { ToastAction } from "@radix-ui/react-toast";
 import { useSession } from "next-auth/react";
 import { createContext, createRef, useEffect, useState } from "react";
 
@@ -34,7 +33,6 @@ export const ProfileUserProvider = ({ children }: children) => {
     photo: null,
   });
 
-
   const getProfile = async () => {
     const { creds_profile, status, data } = await apiGetProfileData({
       id: session?.user?._id ? session?.user?._id : session?.user?.id,
@@ -53,7 +51,10 @@ export const ProfileUserProvider = ({ children }: children) => {
   };
 
   const updateProfile = async (data: object) => {
-    const res = await apiUpdateProfileData({ id: session?.user?._id, ...data });
+    const res = await apiUpdateProfileData({
+      id: session?.user?._id ? session?.user?._id : session?.user?.id,
+      ...data,
+    });
     if (res.data.status === 200) {
       getProfile();
       return {

@@ -15,7 +15,7 @@ export default function LoginAuth() {
       <div className="h-full flex items-center justify-between">
         <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
           <div className="flex flex-col space-y-2 text-center">
-            <h1 className="text-2xl font-semibold tracking-tight">
+            <h1 className="text-3xl font-semibold tracking-tight">
               Log in to your account
             </h1>
             <p className="text-sm text-muted-foreground">
@@ -23,13 +23,13 @@ export default function LoginAuth() {
             </p>
           </div>
           <FormLogin />
-          <p className="px-8 text-center text-sm text-muted-foreground">
-            Don t have an account?{" "}
+          <p className="px-8 text-center text-sm text-muted-foreground whitespace-nowrap w-full">
+            First time here?{" "}
             <Link
               href="/auth/register"
               className="text-blue-500 hover:underline underline-offset-4"
             >
-              Sign Up
+              Create account
             </Link>
           </p>
         </div>
