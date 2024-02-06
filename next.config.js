@@ -13,6 +13,11 @@ const nextConfig = {
         hostname: "lh3.googleusercontent.com",
         port: "",
       },
+      {
+        protocol: "https",
+        hostname: "scontent.fmex4-2.fna.fbcdn.net",
+        port: "",
+      },
     ],
   },
 };
