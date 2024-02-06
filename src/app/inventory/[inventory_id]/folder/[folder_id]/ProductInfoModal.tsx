@@ -51,7 +51,7 @@ export function ProductInfoModal({ product, children }: Props) {
             <AlertDialog>
               <AlertDialogTrigger asChild>
                 <Button size="sm" variant={"destructive"}>
-                  Eliminate
+                  Delete this product
                 </Button>
               </AlertDialogTrigger>
               <AlertDialogContent>
