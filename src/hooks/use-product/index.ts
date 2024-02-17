@@ -7,8 +7,9 @@ import { TypeFetchProducts, TypeProduct } from "@/types/product";
 
 interface Values {
   Create: (data: CreateProduct) => Promise<any>;
-  Delete: ({ uuid }: { uuid: string }) => Promise<any>;
   SearchFolderProducts: (folder_id: string) => Promise<any>;
+  DeleteFolderProduct: (folder_uuid: string) => Promise<any>;
+  Delete: ({ uuid }: { uuid: string }) => Promise<any>;
   creatingProduct: boolean;
 }
 
