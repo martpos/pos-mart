@@ -49,10 +49,15 @@ const editFolder = async (data: EditFolder) => {
   return await pos.put("/folder", data);
 };
 
+const deleteFolder = async (folder_uuid: string) => {
+  return await pos.delete(`/folder/${folder_uuid}`);
+};
+
 export {
   searchAllFolder,
   searchInventoryFolders,
   createFolder,
   editFolder,
   searchAFolder,
+  deleteFolder,
 };
