@@ -8,9 +8,11 @@ import {
   createFolder,
   editFolder,
   searchAFolder,
+  deleteFolder,
 } from "@/endpoint/pos/folder";
 import { useSession } from "next-auth/react";
 import { useToast } from "@/components/ui/use-toast";
+import { toast as toast_sonner } from "sonner";
 
 const folderContext = createContext({});
 
@@ -78,6 +80,17 @@ const FolderProvider = ({ children }: children) => {
     return res;
   };
 
+  const DeleteFolder = async ({ folder_uuid }: { folder_uuid: string }) => {
+    toast_sonner.promise(deleteFolder(folder_uuid), {
+      loading: "Deleted folder",
+      success: "Folder deleted successfully",
+      action: {
+        label: "Undo",
+        onClick: () => {},
+      },
+    });
+  };
+
   return (
     <folderContext.Provider
       value={{
@@ -88,6 +101,7 @@ const FolderProvider = ({ children }: children) => {
         SearchAFolder,
         creatingFolder,
         updatingFolder,
+        DeleteFolder,
       }}
     >
       {children}
