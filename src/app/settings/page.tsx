@@ -106,7 +106,7 @@ export default function Settings() {
           <div className="flex justify-between items-start gap-5">
             <div>
               <CardTitle>Picture</CardTitle>
-              <CardDescription>
+              <CardDescription className="w-4/5">
                 Click on the picture to upload a custom one from your files.
               </CardDescription>
             </div>
