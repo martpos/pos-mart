@@ -50,7 +50,7 @@ function Picture() {
         </div>
       )}
       {status && (
-        <div className="w-[100px] h-[85px] flex justify-end">
+        <div className="w-[85px] h-[85px]">
           <Image
             onClick={handleImageClick}
             className={`rounded-xl w-[75px] h-[75px] cursor-pointer`}
@@ -60,6 +60,7 @@ function Picture() {
             alt="@martpos"
             priority={true}
           />
+          <Skeleton className="w-[75px] h-[0px]" />
         </div>
       )}
     </>
@@ -105,7 +106,7 @@ export default function Settings() {
           <div className="flex justify-between items-start gap-5">
             <div>
               <CardTitle>Picture</CardTitle>
-              <CardDescription className="w-4/5">
+              <CardDescription>
                 Click on the picture to upload a custom one from your files.
               </CardDescription>
             </div>
