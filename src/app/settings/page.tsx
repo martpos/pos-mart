@@ -1,8 +1,9 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 import React, { useEffect, useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useProfile } from "@/hooks/use-profile";
-import { Copy, Loader2, TrashIcon } from "lucide-react";
+import { BellRing, Copy, ImageIcon, Loader2, TrashIcon } from "lucide-react";
 import Image from "next/image";
 import { useForm } from "react-hook-form";
 import { Input } from "@/components/ui/input";
@@ -21,6 +22,8 @@ import {
 import { Label } from "@/components/ui/label";
 import { ButtonLoader } from "@/components/ButtonLoader";
 import { toast } from "sonner";
+import { Switch } from "@/components/ui/switch";
+import { facebook, google } from "@/lib/svg";
 
 function Picture() {
   const {
@@ -176,6 +179,50 @@ export default function Settings() {
               />
             </div>
           </form>
+        </CardContent>
+      </Card>
+      <Card className="mx-3">
+        <CardHeader>
+          <CardTitle>Configurations</CardTitle>
+          <CardDescription>Set up your account.</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-5">
+          <div className=" flex items-center space-x-4 rounded-md">
+            <div className="h-[30px] w-[30px] flex items-center justify-center">
+              <img src="/favicon-mart.png" alt="" width="25px" height="25px" />
+            </div>
+            <div className="flex-1 space-y-1">
+              <p className="text-sm font-medium leading-none">Picture</p>
+              <p className="text-sm text-muted-foreground" translate="no">
+                Mart
+              </p>
+            </div>
+            <Switch disabled checked />
+          </div>
+          <div className=" flex items-center space-x-4 rounded-md">
+            <div className="h-[30px] w-[30px] flex items-center justify-center">
+              {facebook}
+            </div>
+            <div className="flex-1 space-y-1">
+              <p className="text-sm font-medium leading-none">Picture</p>
+              <p className="text-sm text-muted-foreground" translate="no">
+                Facebook
+              </p>
+            </div>
+            <Switch disabled />
+          </div>
+          <div className=" flex items-center space-x-4 rounded-md">
+            <div className="h-[30px] w-[30px] flex items-center justify-center">
+              {google}
+            </div>
+            <div className="flex-1 space-y-1">
+              <p className="text-sm font-medium leading-none">Picture</p>
+              <p className="text-sm text-muted-foreground" translate="no">
+                Google
+              </p>
+            </div>
+            <Switch disabled />
+          </div>
         </CardContent>
       </Card>
     </LayoutPage>
