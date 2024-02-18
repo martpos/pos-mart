@@ -17,6 +17,7 @@ import {
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/components/ui/use-toast";
+import { toast as sonner } from "sonner";
 
 const InventoryContext = createContext({});
 
@@ -64,6 +65,7 @@ const InventoryProvider = ({ children }: children) => {
     const res = await updateInventory(data);
     if (res.data.status === 204) {
       setUpdatngInventory(false);
+      sonner.success("Inventory updated successfully");
     }
   };
 
