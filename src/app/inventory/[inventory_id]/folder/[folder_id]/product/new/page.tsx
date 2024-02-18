@@ -35,13 +35,7 @@ export default function NewProductPage({ params }: any) {
   return (
     <LayoutPage>
       {inventory !== undefined ? (
-        <div className="flex-col flex gap-3">
-          <ActionPanelSmall
-            text="Create a new product"
-            route={`/inventory/${inventory?.uuid}/folder/${folder?.uuid}`}
-          />
-          <FormNewProduct />
-        </div>
+        <FormNewProduct />
       ) : (
         <>
           <ActionPanelSkeleton />

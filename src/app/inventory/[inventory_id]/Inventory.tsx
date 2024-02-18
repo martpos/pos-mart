@@ -20,7 +20,11 @@ export function Inventory({
       <ActionPanel
         title={panel_title}
         description={panel_description}
-        keaworks={[{ text: `Folders ${count_folder}` }, { text: "Products 0" }]}
+        keaworks={[
+          { text: "Inventory" },
+          { text: `Folders ${count_folder}` },
+          { text: "Products 0" },
+        ]}
         preferences={{
           buttonBack: {
             render: true,
@@ -31,10 +35,6 @@ export function Inventory({
             render: true,
             icon: "Settings",
             route: `/inventory/${params?.inventory_id}/configuration`,
-          },
-          iconTitle: {
-            render: true,
-            icon: "Box",
           },
           viewKeaworks: true,
         }}

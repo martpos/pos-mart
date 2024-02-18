@@ -15,6 +15,8 @@ import { Button } from "../../components/ui/button";
 import { Skeleton } from "../../components/ui/skeleton";
 import { useRouter } from "next/navigation";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 
 export function RenderInventories() {
   const { inventories, loadingInventory } = useInventory();
@@ -33,14 +35,12 @@ export function RenderInventories() {
           className="w-full cursor-pointer"
         >
           <CardHeader className="p-2">
-            <CardTitle className="flex flex-col">
-              <h1>{inventory.name}</h1>
-              <span className="text-sm text-neutral-500 font-normal">
-                {inventory.description === ""
-                  ? "No description"
-                  : inventory.description}
-              </span>
-            </CardTitle>
+            <CardTitle className="flex flex-col">{inventory.name}</CardTitle>
+            <CardDescription>
+              {inventory.description === ""
+                ? "No description"
+                : inventory.description}
+            </CardDescription>
           </CardHeader>
         </Card>
       );

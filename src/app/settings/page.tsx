@@ -45,22 +45,24 @@ function Picture() {
         onChange={handleFileChange}
       />
       {!status && (
-        <div className="w-[85px] h-[85px]">
+        <div className="w-[85px] h-[85px] flex justify-end">
           <Skeleton className="rounded-full w-[75px] h-[75px] cursor-pointer" />
         </div>
       )}
       {status && (
-        <div className="w-[85px] h-[85px]">
-          <Image
-            onClick={handleImageClick}
-            className={`rounded-xl w-[75px] h-[75px] cursor-pointer`}
-            width={80}
-            height={80}
-            src={url}
-            alt="@martpos"
-            priority={true}
-          />
-          <Skeleton className="w-[75px] h-[0px]" />
+        <div className="w-[85px] h-[85px] flex justify-end">
+          <div>
+            <Image
+              onClick={handleImageClick}
+              className={`rounded-xl w-[75px] h-[75px] cursor-pointer`}
+              width={80}
+              height={80}
+              src={url}
+              alt="@martpos"
+              priority={true}
+            />
+            <Skeleton className="w-[75px] h-[0px]" />
+          </div>
         </div>
       )}
     </>

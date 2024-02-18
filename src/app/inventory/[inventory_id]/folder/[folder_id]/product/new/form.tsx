@@ -9,6 +9,13 @@ import { useForm } from "react-hook-form";
 import { useProduct } from "@/hooks";
 import { useParams, useRouter } from "next/navigation";
 import { ButtonLoader } from "@/components/ButtonLoader";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 type TypeInput = "text" | "password" | "email" | "number";
 
@@ -99,71 +106,82 @@ export function FormNewProduct() {
     setValue("final_price", final_price.toString());
   }, [taxes, base_price]);
 
+  useEffect(() => {
+    setValue("taxes", 0);
+  }, []);
+
   return (
-    <form
-      onSubmit={handleSubmit(async (data) => {
-        await Create({
-          name: data.name,
-          code: data.code,
-          description: data.description,
-          category: data.category,
-          quantity: data.quantity,
-          initial_cost: data.initial_cost,
-          base_price: data.base_price,
-          taxes: data.taxes,
-          final_price: data.final_price,
-          folder_id: String(params.folder_id),
-          inventory_id: String(params.inventory_id),
-        });
-        push(`/inventory/${params.inventory_id}/folder/${params.folder_id}`);
-      })}
-      className="w-full max-w-[730px] px-3 flex flex-col gap-5"
-    >
-      {InputProducts.map((inp, i) => {
-        return (
-          <div key={i} className="flex-col flex gap-2">
-            {i === 0 && <h2 className="text-neutral-500">General</h2>}
-            {i === 3 && <h2 className="text-neutral-500">Details</h2>}
-            {i === 4 && <h2 className="text-neutral-500">Percentages</h2>}
-            <div className="flex gap-3">
-              {InputProducts[i].map((input, i) => {
-                return (
-                  <div key={i} className="w-full">
-                    <Label>
-                      {input.title}{" "}
-                      {input.required ? (
-                        <span className="opacity-70 text-red-500">*</span>
-                      ) : (
-                        <span className="opacity-70">(optional)</span>
-                      )}
-                    </Label>
-                    <Input
-                      type={input.type}
-                      {...register(input.register, {
-                        required: input.required,
-                      })}
-                    />
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        );
-      })}
-      <div className="flex justify-between">
-        <Link
-          href={`/inventory/${params.inventory_id}/folder/${params.folder_id}`}
+    <Card className="mx-3 mt-3 ">
+      <CardHeader>
+        <CardTitle>Create a new product</CardTitle>
+        <CardDescription>Add your product in this inventory.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <form
+          onSubmit={handleSubmit(async (data) => {
+            await Create({
+              name: data.name,
+              code: data.code,
+              description: data.description,
+              category: data.category,
+              quantity: data.quantity,
+              initial_cost: data.initial_cost,
+              base_price: data.base_price,
+              taxes: data.taxes,
+              final_price: data.final_price,
+              folder_id: String(params.folder_id),
+              inventory_id: String(params.inventory_id),
+            });
+            push(
+              `/inventory/${params.inventory_id}/folder/${params.folder_id}`
+            );
+          })}
+          className="flex flex-col gap-3"
         >
-          <Button type="button" variant="destructive">
-            Cancel
-          </Button>
-        </Link>
-        <ButtonLoader
-          isLoading={creatingProduct}
-          baseText="Create Product"
-          loadingText="Creating"
-        />
-      </div>
-    </form>
+          {InputProducts.map((inp, i) => {
+            return (
+              <div key={i} className="flex-col flex gap-2">
+                <div className="flex gap-3">
+                  {InputProducts[i].map((input, i) => {
+                    return (
+                      <div key={i} className="w-full">
+                        <Label>
+                          {input.title}{" "}
+                          {input.required ? (
+                            <span className="opacity-70 text-red-500">*</span>
+                          ) : (
+                            <span className="opacity-70">(optional)</span>
+                          )}
+                        </Label>
+                        <Input
+                          type={input.type}
+                          {...register(input.register, {
+                            required: input.required,
+                          })}
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+          <div className="flex justify-between">
+            <Link
+              href={`/inventory/${params.inventory_id}/folder/${params.folder_id}`}
+            >
+              <Button type="button" variant="destructive">
+                Cancel
+              </Button>
+            </Link>
+            <ButtonLoader
+              isLoading={creatingProduct}
+              baseText="Create Product"
+              loadingText="Creating"
+            />
+          </div>
+        </form>
+      </CardContent>
+    </Card>
   );
 }

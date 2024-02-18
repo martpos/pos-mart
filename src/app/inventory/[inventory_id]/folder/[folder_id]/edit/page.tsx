@@ -2,9 +2,7 @@
 "use client";
 import { ActionPanel, ActionPanelSkeleton } from "@/components/ActionPanel";
 import { LayoutPage } from "@/components/LayoutPage";
-import { Separator } from "@/components/ui/separator";
-import { GetAFolder, GetFolderProducts, useFolder, useProduct } from "@/hooks";
-import { FormEditFolder } from "./form";
+import { GetAFolder, useFolder, useProduct } from "@/hooks";
 import { Button } from "@/components/ui/button";
 import {
   AlertDialog,
@@ -18,23 +16,36 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { useRouter } from "next/navigation";
-
-//pasos para eliminación  de la carpeta
-//--- 1 preguntar si esta seguro que desea eliminar la carpeta
-// 2 eliminar los productos de la carpeta
-// 3 eliminar la carpeta
-// 4 mensaje de eliminacion correctamente de la carpeta
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { ButtonLoader } from "@/components/ButtonLoader";
+import { useForm } from "react-hook-form";
+import { useEffect } from "react";
 
 export default function Page({ params }: any) {
   const { folder } = GetAFolder();
   const { DeleteFolderProduct } = useProduct();
-  const { DeleteFolder } = useFolder();
+  const { DeleteFolder, EditFolder, updatingFolder } = useFolder();
   const { push } = useRouter();
+  const { handleSubmit, register, setValue } = useForm();
 
   const handleDeleteProducts = async (folder_uuid: string) => {
     await DeleteFolderProduct(folder_uuid);
     await DeleteFolder({ folder_uuid });
   };
+
+  useEffect(() => {
+    setValue("name", folder?.name);
+    setValue("description", folder?.description);
+  }, [folder]);
 
   return (
     <LayoutPage>
@@ -60,44 +71,95 @@ export default function Page({ params }: any) {
       ) : (
         <ActionPanelSkeleton />
       )}
-      <FormEditFolder folder={folder} />
-      <Separator />
-      <div className="px-3 flex flex-col gap-3">
-        <h2 className="text-neutral-500">
-          Delete: This action is irreversible. By deleting this Folder, you will
-          not You will be able to recover its content once it has been deleted.
-        </h2>
-        <div>
-          <AlertDialog>
-            <AlertDialogTrigger asChild>
-              <Button variant="destructive">Delete this Folder</Button>
-            </AlertDialogTrigger>
-            <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogTitle>
-                  Are you sure to delete the folder?
-                </AlertDialogTitle>
-                <AlertDialogDescription>
-                  This action is irreversible. By deleting this Folder, you will
-                  not You will be able to recover its content once it has been
-                  deleted.
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                <AlertDialogAction
-                  onClick={() => {
-                    handleDeleteProducts(params.folder_id);
-                    push(`/inventory/${params.inventory_id}`);
-                  }}
-                >
-                  Yes Delete
-                </AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
-        </div>
-      </div>
+      <Card className="mx-3">
+        <CardHeader>
+          <CardTitle>Edit Folder</CardTitle>
+          <CardDescription>
+            You can update your folder information at any time.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form
+            onSubmit={handleSubmit(async (data) => {
+              if (folder !== undefined) {
+                await EditFolder({
+                  name: data.name,
+                  description: data.description,
+                  folder_uuid: folder.uuid,
+                });
+              }
+            })}
+            className="flex flex-col gap-5"
+          >
+            <div className="flex flex-col space-y-1.5">
+              <Label>
+                Name <span className="text-red-500">*</span>
+              </Label>
+              <Input
+                placeholder="Name this folder"
+                {...register("name", {
+                  required: true,
+                })}
+              />
+            </div>
+            <div className="flex flex-col space-y-1.5">
+              <Label htmlFor="name">Description (opcional)</Label>
+              <Input
+                placeholder="Create a description in this folder"
+                {...register("description")}
+              />
+            </div>
+            <div className="w-full flex items-center justify-end">
+              <ButtonLoader
+                isLoading={updatingFolder}
+                baseText="Save"
+                loadingText="Saving"
+              />
+            </div>
+          </form>
+        </CardContent>
+      </Card>
+      <Card className="mx-3 border-red-500">
+        <CardHeader>
+          <CardTitle>Delete Folder</CardTitle>
+          <CardDescription>
+            This action is irreversible. By deleting this Folder, you will not
+            You will be able to recover its content once it has been deleted.
+          </CardDescription>
+        </CardHeader>
+        <CardFooter>
+          <div className="w-full flex items-center justify-end">
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button variant="destructive">Delete</Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>
+                    Are you sure to delete the folder?
+                  </AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This action is irreversible. By deleting this Folder, you
+                    will not You will be able to recover its content once it has
+                    been deleted.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction
+                    onClick={() => {
+                      handleDeleteProducts(params.folder_id);
+                      push(`/inventory/${params.inventory_id}`);
+                    }}
+                  >
+                    Yes Delete
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </div>
+        </CardFooter>
+      </Card>
     </LayoutPage>
   );
 }

@@ -19,7 +19,7 @@ export function Folders({ folders, dataFolders }: Props) {
   return (
     <div className="px-3 w-full">
       <div className="w-full py-3 flex justify-between items-center gap-3">
-        <Input placeholder="Search" />
+        <Input placeholder="Search in this inventory" />
         <Button asChild>
           <Link href={`/inventory/${params?.inventory_id}/folder/new`}>
             Create Folder

@@ -8,6 +8,13 @@ import { useForm } from "react-hook-form";
 import { useInventory } from "@/hooks";
 import { ButtonLoader } from "@/components/ButtonLoader";
 import { Inputs } from "./contanst";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 export function FormNewInventory() {
   const { CreateInventory, creatingInventory } = useInventory();
@@ -21,50 +28,52 @@ export function FormNewInventory() {
   });
 
   return (
-    <form
-      className="w-full p-3 flex flex-col gap-3"
-      onSubmit={handleCreateInventory}
-    >
-      {Inputs.map((inp, i) => {
-        return (
-          <div key={i} className="flex-col flex gap-2">
-            {i === 0 && <h2 className="text-neutral-500">General</h2>}
-            <div className="flex gap-3">
-              {Inputs[i].map((input, i) => {
-                return (
-                  <div key={i} className="w-full">
-                    <Label>
-                      {input.title}{" "}
-                      {input.required ? (
-                        <span className="opacity-70 text-red-500">*</span>
-                      ) : (
-                        <span className="opacity-70">(optional)</span>
-                      )}
-                    </Label>
-                    <Input
-                      type={input.type}
-                      {...register(input.register, {
-                        required: input.required,
-                      })}
-                    />
-                  </div>
-                );
-              })}
+    <>
+      <Card className="mx-3 mt-3">
+        <CardHeader>
+          <CardTitle>Create a new inventory</CardTitle>
+          <CardDescription>
+            Have better control of your products with an inventory.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form
+            onSubmit={handleCreateInventory}
+            className="flex flex-col gap-5"
+          >
+            <div className="w-full">
+              <Label>
+                Name <span className="opacity-70 text-red-500">*</span>
+              </Label>
+              <Input
+                autoFocus
+                type="text"
+                {...register("name", { required: true })}
+              />
             </div>
-          </div>
-        );
-      })}
-      <div className="flex justify-between">
-        <Button asChild type="button" variant="destructive">
-          <Link href="/inventory">Cancel</Link>
-        </Button>
-        <ButtonLoader
-          isLoading={creatingInventory}
-          baseText="Create Inventory"
-          loadingText="Creating..."
-          type="submit"
-        />
-      </div>
-    </form>
+            <div className="w-full">
+              <Label>
+                Description
+                <span className="opacity-70">(optional)</span>
+              </Label>
+              <Input type="text" {...register("description")} />
+            </div>
+            <div className="flex justify-between">
+              <Link href={`/inventory`}>
+                <Button type="button" variant="destructive">
+                  Cancel
+                </Button>
+              </Link>
+              <ButtonLoader
+                isLoading={creatingInventory}
+                baseText="Create Folder"
+                loadingText="Creating"
+              />
+            </div>
+          </form>
+        </CardContent>
+      </Card>
+      <div className="h-[300px]"></div>
+    </>
   );
 }

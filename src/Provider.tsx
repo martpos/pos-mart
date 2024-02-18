@@ -39,12 +39,7 @@ export function MartProvider({ children }: children) {
               </FolderProvider>
             </InventoryProvider>
             <Toaster />
-            <ToasterSonner
-              closeButton
-              richColors
-              position="top-right"
-              theme="light"
-            />
+            <ToasterSonner closeButton position="top-right" theme="light" />
           </ProfileUserProvider>
         </AuthProvider>
       </ThemeProvider>
