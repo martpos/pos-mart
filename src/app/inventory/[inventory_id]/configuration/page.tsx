@@ -3,10 +3,7 @@
 
 import { ActionPanel } from "@/components/ActionPanel";
 import { LayoutPage } from "@/components/LayoutPage";
-import { Separator } from "@/components/ui/separator";
 import { FetchingInventoryById, useInventory } from "@/hooks";
-import { FormEditInventory } from "./form";
-import { SectionDeleted } from "@/components/Sections";
 import {
   Card,
   CardContent,
@@ -21,9 +18,11 @@ import { Label } from "@/components/ui/label";
 import { useForm } from "react-hook-form";
 import { useEffect } from "react";
 import { ButtonLoader } from "@/components/ButtonLoader";
+import { Copy } from "lucide-react";
+import { toast } from "sonner";
 
 export default function ConfigurationInventory({ params }: any) {
-  const { inventory, loadingInventory } = FetchingInventoryById();
+  const { inventory } = FetchingInventoryById();
   const { updateDataInventory, updatingInventory } = useInventory();
   const { handleSubmit, register, setValue } = useForm();
 
@@ -31,12 +30,6 @@ export default function ConfigurationInventory({ params }: any) {
     setValue("name", inventory?.name);
     setValue("description", inventory?.description);
   }, [inventory]);
-
-  const loadingName = loadingInventory
-    ? "Inventory"
-    : inventory?.name === ""
-    ? "No Name"
-    : inventory?.name;
 
   const handleUpdateInventory = handleSubmit(async (data) => {
     await updateDataInventory({
@@ -51,17 +44,19 @@ export default function ConfigurationInventory({ params }: any) {
       <ActionPanel
         title="Inventory Configuration"
         description="Make the required configurations in the inventory."
-        keaworks={[{ text: loadingName }]}
         preferences={{
           buttonBack: {
             render: true,
             route: `/inventory/${params.inventory_id}`,
-            text: `Back to ${
-              inventory?.name === undefined ? "Inventory" : inventory?.name
-            }`,
+            text: `Back to inventory`,
           },
           viewKeaworks: true,
         }}
+        keaworks={[
+          { text: "Inventory" },
+          { text: "Name" },
+          { text: "Description" },
+        ]}
       />
       <Card className="mx-3">
         <CardHeader>
@@ -101,6 +96,34 @@ export default function ConfigurationInventory({ params }: any) {
               />
             </div>
           </form>
+        </CardContent>
+      </Card>
+      <Card className="mx-3">
+        <CardHeader>
+          <CardTitle>Inventory ID</CardTitle>
+          <CardDescription>
+            Used to perform important actions on inventory.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-center gap-5">
+            <Input placeholder="Unique id" value={inventory?.uuid} />
+            <Button
+              onClick={() => {
+                navigator.clipboard.writeText(
+                  inventory?.uuid ?? "Inventory ID"
+                );
+                toast.success("Inventory id copied successfully", {
+                  position: "top-right",
+                });
+              }}
+              className="w-[45px] h-[40px]"
+              size="icon"
+              variant="secondary"
+            >
+              <Copy size={16} />
+            </Button>
+          </div>
         </CardContent>
       </Card>
       <Card className="mx-3 border-red-500">
