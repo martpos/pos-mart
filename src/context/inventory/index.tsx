@@ -60,12 +60,9 @@ const InventoryProvider = ({ children }: children) => {
   };
 
   const updateDataInventory = async (data: TypeUpdateInventory) => {
-    if (updatingInventory) return;
     setUpdatngInventory(true);
     const res = await updateInventory(data);
     if (res.data.status === 204) {
-      getInventories();
-      toast({ title: res.data.message });
       setUpdatngInventory(false);
     }
   };

@@ -35,7 +35,7 @@ export const FetchingInventoryById = (): ReturnFechingInventory => {
   const [inventory, setInventory] = useState<TypeInventory>();
   const [dataInventory, setDataInventory] = useState<TypeFetchInventoryId>();
 
-  const { getInventoryById, updateDataInventory } = useInventory();
+  const { getInventoryById, updatingInventory } = useInventory();
   const { data: session }: any = useSession();
   const params: any = useParams();
 
@@ -52,7 +52,7 @@ export const FetchingInventoryById = (): ReturnFechingInventory => {
     if (session?.user !== undefined) {
       fetchingInventory();
     }
-  }, [session?.user?._id, session?.user?.id, updateDataInventory]);
+  }, [session?.user?._id, session?.user?.id, updatingInventory]);
   return {
     loadingInventory,
     inventory,
