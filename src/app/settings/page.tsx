@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useProfile } from "@/hooks/use-profile";
-import { Loader2, TrashIcon } from "lucide-react";
+import { Copy, Loader2, TrashIcon } from "lucide-react";
 import Image from "next/image";
 import { useForm } from "react-hook-form";
 import { Input } from "@/components/ui/input";
@@ -11,6 +11,16 @@ import { useToast } from "@/components/ui/use-toast";
 import { Separator } from "@/components/ui/separator";
 import { ActionPanel } from "@/components/ActionPanel";
 import { LayoutPage } from "@/components/LayoutPage";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { ButtonLoader } from "@/components/ButtonLoader";
+import { toast } from "sonner";
 
 function Picture() {
   const {
@@ -32,15 +42,15 @@ function Picture() {
         onChange={handleFileChange}
       />
       {!status && (
-        <div className="w-[90px] h-[90px]">
-          <Skeleton className="rounded-full w-[80px] h-[80px] cursor-pointer" />
+        <div className="w-[85px] h-[85px]">
+          <Skeleton className="rounded-full w-[75px] h-[75px] cursor-pointer" />
         </div>
       )}
       {status && (
-        <div className="w-[90px] h-[90px] ">
+        <div className="w-[100px] h-[85px] flex justify-end">
           <Image
             onClick={handleImageClick}
-            className={`rounded-full w-[80px] h-[80px] cursor-pointer`}
+            className={`rounded-xl w-[75px] h-[75px] cursor-pointer`}
             width={80}
             height={80}
             src={url}
@@ -55,42 +65,29 @@ function Picture() {
 
 export default function Settings() {
   const [updateFullName, setUpdateFullName] = useState(false);
-  const [updateGmail, setUpdateGmail] = useState(false);
-  const [updateCountry, setUpdateCountry] = useState(false);
   const { handleSubmit, register, setValue } = useForm();
-  const { toast } = useToast();
   const {
-    data: { country, email, fullname },
+    data: { email, fullname },
     updateProfile,
+    handleImageClick,
   } = useProfile();
 
   useEffect(() => {
     setValue("fullname", fullname);
     setValue("email", email);
-    setValue("country", country);
-  }, [fullname, setValue, email, country]);
+  }, [fullname, setValue, email]);
 
   const loadingName =
     fullname === undefined ? "Loading..." : fullname === "" ? "Name" : fullname;
   const loadingGmail =
     fullname === undefined ? "Loading..." : email === "" ? "Gmail" : email;
-  const loadingCountry =
-    fullname === undefined
-      ? "Loading..."
-      : country === ""
-      ? "Country"
-      : country;
 
   return (
-    <div className="flex flex-col items-center">
+    <LayoutPage>
       <ActionPanel
         title="Account Settings"
         description="Make the necessary account settings."
-        keaworks={[
-          { text: loadingName },
-          { text: loadingGmail },
-          { text: loadingCountry },
-        ]}
+        keaworks={[{ text: loadingName }, { text: loadingGmail }]}
         preferences={{
           buttonBack: {
             render: true,
@@ -100,153 +97,87 @@ export default function Settings() {
           viewKeaworks: true,
         }}
       />
-      <LayoutPage>
-        <div className="w-full flex flex-col items-center p-3 gap-8">
-          <div className="border w-full max-w-[700px] rounded-lg ">
-            <div className="h-[120px] flex justify-between items-center">
-              <div className="px-5">
-                <h2 className="text-xl h-[40px] font-semibold">Picture</h2>
-                <p className="text-sm">
-                  Click on the picture to upload a custom one from your files.
-                </p>
-              </div>
-              <div>
-                <Picture />
-              </div>
+      <Card className="mx-3">
+        <CardHeader>
+          <div className="flex justify-between items-start gap-5">
+            <div>
+              <CardTitle>Picture</CardTitle>
+              <CardDescription className="w-4/5">
+                Click on the picture to upload a custom one from your files.
+              </CardDescription>
             </div>
-            <div className="w-full border-b" />
-            <div className="h-[50px] flex items-center justify-center">
-              <p className="opacity-70 text-sm">
-                An picture is optional but strongly recommended.
-              </p>
-            </div>
+            <Picture />
           </div>
+          <Separator />
+        </CardHeader>
+        <CardContent className="flex items-center justify-between gap-3">
+          <CardDescription>
+            An picture is optional but strongly recommended.
+          </CardDescription>
+          <Button variant="secondary" onClick={handleImageClick}>
+            Upload
+          </Button>
+        </CardContent>
+      </Card>
+      <Card className="mx-3">
+        <CardHeader>
+          <CardTitle>Edit Your Data</CardTitle>
+          <CardDescription>
+            You can update your data at any time.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
           <form
-            className="border w-full max-w-[700px] rounded-lg "
+            className="flex flex-col gap-5"
             onSubmit={handleSubmit(async (data) => {
               setUpdateFullName(true);
               const res = await updateProfile(data);
               if (res.status === 200) {
                 setUpdateFullName(false);
-                toast({ title: "Full Name updated" });
               }
             })}
           >
-            <div className="h-[200px] flex justify-between items-center">
-              <div className="px-5">
-                <h2 className="text-xl h-[40px] font-semibold">Full Name</h2>
-                <p className="text-sm">
-                  Please enter your full name, or a display name you are
-                  comfortable with.
-                </p>
-                <br />
-                <div className="flex gap-9">
-                  <Input
-                    type="text"
-                    {...register("fullname", {
-                      maxLength: 32,
-                    })}
-                  />
-                  <Button
-                    className="w-[100px]"
-                    disabled={updateFullName}
-                    variant="default"
-                    type="submit"
-                  >
-                    {updateFullName && (
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    )}
-                    Save
-                  </Button>
-                </div>
-              </div>
+            <div className="flex flex-col space-y-1.5">
+              <Label htmlFor="name">
+                Full name <span className="text-red-500">*</span>
+              </Label>
+              <Input
+                placeholder="Type your full name"
+                {...register("fullname", {
+                  required: true,
+                  maxLength: 32,
+                })}
+              />
             </div>
-            <div className="w-full border-b" />
-            <div className="h-[50px] flex items-center justify-center">
-              <p className="opacity-70 text-sm">
-                Please use 32 characters at maximum.
-              </p>
+            <div className="flex flex-col space-y-1.5">
+              <Label htmlFor="name">
+                Email (Public) <span className="text-red-500">*</span>
+              </Label>
+              <Input
+                type="email"
+                placeholder="Place a public email to show"
+                {...register("email", {
+                  required: true,
+                })}
+              />
             </div>
-          </form>
-          <form
-            className="border w-full max-w-[700px] rounded-lg "
-            onSubmit={handleSubmit(async (data) => {
-              setUpdateGmail(true);
-              const res = await updateProfile(data);
-              if (res.status === 200) {
-                setUpdateGmail(false);
-                toast({ title: "Gmail updated" });
-              }
-            })}
-          >
-            <div className="h-[200px] flex justify-between items-center">
-              <div className="px-5">
-                <h2 className="text-xl h-[40px] font-semibold">
-                  Display Gmail
-                </h2>
-                <p className="text-sm">
-                  Please enter your Gmail address or a display name you are
-                  comfortable with.
-                </p>
-                <br />
-                <div className="flex gap-9">
-                  <Input type="text" {...register("email")} />
-                  <Button
-                    className="w-[100px]"
-                    disabled={updateGmail}
-                    variant="default"
-                    type="submit"
-                  >
-                    {updateGmail && (
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    )}
-                    Save
-                  </Button>
-                </div>
-              </div>
+            <div className="flex flex-col space-y-1.5">
+              <Label htmlFor="name">Country (Coming soon)</Label>
+              <Input
+                placeholder="Soon you will be able to establish your country"
+                disabled
+              />
             </div>
-            <div className="w-full border-b" />
-            <div className="h-[50px] flex items-center justify-center">
-              <p className="opacity-70 text-sm">Enter a valid gmail.</p>
+            <div className="w-full flex items-center justify-end">
+              <ButtonLoader
+                isLoading={updateFullName}
+                baseText="Save"
+                loadingText="Saving"
+              />
             </div>
           </form>
-          <form
-            className="border w-full max-w-[700px] rounded-lg "
-            onSubmit={handleSubmit(async (data) => {
-              setUpdateCountry(true);
-              const res = await updateProfile(data);
-              if (res.status === 200) {
-                setUpdateCountry(false);
-                toast({ title: "Country updated" });
-              }
-            })}
-          >
-            <div className="h-[200px] flex justify-between items-center">
-              <div className="px-5">
-                <h2 className="text-xl h-[40px] font-semibold">Country</h2>
-                <p className="text-sm">
-                  Please select your country from the options below.
-                </p>
-                <br />
-                <div className="flex gap-9 ">
-                  <Input type="text" {...register("country")} />
-                  <Button
-                    className="w-[100px]"
-                    disabled={updateCountry}
-                    variant="default"
-                    type="submit"
-                  >
-                    {updateCountry && (
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    )}
-                    Save
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </form>
-        </div>
-      </LayoutPage>
-    </div>
+        </CardContent>
+      </Card>
+    </LayoutPage>
   );
 }
