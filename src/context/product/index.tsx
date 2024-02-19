@@ -6,6 +6,8 @@ import {
   deleteProduct,
   searchFolderProducts,
   deleteFolderProduct,
+  searchInventoryProducts,
+  searchAllProducts,
 } from "@/endpoint/pos/product";
 import { children } from "@/types";
 import { useSession } from "next-auth/react";
@@ -66,6 +68,21 @@ export const ProductProvider = ({ children }: children) => {
     return res.data;
   };
 
+  const SearchInventoryProducts = async (inventory_id: string) => {
+    const res = await searchInventoryProducts({
+      inventory_id,
+      create_by: session?.user?._id ?? session?.user?.id,
+    });
+    return res.data;
+  };
+
+  const SearchAllProducts = async () => {
+    const res = await searchAllProducts({
+      create_by: session?.user?._id ?? session?.user?.id,
+    });
+    return res.data;
+  };
+
   const DeleteFolderProduct = async (folder_uuid: string) => {
     toast.promise(
       deleteFolderProduct({
@@ -93,6 +110,8 @@ export const ProductProvider = ({ children }: children) => {
         Create,
         Delete,
         SearchFolderProducts,
+        SearchInventoryProducts,
+        SearchAllProducts,
         creatingProduct,
         DeleteFolderProduct,
       }}
