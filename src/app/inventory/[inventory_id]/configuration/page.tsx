@@ -3,7 +3,12 @@
 
 import { ActionPanel } from "@/components/ActionPanel";
 import { LayoutPage } from "@/components/LayoutPage";
-import { FetchingInventoryById, useInventory } from "@/hooks";
+import {
+  FetchingInventoryById,
+  useFolder,
+  useInventory,
+  useProduct,
+} from "@/hooks";
 import {
   Card,
   CardContent,
@@ -20,11 +25,33 @@ import { useEffect } from "react";
 import { ButtonLoader } from "@/components/ButtonLoader";
 import { Copy } from "lucide-react";
 import { toast } from "sonner";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { useRouter } from "next/navigation";
 
 export default function ConfigurationInventory({ params }: any) {
+  const { updateDataInventory, updatingInventory, DeleteInventory } =
+    useInventory();
+  const { DeleteInventoryFolder } = useFolder();
+  const { DeleteInventoryProduct } = useProduct();
   const { inventory, refreshInventory } = FetchingInventoryById();
-  const { updateDataInventory, updatingInventory } = useInventory();
   const { handleSubmit, register, setValue } = useForm();
+  const { push } = useRouter();
+
+  const handleDeleteInventory = async (inventory_id: string) => {
+    await DeleteInventoryProduct(inventory_id);
+    await DeleteInventoryFolder(inventory_id);
+    await DeleteInventory(inventory_id);
+  };
 
   useEffect(() => {
     setValue("name", inventory?.name);
@@ -125,18 +152,88 @@ export default function ConfigurationInventory({ params }: any) {
       </Card>
       <Card className="mx-3 border-red-500">
         <CardHeader>
-          <CardTitle>Delete Inventory</CardTitle>
+          <CardTitle>Elimination area</CardTitle>
           <CardDescription>
-            This action is irreversible. By deleting this inventory, you will
-            not You will be able to recover its content once it has been
-            deleted.
+            The actions you take in this area are not reversible, please
+            continue with caution.
           </CardDescription>
         </CardHeader>
-        <CardFooter>
-          <div className="w-full flex items-center justify-end">
-            <Button variant="destructive">Delete</Button>
+        <CardContent className="flex flex-col gap-3">
+          <div className=" flex items-center space-x-4 rounded-md border p-4">
+            <div className="flex-1 space-y-1">
+              <p className="text-sm font-medium leading-none">
+                Delete Inventory
+              </p>
+              <p className="text-sm text-muted-foreground">
+                The inventory is deleted, including its contents.
+              </p>
+            </div>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button variant="destructive">Delete</Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>
+                    Are you sure to delete the inventory?
+                  </AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This action is irreversible. By deleting this inventory, you
+                    will not You will be able to recover its content once it has
+                    been deleted.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction
+                    onClick={() => {
+                      handleDeleteInventory(params.inventory_id);
+                      push("/inventory");
+                    }}
+                  >
+                    Yes Delete Inventory
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
           </div>
-        </CardFooter>
+          <div className=" flex items-center space-x-4 rounded-md border p-4">
+            <div className="flex-1 space-y-1">
+              <p className="text-sm font-medium leading-none">
+                Delete folders and products
+              </p>
+              <p className="text-sm text-muted-foreground">
+                Only products and folders will be removed.
+              </p>
+            </div>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button variant="destructive">Delete</Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Are you sure of this?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This action is not reversible, you will no longer be able to
+                    recover your created products and folders, continue with
+                    caution
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction
+                    onClick={async () => {
+                      await DeleteInventoryProduct(params.inventory_id);
+                      await DeleteInventoryFolder(params.inventory_id);
+                    }}
+                  >
+                    Yes delete products and folders
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </div>
+        </CardContent>
       </Card>
     </LayoutPage>
   );

@@ -92,20 +92,23 @@ const FolderProvider = ({ children }: children) => {
     });
   };
 
-  const DeleteInventoryFolder = async (creds: {
-    inventory_id: string;
-    create_by: string;
-  }) => {
-    toast_sonner.promise(deleteInventoryFolder(creds), {
-      loading: "Deleted all folders",
-      success: (res) => {
-        return `${res.data.deletedCount} folders were removed`;
-      },
-      action: {
-        label: "Undo",
-        onClick: () => {},
-      },
-    });
+  const DeleteInventoryFolder = async (inventory_id: string) => {
+    toast_sonner.promise(
+      deleteInventoryFolder({
+        inventory_id,
+        create_by: session?.user?._id ?? session?.user?.id,
+      }),
+      {
+        loading: "Deleted all folders",
+        success: (res) => {
+          return `${res.data.deletedCount} folders were removed`;
+        },
+        action: {
+          label: "Undo",
+          onClick: () => {},
+        },
+      }
+    );
   };
 
   return (

@@ -25,5 +25,5 @@ export const updateInventory = async (data: TypeUpdateInventory) => {
 };
 
 export const deleteInventory = async (id: string) => {
-  return await pos.post(`/inventory/${id}`);
+  return await pos.delete(`/inventory/${id}`);
 };
