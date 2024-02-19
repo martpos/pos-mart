@@ -13,12 +13,6 @@ import { TypeFetchInventories } from "@/types";
 import { useSession } from "next-auth/react";
 import { useParams } from "next/navigation";
 
-interface ReturnFechingInventory {
-  loadingInventory: boolean;
-  inventory: TypeInventory | undefined;
-  dataInventory: TypeFetchInventoryId | undefined;
-}
-
 interface ValuesInventory {
   getInventories: () => Promise<any>;
   CreateInventory: (data: TypeCreateInventory) => Promise<any>;
@@ -30,10 +24,15 @@ interface ValuesInventory {
   updatingInventory: boolean;
 }
 
-export const FetchingInventoryById = (): ReturnFechingInventory => {
+export const FetchingInventoryById = () => {
   const [loadingInventory, setLoadingInventory] = useState(true);
   const [inventory, setInventory] = useState<TypeInventory>();
   const [dataInventory, setDataInventory] = useState<TypeFetchInventoryId>();
+  const [refresh, setRefresh] = useState(false);
+
+  const refreshInventory = () => {
+    setRefresh(!refresh);
+  };
 
   const { getInventoryById } = useInventory();
   const { data: session }: any = useSession();
@@ -52,11 +51,12 @@ export const FetchingInventoryById = (): ReturnFechingInventory => {
     if (session?.user !== undefined) {
       fetchingInventory();
     }
-  }, [session?.user?._id, session?.user?.id]);
+  }, [session?.user?._id, session?.user?.id, refresh]);
   return {
     loadingInventory,
     inventory,
     dataInventory,
+    refreshInventory,
   };
 };
 
