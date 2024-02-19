@@ -1,7 +1,11 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
-import { FetchingInventoryById, GetFoldersInventory } from "@/hooks";
+import {
+  FetchingInventoryById,
+  GetFoldersInventory,
+  GetInventoryProducts,
+} from "@/hooks";
 import { UnauthorizedInventory } from "@/components/Unauthorized";
 import { LayoutPage } from "@/components/LayoutPage";
 import { Button } from "@/components/ui/button";
@@ -11,6 +15,8 @@ import { SkeletonInventoryId } from "./Skeleton";
 
 export default function InventoryIdPage({ params }: any) {
   const { folders, dataFolders, loadingFolders } = GetFoldersInventory();
+  const { dataProducts } = GetInventoryProducts();
+
   const { inventory, loadingInventory, dataInventory } =
     FetchingInventoryById();
 
@@ -37,6 +43,7 @@ export default function InventoryIdPage({ params }: any) {
               panel_title={String(loadingName)}
               panel_description={String(loadingDescription)}
               count_folder={Number(countFolders)}
+              count_inventory={Number(dataProducts?.totalDocs)}
               params={params}
             >
               <Folders dataFolders={dataFolders} folders={folders} />
