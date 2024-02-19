@@ -16,6 +16,7 @@ import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -24,6 +25,13 @@ import { ButtonLoader } from "@/components/ButtonLoader";
 import { toast } from "sonner";
 import { Switch } from "@/components/ui/switch";
 import { facebook, google } from "@/lib/svg";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 function Picture() {
   const {
@@ -46,7 +54,7 @@ function Picture() {
       />
       {!status && (
         <div className="w-[85px] h-[85px] flex justify-end">
-          <Skeleton className="rounded-full w-[75px] h-[75px] cursor-pointer" />
+          <Skeleton className="rounded-xl w-[75px] h-[75px] cursor-pointer" />
         </div>
       )}
       {status && (
@@ -91,7 +99,7 @@ export default function Settings() {
   return (
     <LayoutPage>
       <ActionPanel
-        title="Account Settings"
+        title="Settings"
         description="Make the necessary account settings."
         keaworks={[{ text: loadingName }, { text: loadingGmail }]}
         preferences={{
@@ -127,7 +135,7 @@ export default function Settings() {
       </Card>
       <Card className="mx-3">
         <CardHeader>
-          <CardTitle>Edit Your Data</CardTitle>
+          <CardTitle>Your information</CardTitle>
           <CardDescription>
             You can update your data at any time.
           </CardDescription>
@@ -144,9 +152,7 @@ export default function Settings() {
             })}
           >
             <div className="flex flex-col space-y-1.5">
-              <Label htmlFor="name">
-                Full name <span className="text-red-500">*</span>
-              </Label>
+              <Label htmlFor="name">Full name</Label>
               <Input
                 placeholder="Type your full name"
                 {...register("fullname", {
@@ -157,7 +163,7 @@ export default function Settings() {
             </div>
             <div className="flex flex-col space-y-1.5">
               <Label htmlFor="name">
-                Email (Public) <span className="text-red-500">*</span>
+                Email <span className="text-blue-500 opacity-80">(Public)</span>
               </Label>
               <Input
                 type="email"
@@ -168,11 +174,31 @@ export default function Settings() {
               />
             </div>
             <div className="flex flex-col space-y-1.5">
-              <Label htmlFor="name">Country (Coming soon)</Label>
-              <Input
-                placeholder="Soon you will be able to establish your country"
-                disabled
-              />
+              <Label>
+                Username <span className="text-neutral-500">(Coming soon)</span>
+              </Label>
+              <Input placeholder="Customize your username" disabled />
+            </div>
+            <div className="flex flex-col space-y-1.5">
+              <Label htmlFor="name">
+                Country <span className="text-neutral-500">(Coming soon)</span>
+              </Label>
+              <Input placeholder="Set your country" disabled />
+            </div>
+            <div className="flex flex-col space-y-1.5">
+              <Label htmlFor="framework">
+                Genre <span className="text-neutral-500">(Coming soon)</span>
+              </Label>
+              <Select>
+                <SelectTrigger disabled id="framework">
+                  <SelectValue placeholder="Select your genre" />
+                </SelectTrigger>
+                <SelectContent position="popper">
+                  <SelectItem value="male">Male</SelectItem>
+                  <SelectItem value="female">Female</SelectItem>
+                  <SelectItem value="other">Other</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
             <div className="w-full flex items-center justify-end">
               <ButtonLoader
@@ -186,7 +212,7 @@ export default function Settings() {
       </Card>
       <Card className="mx-3">
         <CardHeader>
-          <CardTitle>Configurations</CardTitle>
+          <CardTitle>Settings</CardTitle>
           <CardDescription>Set up your account.</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
@@ -227,6 +253,38 @@ export default function Settings() {
             <Switch disabled />
           </div>
         </CardContent>
+      </Card>
+      <Card className="mx-3 border-red-500">
+        <CardHeader>
+          <CardTitle>
+            Delete Account{" "}
+            <span className="text-neutral-500">(Coming soon)</span>
+          </CardTitle>
+          <CardDescription>
+            Permanently remove your Personal Account and all of its contents
+            from Mart. This action is not reversible, so please continue with
+            caution.
+          </CardDescription>
+        </CardHeader>
+        <CardFooter>
+          <div className="w-full flex items-center justify-end">
+            <Button
+              onClick={() => {
+                toast.error("You try to delete your account", {
+                  description:
+                    "This action is not allowed at the moment, try it later",
+                  closeButton: false,
+                  cancel: {
+                    label: "Close",
+                  },
+                });
+              }}
+              variant="destructive"
+            >
+              Delete Personal Account
+            </Button>
+          </div>
+        </CardFooter>
       </Card>
     </LayoutPage>
   );
