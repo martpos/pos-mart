@@ -6,6 +6,7 @@ interface PropsInventoryId extends children {
   panel_title?: string;
   panel_description?: string;
   count_folder?: number;
+  count_inventory?: number;
 }
 
 export function Inventory({
@@ -14,6 +15,7 @@ export function Inventory({
   panel_title,
   params,
   count_folder,
+  count_inventory,
 }: PropsInventoryId) {
   return (
     <>
@@ -23,7 +25,7 @@ export function Inventory({
         keaworks={[
           { text: "Inventory" },
           { text: `Folders ${count_folder}` },
-          { text: "Products 0" },
+          { text: `Products ${count_inventory}` },
         ]}
         preferences={{
           buttonBack: {
