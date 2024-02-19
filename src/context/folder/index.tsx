@@ -9,6 +9,7 @@ import {
   editFolder,
   searchAFolder,
   deleteFolder,
+  deleteInventoryFolder,
 } from "@/endpoint/pos/folder";
 import { useSession } from "next-auth/react";
 import { useToast } from "@/components/ui/use-toast";
@@ -91,6 +92,22 @@ const FolderProvider = ({ children }: children) => {
     });
   };
 
+  const DeleteInventoryFolder = async (creds: {
+    inventory_id: string;
+    create_by: string;
+  }) => {
+    toast_sonner.promise(deleteInventoryFolder(creds), {
+      loading: "Deleted all folders",
+      success: (res) => {
+        return `${res.data.deletedCount} folders were removed`;
+      },
+      action: {
+        label: "Undo",
+        onClick: () => {},
+      },
+    });
+  };
+
   return (
     <folderContext.Provider
       value={{
@@ -102,6 +119,7 @@ const FolderProvider = ({ children }: children) => {
         creatingFolder,
         updatingFolder,
         DeleteFolder,
+        DeleteInventoryFolder,
       }}
     >
       {children}

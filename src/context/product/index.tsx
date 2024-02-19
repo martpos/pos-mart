@@ -8,6 +8,7 @@ import {
   deleteFolderProduct,
   searchInventoryProducts,
   searchAllProducts,
+  deleteInventoryProduct,
 } from "@/endpoint/pos/product";
 import { children } from "@/types";
 import { useSession } from "next-auth/react";
@@ -91,9 +92,28 @@ export const ProductProvider = ({ children }: children) => {
       }),
       {
         loading: "Deleting products",
-        success(data) {
-          console.log(data);
-          return "Products deleted successfully";
+        success(res) {
+          return `${res.data.deletedCount} products were removed`;
+        },
+        action: {
+          label: "Undo",
+          onClick: () => {},
+        },
+        error: "Error deleting",
+      }
+    );
+  };
+
+  const DeleteInventoryProduct = async (inventory_id: string) => {
+    toast.promise(
+      deleteInventoryProduct({
+        inventory_id,
+        create_by: session?.user?._id ?? session?.user?.id,
+      }),
+      {
+        loading: "Deleting products",
+        success(res) {
+          return `${res.data.deletedCount} products were removed`;
         },
         action: {
           label: "Undo",
@@ -114,6 +134,7 @@ export const ProductProvider = ({ children }: children) => {
         SearchAllProducts,
         creatingProduct,
         DeleteFolderProduct,
+        DeleteInventoryProduct,
       }}
     >
       {children}

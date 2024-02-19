@@ -212,7 +212,7 @@ export default function Settings() {
       </Card>
       <Card className="mx-3">
         <CardHeader>
-          <CardTitle>Settings</CardTitle>
+          <CardTitle>Configurations</CardTitle>
           <CardDescription>Set up your account.</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-5">

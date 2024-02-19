@@ -13,6 +13,7 @@ import {
   createInventory,
   updateInventory,
   findIdInventory,
+  deleteInventory,
 } from "@/endpoint/pos/inventory";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -60,6 +61,14 @@ const InventoryProvider = ({ children }: children) => {
     }
   };
 
+  const DeleteInventory = async (inventory_id: string) => {
+    sonner.promise(deleteInventory(inventory_id), {
+      loading: "Deleted Inventory",
+      success: "Inventory deleted successfully",
+      error: "Error deleting inventory",
+    });
+  };
+
   const updateDataInventory = async (data: TypeUpdateInventory) => {
     setUpdatngInventory(true);
     const res = await updateInventory(data);
@@ -86,6 +95,7 @@ const InventoryProvider = ({ children }: children) => {
         getInventoryById,
         creatingInventory,
         updatingInventory,
+        DeleteInventory,
       }}
     >
       {children}

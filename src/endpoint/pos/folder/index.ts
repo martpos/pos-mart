@@ -53,6 +53,13 @@ const deleteFolder = async (folder_uuid: string) => {
   return await pos.delete(`/folder/${folder_uuid}`);
 };
 
+const deleteInventoryFolder = async (creds: {
+  inventory_id: string;
+  create_by: string;
+}) => {
+  return await pos.post(`/folder/deleteInventoryFolder`, creds);
+};
+
 export {
   searchAllFolder,
   searchInventoryFolders,
@@ -60,4 +67,5 @@ export {
   editFolder,
   searchAFolder,
   deleteFolder,
+  deleteInventoryFolder,
 };

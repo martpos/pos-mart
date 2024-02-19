@@ -50,6 +50,13 @@ export const deleteFolderProduct = async (creds: {
   return await pos.post(`/product/deleteFolderProduct`, creds);
 };
 
+export const deleteInventoryProduct = async (creds: {
+  inventory_id: string;
+  create_by: string;
+}) => {
+  return await pos.post(`/product/deleteInventoryProduct`, creds);
+};
+
 export const deleteProduct = async (product_uuid: string) => {
   return await pos.delete(`/product/${product_uuid}`);
 };

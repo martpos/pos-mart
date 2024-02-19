@@ -29,6 +29,8 @@ import { Input } from "@/components/ui/input";
 import { ButtonLoader } from "@/components/ButtonLoader";
 import { useForm } from "react-hook-form";
 import { useEffect } from "react";
+import { Copy, Trash } from "lucide-react";
+import { toast } from "sonner";
 
 export default function Page({ params }: any) {
   const { folder } = GetAFolder();
@@ -119,16 +121,48 @@ export default function Page({ params }: any) {
           </form>
         </CardContent>
       </Card>
-      <Card className="mx-3 border-red-500">
+      <Card className="mx-3">
         <CardHeader>
-          <CardTitle>Delete Folder</CardTitle>
+          <CardTitle>Folder ID</CardTitle>
           <CardDescription>
-            This action is irreversible. By deleting this Folder, you will not
-            You will be able to recover its content once it has been deleted.
+            Used to perform important actions on folder.
           </CardDescription>
         </CardHeader>
-        <CardFooter>
-          <div className="w-full flex items-center justify-end">
+        <CardContent>
+          <div className="flex items-center gap-5">
+            <Input placeholder="Unique id" value={folder?.uuid} />
+            <Button
+              onClick={() => {
+                navigator.clipboard.writeText(folder?.uuid ?? "Inventory ID");
+                toast.success("Inventory id copied successfully", {
+                  position: "top-right",
+                });
+              }}
+              className="w-[45px] h-[40px]"
+              size="icon"
+              variant="secondary"
+            >
+              <Copy size={16} />
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+      <Card className="mx-3 border-red-500">
+        <CardHeader>
+          <CardTitle>Elimination area</CardTitle>
+          <CardDescription>
+            The actions you take in this area are not reversible, please
+            continue with caution.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-3">
+          <div className=" flex items-center space-x-4 rounded-md border p-4">
+            <div className="flex-1 space-y-1">
+              <p className="text-sm font-medium leading-none">Delete Folder</p>
+              <p className="text-sm text-muted-foreground">
+                The folder is deleted, including its contents.
+              </p>
+            </div>
             <AlertDialog>
               <AlertDialogTrigger asChild>
                 <Button variant="destructive">Delete</Button>
@@ -158,7 +192,41 @@ export default function Page({ params }: any) {
               </AlertDialogContent>
             </AlertDialog>
           </div>
-        </CardFooter>
+          <div className=" flex items-center space-x-4 rounded-md border p-4">
+            <div className="flex-1 space-y-1">
+              <p className="text-sm font-medium leading-none">
+                Delete Products
+              </p>
+              <p className="text-sm text-muted-foreground">
+                Only products will be removed.
+              </p>
+            </div>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button variant="destructive">Delete</Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Are you sure of this?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This action is not reversible, you will no longer be able to
+                    recover your created products, continue with caution
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction
+                    onClick={async () => {
+                      await DeleteFolderProduct(params.folder_id);
+                    }}
+                  >
+                    Yes Delete All Products
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </div>
+        </CardContent>
       </Card>
     </LayoutPage>
   );
