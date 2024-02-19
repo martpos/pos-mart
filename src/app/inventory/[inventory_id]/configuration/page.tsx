@@ -22,7 +22,7 @@ import { Copy } from "lucide-react";
 import { toast } from "sonner";
 
 export default function ConfigurationInventory({ params }: any) {
-  const { inventory } = FetchingInventoryById();
+  const { inventory, refreshInventory } = FetchingInventoryById();
   const { updateDataInventory, updatingInventory } = useInventory();
   const { handleSubmit, register, setValue } = useForm();
 
@@ -37,6 +37,7 @@ export default function ConfigurationInventory({ params }: any) {
       description: String(data.description),
       uuid: String(params.inventory_id),
     });
+    refreshInventory();
   });
 
   return (
@@ -52,11 +53,7 @@ export default function ConfigurationInventory({ params }: any) {
           },
           viewKeaworks: true,
         }}
-        keaworks={[
-          { text: "Inventory" },
-          { text: "Name" },
-          { text: "Description" },
-        ]}
+        keaworks={[{ text: "Inventory" }, { text: inventory?.name ?? "..." }]}
       />
       <Card className="mx-3">
         <CardHeader>
