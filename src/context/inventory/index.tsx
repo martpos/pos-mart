@@ -82,7 +82,12 @@ const InventoryProvider = ({ children }: children) => {
     if (session?.user !== undefined) {
       getInventories();
     }
-  }, [session?.user?._id, session?.user?.id]);
+  }, [
+    session?.user?._id,
+    session?.user?.id,
+    DeleteInventory,
+    updateDataInventory,
+  ]);
 
   return (
     <InventoryContext.Provider
