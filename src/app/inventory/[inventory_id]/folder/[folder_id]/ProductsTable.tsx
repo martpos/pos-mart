@@ -12,7 +12,13 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-export function ProductsTable({ products }: { products: TypeProduct[] }) {
+export function ProductsTable({
+  products,
+  refreshProducts,
+}: {
+  products: TypeProduct[];
+  refreshProducts: () => any;
+}) {
   return (
     <Table>
       <TableHeader>
@@ -31,7 +37,10 @@ export function ProductsTable({ products }: { products: TypeProduct[] }) {
             </TableCell>
             <TableCell>{product.code}</TableCell>
             <TableCell>{product.final_price}</TableCell>
-            <ProductInfoModal product={product}>
+            <ProductInfoModal
+              product={product}
+              refreshProducts={refreshProducts}
+            >
               <TableCell>
                 <MoreHorizontal />
               </TableCell>

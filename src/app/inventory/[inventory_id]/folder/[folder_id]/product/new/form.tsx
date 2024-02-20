@@ -133,7 +133,7 @@ export function FormNewProduct() {
               inventory_id: String(params.inventory_id),
             });
             push(
-              `/inventory/${params.inventory_id}/folder/${params.folder_id}`
+              `/inventory/${params.inventory_id}/folder/${params.folder_id}/1`
             );
           })}
           className="flex flex-col gap-3"
@@ -168,7 +168,7 @@ export function FormNewProduct() {
           })}
           <div className="flex justify-between">
             <Link
-              href={`/inventory/${params.inventory_id}/folder/${params.folder_id}`}
+              href={`/inventory/${params.inventory_id}/folder/${params.folder_id}/1`}
             >
               <Button type="button" variant="destructive">
                 Cancel

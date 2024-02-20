@@ -28,11 +28,15 @@ import {
 interface Props {
   product: TypeProduct;
   children: ReactNode;
+  refreshProducts: () => void;
 }
 
-export function ProductInfoModal({ product, children }: Props) {
+export function ProductInfoModal({
+  product,
+  children,
+  refreshProducts,
+}: Props) {
   const { Delete } = useProduct();
-  const { refreshProducts } = GetFolderProducts();
   return (
     <Dialog>
       <DialogTrigger className="w-full">{children}</DialogTrigger>

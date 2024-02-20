@@ -24,7 +24,7 @@ const buttonVariants = cva(
         sm: "h-9 rounded-md px-3",
         xs: "h-8 rounded-md px-2", // Nueva medida para tamaño extra pequeño
         lg: "h-11 rounded-md px-8",
-        icon: "h-10 w-10",
+        icon: "h-10 w-10 px-2",
       },
     },
     defaultVariants: {
