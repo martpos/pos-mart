@@ -13,6 +13,7 @@ import {
 import { children } from "@/types";
 import { useSession } from "next-auth/react";
 import { toast } from "sonner";
+import { useParams } from "next/navigation";
 
 export interface CreateProduct {
   name: string;
@@ -33,6 +34,7 @@ export const productContext = createContext({});
 export const ProductProvider = ({ children }: children) => {
   const { data: session }: any = useSession();
   const [creatingProduct, setCreatingProduct] = useState(false);
+  const params: any = useParams();
 
   const Create = async (data: CreateProduct) => {
     if (creatingProduct) return;
@@ -65,6 +67,9 @@ export const ProductProvider = ({ children }: children) => {
     const res = await searchFolderProducts({
       folder_uuid,
       create_by: session?.user?._id ?? session?.user?.id,
+      paginate: {
+        page: params.page,
+      },
     });
     return res.data;
   };

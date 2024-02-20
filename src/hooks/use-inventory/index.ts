@@ -19,6 +19,7 @@ interface ValuesInventory {
   updateDataInventory: (data: TypeUpdateInventory) => Promise<any>;
   getInventoryById: (inventory_id: string, create_by: string) => Promise<any>;
   DeleteInventory: (inventory_id: string) => Promise<any>;
+  Refresh: () => any;
   inventories: TypeFetchInventories;
   creatingInventory: boolean;
   loadingInventory: boolean;

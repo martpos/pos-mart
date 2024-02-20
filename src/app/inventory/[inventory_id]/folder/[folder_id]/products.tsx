@@ -3,12 +3,27 @@ import Link from "next/link";
 import { ProductsTable } from "./ProductsTable";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { GetFolderProducts } from "@/hooks";
 
 export function Products() {
   const params: any = useParams();
+  const { push } = useRouter();
   const { products, dataProducts } = GetFolderProducts();
+  const page = dataProducts?.page ?? 1;
+
+  const nextPage = () => {
+    const count = page + 1;
+    push(
+      `/inventory/${params.inventory_id}/folder/${params.folder_id}/${count}`
+    );
+  };
+  const backPage = () => {
+    const count = page - 1;
+    push(
+      `/inventory/${params.inventory_id}/folder/${params.folder_id}/${count}`
+    );
+  };
 
   return (
     <div className="p-3 w-full">
@@ -31,13 +46,19 @@ export function Products() {
         </p>
         <div className="flex gap-3 h-full items-center">
           <Button
+            onClick={backPage}
             disabled={dataProducts?.page === 1}
             variant="outline"
             size="sm"
           >
             Back
           </Button>
-          <Button variant="outline" size="sm">
+          <Button
+            disabled={dataProducts?.page! >= dataProducts?.totalPages!}
+            onClick={nextPage}
+            variant="outline"
+            size="sm"
+          >
             Next
           </Button>
         </div>

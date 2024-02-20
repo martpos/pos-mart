@@ -27,12 +27,16 @@ const InventoryProvider = ({ children }: children) => {
   const [loadingInventory, setLoadingInventory] = useState(false);
   const [creatingInventory, setCreatingInventory] = useState(false);
   const [updatingInventory, setUpdatngInventory] = useState(false);
+  const [refresh, setRefresh] = useState(false);
   const { data: session }: any = useSession();
   const { push } = useRouter();
   const { toast } = useToast();
 
+  const Refresh = () => {
+    setRefresh(!refresh);
+  };
+
   const getInventories = async () => {
-    if (session?.user === undefined) return;
     const id = session?.user?._id ?? session?.user?.id;
     const res = await findAllInventories({ create_by: id });
     if (res.data.status === 204) {
@@ -55,7 +59,7 @@ const InventoryProvider = ({ children }: children) => {
     });
     if (res.data.status === 204) {
       setCreatingInventory(false);
-      getInventories();
+      Refresh();
       toast({ title: res.data.message });
       push("/inventory");
     }
@@ -64,7 +68,10 @@ const InventoryProvider = ({ children }: children) => {
   const DeleteInventory = async (inventory_id: string) => {
     sonner.promise(deleteInventory(inventory_id), {
       loading: "Deleted Inventory",
-      success: "Inventory deleted successfully",
+      success: () => {
+        Refresh();
+        return "Inventory deleted successfully";
+      },
       error: "Error deleting inventory",
     });
   };
@@ -74,6 +81,7 @@ const InventoryProvider = ({ children }: children) => {
     const res = await updateInventory(data);
     if (res.data.status === 204) {
       setUpdatngInventory(false);
+      Refresh();
       sonner.success("Inventory updated successfully");
     }
   };
@@ -82,12 +90,7 @@ const InventoryProvider = ({ children }: children) => {
     if (session?.user !== undefined) {
       getInventories();
     }
-  }, [
-    session?.user?._id,
-    session?.user?.id,
-    DeleteInventory,
-    updateDataInventory,
-  ]);
+  }, [session?.user?._id, session?.user?.id, refresh]);
 
   return (
     <InventoryContext.Provider
@@ -101,6 +104,7 @@ const InventoryProvider = ({ children }: children) => {
         creatingInventory,
         updatingInventory,
         DeleteInventory,
+        Refresh,
       }}
     >
       {children}

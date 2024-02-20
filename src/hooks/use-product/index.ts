@@ -44,7 +44,7 @@ export const GetFolderProducts = () => {
     if (session?.user !== undefined) {
       fetchFolder();
     }
-  }, [session?.user?._id, session?.user?.id, refresh, refreshProducts]);
+  }, [session?.user?._id, session?.user?.id, refresh]);
 
   return { products, dataProducts, refreshProducts };
 };

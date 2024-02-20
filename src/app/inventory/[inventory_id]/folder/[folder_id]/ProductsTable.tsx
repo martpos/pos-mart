@@ -42,7 +42,7 @@ export function ProductsTable({ products }: { products: TypeProduct[] }) {
       {products.length === 0 && (
         <TableCaption>
           <div className="w-full h-[400px] flex items-center justify-center">
-            There are no products created in this folder.
+            No Products
           </div>
         </TableCaption>
       )}

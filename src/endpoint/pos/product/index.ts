@@ -18,21 +18,25 @@ export interface Product {
 interface TypeFolderProducts {
   folder_uuid: string;
   create_by: string;
+  paginate: { page: number };
 }
 
 export const searchFolderProducts = async (data: TypeFolderProducts) => {
-  return await pos.post("/product/search/folderProducts", data);
+  return await pos.post(
+    `/product/search/folderProducts/${data.paginate.page}`,
+    data
+  );
 };
 
 export const searchInventoryProducts = async (data: {
   create_by: string;
   inventory_id: string;
 }) => {
-  return await pos.post("/product/search/inventoryProducts", data);
+  return await pos.post("/product/search/inventoryProducts/1", data);
 };
 
 export const searchAllProducts = async (data: { create_by: string }) => {
-  return await pos.post("/product/search/allProducts", data);
+  return await pos.post("/product/search/allProducts/1", data);
 };
 
 export const createProduct = async (data: Product) => {

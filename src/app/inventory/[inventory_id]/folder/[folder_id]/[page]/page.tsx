@@ -4,7 +4,7 @@
 import { FetchingInventoryById, GetAFolder, GetFolderProducts } from "@/hooks";
 import { ActionPanel, ActionPanelSkeleton } from "@/components/ActionPanel";
 import { LayoutPage } from "@/components/LayoutPage";
-import { Products } from "./products";
+import { Products } from "../products";
 import { Skeleton } from "@/components/ui/skeleton";
 import { UnauthorizedInventory } from "@/components/Unauthorized";
 
