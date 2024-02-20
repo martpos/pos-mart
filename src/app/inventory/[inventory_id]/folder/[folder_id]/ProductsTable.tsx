@@ -17,7 +17,7 @@ export function ProductsTable({
   refreshProducts,
 }: {
   products: TypeProduct[];
-  refreshProducts: () => any;
+  refreshProducts: () => void;
 }) {
   return (
     <Table>
