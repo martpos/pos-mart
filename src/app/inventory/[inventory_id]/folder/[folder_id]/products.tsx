@@ -1,16 +1,20 @@
-"use client";
 import Link from "next/link";
 import { ProductsTable } from "./ProductsTable";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useParams, useRouter } from "next/navigation";
-import { GetFolderProducts } from "@/hooks";
 import { RefreshCcw } from "lucide-react";
+import { TypeProduct, TypeFetchProducts } from "@/types/product";
 
-export function Products() {
+interface Props {
+  products: TypeProduct[];
+  dataProducts: TypeFetchProducts;
+  refresh: () => void;
+}
+
+export function Products({ dataProducts, products, refresh }: Props) {
   const params: any = useParams();
   const { push } = useRouter();
-  const { products, dataProducts, refreshProducts } = GetFolderProducts();
   const page = dataProducts?.page ?? 1;
 
   const nextPage = () => {
@@ -30,7 +34,7 @@ export function Products() {
     <div className="p-3 w-full">
       <div className="w-full py-3 flex justify-between items-center gap-3">
         <Input placeholder="Filter Products..." />
-        <Button onClick={refreshProducts} variant="outline" size="icon">
+        <Button onClick={refresh} variant="outline" size="icon">
           <RefreshCcw className="text-neutral-500 dark:text-neutral-300" />
         </Button>
         <Button asChild>
@@ -42,7 +46,7 @@ export function Products() {
         </Button>
       </div>
       <div className="h-[665px]">
-        <ProductsTable products={products} refreshProducts={refreshProducts} />
+        <ProductsTable products={products} refreshProducts={refresh} />
       </div>
       <div className="h-[50px] items-center p-3 flex justify-between">
         <p className="text-neutral-500 text-sm">
