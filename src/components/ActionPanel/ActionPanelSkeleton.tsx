@@ -4,7 +4,7 @@ import { Skeleton } from "../ui/skeleton";
 export function ActionPanelSkeleton() {
   return (
     <div className="w-full flex flex-col justify-center">
-      <div className="w-full max-w-[730px] px-3 pb-4">
+      <div className="w-full px-3 pb-4">
         <div className="h-[50px] flex items-center justify-between">
           <Skeleton className="w-[120px] h-[20px]" />
           <Skeleton className="w-[30px] h-[30px]" />

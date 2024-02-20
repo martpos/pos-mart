@@ -81,7 +81,7 @@ export function ActionPanel({
 
   return (
     <div className="w-full flex justify-center">
-      <div className="w-full max-w-[730px] flex flex-col">
+      <div className="w-full flex flex-col">
         <div className="w-full h-[40px] px-3 flex items-center justify-between">
           {renderButtonBack ? (
             <button

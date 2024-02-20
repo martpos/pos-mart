@@ -47,7 +47,7 @@ export function RenderInventories() {
     });
 
   const loadingInventories = (
-    <div className="w-full h-full max-w-[730px] px-3 pb-3">
+    <div className="w-full h-full px-3 pb-3">
       <div className="flex flex-col items-center justify-center gap-2 w-full h-full rounded-md">
         {skeleton.map((ske) => {
           return (
@@ -62,7 +62,7 @@ export function RenderInventories() {
   );
 
   const viewInventories = (
-    <ScrollArea className="w-full h-[500px] max-w-[730px] px-3 pb-3">
+    <ScrollArea className="w-full h-[500px] px-3 pb-3">
       <div className="flex flex-col items-center gap-2 w-full h-full rounded-md">
         {inventories?.totalDocs === 0 ? (
           <p className="text-center text-sm h-[400px] w-full flex items-center justify-center text-neutral-500">
