@@ -9,10 +9,10 @@ import { TypeProduct, TypeFetchProducts } from "@/types/product";
 interface Props {
   products: TypeProduct[];
   dataProducts: TypeFetchProducts;
-  refresh: () => void;
+  refreshProducts: () => void;
 }
 
-export function Products({ dataProducts, products, refresh }: Props) {
+export function Products({ dataProducts, products, refreshProducts }: Props) {
   const params: any = useParams();
   const { push } = useRouter();
   const page = dataProducts?.page ?? 1;
@@ -34,7 +34,7 @@ export function Products({ dataProducts, products, refresh }: Props) {
     <div className="p-3 w-full">
       <div className="w-full py-3 flex justify-between items-center gap-3">
         <Input placeholder="Filter Products..." />
-        <Button onClick={refresh} variant="outline" size="icon">
+        <Button onClick={refreshProducts} variant="outline" size="icon">
           <RefreshCcw className="text-neutral-500 dark:text-neutral-300" />
         </Button>
         <Button asChild>
@@ -46,7 +46,7 @@ export function Products({ dataProducts, products, refresh }: Props) {
         </Button>
       </div>
       <div className="h-[665px]">
-        <ProductsTable products={products} refreshProducts={refresh} />
+        <ProductsTable products={products} refreshProducts={refreshProducts} />
       </div>
       <div className="h-[50px] items-center p-3 flex justify-between">
         <p className="text-neutral-500 text-sm">

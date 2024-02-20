@@ -53,7 +53,7 @@ export default function Page({ params }: any) {
               <Products
                 dataProducts={dataProducts!}
                 products={products}
-                refresh={refreshProducts}
+                refreshProducts={refreshProducts}
               />
             </>
           )}
