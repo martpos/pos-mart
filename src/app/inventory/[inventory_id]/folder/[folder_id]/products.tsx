@@ -6,6 +6,12 @@ import { useParams, useRouter } from "next/navigation";
 import { RefreshCcw } from "lucide-react";
 import { TypeProduct, TypeFetchProducts } from "@/types/product";
 import { useProduct } from "@/hooks";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 interface Props {
   products: TypeProduct[];
@@ -35,9 +41,19 @@ export function Products({ dataProducts, products }: Props) {
     <div className="p-3 w-full">
       <div className="w-full py-3 flex justify-between items-center gap-3">
         <Input placeholder="Filter Products..." />
-        <Button onClick={refreshProducts} variant="outline" size="icon">
-          <RefreshCcw className="text-neutral-500 dark:text-neutral-300" />
-        </Button>
+
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button onClick={refreshProducts} variant="outline" size="icon">
+                <RefreshCcw className="text-neutral-500 dark:text-neutral-300" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>Refresh Products</p>
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
         <Button asChild>
           <Link
             href={`/inventory/${params.inventory_id}/folder/${params.folder_id}/product/new`}
