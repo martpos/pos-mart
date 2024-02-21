@@ -23,7 +23,7 @@ export function Inventory({
         title={panel_title}
         description={panel_description}
         keaworks={[
-          { text: "Inventory" },
+          { text: "Inventory", variant: "default" },
           { text: `Folders ${count_folder}` },
           { text: `Products ${count_inventory}` },
         ]}
@@ -31,7 +31,7 @@ export function Inventory({
           buttonBack: {
             render: true,
             route: "/inventory",
-            text: "Back to inventory",
+            text: "Back to inventories",
           },
           buttonPrimary: {
             render: true,

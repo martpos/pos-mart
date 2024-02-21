@@ -20,12 +20,12 @@ export default function InventoriesPage() {
   return (
     <LayoutPage>
       <ActionPanel
-        title="Inventory"
+        title="Inventories"
         description="Create, edit and manage professionally."
         keaworks={[{ text: countInventory }]}
         preferences={{
           buttonBack: { render: true, route: "/", text: "Home" },
-          iconTitle: { render: true, icon: "Box" },
+          iconTitle: { render: true, icon: "SquareStack" },
           viewKeaworks: true,
         }}
       />
