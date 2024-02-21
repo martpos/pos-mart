@@ -5,16 +5,17 @@ import { Input } from "@/components/ui/input";
 import { useParams, useRouter } from "next/navigation";
 import { RefreshCcw } from "lucide-react";
 import { TypeProduct, TypeFetchProducts } from "@/types/product";
+import { useProduct } from "@/hooks";
 
 interface Props {
   products: TypeProduct[];
   dataProducts: TypeFetchProducts;
-  refreshProducts: () => void;
 }
 
-export function Products({ dataProducts, products, refreshProducts }: Props) {
+export function Products({ dataProducts, products }: Props) {
   const params: any = useParams();
   const { push } = useRouter();
+  const { refreshProducts } = useProduct();
   const page = dataProducts?.page ?? 1;
 
   const nextPage = () => {
@@ -46,7 +47,7 @@ export function Products({ dataProducts, products, refreshProducts }: Props) {
         </Button>
       </div>
       <div className="h-[665px]">
-        <ProductsTable products={products} refreshProducts={refreshProducts} />
+        <ProductsTable products={products} />
       </div>
       <div className="h-[50px] items-center p-3 flex justify-between">
         <p className="text-neutral-500 text-sm">

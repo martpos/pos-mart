@@ -6,23 +6,17 @@ import {
   TableBody,
   TableCaption,
   TableCell,
-  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
 
-export function ProductsTable({
-  products,
-  refreshProducts,
-}: {
-  products: TypeProduct[];
-  refreshProducts: () => void;
-}) {
+export function ProductsTable({ products }: { products: TypeProduct[] }) {
   return (
     <Table>
       <TableHeader>
         <TableRow>
+          <TableHead>#</TableHead>
           <TableHead>Name</TableHead>
           <TableHead>Code</TableHead>
           <TableHead>Final Price</TableHead>
@@ -30,17 +24,15 @@ export function ProductsTable({
         </TableRow>
       </TableHeader>
       <TableBody>
-        {products?.map((product: TypeProduct) => (
+        {products?.map((product: TypeProduct, i) => (
           <TableRow key={product._id} className="cursor-pointer">
+            <TableCell className="first-letter:uppercase">{i + 1}</TableCell>
             <TableCell className="first-letter:uppercase">
               {product.name}
             </TableCell>
             <TableCell>{product.code}</TableCell>
             <TableCell>{product.final_price}</TableCell>
-            <ProductInfoModal
-              product={product}
-              refreshProducts={refreshProducts}
-            >
+            <ProductInfoModal product={product}>
               <TableCell>
                 <MoreHorizontal />
               </TableCell>

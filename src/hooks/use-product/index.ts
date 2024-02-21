@@ -12,8 +12,10 @@ interface Values {
   DeleteFolderProduct: (folder_uuid: string) => Promise<any>;
   DeleteInventoryProduct: (inventory_id: string) => Promise<any>;
   SearchAllProducts: () => Promise<any>;
+  refreshProducts: () => void;
   Delete: ({ uuid }: { uuid: string }) => Promise<any>;
   creatingProduct: boolean;
+  refresh: boolean;
 }
 
 export const useProduct = () => {
@@ -26,14 +28,10 @@ export const useProduct = () => {
 export const GetFolderProducts = () => {
   const [products, setProducts] = useState<TypeProduct[]>([]);
   const [dataProducts, setDataProducts] = useState<TypeFetchProducts>();
-  const [refresh, setRefresh] = useState(false);
-  const { data: session }: any = useSession();
-  const { SearchFolderProducts } = useProduct();
-  const params: any = useParams();
 
-  const refreshProducts = () => {
-    setRefresh(!refresh);
-  };
+  const { data: session }: any = useSession();
+  const { SearchFolderProducts, refresh, refreshProducts } = useProduct();
+  const params: any = useParams();
 
   useEffect(() => {
     async function fetchFolder() {
@@ -52,14 +50,10 @@ export const GetFolderProducts = () => {
 export const GetInventoryProducts = () => {
   const [products, setProducts] = useState<TypeProduct[]>([]);
   const [dataProducts, setDataProducts] = useState<TypeFetchProducts>();
-  const [refresh, setRefresh] = useState(false);
-  const { data: session }: any = useSession();
-  const { SearchInventoryProducts } = useProduct();
-  const params: any = useParams();
 
-  const refreshProducts = () => {
-    setRefresh(!refresh);
-  };
+  const { SearchInventoryProducts, refresh, refreshProducts } = useProduct();
+  const { data: session }: any = useSession();
+  const params: any = useParams();
 
   useEffect(() => {
     async function fetchInventory() {

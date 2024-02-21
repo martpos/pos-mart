@@ -1,5 +1,5 @@
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { GetFolderProducts, useProduct } from "@/hooks";
+import { useProduct } from "@/hooks";
 import { TypeProduct } from "@/types/product";
 import { ReactNode } from "react";
 import { ProductDetails } from "./ProductDetails";
@@ -28,14 +28,9 @@ import {
 interface Props {
   product: TypeProduct;
   children: ReactNode;
-  refreshProducts: () => void;
 }
 
-export function ProductInfoModal({
-  product,
-  children,
-  refreshProducts,
-}: Props) {
+export function ProductInfoModal({ product, children }: Props) {
   const { Delete } = useProduct();
   return (
     <Dialog>
@@ -76,7 +71,6 @@ export function ProductInfoModal({
                         await Delete({
                           uuid: product.uuid,
                         });
-                        refreshProducts();
                       }}
                     >
                       Yes Delete

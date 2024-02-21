@@ -108,6 +108,12 @@ export function FormNewProduct() {
 
   useEffect(() => {
     setValue("taxes", 0);
+    setValue("name", 0);
+    setValue("code", 0);
+    setValue("quantity", 0);
+    setValue("initial_cost", 0);
+    setValue("base_price", 0);
+    setValue("final_price", 0);
   }, []);
 
   return (

@@ -34,7 +34,12 @@ export const productContext = createContext({});
 export const ProductProvider = ({ children }: children) => {
   const { data: session }: any = useSession();
   const [creatingProduct, setCreatingProduct] = useState(false);
+  const [refresh, setRefresh] = useState(false);
   const params: any = useParams();
+
+  const refreshProducts = (): void => {
+    setRefresh(!refresh);
+  };
 
   const Create = async (data: CreateProduct) => {
     if (creatingProduct) return;
@@ -53,6 +58,7 @@ export const ProductProvider = ({ children }: children) => {
     toast.promise(deleteProduct(uuid), {
       loading: "Deleting product...",
       success: () => {
+        refreshProducts();
         return "Product deleted successfully";
       },
       action: {
@@ -140,6 +146,8 @@ export const ProductProvider = ({ children }: children) => {
         creatingProduct,
         DeleteFolderProduct,
         DeleteInventoryProduct,
+        refreshProducts,
+        refresh,
       }}
     >
       {children}

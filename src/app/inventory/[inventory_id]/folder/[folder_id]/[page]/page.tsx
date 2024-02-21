@@ -1,74 +1,21 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
-import { FetchingInventoryById, GetAFolder, GetFolderProducts } from "@/hooks";
-import { ActionPanel, ActionPanelSkeleton } from "@/components/ActionPanel";
+import { GetAFolder } from "@/hooks";
 import { LayoutPage } from "@/components/LayoutPage";
-import { Products } from "../products";
-import { Skeleton } from "@/components/ui/skeleton";
-import { UnauthorizedInventory } from "@/components/Unauthorized";
+import { ComponentValidator } from "@/components/ComponentValidator";
+import { Loading } from "./Loading";
+import { Base } from "./Base";
 
-export default function Page({ params }: any) {
-  const { inventory, dataInventory } = FetchingInventoryById();
+export default function Page() {
   const { folder } = GetAFolder();
-  const { dataProducts, products, refreshProducts } = GetFolderProducts();
-
   return (
     <LayoutPage>
-      {folder !== undefined && (
-        <>
-          {dataInventory?.status === 204 && (
-            <>
-              <ActionPanel
-                title={`${folder?.name}`}
-                description={`${
-                  folder?.description !== ""
-                    ? folder?.description
-                    : "No description"
-                }`}
-                keaworks={[
-                  { text: inventory?.name },
-                  { text: `Products ${dataProducts?.totalDocs}` },
-                ]}
-                preferences={{
-                  buttonBack: {
-                    render: true,
-                    route: `/inventory/${params.inventory_id}`,
-                    text: `Back to ${inventory?.name ?? "..."}`,
-                  },
-                  buttonPrimary: {
-                    render: true,
-                    route: `/inventory/${params.inventory_id}/folder/${params.folder_id}/edit`,
-                    icon: "Pencil",
-                  },
-                  iconTitle: {
-                    render: true,
-                    icon: "Folder",
-                    fill: true,
-                  },
-                  viewKeaworks: true,
-                }}
-              />
-
-              <Products
-                dataProducts={dataProducts!}
-                products={products}
-                refreshProducts={refreshProducts}
-              />
-            </>
-          )}
-          {dataInventory?.status !== 204 && <UnauthorizedInventory />}
-        </>
-      )}
-      {folder === undefined && (
-        <>
-          <ActionPanelSkeleton />
-          <div className="w-full px-3 py-6 flex flex-col gap-3">
-            <Skeleton className="w-full h-[40px] " />
-            <Skeleton className="w-full h-[300px] " />
-          </div>
-        </>
-      )}
+      <ComponentValidator
+        condition={folder !== undefined}
+        elementCheck={<Base />}
+        elementFaild={<Loading />}
+      />
     </LayoutPage>
   );
 }

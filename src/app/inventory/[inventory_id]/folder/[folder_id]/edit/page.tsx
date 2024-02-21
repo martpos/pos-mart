@@ -56,7 +56,7 @@ export default function Page({ params }: any) {
           preferences={{
             buttonBack: {
               render: true,
-              route: `/inventory/${params.inventory_id}/folder/${params.folder_id}`,
+              route: `/inventory/${params.inventory_id}/folder/${params.folder_id}/1`,
               text: `Back to ${folder?.name}`,
             },
             iconTitle: {
