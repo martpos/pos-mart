@@ -3,13 +3,13 @@ import { ReactNode } from "react";
 interface Props {
   condition: boolean;
   elementCheck: ReactNode;
-  elementFaild: ReactNode;
+  elementFaild?: ReactNode;
 }
 
 export function ComponentValidator({
   condition,
   elementCheck,
-  elementFaild,
+  elementFaild = <></>,
 }: Props) {
   if (condition) {
     return <>{elementCheck}</>;
