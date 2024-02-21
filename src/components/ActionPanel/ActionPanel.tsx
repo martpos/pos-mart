@@ -2,11 +2,13 @@
 
 import React from "react";
 import * as Icon from "lucide-react";
+import { LucideProps, LucideIcon } from "lucide-react";
 import { Button } from "../ui/button";
 import { Badge } from "../ui/badge";
 import { Separator } from "../ui/separator";
 import { ScrollArea, ScrollBar } from "../ui/scroll-area";
 import { useRouter } from "next/navigation";
+import { ComponentValidator } from "../ComponentValidator";
 
 interface Preferences {
   buttonPrimary?: {
@@ -34,11 +36,12 @@ interface Preferences {
 
 interface Keawork {
   text?: string;
+  variant?: "secondary" | "default" | "destructive" | "outline";
 }
 
 interface Props {
   preferences?: Preferences;
-  keaworks?: [Keawork?, Keawork?, Keawork?];
+  keaworks?: Keawork[];
   title?: string;
   description?: string;
 }
@@ -80,69 +83,71 @@ export function ActionPanel({
   const IconTitle = iconTitle && (Icon[iconTitle] as any);
 
   return (
-    <div className="w-full flex justify-center">
-      <div className="w-full flex flex-col">
-        <div className="w-full h-[40px] px-3 flex items-center justify-between">
-          {renderButtonBack ? (
+    <nav className="w-full flex flex-col justify-center">
+      <header className="w-full h-[40px] px-3 flex items-center justify-between">
+        <ComponentValidator
+          condition={renderButtonBack}
+          elementCheck={
             <button
-              onClick={() => {
-                push(routeButtonBack);
-              }}
-              className="h-[40px] rounded-md pr-3 text-sm flex items-center gap-1 text-neutral-500"
+              className="rounded-md pr-3 text-sm flex items-center gap-1 text-neutral-500"
+              onClick={() => push(routeButtonBack)}
             >
-              <Icon.ArrowLeft size={15} />
+              <Icon.ArrowLeft strokeWidth={2} size={15} />
               {textButtonBack}
             </button>
-          ) : (
-            <div />
-          )}
-          {renderButtonPrimary && (
+          }
+          elementFaild={<div />}
+        />
+        <ComponentValidator
+          condition={renderButtonPrimary}
+          elementCheck={
             <button
-              onClick={() => {
-                push(routeButtonPrimary);
-              }}
-              className="h-[40px] w-[40px] rounded-md flex items-center justify-center text-neutral-500"
+              className="w-[40px] h-[40px] rounded-md flex items-center justify-center text-neutral-500"
+              onClick={() => push(routeButtonPrimary)}
             >
               {IconComponent && <IconComponent size={20} />}
             </button>
+          }
+        />
+      </header>
+      <section className="w-full h-[60px] px-3 flex flex-col justify-center">
+        <div className="flex items-center justify-start gap-1">
+          {renderIconTitle && (
+            <IconTitle
+              size={30}
+              className={iconTitleFill ? "fill-black dark:fill-white" : ""}
+            />
           )}
+          <h1 className="text-3xl whitespace-nowrap font-bold w-full text-ellipsis overflow-hidden">
+            {title}
+          </h1>
         </div>
-        <div className="w-full h-[70px] px-3 flex flex-col justify-center">
-          <div className="flex items-center justify-start gap-1">
-            {renderIconTitle && (
-              <IconTitle
-                size={30}
-                className={iconTitleFill ? "fill-black dark:fill-white" : ""}
-              />
-            )}
-            <h1 className="text-3xl whitespace-nowrap font-bold w-full text-ellipsis overflow-hidden">
-              {title}
-            </h1>
+        <p className="text-neutral-500 whitespace-nowrap w-full text-ellipsis overflow-hidden text-base">
+          {description}
+        </p>
+      </section>
+      <section className="flex justify-between px-3 h-[50px] items-center gap-3">
+        <ScrollArea>
+          <div className="flex gap-1 h-[50px] items-center pr-3">
+            {viewKeaworks &&
+              keaworks &&
+              keaworks.map((k, i) => {
+                return (
+                  <Badge
+                    className="whitespace-nowrap overflow-hidden text-ellipsis"
+                    variant={k.variant ?? "secondary"}
+                    key={i}
+                  >
+                    {k?.text}
+                  </Badge>
+                );
+              })}
           </div>
-          <p className="text-neutral-500 whitespace-nowrap w-full text-ellipsis overflow-hidden text-base">
-            {description}
-          </p>
-        </div>
-        <div className="flex justify-between px-3 h-[50px] items-center gap-3">
-          <ScrollArea>
-            <div className="flex gap-1 h-[50px] items-center pr-3">
-              {viewKeaworks &&
-                keaworks &&
-                keaworks.map((k, i) => {
-                  return (
-                    <Badge
-                      className="whitespace-nowrap overflow-hidden text-ellipsis"
-                      variant="secondary"
-                      key={i}
-                    >
-                      {k?.text}
-                    </Badge>
-                  );
-                })}
-            </div>
-            <ScrollBar orientation="horizontal"></ScrollBar>
-          </ScrollArea>
-          {renderButtonSecondary && (
+          <ScrollBar orientation="horizontal" />
+        </ScrollArea>
+        <ComponentValidator
+          condition={renderButtonSecondary}
+          elementCheck={
             <Button
               onClick={() => {
                 push(routeButtonSecondary);
@@ -150,10 +155,10 @@ export function ActionPanel({
             >
               {textButtonSecondary}
             </Button>
-          )}
-        </div>
-        <Separator />
-      </div>
-    </div>
+          }
+        />
+      </section>
+      <Separator />
+    </nav>
   );
 }
