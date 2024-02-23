@@ -1,0 +1,23 @@
+{
+  "header": {
+    "navbar_top": {
+      "theme": {
+        "title": "Tema",
+        "dark": "Oscuro",
+        "light": "Claro",
+        "system": "Dispositivo"
+      },
+      "lenguage": {
+        "title": "Idioma",
+        "spanish": "Español",
+        "english": "Ingles"
+      }
+    },
+    "navbar_button": {
+      "pos": "POS",
+      "dashboard": "Panel",
+      "inventories": "Inventarios",
+      "settings": "Ajustes"
+    }
+  }
+}

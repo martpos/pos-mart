@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { MainNav } from "./main-nav";
-import { Search } from "./search";
 import { UserNav } from "./user-nav";
 import Image from "next/image";
 import { Button } from "../ui/button";
@@ -12,17 +11,19 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuTrigger,
   DropdownMenuLabel,
   DropdownMenuSeparator,
-  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { LucideLanguages, Moon, Sun } from "lucide-react";
 import { Separator } from "../ui/separator";
+import { useTranslation } from "react-i18next";
 
 export function HeaderPage() {
   const { push } = useRouter();
   const { theme, systemTheme, setTheme } = useTheme();
   const [logo, setLogo] = useState("/mart-light.png");
+  const { t, i18n } = useTranslation("global");
 
   useEffect(() => {
     function setLogoBasedOnTheme() {
@@ -61,9 +62,39 @@ export function HeaderPage() {
             height={35}
           />
           <div className="flex items-center gap-1">
-            <Button variant="ghost" size="xs">
-              <LucideLanguages className="h-[1.2rem] w-[1.2rem]" />
-            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                autoFocus={false}
+                className="outline-none focus:outline-none focus-visible:right-0 focus-visible:ring-offset-0 focus-visible:ring-transparent"
+                asChild
+              >
+                <Button variant="ghost" size="xs">
+                  <LucideLanguages className="h-[1.2rem] w-[1.2rem]" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuLabel>
+                  {t("header.navbar_top.lenguage.title")}
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  onClick={() => {
+                    i18n.changeLanguage("es");
+                    localStorage.setItem("lang", "es");
+                  }}
+                >
+                  {t("header.navbar_top.lenguage.spanish")}
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => {
+                    i18n.changeLanguage("en");
+                    localStorage.setItem("lang", "en");
+                  }}
+                >
+                  {t("header.navbar_top.lenguage.english")}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <DropdownMenu>
               <DropdownMenuTrigger
                 autoFocus={false}
@@ -73,30 +104,33 @@ export function HeaderPage() {
                 <Button variant="ghost" size="xs">
                   <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
                   <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-                  <span className="sr-only">Toggle theme</span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
+                <DropdownMenuLabel>
+                  {t("header.navbar_top.theme.title")}
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
                 <DropdownMenuItem
                   onClick={() => {
                     setTheme("dark");
                   }}
                 >
-                  Dark
+                  {t("header.navbar_top.theme.dark")}
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => {
                     setTheme("light");
                   }}
                 >
-                  Light
+                  {t("header.navbar_top.theme.light")}
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => {
                     setTheme("system");
                   }}
                 >
-                  System
+                  {t("header.navbar_top.theme.system")}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>

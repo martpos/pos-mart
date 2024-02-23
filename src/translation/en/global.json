@@ -1,0 +1,23 @@
+{
+  "header": {
+    "navbar_top": {
+      "theme": {
+        "title": "Theme",
+        "dark": "Dark",
+        "light": "Light",
+        "system": "System"
+      },
+      "lenguage": {
+        "title": "Lenguage",
+        "spanish": "Spanish",
+        "english": "English"
+      }
+    },
+    "navbar_button": {
+      "pos": "POS",
+      "dashboard": "Dashboard",
+      "inventories": "Inventories",
+      "settings": "Settings"
+    }
+  }
+}

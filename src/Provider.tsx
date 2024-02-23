@@ -7,14 +7,41 @@ import { usePathname } from "next/navigation";
 import { SessionProvider } from "next-auth/react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as ToasterSonner } from "@/components/ui/sonner";
-import { FooterPage } from "./components/footer-page";
 import { InventoryProvider } from "./context/inventory";
 import { ProductProvider } from "./context/product";
-import { useTheme } from "next-themes";
+import { I18nextProvider } from "react-i18next";
+import i18next from "i18next";
+import LenguageEn from "./translation/en/global.json";
+import LenguageEs from "./translation/es/global.json";
 
 export function MartProvider({ children }: children) {
   const path = usePathname();
-  const { resolvedTheme } = useTheme();
+  const lang = () => {
+    const lang = localStorage.getItem("lang");
+    if (lang === null) {
+      return "en";
+    } else if (lang === "es") {
+      return "es";
+    } else if (lang === "en") {
+      return "en";
+    } else {
+      return "en";
+    }
+  };
+
+  i18next.init({
+    interpolation: { escapeValue: false },
+    lng: lang(),
+    resources: {
+      es: {
+        global: LenguageEs,
+      },
+      en: {
+        global: LenguageEn,
+      },
+    },
+  });
+
   return (
     <SessionProvider>
       <ThemeProvider
@@ -23,25 +50,28 @@ export function MartProvider({ children }: children) {
         enableSystem
         disableTransitionOnChange
       >
-        <AuthProvider>
-          <ProfileUserProvider>
-            <InventoryProvider>
-              <FolderProvider>
-                <ProductProvider>
-                  {path !== "/auth/login" && path !== "/auth/register" && (
-                    <HeaderPage />
-                  )}
-                  {children}
-                  {/* {path !== "/auth/login" && path !== "/auth/register" && (
-                    <FooterPage />
-                  )} */}
-                </ProductProvider>
-              </FolderProvider>
-            </InventoryProvider>
-            <Toaster />
-            <ToasterSonner position="top-right" theme="light" duration={3000} />
-          </ProfileUserProvider>
-        </AuthProvider>
+        <I18nextProvider i18n={i18next}>
+          <AuthProvider>
+            <ProfileUserProvider>
+              <InventoryProvider>
+                <FolderProvider>
+                  <ProductProvider>
+                    {path !== "/auth/login" && path !== "/auth/register" && (
+                      <HeaderPage />
+                    )}
+                    {children}
+                  </ProductProvider>
+                </FolderProvider>
+              </InventoryProvider>
+              <Toaster />
+              <ToasterSonner
+                position="top-right"
+                theme="light"
+                duration={3000}
+              />
+            </ProfileUserProvider>
+          </AuthProvider>
+        </I18nextProvider>
       </ThemeProvider>
     </SessionProvider>
   );

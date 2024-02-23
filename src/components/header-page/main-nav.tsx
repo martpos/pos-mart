@@ -4,12 +4,14 @@ import { usePathname } from "next/navigation";
 import { Button } from "../ui/button";
 import { ScrollArea, ScrollBar } from "../ui/scroll-area";
 import { Separator } from "../ui/separator";
+import { useTranslation } from "react-i18next";
 
 export function MainNav({
   className,
   ...props
 }: React.HTMLAttributes<HTMLElement>) {
   const pn = usePathname();
+  const { t, i18n } = useTranslation("global");
 
   return (
     <ScrollArea className="w-full">
@@ -19,7 +21,7 @@ export function MainNav({
             href="/"
             className={`break-normal whitespace-nowrap text-sm font-medium transition-colors`}
           >
-            POS
+            {t("header.navbar_button.pos")}
           </Link>
         </Button>
         <Separator orientation="vertical" className="h-[15px]" />
@@ -32,7 +34,7 @@ export function MainNav({
             href="/"
             className={`break-normal whitespace-nowrap text-sm font-medium transition-colors`}
           >
-            Dashboard
+            {t("header.navbar_button.dashboard")}
           </Link>
         </Button>
         <Button
@@ -44,7 +46,7 @@ export function MainNav({
             href="/inventories"
             className={`break-normal whitespace-nowrap text-sm font-medium transition-colors`}
           >
-            Inventories
+            {t("header.navbar_button.inventories")}
           </Link>
         </Button>
         <Button
@@ -56,7 +58,7 @@ export function MainNav({
             href="/settings"
             className={`break-normal whitespace-nowrap text-sm font-medium transition-colors`}
           >
-            Settings
+            {t("header.navbar_button.settings")}
           </Link>
         </Button>
       </nav>
