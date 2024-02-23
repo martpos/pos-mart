@@ -14,6 +14,7 @@ import {
 import { useSession } from "next-auth/react";
 import { useToast } from "@/components/ui/use-toast";
 import { toast as toast_sonner } from "sonner";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 
 const folderContext = createContext({});
 
@@ -33,6 +34,10 @@ const FolderProvider = ({ children }: children) => {
   const { toast } = useToast();
   const [creatingFolder, setCreatingFolder] = useState(false);
   const [updatingFolder, setUpdatingFolder] = useState(false);
+  const SearchParams = useSearchParams();
+  const folder_page = SearchParams.get("folder_page");
+  const { push } = useRouter();
+  const { inventory_id }: any = useParams();
 
   const allFolders = async () => {
     const res = await searchAllFolder(session?.user?._id ?? session?.user?.id);
@@ -54,6 +59,9 @@ const FolderProvider = ({ children }: children) => {
     const res = await searchInventoryFolders({
       create_by,
       inventory_id,
+      paginate: {
+        page: Number(folder_page) ?? 1,
+      },
     });
     return {
       folders: res.data.docs,
@@ -68,6 +76,21 @@ const FolderProvider = ({ children }: children) => {
       ...data,
       create_by: session?.user?._id ?? session?.user?.id,
     });
+    if (res.data) {
+      toast_sonner.success("successfully created folder", {
+        description: "You have successfully created a folder, look at it!",
+        action: {
+          label: "See",
+          onClick: () => {
+            push(`/inventories/${inventory_id}/${res.data.uuid}`);
+          },
+        },
+        cancel: {
+          label: "later",
+        },
+        duration: 5000,
+      });
+    }
     setCreatingFolder(false);
     return res;
   };
