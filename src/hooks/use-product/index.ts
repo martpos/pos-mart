@@ -2,7 +2,7 @@
 import { useContext, useEffect, useState } from "react";
 import { productContext, CreateProduct } from "@/context/product";
 import { useSession } from "next-auth/react";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { TypeFetchProducts, TypeProduct } from "@/types/product";
 
 interface Values {
@@ -26,12 +26,26 @@ export const useProduct = () => {
 };
 
 export const GetFolderProducts = () => {
-  const [products, setProducts] = useState<TypeProduct[]>([]);
-  const [dataProducts, setDataProducts] = useState<TypeFetchProducts>();
+  const [products, setProducts] = useState<TypeProduct[] | undefined>([]);
+  const [dataProducts, setDataProducts] = useState<
+    TypeFetchProducts | undefined
+  >();
 
   const { data: session }: any = useSession();
-  const { SearchFolderProducts, refresh, refreshProducts } = useProduct();
+  const { SearchFolderProducts } = useProduct();
   const params: any = useParams();
+  const SearchParams = useSearchParams();
+  const folder_page = SearchParams.get("folder_page");
+  const [refresh, setRefresh] = useState(false);
+
+  const refreshProducts = () => {
+    setRefresh(!refresh);
+  };
+
+  useEffect(() => {
+    setDataProducts(undefined);
+    setProducts(undefined);
+  }, [refresh, folder_page]);
 
   useEffect(() => {
     async function fetchFolder() {
@@ -42,7 +56,7 @@ export const GetFolderProducts = () => {
     if (session?.user !== undefined) {
       fetchFolder();
     }
-  }, [session?.user?._id, session?.user?.id, refresh]);
+  }, [session?.user?._id, session?.user?.id, refresh, folder_page]);
 
   return { products, dataProducts, refreshProducts };
 };

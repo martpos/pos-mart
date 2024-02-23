@@ -3,7 +3,7 @@
 
 import { useContext, useEffect, useState } from "react";
 import { folderContext } from "@/context/folder";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { TypeFetchFolders, TypeFolder } from "@/types/folder";
 
@@ -46,6 +46,11 @@ export const GetAFolder = () => {
   const { data: session }: any = useSession();
   const { SearchAFolder } = useFolder();
   const params: any = useParams();
+  const [refresh, setRefresh] = useState(false);
+
+  const refreshFolder = () => {
+    setRefresh(!refresh);
+  };
 
   useEffect(() => {
     async function fetchFolder() {
@@ -55,21 +60,37 @@ export const GetAFolder = () => {
     if (session?.user !== undefined) {
       fetchFolder();
     }
-  }, [session?.user?._id, session?.user?.id]);
+  }, [session?.user?._id, session?.user?.id, refresh]);
 
   return {
     folder,
+    refreshFolder,
   };
 };
 
 export const GetFoldersInventory = () => {
-  const [dataFolders, setDataFolders] = useState<TypeFetchFolders>();
-  const [folders, seFolders] = useState<TypeFolder[]>([]);
+  const [dataFolders, setDataFolders] = useState<
+    TypeFetchFolders | undefined
+  >();
+  const [folders, seFolders] = useState<TypeFolder[] | undefined>([]);
   const [loadingFolders, setLoadingFolders] = useState(false);
+  const [refresh, setRefresh] = useState(false);
 
   const { SearchInventoryFolders } = useFolder();
   const params: any = useParams();
   const { data: session }: any = useSession();
+
+  const SearchParams = useSearchParams();
+  const folder_page = SearchParams.get("folder_page");
+
+  const refreshFolders = () => {
+    setRefresh(!refresh);
+  };
+
+  useEffect(() => {
+    setDataFolders(undefined);
+    seFolders(undefined);
+  }, [refresh, folder_page]);
 
   useEffect(() => {
     async function fetchFolders() {
@@ -86,10 +107,38 @@ export const GetFoldersInventory = () => {
     if (session?.user !== undefined) {
       fetchFolders();
     }
-  }, [session?.user?._id, session?.user?.id]);
+  }, [session?.user?._id, session?.user?.id, refresh, folder_page]);
   return {
     dataFolders,
     folders,
     loadingFolders,
+    refreshFolders,
   };
+};
+
+export const GetAllFolders = () => {
+  const [dataFolders, setDataFolders] = useState<
+    TypeFetchFolders | undefined
+  >();
+  const [folders, seFolders] = useState<TypeFolder[] | undefined>([]);
+  const [refresh, setRefresh] = useState(false);
+  const { data: session }: any = useSession();
+  const { allFolders } = useFolder();
+
+  const refreshAllFolders = () => {
+    setRefresh(!refresh);
+  };
+
+  useEffect(() => {
+    async function fetch() {
+      const res = await allFolders();
+      seFolders(res.data.docs);
+      setDataFolders(res.data);
+    }
+    if (session?.user !== undefined) {
+      fetch();
+    }
+  }, [session?.user?._id, session?.user?.id, refresh]);
+
+  return { folders, dataFolders, refreshAllFolders };
 };
