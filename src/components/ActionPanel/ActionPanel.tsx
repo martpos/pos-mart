@@ -9,8 +9,9 @@ import { Separator } from "../ui/separator";
 import { ScrollArea, ScrollBar } from "../ui/scroll-area";
 import { useRouter } from "next/navigation";
 import { ComponentValidator } from "../ComponentValidator";
+import Link from "next/link";
 
-interface Preferences {
+export interface Preferences {
   buttonPrimary?: {
     render?: boolean;
     icon?: keyof typeof Icon | undefined;
@@ -34,12 +35,12 @@ interface Preferences {
   viewKeaworks?: boolean;
 }
 
-interface Keawork {
+export interface Keawork {
   text?: string;
   variant?: "secondary" | "default" | "destructive" | "outline";
 }
 
-interface Props {
+export interface Props {
   preferences?: Preferences;
   keaworks?: Keawork[];
   title?: string;
@@ -83,30 +84,30 @@ export function ActionPanel({
   const IconTitle = iconTitle && (Icon[iconTitle] as any);
 
   return (
-    <nav className="w-full flex flex-col justify-center">
+    <nav className="w-full flex h-[160px] flex-col justify-center">
       <header className="w-full h-[40px] px-3 flex items-center justify-between">
         <ComponentValidator
           condition={renderButtonBack}
           elementCheck={
-            <button
+            <Link
+              href={routeButtonBack}
               className="rounded-md pr-3 text-sm flex items-center gap-1 text-neutral-500"
-              onClick={() => push(routeButtonBack)}
             >
-              <Icon.ArrowLeft strokeWidth={2} size={15} />
+              <Icon.ArrowLeft strokeWidth={1.5} size={15} />
               {textButtonBack}
-            </button>
+            </Link>
           }
           elementFaild={<div />}
         />
         <ComponentValidator
           condition={renderButtonPrimary}
           elementCheck={
-            <button
+            <Link
+              href={routeButtonPrimary}
               className="w-[40px] h-[40px] rounded-md flex items-center justify-center text-neutral-500"
-              onClick={() => push(routeButtonPrimary)}
             >
-              {IconComponent && <IconComponent size={20} />}
-            </button>
+              {IconComponent && <IconComponent strokeWidth={1.5} size={20} />}
+            </Link>
           }
         />
       </header>

@@ -3,7 +3,7 @@ import { Skeleton } from "../ui/skeleton";
 
 export function ActionPanelSkeleton() {
   return (
-    <div className="w-full flex flex-col justify-center">
+    <div className="w-full flex h-[160px] flex-col justify-center">
       <div className="w-full px-3 pb-4">
         <div className="h-[50px] flex items-center justify-between">
           <Skeleton className="w-[120px] h-[20px]" />
@@ -15,7 +15,6 @@ export function ActionPanelSkeleton() {
         </div>
         <div className="flex gap-4 h-[35px] items-center justify-between">
           <Skeleton className="w-[250px] h-[35px]" />
-          <Skeleton className="w-[150px] h-[35px]" />
         </div>
       </div>
       <Separator />
