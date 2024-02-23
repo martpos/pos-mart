@@ -14,8 +14,8 @@ import {
 } from "@/components/ui/tooltip";
 
 interface Props {
-  products: TypeProduct[];
-  dataProducts: TypeFetchProducts;
+  products: TypeProduct[] | undefined;
+  dataProducts: TypeFetchProducts | undefined;
 }
 
 export function Products({ dataProducts, products }: Props) {

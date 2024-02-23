@@ -11,7 +11,11 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-export function ProductsTable({ products }: { products: TypeProduct[] }) {
+export function ProductsTable({
+  products,
+}: {
+  products: TypeProduct[] | undefined;
+}) {
   return (
     <Table>
       <TableHeader>
