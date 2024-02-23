@@ -33,7 +33,7 @@ const buttonsSheetMart: typeButtonSheetMart[][] = [
   [
     {
       icon: "Receipt",
-      text: "Sell Product",
+      text: "POS",
       route: {
         render: true,
         value: "/",

@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
 import { Button } from "../ui/button";
 import { ScrollArea, ScrollBar } from "../ui/scroll-area";
+import { Separator } from "../ui/separator";
 
 export function MainNav({
   className,
@@ -12,45 +13,52 @@ export function MainNav({
 
   return (
     <ScrollArea className="w-full">
-      <nav className={cn("flex items-center space-x-6", className)} {...props}>
-        <Link
-          href="/"
-          className={`break-normal whitespace-nowrap text-sm font-medium ${
-            pn !== "/" && "text-muted-foreground"
-          } transition-colors hover:text-primary`}
+      <nav className={cn("flex items-center gap-1", className)} {...props}>
+        <Button variant={pn === "/" ? "secondary" : "ghost"} size="xs" asChild>
+          <Link
+            href="/"
+            className={`break-normal whitespace-nowrap text-sm font-medium transition-colors`}
+          >
+            POS
+          </Link>
+        </Button>
+        <Separator orientation="vertical" className="h-[15px]" />
+        <Button
+          variant={pn === "/sales" ? "secondary" : "ghost"}
+          size="xs"
+          asChild
         >
-          <Button>Sell Product</Button>
-        </Link>
-        <Link
-          href="/"
-          className={`break-normal text-sm font-medium ${
-            pn !== "/sales" && "text-muted-foreground"
-          } transition-colors hover:text-primary`}
+          <Link
+            href="/"
+            className={`break-normal whitespace-nowrap text-sm font-medium transition-colors`}
+          >
+            Dashboard
+          </Link>
+        </Button>
+        <Button
+          variant={pn === "/inventories" ? "secondary" : "ghost"}
+          size="xs"
+          asChild
         >
-          Dashboard
-        </Link>
-        <Link
-          href="/inventory"
-          className={`text-red-500 break-normal text-sm font-medium `}
+          <Link
+            href="/inventories"
+            className={`break-normal whitespace-nowrap text-sm font-medium transition-colors`}
+          >
+            Inventories
+          </Link>
+        </Button>
+        <Button
+          variant={pn === "/settings" ? "secondary" : "ghost"}
+          size="xs"
+          asChild
         >
-          Inventory
-        </Link>
-        <Link
-          href="/inventories"
-          className={`break-normal text-sm font-medium ${
-            pn !== "/Inventories" && "text-muted-foreground"
-          } transition-colors hover:text-primary`}
-        >
-          Inventories
-        </Link>
-        <Link
-          href="/settings"
-          className={`break-normal text-sm font-medium ${
-            pn !== "/settings" && "text-muted-foreground"
-          } transition-colors hover:text-primary`}
-        >
-          Settings
-        </Link>
+          <Link
+            href="/settings"
+            className={`break-normal whitespace-nowrap text-sm font-medium transition-colors`}
+          >
+            Settings
+          </Link>
+        </Button>
       </nav>
       <ScrollBar orientation="horizontal" />
     </ScrollArea>
