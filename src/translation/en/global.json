@@ -19,5 +19,39 @@
       "inventories": "Inventories",
       "settings": "Settings"
     }
+  },
+  "page": {
+    "inventories": {
+      "action_panel": {
+        "btn_back": "POS",
+        "title": "Inventories",
+        "description": "Craft, refine, and expertly oversee your inventories.",
+        "keaworks": {
+          "1": "Inventories",
+          "2": "Page",
+          "3": "Inventories",
+          "4": "Folders",
+          "5": "Products"
+        }
+      },
+      "nav_bar": {
+        "input": "Search in this page",
+        "refresh": "Refresh Inventories",
+        "button": "Create Inventory"
+      },
+      "map_inventories": {
+        "no_description": "No Description"
+      },
+      "pagination": {
+        "info": {
+          "page": "Page",
+          "of": "of"
+        },
+        "button": {
+          "back": "Back",
+          "next": "Next"
+        }
+      }
+    }
   }
 }

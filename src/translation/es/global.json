@@ -19,5 +19,39 @@
       "inventories": "Inventarios",
       "settings": "Ajustes"
     }
+  },
+  "page": {
+    "inventories": {
+      "action_panel": {
+        "btn_back": "POS",
+        "title": "Inventarios",
+        "description": "Cree, perfeccione y supervise de forma experta sus inventarios.",
+        "keaworks": {
+          "1": "Inventarios",
+          "2": "Page",
+          "3": "Inventarios",
+          "4": "Carpetas",
+          "5": "Productos"
+        }
+      },
+      "nav_bar": {
+        "input": "Buscar en esta pagina",
+        "refresh": "Actualizar Inventarios",
+        "button": "Crear Inventario"
+      },
+      "map_inventories": {
+        "no_description": "Sin Descriccion"
+      },
+      "pagination": {
+        "info": {
+          "page": "Pagina",
+          "of": "de"
+        },
+        "button": {
+          "back": "Atras",
+          "next": "Siguiente"
+        }
+      }
+    }
   }
 }
