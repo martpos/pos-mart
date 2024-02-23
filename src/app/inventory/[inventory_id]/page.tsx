@@ -12,10 +12,14 @@ import { Button } from "@/components/ui/button";
 import { Inventory } from "./Inventory";
 import { Folders } from "./Folders";
 import { SkeletonInventoryId } from "./Skeleton";
+import { useSearchParams } from "next/navigation";
 
 export default function InventoryIdPage({ params }: any) {
   const { folders, dataFolders, loadingFolders } = GetFoldersInventory();
   const { dataProducts } = GetInventoryProducts();
+  const searchParams = useSearchParams();
+
+  const page = searchParams.get("page");
 
   const { inventory, loadingInventory, dataInventory } =
     FetchingInventoryById();
@@ -36,6 +40,7 @@ export default function InventoryIdPage({ params }: any) {
 
   return (
     <LayoutPage>
+      <div>{page}</div>
       {inventory !== undefined && (
         <>
           {dataInventory?.status === 204 && (

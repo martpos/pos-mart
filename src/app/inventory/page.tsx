@@ -2,9 +2,11 @@
 import { RenderInventories } from "@/app/inventory/render-inventories";
 import { ActionPanel } from "@/components/ActionPanel";
 import { LayoutPage } from "@/components/LayoutPage";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useInventory } from "@/hooks";
+import { AlertCircle } from "lucide-react";
 import Link from "next/link";
 
 export default function InventoriesPage() {
@@ -19,10 +21,28 @@ export default function InventoriesPage() {
 
   return (
     <LayoutPage>
+      <div className="p-3 pb-0">
+        <Alert variant="destructive">
+          <AlertCircle className="h-4 w-4" />
+          <AlertTitle>Info</AlertTitle>
+          <AlertDescription>
+            This segment will be removed soon. Some features may not work in
+            this version. We recommend you see the new presentation.
+            <div className="pt-3">
+              <Button variant="secondary" size="sm" asChild>
+                <Link href="/inventories">New Presentation</Link>
+              </Button>
+            </div>
+          </AlertDescription>
+        </Alert>
+      </div>
       <ActionPanel
         title="Inventories"
         description="Create, edit and manage professionally."
-        keaworks={[{ text: countInventory }]}
+        keaworks={[
+          { text: "Invetories", variant: "default" },
+          { text: countInventory },
+        ]}
         preferences={{
           buttonBack: { render: true, route: "/", text: "Home" },
           iconTitle: { render: true, icon: "SquareStack" },

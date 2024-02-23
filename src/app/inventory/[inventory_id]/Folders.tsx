@@ -45,7 +45,7 @@ export function Folders({ folders, dataFolders }: Props) {
                 size="xs"
                 onClick={() => {
                   push(
-                    `/inventory/${params.inventory_id}/folder/${folder.uuid}/1`
+                    `/inventory/${params.inventory_id}/folder/${folder.uuid}`
                   );
                 }}
               >
