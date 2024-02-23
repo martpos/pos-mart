@@ -6,7 +6,7 @@ import { Toaster } from "./components/ui/toaster";
 import { Toaster as ToasterSonner } from "@/components/ui/sonner";
 import { ThemeProvider } from "./components/theme/theme-provider";
 
-export function ProviderPage({}: children) {
+export function ProviderPage({ children }: children) {
   const path = usePathname();
 
   return (
@@ -17,6 +17,7 @@ export function ProviderPage({}: children) {
       disableTransitionOnChange
     >
       {path !== "/auth/login" && path !== "/auth/register" && <HeaderPage />}
+      {children}
       <Toaster />
       <ToasterSonner position="top-right" theme="light" duration={3000} />
     </ThemeProvider>
