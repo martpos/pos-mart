@@ -9,7 +9,7 @@ export interface TypeParmams {
 }
 
 export interface children {
-  children: ReactNode;
+  children?: ReactNode;
 }
 
 export interface dataAuth {
