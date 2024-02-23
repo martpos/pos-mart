@@ -68,11 +68,11 @@ export function HeaderPage() {
                 className="outline-none focus:outline-none focus-visible:right-0 focus-visible:ring-offset-0 focus-visible:ring-transparent"
                 asChild
               >
-                <Button variant="ghost" size="xs">
+                <Button variant="secondary" size="xs">
                   <LucideLanguages className="h-[1.2rem] w-[1.2rem]" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
+              <DropdownMenuContent align="center">
                 <DropdownMenuLabel>
                   {t("header.navbar_top.lenguage.title")}
                 </DropdownMenuLabel>
@@ -101,7 +101,7 @@ export function HeaderPage() {
                 className="outline-none focus:outline-none focus-visible:right-0 focus-visible:ring-offset-0 focus-visible:ring-transparent"
                 asChild
               >
-                <Button variant="ghost" size="xs">
+                <Button variant="secondary" size="xs">
                   <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
                   <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
                 </Button>
@@ -134,7 +134,7 @@ export function HeaderPage() {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <Separator orientation="vertical" className="h-[20px] mr-1" />
+            <Separator orientation="vertical" className="h-[20px]" />
             <UserNav />
           </div>
         </div>
