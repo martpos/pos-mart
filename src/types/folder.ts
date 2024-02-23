@@ -1,6 +1,10 @@
 import { TypeDataBasic, TypeIdsBase } from "./base";
 
-export interface TypeFolder extends TypeDataBasic, TypeIdsBase {}
+export interface TypeFolder extends TypeDataBasic, TypeIdsBase {
+  message?: string;
+  folder?: any;
+  status?: string;
+}
 
 export interface TypeFetchFolders {
   docs?: TypeFolder[];
