@@ -31,11 +31,17 @@ export function MainNav({
         </Link>
         <Link
           href="/inventory"
-          className={`break-normal text-sm font-medium ${
-            pn !== "/inventory" && "text-muted-foreground"
-          } transition-colors hover:text-primary`}
+          className={`text-red-500 break-normal text-sm font-medium `}
         >
           Inventory
+        </Link>
+        <Link
+          href="/inventories"
+          className={`break-normal text-sm font-medium ${
+            pn !== "/Inventories" && "text-muted-foreground"
+          } transition-colors hover:text-primary`}
+        >
+          Inventories
         </Link>
         <Link
           href="/settings"
