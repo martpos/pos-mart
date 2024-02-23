@@ -8,7 +8,7 @@ import { Folder } from "lucide-react";
 import Link from "next/link";
 
 interface Props {
-  folders: TypeFolder[];
+  folders: TypeFolder[] | undefined;
   dataFolders: TypeFetchFolders | undefined;
 }
 
