@@ -32,9 +32,9 @@ export function MartProvider({ children }: children) {
                     <HeaderPage />
                   )}
                   {children}
-                  {path !== "/auth/login" && path !== "/auth/register" && (
+                  {/* {path !== "/auth/login" && path !== "/auth/register" && (
                     <FooterPage />
-                  )}
+                  )} */}
                 </ProductProvider>
               </FolderProvider>
             </InventoryProvider>
