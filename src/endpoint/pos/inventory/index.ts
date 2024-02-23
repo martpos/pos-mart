@@ -3,10 +3,11 @@ import { TypeCreateInventoryEndpoint, TypeUpdateInventory } from "@/types";
 
 interface IDS {
   create_by: string;
+  paginate: { page: number };
 }
 
 export const findAllInventories = async (data: IDS) => {
-  return await pos.post("/inventory/alls", data);
+  return await pos.post(`/inventory/alls/${data.paginate.page}`, data);
 };
 
 export const findIdInventory = async (

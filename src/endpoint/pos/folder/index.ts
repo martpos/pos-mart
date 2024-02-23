@@ -9,6 +9,7 @@ interface IDS {
 interface TypeSearchInventoryFolders {
   inventory_id: string;
   create_by: string;
+  paginate: { page: number };
 }
 
 interface Folder {
@@ -30,7 +31,7 @@ interface EditFolder {
 }
 
 const searchAllFolder = async (create_by: string) => {
-  return await pos.post("/search/allFolders", { create_by });
+  return await pos.post("/folder/search/allFolders", { create_by });
 };
 
 const searchAFolder = async (data: TypeSearchAFolder) => {
@@ -38,7 +39,10 @@ const searchAFolder = async (data: TypeSearchAFolder) => {
 };
 
 const searchInventoryFolders = async (data: TypeSearchInventoryFolders) => {
-  return await pos.post("/folder/searchInventoryFolders", data);
+  return await pos.post(
+    `/folder/searchInventoryFolders/${data.paginate.page}`,
+    data
+  );
 };
 
 const createFolder = async (data: Folder) => {
