@@ -36,6 +36,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useParams, useRouter } from "next/navigation";
 import { Switch } from "@/components/ui/switch";
+import Image from "next/image";
 
 export function Config() {
   const { updateDataInventory, updatingInventory, DeleteInventory } =
@@ -131,7 +132,14 @@ export function Config() {
         <CardContent className="flex flex-col gap-5">
           <div className=" flex items-center space-x-4 rounded-md">
             <div className="h-[30px] w-[30px] flex items-center justify-center">
-              <img src="/favicon-mart.png" alt="" width="25px" height="25px" />
+              <Image
+                src="/favicon-mart.png"
+                alt=""
+                width="25"
+                height="25"
+                quality={100}
+                priority={true}
+              />
             </div>
             <div className="flex-1 space-y-1">
               <p className="text-sm font-medium leading-none">Inventory</p>
