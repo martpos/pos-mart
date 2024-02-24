@@ -19,11 +19,16 @@ interface TypeEditFolder {
   folder_uuid: string;
 }
 
+interface TypeSearchInventoryFolders {
+  inventory_id: string;
+  create_by: string;
+  paginate?: {
+    page?: number | string | undefined | null;
+  };
+}
+
 interface Values {
-  SearchInventoryFolders: (
-    inventory_id: string,
-    create_by: string
-  ) => Promise<any>;
+  SearchInventoryFolders: (data: TypeSearchInventoryFolders) => Promise<any>;
   allFolders: () => Promise<any>;
   CreateFolder: (data: TypeCreateFolder) => Promise<any>;
   EditFolder: (data: TypeEditFolder) => Promise<any>;
@@ -77,7 +82,7 @@ export const GetFoldersInventory = () => {
   const [refresh, setRefresh] = useState(false);
 
   const { SearchInventoryFolders } = useFolder();
-  const params: any = useParams();
+  const { inventory_id }: any = useParams();
   const { data: session }: any = useSession();
 
   const SearchParams = useSearchParams();
@@ -95,12 +100,15 @@ export const GetFoldersInventory = () => {
   useEffect(() => {
     async function fetchFolders() {
       setLoadingFolders(true);
-      const res = await SearchInventoryFolders(
-        params.inventory_id,
-        session?.user?._id ? session?.user?._id : session?.user?.id
-      );
-      setDataFolders(res.data);
-      seFolders(res.folders);
+      const res = await SearchInventoryFolders({
+        create_by: session?.user?._id ?? session?.user?.id,
+        inventory_id: inventory_id,
+        paginate: {
+          page: folder_page,
+        },
+      });
+      setDataFolders(res);
+      seFolders(res.docs);
       setLoadingFolders(false);
     }
 

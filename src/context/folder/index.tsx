@@ -14,7 +14,7 @@ import {
 import { useSession } from "next-auth/react";
 import { useToast } from "@/components/ui/use-toast";
 import { toast as toast_sonner } from "sonner";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 
 const folderContext = createContext({});
 
@@ -34,8 +34,6 @@ const FolderProvider = ({ children }: children) => {
   const { toast } = useToast();
   const [creatingFolder, setCreatingFolder] = useState(false);
   const [updatingFolder, setUpdatingFolder] = useState(false);
-  const SearchParams = useSearchParams();
-  const folder_page = SearchParams.get("folder_page");
   const { push } = useRouter();
   const { inventory_id }: any = useParams();
 
@@ -52,21 +50,27 @@ const FolderProvider = ({ children }: children) => {
     return res;
   };
 
-  const SearchInventoryFolders = async (
-    inventory_id: string,
-    create_by: string
-  ) => {
+  interface TypeSearchInventoryFolders {
+    inventory_id: string;
+    create_by: string;
+    paginate?: {
+      page?: number | string | undefined | null;
+    };
+  }
+
+  const SearchInventoryFolders = async ({
+    create_by,
+    inventory_id,
+    paginate,
+  }: TypeSearchInventoryFolders) => {
     const res = await searchInventoryFolders({
       create_by,
       inventory_id,
       paginate: {
-        page: Number(folder_page) ?? 1,
+        page: paginate?.page,
       },
     });
-    return {
-      folders: res.data.docs,
-      data: res.data,
-    };
+    return res.data;
   };
 
   const CreateFolder = async (data: TypeCreateFolder) => {

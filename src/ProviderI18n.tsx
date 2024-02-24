@@ -19,6 +19,8 @@ export function ProviderI18n({ children }: children) {
       } else {
         return "en";
       }
+    } else {
+      return "en";
     }
   };
 

@@ -5,10 +5,18 @@ import { useSession } from "next-auth/react";
 import { useParams, useSearchParams } from "next/navigation";
 import { TypeFetchProducts, TypeProduct } from "@/types/product";
 
+interface TypeSearchFolderProducts {
+  folder_uuid: string;
+  create_by: string;
+  paginate?: {
+    page?: number | string | undefined | null;
+  };
+}
+
 interface Values {
   Create: (data: CreateProduct) => Promise<any>;
   SearchInventoryProducts: (inventory_id: string) => Promise<any>;
-  SearchFolderProducts: (folder_id: string) => Promise<any>;
+  SearchFolderProducts: (data: TypeSearchFolderProducts) => Promise<any>;
   DeleteFolderProduct: (folder_uuid: string) => Promise<any>;
   DeleteInventoryProduct: (inventory_id: string) => Promise<any>;
   SearchAllProducts: () => Promise<any>;
@@ -26,17 +34,18 @@ export const useProduct = () => {
 };
 
 export const GetFolderProducts = () => {
+  const [refresh, setRefresh] = useState(false);
   const [products, setProducts] = useState<TypeProduct[] | undefined>([]);
   const [dataProducts, setDataProducts] = useState<
     TypeFetchProducts | undefined
   >();
 
+  const { folder_id }: any = useParams();
+  const SearchParams = useSearchParams();
   const { data: session }: any = useSession();
   const { SearchFolderProducts } = useProduct();
-  const params: any = useParams();
-  const SearchParams = useSearchParams();
+
   const folder_page = SearchParams.get("folder_page");
-  const [refresh, setRefresh] = useState(false);
 
   const refreshProducts = () => {
     setRefresh(!refresh);
@@ -49,9 +58,15 @@ export const GetFolderProducts = () => {
 
   useEffect(() => {
     async function fetchFolder() {
-      const res = await SearchFolderProducts(params.folder_id);
-      setProducts(res.docs);
-      setDataProducts(res);
+      const data = await SearchFolderProducts({
+        folder_uuid: folder_id,
+        create_by: session?.user?._id ?? session?.user?.id,
+        paginate: {
+          page: folder_page,
+        },
+      });
+      setProducts(data.docs);
+      setDataProducts(data);
     }
     if (session?.user !== undefined) {
       fetchFolder();

@@ -9,7 +9,9 @@ interface IDS {
 interface TypeSearchInventoryFolders {
   inventory_id: string;
   create_by: string;
-  paginate: { page: number };
+  paginate?: {
+    page?: number | string | undefined | null;
+  };
 }
 
 interface Folder {
@@ -40,7 +42,7 @@ const searchAFolder = async (data: TypeSearchAFolder) => {
 
 const searchInventoryFolders = async (data: TypeSearchInventoryFolders) => {
   return await pos.post(
-    `/folder/searchInventoryFolders/${data.paginate.page}`,
+    `/folder/searchInventoryFolders/${data.paginate?.page}`,
     data
   );
 };

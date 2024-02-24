@@ -18,12 +18,14 @@ export interface Product {
 interface TypeFolderProducts {
   folder_uuid: string;
   create_by: string;
-  paginate: { page: number };
+  paginate?: {
+    page?: number | string | undefined | null;
+  };
 }
 
 export const searchFolderProducts = async (data: TypeFolderProducts) => {
   return await pos.post(
-    `/product/search/folderProducts/${data.paginate.page}`,
+    `/product/search/folderProducts/${data.paginate?.page}`,
     data
   );
 };

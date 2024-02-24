@@ -7,7 +7,12 @@ import { ComponentValidator } from "@/components/ComponentValidator";
 import { keaworksPanel, preferencesPanel } from "./config";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
-import { GetAllFolders, GetAllProducts, useInventory } from "@/hooks";
+import {
+  GetAllFolders,
+  GetAllProducts,
+  GetInventories,
+  useInventory,
+} from "@/hooks";
 import {
   Card,
   CardDescription,
@@ -19,7 +24,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useTranslation } from "react-i18next";
 
 export function Inventories() {
-  const { inventories: data, Refresh } = useInventory();
+  const {
+    dataInventory: data,
+    inventories: allInventories,
+    refreshInventories,
+  } = GetInventories();
   const { dataProducts } = GetAllProducts();
   const { dataFolders } = GetAllFolders();
   const { t } = useTranslation("global");
@@ -63,7 +72,7 @@ export function Inventories() {
         />
         <Navbar
           className="px-3"
-          funtionRefresh={Refresh}
+          funtionRefresh={refreshInventories}
           hrefButtonPrincipal={`/inventories/create_inventory`}
           placeholderInput={t("page.inventories.nav_bar.input")}
           textButtonPrincipal={t("page.inventories.nav_bar.button")}
@@ -118,7 +127,7 @@ export function Inventories() {
       {panel}
       <div className="px-3 flex flex-col gap-3">
         <Navbar
-          funtionRefresh={Refresh}
+          funtionRefresh={refreshInventories}
           hrefButtonPrincipal={`/inventories/create_inventory`}
           placeholderInput={t("page.inventories.nav_bar.input")}
           textButtonPrincipal={t("page.inventories.nav_bar.button")}

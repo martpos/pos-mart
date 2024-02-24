@@ -1,6 +1,11 @@
-import React from "react";
+import { Suspense } from "react";
 import { Inventories } from "./Inventories";
+import { LoadingPage } from "./LoadingPage";
 
 export default function page() {
-  return <Inventories />;
+  return (
+    <Suspense fallback={<LoadingPage />}>
+      <Inventories />;
+    </Suspense>
+  );
 }

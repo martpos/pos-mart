@@ -11,18 +11,22 @@ import {
 } from "@/types";
 import { TypeFetchInventories } from "@/types";
 import { useSession } from "next-auth/react";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
+
+interface TypeGetInventories {
+  create_by: string;
+  paginate?: {
+    page?: number | string | undefined | null;
+  };
+}
 
 interface ValuesInventory {
-  getInventories: () => Promise<any>;
+  getInventories: (data: TypeGetInventories) => Promise<any>;
   CreateInventory: (data: TypeCreateInventory) => Promise<any>;
   updateDataInventory: (data: TypeUpdateInventory) => Promise<any>;
   getInventoryById: (inventory_id: string, create_by: string) => Promise<any>;
   DeleteInventory: (inventory_id: string) => Promise<any>;
-  Refresh: () => any;
-  inventories: TypeFetchInventories;
   creatingInventory: boolean;
-  loadingInventory: boolean;
   updatingInventory: boolean;
 }
 
@@ -60,6 +64,45 @@ export const FetchingInventoryById = () => {
     dataInventory,
     refreshInventory,
   };
+};
+
+export const GetInventories = () => {
+  const { getInventories } = useInventory();
+  const SearchParams = useSearchParams();
+  const inventory_id = SearchParams.get("inventory_id");
+  const { data: session }: any = useSession();
+  const [refresh, setRefresh] = useState(false);
+  const [inventories, setInventories] = useState<TypeInventory[] | undefined>();
+  const [dataInventory, setDataInventory] = useState<
+    TypeFetchInventories | undefined
+  >();
+
+  const refreshInventories = () => {
+    setRefresh(!refresh);
+  };
+
+  useEffect(() => {
+    setInventories(undefined);
+    setDataInventory(undefined);
+  }, [refresh, inventory_id]);
+
+  useEffect(() => {
+    async function fetch() {
+      const data = await getInventories({
+        create_by: session?.user?._id ?? session?.user?.id,
+        paginate: {
+          page: inventory_id,
+        },
+      });
+      setInventories(data.Inventory?.docs);
+      setDataInventory(data.Inventory);
+    }
+    if (session?.user !== undefined) {
+      fetch();
+    }
+  }, [inventory_id, session?.user?._id ?? session?.user?.id, refresh]);
+
+  return { refreshInventories, inventories, dataInventory };
 };
 
 export const useInventory = () => {
