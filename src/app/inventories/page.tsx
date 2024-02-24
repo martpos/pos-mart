@@ -5,7 +5,7 @@ import { LoadingPage } from "./LoadingPage";
 export default function page() {
   return (
     <Suspense fallback={<LoadingPage />}>
-      <Inventories />;
+      <Inventories />
     </Suspense>
   );
 }

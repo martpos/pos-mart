@@ -45,7 +45,7 @@ export const GetFolderProducts = () => {
   const { data: session }: any = useSession();
   const { SearchFolderProducts } = useProduct();
 
-  const folder_page = SearchParams.get("folder_page");
+  const product_page = SearchParams.get("product_page");
 
   const refreshProducts = () => {
     setRefresh(!refresh);
@@ -54,7 +54,7 @@ export const GetFolderProducts = () => {
   useEffect(() => {
     setDataProducts(undefined);
     setProducts(undefined);
-  }, [refresh, folder_page]);
+  }, [refresh, product_page]);
 
   useEffect(() => {
     async function fetchFolder() {
@@ -62,7 +62,7 @@ export const GetFolderProducts = () => {
         folder_uuid: folder_id,
         create_by: session?.user?._id ?? session?.user?.id,
         paginate: {
-          page: folder_page,
+          page: product_page,
         },
       });
       setProducts(data.docs);
@@ -71,7 +71,7 @@ export const GetFolderProducts = () => {
     if (session?.user !== undefined) {
       fetchFolder();
     }
-  }, [session?.user?._id, session?.user?.id, refresh, folder_page]);
+  }, [session?.user?._id, session?.user?.id, refresh, product_page]);
 
   return { products, dataProducts, refreshProducts };
 };

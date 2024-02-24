@@ -69,7 +69,7 @@ export const FetchingInventoryById = () => {
 export const GetInventories = () => {
   const { getInventories } = useInventory();
   const SearchParams = useSearchParams();
-  const inventory_id = SearchParams.get("inventory_id");
+  const inventory_id = SearchParams.get("inventory_page");
   const { data: session }: any = useSession();
   const [refresh, setRefresh] = useState(false);
   const [inventories, setInventories] = useState<TypeInventory[] | undefined>();

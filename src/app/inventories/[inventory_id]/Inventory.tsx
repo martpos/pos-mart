@@ -106,7 +106,7 @@ export function Inventory() {
         t("page.inventories.inventory_id.action_panel.no_description")
       }
       keaworks={keaworksPanel(t, [
-        dataFolders.page,
+        dataFolders.page ?? 1,
         dataFolders.docs?.length,
         dataFolders.totalDocs,
         dataProducts?.totalDocs,
@@ -174,21 +174,21 @@ export function Inventory() {
         </section>
         <section className="items-center flex justify-between">
           <p className="text-neutral-500 text-sm">
-            {t("page.inventories.pagination.info.page")} {page}
+            {t("page.inventories.pagination.info.page")} {page ?? 1}
             {t("page.inventories.pagination.info.of")} {totalPages}
           </p>
           <div className="flex gap-3 h-full items-center">
             <Button
               variant="outline"
               onClick={backPage}
-              disabled={dataFolders?.page === 1}
+              disabled={(dataFolders?.page ?? 1) === 1}
             >
               {t("page.inventories.pagination.button.back")}
             </Button>
             <Button
               variant="outline"
               onClick={nextPage}
-              disabled={dataFolders?.page! >= dataFolders?.totalPages!}
+              disabled={(dataFolders?.page! ?? 1) >= dataFolders?.totalPages!}
             >
               {t("page.inventories.pagination.button.next")}
             </Button>
