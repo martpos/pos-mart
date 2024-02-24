@@ -27,11 +27,11 @@
         "title": "Inventarios",
         "description": "Cree, perfeccione y supervise de forma experta sus inventarios.",
         "keaworks": {
-          "1": "Inventarios",
-          "2": "Page",
-          "3": "Inventarios",
-          "4": "Carpetas",
-          "5": "Productos"
+          "1": "Inventarios ",
+          "2": "Page ",
+          "3": "Inventarios ",
+          "4": "Carpetas ",
+          "5": "Productos "
         }
       },
       "nav_bar": {
@@ -40,16 +40,65 @@
         "button": "Crear Inventario"
       },
       "map_inventories": {
-        "no_description": "Sin Descriccion"
+        "no_description": "Sin Descripción",
+        "no_inventories": "Sin Inventarios"
       },
       "pagination": {
         "info": {
           "page": "Pagina",
-          "of": "de"
+          "of": " de"
         },
         "button": {
           "back": "Atras",
           "next": "Siguiente"
+        }
+      },
+      "create_inventory": {
+        "title": "Crear Inventario",
+        "description": "Tenga un mejor control de sus productos con un inventario.",
+        "inputs": {
+          "name": "Nombre",
+          "description": "Descripción"
+        },
+        "buttons": {
+          "cancel": "Cancelar",
+          "create": "Crear",
+          "creating": "Creando"
+        }
+      },
+      "inventory_id": {
+        "action_panel": {
+          "btn_back": "Mis Inventarios",
+          "no_description": "Sin Descripción",
+          "keaworks": {
+            "1": "Inventario ",
+            "2": "Pagina ",
+            "3": "Items en esta pagina ",
+            "4": "Carpetas ",
+            "5": "Productos Totales "
+          }
+        },
+        "nav_bar": {
+          "input": "Buscar en este inventario",
+          "refresh": "Actualizar Carpetas",
+          "button": "Crear Carpeta"
+        },
+        "map_folders": {
+          "tooltip": "Carpeta",
+          "no_folders": "Sin Carpetas"
+        },
+        "create_folder": {
+          "title": "Crear Carpeta",
+          "description": "Las carpetas funcionan para tener una mejor organización de tus productos, dales un buen nombre.",
+          "inputs": {
+            "name": "Nombre",
+            "description": "Descripción"
+          },
+          "buttons": {
+            "cancel": "Cancelar",
+            "create": "Crear",
+            "creating": "Creando"
+          }
         }
       }
     }

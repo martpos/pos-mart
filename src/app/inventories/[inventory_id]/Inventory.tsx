@@ -23,6 +23,7 @@ import Link from "next/link";
 import { LoadingPage } from "../LoadingPage";
 import Navbar from "../Navbar";
 import { LoadingContent } from "../LoadingContent";
+import { useTranslation } from "react-i18next";
 
 export function Inventory() {
   const { inventory, dataInventory } = FetchingInventoryById();
@@ -32,6 +33,7 @@ export function Inventory() {
   const { inventory_id }: any = useParams();
   const { push } = useRouter();
   const CountPage = dataFolders?.page ?? 1;
+  const { t } = useTranslation("global");
 
   const nextPage = () => {
     if (dataFolders === undefined) return;
@@ -67,17 +69,27 @@ export function Inventory() {
       <div className="flex flex-col gap-3">
         <ActionPanel
           title={inventory?.name}
-          description={inventory?.description || "No description"}
-          preferences={PreferencesPanel(`/inventories/${inventory_id}/config`)}
-          keaworks={keaworksPanel()}
+          description={
+            inventory?.description ||
+            t("page.inventories.inventory_id.action_panel.no_description")
+          }
+          preferences={PreferencesPanel(
+            `/inventories/${inventory_id}/config`,
+            t("page.inventories.inventory_id.action_panel.btn_back")
+          )}
+          keaworks={keaworksPanel(t, ["...", "...", "...", "..."])}
         />
         <Navbar
           className="px-3"
           funtionRefresh={refreshFolders}
           hrefButtonPrincipal={`/inventories/${inventory_id}/create_folder`}
-          placeholderInput="Search in this inventory"
-          textButtonPrincipal="Create Folder"
-          textToolpitButtonPrincipal="Refresh Folder"
+          placeholderInput={t("page.inventories.inventory_id.nav_bar.input")}
+          textButtonPrincipal={t(
+            "page.inventories.inventory_id.nav_bar.button"
+          )}
+          textToolpitButtonPrincipal={t(
+            "page.inventories.inventory_id.nav_bar.refresh"
+          )}
         />
         <LoadingContent />
       </div>
@@ -90,15 +102,19 @@ export function Inventory() {
     <ActionPanel
       title={inventory?.name ?? "Title..."}
       description={
-        (inventory?.description ?? "Description...") || "No description"
+        (inventory?.description ?? "Description...") ||
+        t("page.inventories.inventory_id.action_panel.no_description")
       }
-      keaworks={keaworksPanel(
+      keaworks={keaworksPanel(t, [
         dataFolders.page,
         dataFolders.docs?.length,
         dataFolders.totalDocs,
-        dataProducts?.totalDocs
+        dataProducts?.totalDocs,
+      ])}
+      preferences={PreferencesPanel(
+        `/inventories/${inventory_id}/config`,
+        t("page.inventories.inventory_id.action_panel.btn_back")
       )}
-      preferences={PreferencesPanel(`/inventories/${inventory_id}/config`)}
     />
   );
 
@@ -122,7 +138,9 @@ export function Inventory() {
             </Button>
           </TooltipTrigger>
           <TooltipContent>
-            <p>Folder {name}</p>
+            <p>
+              {t("page.inventories.inventory_id.map_folders.tooltip")} {name}
+            </p>
           </TooltipContent>
         </Tooltip>
       </TooltipProvider>
@@ -136,21 +154,28 @@ export function Inventory() {
         <Navbar
           funtionRefresh={refreshFolders}
           hrefButtonPrincipal={`/inventories/${inventory_id}/create_folder`}
-          placeholderInput="Search in this inventory"
-          textButtonPrincipal="Create Folder"
-          textToolpitButtonPrincipal="Refresh Folder"
+          placeholderInput={t("page.inventories.inventory_id.nav_bar.input")}
+          textButtonPrincipal={t(
+            "page.inventories.inventory_id.nav_bar.button"
+          )}
+          textToolpitButtonPrincipal={t(
+            "page.inventories.inventory_id.nav_bar.refresh"
+          )}
         />
         <section className="flex flex-col gap-1 h-[436px]">
           {folders?.length === 0 && (
             <div className="flex items-center justify-center h-full w-full ">
-              <span className="text-sm text-neutral-500">No Folders</span>
+              <span className="text-sm text-neutral-500">
+                {t("page.inventories.inventory_id.map_folders.no_folders")}
+              </span>
             </div>
           )}
           {map_folders}
         </section>
         <section className="items-center flex justify-between">
           <p className="text-neutral-500 text-sm">
-            Page {page} of {totalPages}
+            {t("page.inventories.pagination.info.page")} {page}
+            {t("page.inventories.pagination.info.of")} {totalPages}
           </p>
           <div className="flex gap-3 h-full items-center">
             <Button
@@ -158,14 +183,14 @@ export function Inventory() {
               onClick={backPage}
               disabled={dataFolders?.page === 1}
             >
-              Back
+              {t("page.inventories.pagination.button.back")}
             </Button>
             <Button
               variant="outline"
               onClick={nextPage}
               disabled={dataFolders?.page! >= dataFolders?.totalPages!}
             >
-              Next
+              {t("page.inventories.pagination.button.next")}
             </Button>
           </div>
         </section>

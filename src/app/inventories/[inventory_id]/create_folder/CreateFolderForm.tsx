@@ -16,12 +16,14 @@ import { useForm } from "react-hook-form";
 import { useFolder } from "@/hooks";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
 export function CreateFolderForm() {
   const { handleSubmit, register } = useForm();
   const { CreateFolder, creatingFolder } = useFolder();
   const { push } = useRouter();
   const params: any = useParams();
+  const { t } = useTranslation("global");
 
   useEffect(() => {
     document.title = "Create Folder - Mart";
@@ -30,10 +32,11 @@ export function CreateFolderForm() {
   return (
     <Card className="mx-3 mt-3">
       <CardHeader>
-        <CardTitle>Create Folder</CardTitle>
+        <CardTitle>
+          {t("page.inventories.inventory_id.create_folder.title")}
+        </CardTitle>
         <CardDescription>
-          Folders work to have better organization of your products, give them a
-          good name.
+          {t("page.inventories.inventory_id.create_folder.description")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -50,7 +53,8 @@ export function CreateFolderForm() {
         >
           <div className="w-full">
             <Label>
-              Folder name <span className="opacity-70 text-red-500">*</span>
+              {t("page.inventories.inventory_id.create_folder.inputs.name")}
+              <span className="opacity-70 text-red-500">*</span>
             </Label>
             <Input
               autoFocus
@@ -60,18 +64,28 @@ export function CreateFolderForm() {
           </div>
           <div className="w-full">
             <Label>
-              Folder description <span className="opacity-70">(optional)</span>
+              {t(
+                "page.inventories.inventory_id.create_folder.inputs.description"
+              )}
             </Label>
             <Input type="text" {...register("description")} />
           </div>
           <div className="flex justify-between">
             <Button type="button" variant="destructive" asChild>
-              <Link href={`/inventories/${params.inventory_id}`}>Cancel</Link>
+              <Link href={`/inventories/${params.inventory_id}`}>
+                {t(
+                  "page.inventories.inventory_id.create_folder.buttons.cancel"
+                )}
+              </Link>
             </Button>
             <ButtonLoader
               isLoading={creatingFolder}
-              baseText="Create"
-              loadingText="Creating"
+              baseText={t(
+                "page.inventories.inventory_id.create_folder.buttons.create"
+              )}
+              loadingText={t(
+                "page.inventories.inventory_id.create_folder.buttons.creating"
+              )}
             />
           </div>
         </form>

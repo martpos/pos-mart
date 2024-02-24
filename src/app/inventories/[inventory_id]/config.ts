@@ -1,6 +1,9 @@
 import { Preferences, Keawork } from "@/components/ActionPanel";
 
-export const PreferencesPanel = (Pathname: string): Preferences => {
+export const PreferencesPanel = (
+  Pathname: string,
+  text_button_back: string
+): Preferences => {
   return {
     buttonPrimary: {
       icon: "Settings",
@@ -9,7 +12,7 @@ export const PreferencesPanel = (Pathname: string): Preferences => {
     },
     buttonBack: {
       render: true,
-      text: "My Inventories",
+      text: text_button_back,
       route: "/inventories",
     },
     viewKeaworks: true,
@@ -17,16 +20,23 @@ export const PreferencesPanel = (Pathname: string): Preferences => {
 };
 
 export const keaworksPanel = (
-  page?: number | string,
-  items?: number | string,
-  folders?: number | string,
-  products?: number | string
+  t: any,
+  keaworks: [
+    string | number | undefined,
+    string | number | undefined,
+    string | number | undefined,
+    string | number | undefined
+  ]
 ): Keawork[] => {
+  const basePath = "page.inventories.inventory_id.action_panel";
   return [
-    { text: "Inventory", variant: "default" },
-    { text: `Page ${page ?? "..."}` },
-    { text: `Items this page ${items ?? "..."}` },
-    { text: `Folders ${folders ?? "..."}` },
-    { text: `Total Products ${products ?? "..."}` },
+    {
+      text: `${t(basePath + ".keaworks.1")}`,
+      variant: "default",
+    },
+    { text: `${t(basePath + ".keaworks.2")}${keaworks[0] ?? "..."}` },
+    { text: `${t(basePath + ".keaworks.3")}${keaworks[1] ?? "..."}` },
+    { text: `${t(basePath + ".keaworks.4")}${keaworks[2] ?? "..."}` },
+    { text: `${t(basePath + ".keaworks.5")}${keaworks[3] ?? "..."}` },
   ];
 };

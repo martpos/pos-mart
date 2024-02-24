@@ -27,11 +27,11 @@
         "title": "Inventories",
         "description": "Craft, refine, and expertly oversee your inventories.",
         "keaworks": {
-          "1": "Inventories",
-          "2": "Page",
-          "3": "Inventories",
-          "4": "Folders",
-          "5": "Products"
+          "1": "Inventories ",
+          "2": "Page ",
+          "3": "Inventories ",
+          "4": "Folders ",
+          "5": "Products "
         }
       },
       "nav_bar": {
@@ -40,16 +40,65 @@
         "button": "Create Inventory"
       },
       "map_inventories": {
-        "no_description": "No Description"
+        "no_description": "No Description",
+        "no_inventories": "No Inventories"
       },
       "pagination": {
         "info": {
           "page": "Page",
-          "of": "of"
+          "of": " of"
         },
         "button": {
           "back": "Back",
           "next": "Next"
+        }
+      },
+      "create_inventory": {
+        "title": "Create Inventory",
+        "description": "Have better control of your products with an inventory.",
+        "inputs": {
+          "name": "Name",
+          "description": "Description"
+        },
+        "buttons": {
+          "cancel": "Cancel",
+          "create": "Create",
+          "creating": "Creating"
+        }
+      },
+      "inventory_id": {
+        "action_panel": {
+          "btn_back": "My Inventories",
+          "no_description": "No Description",
+          "keaworks": {
+            "1": "Inventory ",
+            "2": "Page ",
+            "3": "Items this page ",
+            "4": "Folders ",
+            "5": "Total Products "
+          }
+        },
+        "nav_bar": {
+          "input": "Search in this inventory",
+          "refresh": "Refresh Folders",
+          "button": "Create Folder"
+        },
+        "map_folders": {
+          "tooltip": "Folder",
+          "no_folders": "No Folders"
+        },
+        "create_folder": {
+          "title": "Create Folder",
+          "description": "Folders work to have better organization of your products, give them a good name.",
+          "inputs": {
+            "name": "Name",
+            "description": "Description"
+          },
+          "buttons": {
+            "cancel": "Cancel",
+            "create": "Create",
+            "creating": "Creating"
+          }
         }
       }
     }

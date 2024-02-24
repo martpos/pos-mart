@@ -125,6 +125,11 @@ export function Inventories() {
           textToolpitButtonPrincipal={t("page.inventories.nav_bar.refresh")}
         />
         <section className="flex flex-col gap-1 h-[686px]">
+          {inventories?.length === 0 && (
+            <p className="h-full w-full text-sm text-neutral-500 flex items-center justify-center">
+              {t("page.inventories.map_inventories.no_inventories")}
+            </p>
+          )}
           {map_inventories}
         </section>
         <section className="items-center flex justify-between">
