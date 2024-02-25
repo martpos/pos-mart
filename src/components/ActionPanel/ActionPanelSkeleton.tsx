@@ -1,4 +1,3 @@
-import { Separator } from "../ui/separator";
 import { Skeleton } from "../ui/skeleton";
 
 export function ActionPanelSkeleton() {
@@ -17,7 +16,6 @@ export function ActionPanelSkeleton() {
           <Skeleton className="w-[250px] h-[35px]" />
         </div>
       </div>
-      <Separator />
     </div>
   );
 }
