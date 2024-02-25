@@ -15,15 +15,16 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
-import { LucideLanguages, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { Separator } from "../ui/separator";
-import { useTranslation } from "react-i18next";
+import { useLanguage } from "@/hooks/use-language";
 
 export function HeaderPage() {
   const { push } = useRouter();
   const { theme, systemTheme, setTheme } = useTheme();
   const [logo, setLogo] = useState("/mart-light.png");
-  const { t, i18n } = useTranslation("global");
+  const { changeLanguage, tl } = useLanguage();
+  const { t } = tl({ path: "header.navbar_top" });
 
   useEffect(() => {
     function setLogoBasedOnTheme() {
@@ -69,29 +70,16 @@ export function HeaderPage() {
                 asChild
               >
                 <Button variant="secondary" size="xs">
-                  <LucideLanguages className="h-[1.2rem] w-[1.2rem]" />
+                  {t("lenguage.title")}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="center">
-                <DropdownMenuLabel>
-                  {t("header.navbar_top.lenguage.title")}
-                </DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  onClick={() => {
-                    i18n.changeLanguage("es");
-                    localStorage.setItem("lang", "es");
-                  }}
-                >
-                  {t("header.navbar_top.lenguage.spanish")}
+                <DropdownMenuItem onClick={async () => changeLanguage("es")}>
+                  {t("lenguage.spanish")}
                 </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => {
-                    i18n.changeLanguage("en");
-                    localStorage.setItem("lang", "en");
-                  }}
-                >
-                  {t("header.navbar_top.lenguage.english")}
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={async () => changeLanguage("en")}>
+                  {t("lenguage.english")}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -107,30 +95,28 @@ export function HeaderPage() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuLabel>
-                  {t("header.navbar_top.theme.title")}
-                </DropdownMenuLabel>
+                <DropdownMenuLabel>{t("theme.title")}</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
                   onClick={() => {
                     setTheme("dark");
                   }}
                 >
-                  {t("header.navbar_top.theme.dark")}
+                  {t("theme.dark")}
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => {
                     setTheme("light");
                   }}
                 >
-                  {t("header.navbar_top.theme.light")}
+                  {t("theme.light")}
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => {
                     setTheme("system");
                   }}
                 >
-                  {t("header.navbar_top.theme.system")}
+                  {t("theme.system")}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
