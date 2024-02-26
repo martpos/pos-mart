@@ -9,7 +9,7 @@ export const useLanguage = () => {
     t: translation,
     i18n: { changeLanguage: changeLang },
   } = useTranslation("global");
-  const [lang, setLang] = useState<string>();
+  const [lang, setLang] = useState<string | undefined>(undefined);
   const [refresh, setRefresh] = useState(false);
 
   useEffect(() => {
@@ -22,6 +22,8 @@ export const useLanguage = () => {
   }, [refresh]);
 
   const changeLanguage = (l: "en" | "es") => {
+    if (typeof window === "undefined") return;
+    localStorage.setItem("lang", l);
     setRefresh(!refresh);
     changeLang(l);
     setLang(l);
