@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 "use  client";
 
 import { useEffect, useState } from "react";
@@ -9,6 +10,7 @@ export const useLanguage = () => {
     i18n: { changeLanguage: changeLang },
   } = useTranslation("global");
   const [lang, setLang] = useState<string>();
+  const [refresh, setRefresh] = useState(false);
 
   useEffect(() => {
     const l = localStorage.getItem("lang");
@@ -17,9 +19,10 @@ export const useLanguage = () => {
     } else {
       setLang("en");
     }
-  }, []);
+  }, [refresh]);
 
   const changeLanguage = (l: "en" | "es") => {
+    setRefresh(!refresh);
     changeLang(l);
     setLang(l);
   };
@@ -38,7 +41,7 @@ export const useLanguage = () => {
   useEffect(() => {
     if (lang === undefined) return;
     localStorage.setItem("lang", lang);
-  }, [lang]);
+  }, [lang, refresh]);
 
-  return { changeLanguage, lang, tl };
+  return { changeLanguage, lang, tl, refresh };
 };
