@@ -22,5 +22,6 @@ export function ProviderI18n({ children }: children) {
       },
     },
   });
+
   return <I18nextProvider i18n={i18next}>{children}</I18nextProvider>;
 }

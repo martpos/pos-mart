@@ -23,7 +23,7 @@ export function HeaderPage() {
   const { push } = useRouter();
   const { theme, systemTheme, setTheme } = useTheme();
   const [logo, setLogo] = useState("/mart-light.png");
-  const { changeLanguage, tl } = useLanguage();
+  const { changeLanguage, tl, lang } = useLanguage();
   const { t } = tl({ path: "header.navbar_top" });
 
   useEffect(() => {
@@ -74,11 +74,21 @@ export function HeaderPage() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="center">
-                <DropdownMenuItem onClick={async () => changeLanguage("es")}>
+                <DropdownMenuItem
+                  onClick={async () => {
+                    changeLanguage("es");
+                    console.log(lang);
+                  }}
+                >
                   {t("lenguage.spanish")}
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={async () => changeLanguage("en")}>
+                <DropdownMenuItem
+                  onClick={async () => {
+                    changeLanguage("en");
+                    console.log(lang);
+                  }}
+                >
                   {t("lenguage.english")}
                 </DropdownMenuItem>
               </DropdownMenuContent>

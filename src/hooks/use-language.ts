@@ -13,20 +13,17 @@ export const useLanguage = () => {
   const [refresh, setRefresh] = useState(false);
 
   useEffect(() => {
-    const l = localStorage.getItem("lang");
-    if (l !== null) {
-      setLang(l);
-    } else {
-      setLang("en");
-    }
-  }, [refresh]);
+    let value;
+    value = localStorage.getItem("lang") || "en";
+    setLang(value);
+  }, []);
 
   const changeLanguage = (l: "en" | "es") => {
-    if (typeof window === "undefined") return;
     localStorage.setItem("lang", l);
     setRefresh(!refresh);
     changeLang(l);
     setLang(l);
+    location.reload();
   };
 
   interface tlType {

@@ -7,12 +7,12 @@ import { ProviderPage } from "./ProviderPage";
 
 export function MartProvider({ children }: children) {
   return (
-    <SessionProvider>
-      <ProviderI18n>
+    <ProviderI18n>
+      <SessionProvider>
         <ProviderApi>
           <ProviderPage>{children}</ProviderPage>
         </ProviderApi>
-      </ProviderI18n>
-    </SessionProvider>
+      </SessionProvider>
+    </ProviderI18n>
   );
 }
