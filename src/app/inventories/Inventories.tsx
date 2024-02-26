@@ -12,6 +12,7 @@ import {
   GetAllProducts,
   GetInventories,
   useInventory,
+  useLanguage,
 } from "@/hooks";
 import {
   Card,
@@ -24,18 +25,19 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useTranslation } from "react-i18next";
 
 export function Inventories() {
-  const {
-    dataInventory: data,
-    inventories: allInventories,
-    refreshInventories,
-  } = GetInventories();
+  const { dataInventory: data, refreshInventories } = GetInventories();
   const { dataProducts } = GetAllProducts();
   const { dataFolders } = GetAllFolders();
-  const { t } = useTranslation("global");
-  const condition = data !== undefined;
   const { push } = useRouter();
-  const CountPage = data?.page ?? 1;
+  const { tl } = useLanguage();
 
+  const ap = tl({ path: "page.inventories.action_panel" });
+  const nb = tl({ path: "page.inventories.nav_bar" });
+  const mi = tl({ path: "page.inventories.map_inventories" });
+  const p = tl({ path: "page.inventories.pagination" });
+
+  const condition = data !== undefined;
+  const CountPage = data?.page ?? 1;
   const nextPage = () => {
     if (data === undefined) return;
     const count = CountPage + 1;
@@ -56,17 +58,17 @@ export function Inventories() {
     return (
       <div className="flex flex-col gap-3">
         <ActionPanel
-          title={t("page.inventories.action_panel.title")}
-          description={t("page.inventories.action_panel.description")}
+          title={ap.t("title")}
+          description={ap.t("description")}
           keaworks={[
             {
-              text: t("page.inventories.action_panel.keaworks.1"),
+              text: ap.t("keaworks.1"),
               variant: "default",
             },
-            { text: `${t("page.inventories.action_panel.keaworks.2")}...` },
-            { text: `${t("page.inventories.action_panel.keaworks.3")}...` },
-            { text: `${t("page.inventories.action_panel.keaworks.4")}...` },
-            { text: `${t("page.inventories.action_panel.keaworks.5")}...` },
+            { text: `${ap.t("keaworks.2")}...` },
+            { text: `${ap.t("keaworks.3")}...` },
+            { text: `${ap.t("keaworks.4")}...` },
+            { text: `${ap.t("keaworks.5")}...` },
           ]}
           preferences={preferencesPanel}
         />
@@ -74,9 +76,9 @@ export function Inventories() {
           className="px-3"
           funtionRefresh={refreshInventories}
           hrefButtonPrincipal={`/inventories/create_inventory`}
-          placeholderInput={t("page.inventories.nav_bar.input")}
-          textButtonPrincipal={t("page.inventories.nav_bar.button")}
-          textToolpitButtonPrincipal={t("page.inventories.nav_bar.refresh")}
+          placeholderInput={nb.t("input")}
+          textButtonPrincipal={nb.t("button")}
+          textToolpitButtonPrincipal={nb.t("refresh")}
         />
         <div className="flex flex-col gap-1 px-3">
           {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => {
@@ -91,10 +93,10 @@ export function Inventories() {
 
   const panel = (
     <ActionPanel
-      title={t("page.inventories.action_panel.title")}
-      description={t("page.inventories.action_panel.description")}
+      title={ap.t("title")}
+      description={ap.t("description")}
       keaworks={[
-        ...keaworksPanel(t, [
+        ...keaworksPanel(ap.t, [
           page,
           inventories?.length,
           dataFolders?.docs?.length,
@@ -107,7 +109,7 @@ export function Inventories() {
 
   const map_inventories = inventories?.map(
     ({ _id, name, uuid, description }) => {
-      const nd = t("page.inventories.map_inventories.no_description");
+      const nd = mi.t("no_description");
       const textCardDescription = description === "" ? nd : description;
       return (
         <Link href={`/inventories/${uuid}`} key={_id}>
@@ -129,22 +131,22 @@ export function Inventories() {
         <Navbar
           funtionRefresh={refreshInventories}
           hrefButtonPrincipal={`/inventories/create_inventory`}
-          placeholderInput={t("page.inventories.nav_bar.input")}
-          textButtonPrincipal={t("page.inventories.nav_bar.button")}
-          textToolpitButtonPrincipal={t("page.inventories.nav_bar.refresh")}
+          placeholderInput={nb.t("input")}
+          textButtonPrincipal={nb.t("button")}
+          textToolpitButtonPrincipal={nb.t("refresh")}
         />
         <section className="flex flex-col gap-1 h-[686px]">
           {inventories?.length === 0 && (
             <p className="h-full w-full text-sm text-neutral-500 flex items-center justify-center">
-              {t("page.inventories.map_inventories.no_inventories")}
+              {mi.t("no_inventories")}
             </p>
           )}
           {map_inventories}
         </section>
         <section className="items-center flex justify-between">
           <p className="text-neutral-500 text-sm">
-            {t("page.inventories.pagination.info.page")} {page}
-            {t("page.inventories.pagination.info.of")} {totalPages}
+            {p.t("info.page")} {page}
+            {p.t("info.of")} {totalPages}
           </p>
           <div className="flex gap-3 h-full items-center">
             <Button
@@ -152,14 +154,14 @@ export function Inventories() {
               onClick={backPage}
               disabled={data?.page === 1}
             >
-              {t("page.inventories.pagination.button.back")}
+              {p.t("button.back")}
             </Button>
             <Button
               variant="outline"
               onClick={nextPage}
               disabled={data?.page! >= data?.totalPages!}
             >
-              {t("page.inventories.pagination.button.next")}
+              {p.t("next")}
             </Button>
           </div>
         </section>

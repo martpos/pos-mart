@@ -28,7 +28,7 @@
         "description": "Cree, perfeccione y supervise de forma experta sus inventarios.",
         "keaworks": {
           "1": "Inventarios ",
-          "2": "Page ",
+          "2": "Pagina ",
           "3": "Inventarios ",
           "4": "Carpetas ",
           "5": "Productos "
@@ -98,6 +98,119 @@
             "cancel": "Cancelar",
             "create": "Crear",
             "creating": "Creando"
+          }
+        },
+        "config": {
+          "action_panel": {
+            "btn_back": "Volver al inventario",
+            "title": "Configurar Inventario",
+            "description": "Realiza las configuraciones necesarias en el inventario.",
+            "keaworks": {
+              "1": "Inventario"
+            }
+          },
+          "card_edit_inventory": {
+            "title": "Editar Inventario",
+            "description": "Puedes actualizar la información de tu inventario en cualquier momento.",
+            "inputs": {
+              "name": "Nombre",
+              "description": {
+                "value": "Descripción",
+                "placeholder": "Crear una descripción en este inventario"
+              }
+            },
+            "btn_submit": {
+              "default": "Guardar",
+              "loading": "Guardando"
+            }
+          },
+          "card_privacy": {
+            "title": "Privacidad y Seguridad",
+            "description": "La seguridad de tus datos es lo primero",
+            "options": {
+              "1": {
+                "title": "Inventario",
+                "description": "Privado"
+              }
+            }
+          },
+          "card_inventory_id": {
+            "title": "ID de Inventario",
+            "description": "Se utiliza para realizar acciones importantes en el inventario."
+          },
+          "card_elimination": {
+            "title": "Área de Eliminación",
+            "description": "Las acciones que realices en esta área no son reversibles, por favor continúa con precaución.",
+            "options": {
+              "1": {
+                "title": "Eliminar Inventario",
+                "description": "El inventario se elimina, incluyendo su contenido.",
+                "alert_dialog": {
+                  "title": "¿Estás seguro de eliminar el inventario?",
+                  "description": "Esta acción es irreversible. Al eliminar este inventario, no podrás recuperar su contenido una vez que haya sido eliminado.",
+                  "btn_yes": "Sí, Eliminar Inventario",
+                  "btn_no": "Cancelar"
+                },
+                "button": "Eliminar"
+              },
+              "2": {
+                "title": "Eliminar carpetas y productos",
+                "description": "Solo se eliminarán productos y carpetas.",
+                "alert_dialog": {
+                  "title": "¿Estás seguro de esto?",
+                  "description": "Esta acción no se puede deshacer, ya no podrás recuperar los productos y carpetas creados. Continúa con precaución.",
+                  "btn_yes": "Sí, Eliminar Productos y Carpetas",
+                  "btn_no": "Cancelar"
+                },
+                "button": "Eliminar"
+              }
+            }
+          }
+        },
+        "folder_id": {
+          "action_panel": {
+            "btn_back": "Mis Carpetas",
+            "no_description": "Sin Descripción",
+            "keaworks": {
+              "1": "Carpeta ",
+              "2": "Pagina ",
+              "3": "Items en esta pagina ",
+              "4": "Productos Totales "
+            }
+          },
+          "nav_bar": {
+            "input": "Buscar en esta carpeta",
+            "refresh": "Actualizar Productos",
+            "button": "Crear Producto"
+          },
+          "map_folders": {
+            "header_table": {
+              "name": "Nombre",
+              "code": "Codigo",
+              "final_price": "Precio Final",
+              "action": "Accion"
+            },
+            "no_folders": "Sin Productos"
+          },
+          "create_product": {
+            "title": "Crear Producto",
+            "description": "Agrega tu producto en este inventario.",
+            "input": {
+              "name": "Nombre",
+              "code": "Código",
+              "description": "Descripción",
+              "category": "Categoría",
+              "quantity": "Cantidad",
+              "initial_cost": "Costo inicial",
+              "base_price": "Precio base",
+              "taxes": "Impuestos",
+              "final_price": "Precio final"
+            },
+            "buttons": {
+              "cancel": "Cancelar",
+              "create": "Crear",
+              "creating": "Creando"
+            }
           }
         }
       }

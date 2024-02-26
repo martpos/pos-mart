@@ -6,6 +6,7 @@ import {
   FetchingInventoryById,
   useFolder,
   useInventory,
+  useLanguage,
   useProduct,
 } from "@/hooks";
 import {
@@ -47,6 +48,14 @@ export function Config() {
   const { handleSubmit, register, setValue } = useForm();
   const { push } = useRouter();
   const params: any = useParams();
+  const { tl } = useLanguage();
+
+  const { path } = tl({ path: "page.inventories.inventory_id.config" });
+  const ap = tl({ path: `${path}.action_panel` });
+  const cei = tl({ path: `${path}.card_edit_inventory` });
+  const cp = tl({ path: `${path}.card_privacy` });
+  const cii = tl({ path: `${path}.card_inventory_id` });
+  const ce = tl({ path: `${path}.card_elimination` });
 
   const handleDeleteInventory = async (inventory_id: string) => {
     await DeleteInventoryProduct(inventory_id);
@@ -67,27 +76,29 @@ export function Config() {
     });
     refreshInventory();
   });
+
   return (
     <div className="flex flex-col gap-3">
       <ActionPanel
-        title={`Config Inventory ${inventory?.name ?? "..."}`}
-        description="Make the required configurations in the inventory."
+        title={`${ap.t("title")} ${inventory?.name ?? "..."}`}
+        description={ap.t("description")}
         preferences={{
           buttonBack: {
             render: true,
             route: `/inventories/${params.inventory_id}`,
-            text: `Back to inventory`,
+            text: ap.t("btn_back"),
           },
           viewKeaworks: true,
         }}
-        keaworks={[{ text: "Inventory" }, { text: inventory?.name ?? "..." }]}
+        keaworks={[
+          { text: ap.t("keaworks.1") },
+          { text: inventory?.name ?? "..." },
+        ]}
       />
       <Card className="mx-3">
         <CardHeader>
-          <CardTitle>Edit Inventory</CardTitle>
-          <CardDescription>
-            You can update your inventory information at any time.
-          </CardDescription>
+          <CardTitle>{cei.t("title")}</CardTitle>
+          <CardDescription>{cei.t("description")}</CardDescription>
         </CardHeader>
         <CardContent>
           <form
@@ -96,7 +107,8 @@ export function Config() {
           >
             <div className="flex flex-col space-y-1.5">
               <Label htmlFor="name">
-                Name <span className="text-red-500">*</span>
+                {cei.t("inputs.name")}
+                <span className="text-red-500">*</span>
               </Label>
               <Input
                 placeholder="Name of your inventory"
@@ -106,17 +118,17 @@ export function Config() {
               />
             </div>
             <div className="flex flex-col space-y-1.5">
-              <Label htmlFor="name">Description (opcional)</Label>
+              <Label htmlFor="name">{cei.t("inputs.description.value")}</Label>
               <Input
-                placeholder="Create a description in this inventory"
+                placeholder={cei.t("inputs.description.placeholder")}
                 {...register("description")}
               />
             </div>
             <div className="w-full flex items-center justify-end">
               <ButtonLoader
                 isLoading={updatingInventory}
-                baseText="Save"
-                loadingText="Saving"
+                baseText={cei.t("btn_submit.default")}
+                loadingText={cei.t("btn_submit.loading")}
               />
             </div>
           </form>
@@ -124,10 +136,8 @@ export function Config() {
       </Card>
       <Card className="mx-3">
         <CardHeader>
-          <CardTitle>Privacy & Security</CardTitle>
-          <CardDescription>
-            The security of your data comes first
-          </CardDescription>
+          <CardTitle>{cp.t("title")}</CardTitle>
+          <CardDescription>{cp.t("description")}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
           <div className=" flex items-center space-x-4 rounded-md">
@@ -142,9 +152,11 @@ export function Config() {
               />
             </div>
             <div className="flex-1 space-y-1">
-              <p className="text-sm font-medium leading-none">Inventory</p>
+              <p className="text-sm font-medium leading-none">
+                {cp.t("options.1.title")}
+              </p>
               <p className="text-sm text-muted-foreground" translate="no">
-                Private
+                {cp.t("options.1.description")}
               </p>
             </div>
             <Switch disabled checked />
@@ -153,10 +165,8 @@ export function Config() {
       </Card>
       <Card className="mx-3">
         <CardHeader>
-          <CardTitle>Inventory ID</CardTitle>
-          <CardDescription>
-            Used to perform important actions on inventory.
-          </CardDescription>
+          <CardTitle>{cii.t("title")}</CardTitle>
+          <CardDescription>{cii.t("description")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex items-center gap-5">
@@ -181,46 +191,45 @@ export function Config() {
       </Card>
       <Card className="mx-3 border-red-500">
         <CardHeader>
-          <CardTitle>Elimination area</CardTitle>
-          <CardDescription>
-            The actions you take in this area are not reversible, please
-            continue with caution.
-          </CardDescription>
+          <CardTitle>{ce.t("title")}</CardTitle>
+          <CardDescription>{ce.t("description")}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
           <div className=" flex items-center space-x-4 rounded-md border p-4">
             <div className="flex-1 space-y-1">
               <p className="text-sm font-medium leading-none">
-                Delete Inventory
+                {ce.t("options.1.title")}
               </p>
               <p className="text-sm text-muted-foreground">
-                The inventory is deleted, including its contents.
+                {ce.t("options.1.description")}
               </p>
             </div>
             <AlertDialog>
               <AlertDialogTrigger asChild>
-                <Button variant="destructive">Delete</Button>
+                <Button variant="destructive">
+                  {ce.t("options.1.button")}
+                </Button>
               </AlertDialogTrigger>
               <AlertDialogContent>
                 <AlertDialogHeader>
                   <AlertDialogTitle>
-                    Are you sure to delete the inventory?
+                    {ce.t("options.1.alert_dialog.title")}
                   </AlertDialogTitle>
                   <AlertDialogDescription>
-                    This action is irreversible. By deleting this inventory, you
-                    will not You will be able to recover its content once it has
-                    been deleted.
+                    {ce.t("options.1.alert_dialog.description")}
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogCancel>
+                    {ce.t("options.1.alert_dialog.btn_no")}
+                  </AlertDialogCancel>
                   <AlertDialogAction
                     onClick={() => {
                       handleDeleteInventory(params.inventory_id);
                       push("/inventories");
                     }}
                   >
-                    Yes Delete Inventory
+                    {ce.t("options.1.alert_dialog.btn_yes")}
                   </AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>
@@ -229,34 +238,38 @@ export function Config() {
           <div className=" flex items-center space-x-4 rounded-md border p-4">
             <div className="flex-1 space-y-1">
               <p className="text-sm font-medium leading-none">
-                Delete folders and products
+                {ce.t("options.2.title")}
               </p>
               <p className="text-sm text-muted-foreground">
-                Only products and folders will be removed.
+                {ce.t("options.2.description")}
               </p>
             </div>
             <AlertDialog>
               <AlertDialogTrigger asChild>
-                <Button variant="destructive">Delete</Button>
+                <Button variant="destructive">
+                  {ce.t("options.2.button")}
+                </Button>
               </AlertDialogTrigger>
               <AlertDialogContent>
                 <AlertDialogHeader>
-                  <AlertDialogTitle>Are you sure of this?</AlertDialogTitle>
+                  <AlertDialogTitle>
+                    {ce.t("options.2.alert_dialog.title")}
+                  </AlertDialogTitle>
                   <AlertDialogDescription>
-                    This action is not reversible, you will no longer be able to
-                    recover your created products and folders, continue with
-                    caution
+                    {ce.t("options.2.alert_dialog.description")}
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogCancel>
+                    {ce.t("options.2.alert_dialog.btn_no")}
+                  </AlertDialogCancel>
                   <AlertDialogAction
                     onClick={async () => {
                       await DeleteInventoryProduct(params.inventory_id);
                       await DeleteInventoryFolder(params.inventory_id);
                     }}
                   >
-                    Yes delete products and folders
+                    {ce.t("options.2.alert_dialog.btn_yes")}
                   </AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>

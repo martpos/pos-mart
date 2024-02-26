@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useForm } from "react-hook-form";
-import { useProduct } from "@/hooks";
+import { useLanguage, useProduct } from "@/hooks";
 import { useParams, useRouter } from "next/navigation";
 import { ButtonLoader } from "@/components/ButtonLoader";
 import {
@@ -17,15 +17,78 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { InputProducts } from "./config";
+import { Input as IP } from "./config";
 
 export function CreateProductForm() {
   const { handleSubmit, register, watch: watchForm, setValue } = useForm();
   const { Create, creatingProduct } = useProduct();
   const { push } = useRouter();
   const params = useParams();
-
   const { taxes, base_price } = watchForm();
+  const { tl } = useLanguage();
+
+  const { t, path } = tl({
+    path: "page.inventories.inventory_id.folder_id.create_product",
+  });
+  const ip = tl({ path: `${path}.input` });
+  const bt = tl({ path: `${path}.buttons` });
+
+  const InputProducts: IP[][] = [
+    [
+      { title: ip.t("name"), register: "name", required: true, type: "text" },
+      { title: ip.t("code"), register: "code", required: true, type: "text" },
+    ],
+    [
+      {
+        title: ip.t("description"),
+        register: "description",
+        required: false,
+        type: "text",
+      },
+    ],
+    [
+      {
+        title: ip.t("category"),
+        register: "category",
+        required: false,
+        type: "text",
+      },
+    ],
+    [
+      {
+        title: ip.t("quantity"),
+        register: "quantity",
+        required: true,
+        type: "number",
+      },
+      {
+        title: ip.t("initial_cost"),
+        register: "initial_cost",
+        required: true,
+        type: "number",
+      },
+      {
+        title: ip.t("base_price"),
+        register: "base_price",
+        required: true,
+        type: "number",
+      },
+    ],
+    [
+      {
+        title: ip.t("taxes"),
+        register: "taxes",
+        required: true,
+        type: "text",
+      },
+      {
+        title: ip.t("final_price"),
+        register: "final_price",
+        required: true,
+        type: "number",
+      },
+    ],
+  ];
 
   useEffect(() => {
     if (base_price === "" || taxes === "") {
@@ -50,8 +113,8 @@ export function CreateProductForm() {
   return (
     <Card className="mx-3 mt-3 ">
       <CardHeader>
-        <CardTitle>Create product</CardTitle>
-        <CardDescription>Add your product in this inventory.</CardDescription>
+        <CardTitle>{t("title")}</CardTitle>
+        <CardDescription>{t("description")}</CardDescription>
       </CardHeader>
       <CardContent>
         <form
@@ -106,13 +169,13 @@ export function CreateProductForm() {
               href={`/inventories/${params.inventory_id}/${params.folder_id}`}
             >
               <Button type="button" variant="destructive">
-                Cancel
+                {bt.t("cancel")}
               </Button>
             </Link>
             <ButtonLoader
               isLoading={creatingProduct}
-              baseText="Create"
-              loadingText="Creating"
+              baseText={bt.t("create")}
+              loadingText={bt.t("creating")}
             />
           </div>
         </form>

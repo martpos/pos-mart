@@ -2,7 +2,8 @@ import { Preferences, Keawork } from "@/components/ActionPanel";
 
 export const PreferencesPanel = (
   buttonPrimaryRoute: string,
-  buttonBackRoute: string
+  buttonBackRoute: string,
+  text_backRoute: string
 ): Preferences => {
   return {
     buttonPrimary: {
@@ -12,7 +13,7 @@ export const PreferencesPanel = (
     },
     buttonBack: {
       render: true,
-      text: "My Folders",
+      text: text_backRoute,
       route: buttonBackRoute,
     },
     viewKeaworks: true,
@@ -22,13 +23,14 @@ export const PreferencesPanel = (
 export const keaworksPanel = (
   Page?: number | string,
   Items?: number | string,
-  Total?: number | string
+  Total?: number | string,
+  kea: [string, string, string, string] = ["", "", "", ""]
 ): Keawork[] => {
   return [
-    { text: "Folder", variant: "default" },
-    { text: `Page ${Page ?? "..."}` },
-    { text: `Items this page ${Items ?? "..."}` },
-    { text: `Total Products ${Total ?? "..."}` },
+    { text: kea[0] || "", variant: "default" },
+    { text: `${kea[1]!} ${Page ?? "..."}` },
+    { text: `${kea[2]!} ${Items ?? "..."}` },
+    { text: `${kea[3]!} ${Total ?? "..."}` },
   ];
 };
 

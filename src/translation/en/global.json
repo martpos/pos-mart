@@ -99,6 +99,119 @@
             "create": "Create",
             "creating": "Creating"
           }
+        },
+        "config": {
+          "action_panel": {
+            "btn_back": "Back to inventory ",
+            "title": "Config Inventory ",
+            "description": "Make the required configurations in the inventory.",
+            "keaworks": {
+              "1": "Inventory"
+            }
+          },
+          "card_edit_inventory": {
+            "title": "Edit Inventory",
+            "description": "You can update your inventory information at any time.",
+            "inputs": {
+              "name": "Name",
+              "description": {
+                "value": "Description",
+                "placeholder": "Create a description in this inventory"
+              }
+            },
+            "btn_submit": {
+              "default": "Save",
+              "loading": "Saving"
+            }
+          },
+          "card_privacy": {
+            "title": "Privacy & Security",
+            "description": "The security of your data comes first",
+            "options": {
+              "1": {
+                "title": "Inventory",
+                "description": "Private"
+              }
+            }
+          },
+          "card_inventory_id": {
+            "title": "Inventory ID",
+            "description": "Used to perform important actions on inventory."
+          },
+          "card_elimination": {
+            "title": "Elimination area",
+            "description": "The actions you take in this area are not reversible, please continue with caution.",
+            "options": {
+              "1": {
+                "title": "Delete Inventory",
+                "description": "The inventory is deleted, including its contents.",
+                "alert_dialog": {
+                  "title": "Are you sure to delete the inventory?",
+                  "description": "This action is irreversible. By deleting this inventory, you will not You will be able to recover its content once it has been deleted.",
+                  "btn_yes": "Yes Delete Inventory",
+                  "btn_no": "Cancel"
+                },
+                "button": "Delete"
+              },
+              "2": {
+                "title": "Delete folders and products",
+                "description": "Only products and folders will be removed.",
+                "alert_dialog": {
+                  "title": "Are you sure of this?",
+                  "description": "This action is not reversible, you will no longer be able to recover your created products and folders, continue with caution",
+                  "btn_yes": "Yes Delete Products And Folders",
+                  "btn_no": "Cancel"
+                },
+                "button": "Delete"
+              }
+            }
+          }
+        },
+        "folder_id": {
+          "action_panel": {
+            "btn_back": "My Folders",
+            "no_description": "No Description",
+            "keaworks": {
+              "1": "Folder",
+              "2": "Page ",
+              "3": "Items on this page ",
+              "4": "Total Products "
+            }
+          },
+          "nav_bar": {
+            "input": "Search in this folder",
+            "refresh": "Refresh Products",
+            "button": "Create Product"
+          },
+          "map_folders": {
+            "header_table": {
+              "name": "Name",
+              "code": "Code",
+              "final_price": "Final Price",
+              "action": "Action"
+            },
+            "no_folders": "No Products"
+          },
+          "create_product": {
+            "title": "Create Product",
+            "description": "Add your product in this inventory.",
+            "input": {
+              "name": "Name",
+              "code": "Code",
+              "description": "Description",
+              "category": "Category",
+              "quantity": "Quantity",
+              "initial_cost": "Initial cost",
+              "base_price": "Base price",
+              "taxes": "Taxes",
+              "final_price": "Final price"
+            },
+            "buttons": {
+              "cancel": "Cancel",
+              "create": "Create",
+              "creating": "Creating"
+            }
+          }
         }
       }
     }

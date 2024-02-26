@@ -22,15 +22,14 @@ export const keaworksPanel = (
     string | number | undefined
   ]
 ): Keawork[] => {
-  const basePath = "page.inventories.action_panel";
   return [
     {
-      text: `${t(basePath + ".keaworks.1")}`,
+      text: `${t("keaworks.1")}`,
       variant: "default",
     },
-    { text: `${t(basePath + ".keaworks.2")}${keaworks[0] ?? "..."}` },
-    { text: `${t(basePath + ".keaworks.3")}${keaworks[1] ?? "..."}` },
-    { text: `${t(basePath + ".keaworks.4")}${keaworks[2] ?? "..."}` },
-    { text: `${t(basePath + ".keaworks.5")}${keaworks[3] ?? "..."}` },
+    { text: `${t("keaworks.2")}${keaworks[0] ?? "..."}` },
+    { text: `${t("keaworks.3")}${keaworks[1] ?? "..."}` },
+    { text: `${t("keaworks.4")}${keaworks[2] ?? "..."}` },
+    { text: `${t("keaworks.5")}${keaworks[3] ?? "..."}` },
   ];
 };

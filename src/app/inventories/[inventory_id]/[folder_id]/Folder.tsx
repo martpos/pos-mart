@@ -4,7 +4,12 @@
 import { ActionPanel } from "@/components/ActionPanel";
 import { ComponentValidator } from "@/components/ComponentValidator";
 import { Button } from "@/components/ui/button";
-import { FetchingInventoryById, GetAFolder, GetFolderProducts } from "@/hooks";
+import {
+  FetchingInventoryById,
+  GetAFolder,
+  GetFolderProducts,
+  useLanguage,
+} from "@/hooks";
 import { ArrowUpRight } from "lucide-react";
 import { useParams, usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
@@ -31,6 +36,13 @@ export function Folder() {
   const { inventory_id, folder_id }: any = useParams();
   const { push } = useRouter();
   const CountPage = dataProducts?.page ?? 1;
+  const { tl } = useLanguage();
+
+  const { path } = tl({ path: "page.inventories.inventory_id.folder_id" });
+  const p = tl({ path: "page.inventories.pagination" });
+  const ap = tl({ path: `${path}.action_panel` });
+  const nb = tl({ path: `${path}.nav_bar` });
+  const mf = tl({ path: `${path}.map_folders` });
 
   const nextPage = () => {
     if (dataProducts === undefined) return;
@@ -61,20 +73,26 @@ export function Folder() {
       <div className="flex flex-col gap-3">
         <ActionPanel
           title={folder?.name}
-          description={folder?.description || "No description"}
+          description={folder?.description || ap.t("no_description")}
           preferences={PreferencesPanel(
             `/inventories/${inventory_id}/${folder_id}/config`,
-            `/inventories/${inventory_id}`
+            `/inventories/${inventory_id}`,
+            ap.t("btn_back")
           )}
-          keaworks={keaworksPanel()}
+          keaworks={keaworksPanel("...", "...", "...", [
+            ap.t("keaworks.1"),
+            ap.t("keaworks.2"),
+            ap.t("keaworks.3"),
+            ap.t("keaworks.4"),
+          ])}
         />
         <Navbar
           className="px-3"
           funtionRefresh={refreshProducts}
           hrefButtonPrincipal={`/inventories/${inventory_id}/${folder_id}/create_product`}
-          placeholderInput="Search in this folder"
-          textButtonPrincipal="Create Product"
-          textToolpitButtonPrincipal="Refresh Products"
+          placeholderInput={nb.t("input")}
+          textButtonPrincipal={nb.t("button")}
+          textToolpitButtonPrincipal={nb.t("refresh")}
         />
         <LoadingContent />
       </div>
@@ -86,12 +104,18 @@ export function Folder() {
   const panel = (
     <ActionPanel
       title={folder?.name}
-      description={folder?.description || "No description"}
+      description={folder?.description || ap.t("no_description")}
       preferences={PreferencesPanel(
         `/inventories/${inventory_id}/${folder_id}/config`,
-        `/inventories/${inventory_id}`
+        `/inventories/${inventory_id}`,
+        ap.t("btn_back")
       )}
-      keaworks={keaworksPanel(page, docs?.length, totalDocs)}
+      keaworks={keaworksPanel(page, docs?.length, totalDocs, [
+        ap.t("keaworks.1"),
+        ap.t("keaworks.2"),
+        ap.t("keaworks.3"),
+        ap.t("keaworks.4"),
+      ])}
     />
   );
 
@@ -123,19 +147,19 @@ export function Folder() {
             <Navbar
               funtionRefresh={refreshProducts}
               hrefButtonPrincipal={`/inventories/${inventory_id}/${folder_id}/create_product`}
-              placeholderInput="Search in this folder"
-              textButtonPrincipal="Create Product"
-              textToolpitButtonPrincipal="Refresh Products"
+              placeholderInput={nb.t("input")}
+              textButtonPrincipal={nb.t("button")}
+              textToolpitButtonPrincipal={nb.t("refresh")}
             />
             <section className="flex flex-col gap-1 h-[616px]">
               <Table>
                 <TableHeader>
                   <TableRow>
                     <TableHead>#</TableHead>
-                    <TableHead>Name</TableHead>
-                    <TableHead>Code</TableHead>
-                    <TableHead>Final Price</TableHead>
-                    <TableHead>Action</TableHead>
+                    <TableHead>{mf.t("header_table.name")}</TableHead>
+                    <TableHead>{mf.t("header_table.code")}</TableHead>
+                    <TableHead>{mf.t("header_table.final_price")}</TableHead>
+                    <TableHead>{mf.t("header_table.action")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>{map_products}</TableBody>
@@ -150,7 +174,7 @@ export function Folder() {
             </section>
             <section className="items-center flex justify-between">
               <p className="text-neutral-500 text-sm">
-                Page {page} of {totalPages}
+                {p.t("info.page")} {page} {p.t("info.of")} {totalPages}
               </p>
               <div className="flex gap-3 h-full items-center">
                 <Button
@@ -158,14 +182,14 @@ export function Folder() {
                   variant="outline"
                   onClick={backPage}
                 >
-                  Back
+                  {p.t("button.back")}
                 </Button>
                 <Button
                   disabled={dataProducts?.page! >= dataProducts?.totalPages!}
                   variant="outline"
                   onClick={nextPage}
                 >
-                  Next
+                  {p.t("button.next")}
                 </Button>
               </div>
             </section>
