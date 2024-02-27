@@ -54,7 +54,7 @@ export function HeaderAuth({
   }, [theme, systemTheme]);
 
   return (
-    <div className="absolute flex w-full items-center justify-center h-[70px] bg-[#fafafa95] dark:bg-[#09090b50] border-b">
+    <div className="absolute flex w-full items-center justify-center h-[70px] border-b bg-gradient-to-r from-[#ecececbc] dark:from-[#171717bc] via-transparent dark:via-transparent to-[#ecececbc] dark:to-[#171717bc]">
       <div className="px-5 flex w-full justify-between items-center">
         <div className="flex items-center">
           <Image
