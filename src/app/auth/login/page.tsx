@@ -12,7 +12,7 @@ export default function LoginAuth() {
   return (
     <div className={`body-${theme}-gradient`}>
       <div
-        className={`h-[100dvh] flex-col items-center justify-center md:grid lg:px-0 body-${theme} body-${theme}-gradient`}
+        className={`h-[100dvh] flex-col items-center justify-center md:grid lg:px-0 body-${theme}`}
       >
         <HeaderAuth urlLink="/auth/register" buttonText="Create an Account" />
         <div className="h-full flex items-center justify-between px-10">
