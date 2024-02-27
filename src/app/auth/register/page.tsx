@@ -21,7 +21,7 @@ export default function RegisterAuth() {
           className={`h-[100dvh] flex-col items-center justify-center body-${theme}`}
         >
           <HeaderAuth urlLink="/auth/login" buttonText={t("login")} />
-          <div className="h-full pt-10 flex items-center justify-center px-10">
+          <div className="h-screen flex items-center justify-center px-10 pt-20">
             <div className="w-full md:w-[550px]">
               <div className="flex flex-col space-y-2 text-center">
                 <h1 className="text-4xl md:text-5xl whitespace-nowrap font-extrabold tracking-tighter">
@@ -32,7 +32,7 @@ export default function RegisterAuth() {
                 </p>
               </div>
               <FormRegister className="pt-3" />
-              <p className="px-8 text-center text-sm text-muted-foreground">
+              <p className="px-8 mt-10 text-center text-sm text-muted-foreground">
                 {ar.t("footer.1")}
                 <Link
                   href="/"
