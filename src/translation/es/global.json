@@ -11,6 +11,10 @@
         "title": "Idioma",
         "spanish": "Español",
         "english": "Ingles"
+      },
+      "btn_auth": {
+        "create": "Crear una cuenta",
+        "login": "Iniciar Seccion"
       }
     },
     "navbar_button": {
@@ -212,6 +216,47 @@
               "creating": "Creando"
             }
           }
+        }
+      }
+    },
+    "auth": {
+      "login": {
+        "title": "Bienvenido de Nuevo",
+        "description": "Inicia sesión con tu correo electrónico y contraseña",
+        "inputs": {
+          "email": "Correo electrónico",
+          "password": "Contraseña",
+          "btn": {
+            "loading": "Iniciando",
+            "base": "Inicia Sesión"
+          }
+        },
+        "or": "O CONTINUA CON",
+        "btn_google": "Iniciar con Google",
+        "footer": {
+          "1": "¿Primera vez aquí? ",
+          "2": "Crear una cuenta"
+        }
+      },
+      "register": {
+        "title": "Crear una Cuenta",
+        "description": "Ingresa tu correo electrónico a continuación para crear tu cuenta",
+        "inputs": {
+          "fullname": "Nombre Completo",
+          "email": "Correo electrónico",
+          "password": "Contraseña",
+          "btn": {
+            "loading": "Creando",
+            "base": "Crear Cuenta"
+          }
+        },
+        "or": "O REGISTRARSE CON",
+        "btn_google": "Comenzar con Google",
+        "footer": {
+          "1": "Al hacer clic en continuar, aceptas nuestros ",
+          "2": "Términos de Servicio ",
+          "3": "y ",
+          "4": "Política de Privacidad"
         }
       }
     }
