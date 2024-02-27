@@ -31,7 +31,7 @@ export function HeaderAuth({
   }, [theme, systemTheme]);
 
   return (
-    <>
+    <div>
       <Link
         href={`${urlLink}`}
         className={cn(
@@ -48,6 +48,6 @@ export function HeaderAuth({
         width={35}
         height={35}
       />
-    </>
+    </div>
   );
 }

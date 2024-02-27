@@ -74,7 +74,7 @@ export function FormLogin({ className, ...props }: UserAuthFormProps) {
           <br />
           <Button disabled={loading} size="lg" variant="default" type="submit">
             {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            {loading ? "Loading..." : "Login"}
+            {loading ? "Starting..." : "Log In"}
           </Button>
         </div>
       </form>
@@ -102,22 +102,7 @@ export function FormLogin({ className, ...props }: UserAuthFormProps) {
           type="button"
         >
           {google}
-          Google
-        </Button>
-        <Button
-          size="lg"
-          onClick={async () => {
-            await signIn("facebook", {
-              redirect: false,
-              callbackUrl: "https://mart-pos.vercel.app/",
-            });
-          }}
-          className="gap-2 w-full"
-          variant="outline"
-          type="button"
-        >
-          {facebook}
-          Facebook
+          Continue With Google
         </Button>
       </div>
     </div>

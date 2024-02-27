@@ -120,22 +120,7 @@ export function FormRegister({ className, ...props }: UserAuthFormProps) {
           type="button"
         >
           {google}
-          Google
-        </Button>
-        <Button
-          size="lg"
-          onClick={async () => {
-            await signIn("facebook", {
-              redirect: false,
-              callbackUrl: "https://mart-pos.vercel.app/",
-            });
-          }}
-          className="gap-2 w-full"
-          variant="outline"
-          type="button"
-        >
-          {facebook}
-          Facebook
+          Continue With Google
         </Button>
       </div>
     </div>

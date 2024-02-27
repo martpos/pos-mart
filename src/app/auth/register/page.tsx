@@ -1,24 +1,24 @@
+"use client";
+
 import Link from "next/link";
 import { Metadata } from "next";
 import { FormRegister } from "./form";
 import { HeaderAuth } from "@/components/header-auth";
-
-export const metadata: Metadata = {
-  title: "Mart Register",
-  description: "Authentication forms built using the components.",
-};
+import { useTheme } from "next-themes";
+import { Card } from "@/components/ui/card";
 
 export default function RegisterAuth() {
+  const { theme } = useTheme();
   return (
     <>
-      <div className="">
-        <div className="container h-[100dvh] flex-col items-center justify-center md:grid lg:px-0">
+      <div className={`body-${theme}`}>
+        <div className="h-[100dvh] flex-col items-center justify-center md:grid lg:px-0">
           <HeaderAuth urlLink="/auth/login" buttonText="Login" />
-          <div className="h-full flex items-center justify-between">
-            <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
+          <div className="h-full pt-10 flex items-center justify-between">
+            <Card className="flex w-full border-0 shadow-md flex-col justify-center p-10 rounded-3xl gap-3">
               <div className="flex flex-col space-y-2 text-center">
-                <h1 className="text-3xl font-semibold tracking-tight">
-                  Create an account
+                <h1 className="text-4xl font-bold tracking-tighter">
+                  Creat Your Account
                 </h1>
                 <p className="text-sm text-muted-foreground">
                   Enter your email below to create your account
@@ -42,7 +42,7 @@ export default function RegisterAuth() {
                 </Link>
                 .
               </p>
-            </div>
+            </Card>
           </div>
         </div>
       </div>
