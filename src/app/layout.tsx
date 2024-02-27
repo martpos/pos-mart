@@ -1,5 +1,6 @@
 import { MartProvider } from "../Provider";
 import { children } from "@/types";
+import { GeistSans } from "geist/font/sans";
 import type { Metadata } from "next";
 import "@/sass/index.css";
 import "@/sass/tailwind.css";
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: children) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={GeistSans.className}>
       <body>
         <MartProvider>{children}</MartProvider>
       </body>

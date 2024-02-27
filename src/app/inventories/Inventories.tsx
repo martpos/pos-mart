@@ -161,7 +161,7 @@ export function Inventories() {
               onClick={nextPage}
               disabled={data?.page! >= data?.totalPages!}
             >
-              {p.t("next")}
+              {p.t("button.next")}
             </Button>
           </div>
         </section>

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useForm } from "react-hook-form";
-import { useAuth } from "@/hooks";
+import { useAuth, useLanguage } from "@/hooks";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/components/ui/use-toast";
@@ -22,6 +22,8 @@ export function FormRegister({ className, ...props }: UserAuthFormProps) {
   const { signUpCredentials } = useAuth();
   const { push } = useRouter();
   const { toast } = useToast();
+  const { tl } = useLanguage();
+  const ar = tl({ path: "page.auth.register" });
 
   const handleSignUp = async (data: any) => {
     setLoading(true);
@@ -65,7 +67,7 @@ export function FormRegister({ className, ...props }: UserAuthFormProps) {
         <div className="grid gap-2">
           <div className="grid gap-4">
             <div>
-              <Label htmlFor="fullname">Full Name</Label>
+              <Label htmlFor="fullname">{ar.t("inputs.fullname")}</Label>
               <Input
                 placeholder="your name completed"
                 type="fullname"
@@ -73,7 +75,7 @@ export function FormRegister({ className, ...props }: UserAuthFormProps) {
               />
             </div>
             <div>
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">{ar.t("inputs.email")}</Label>
               <Input
                 placeholder="name@example.com"
                 type="email"
@@ -81,7 +83,7 @@ export function FormRegister({ className, ...props }: UserAuthFormProps) {
               />
             </div>
             <div>
-              <Label htmlFor="email">Password</Label>
+              <Label htmlFor="email">{ar.t("inputs.password")}</Label>
               <Input
                 placeholder="**********"
                 type="password"
@@ -92,7 +94,7 @@ export function FormRegister({ className, ...props }: UserAuthFormProps) {
           <br />
           <Button disabled={loading} size="lg" variant="default" type="submit">
             {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            {loading ? "Creating account..." : "Create Account"}
+            {loading ? ar.t("inputs.btn.loading") : ar.t("inputs.btn.base")}
           </Button>
         </div>
       </form>

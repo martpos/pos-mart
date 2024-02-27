@@ -18,12 +18,23 @@ import {
 import { Moon, Sun } from "lucide-react";
 import { Separator } from "../ui/separator";
 import { useLanguage } from "@/hooks/use-language";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../ui/select";
+import { useTranslation } from "react-i18next";
 
 export function HeaderPage() {
   const { push } = useRouter();
   const { theme, systemTheme, setTheme } = useTheme();
   const [logo, setLogo] = useState("/mart-light.png");
   const { changeLanguage, tl, lang } = useLanguage();
+  const {
+    i18n: { language },
+  } = useTranslation();
   const { t } = tl({ path: "header.navbar_top" });
 
   useEffect(() => {
@@ -63,43 +74,29 @@ export function HeaderPage() {
             height={35}
           />
           <div className="flex items-center gap-1">
+            <Select
+              onValueChange={(e: "es" | "en") => {
+                changeLanguage(e);
+              }}
+              defaultValue={language}
+            >
+              <SelectTrigger className="h-9 focus:outline-none">
+                <SelectValue placeholder="Language" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="es">Español</SelectItem>
+                <SelectItem value="en" onClick={() => changeLanguage("en")}>
+                  English
+                </SelectItem>
+              </SelectContent>
+            </Select>
             <DropdownMenu>
               <DropdownMenuTrigger
                 autoFocus={false}
                 className="outline-none focus:outline-none focus-visible:right-0 focus-visible:ring-offset-0 focus-visible:ring-transparent"
                 asChild
               >
-                <Button variant="secondary" size="xs">
-                  {t("lenguage.title")}
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="center">
-                <DropdownMenuItem
-                  onClick={async () => {
-                    changeLanguage("es");
-                    console.log(lang);
-                  }}
-                >
-                  {t("lenguage.spanish")}
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  onClick={async () => {
-                    changeLanguage("en");
-                    console.log(lang);
-                  }}
-                >
-                  {t("lenguage.english")}
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                autoFocus={false}
-                className="outline-none focus:outline-none focus-visible:right-0 focus-visible:ring-offset-0 focus-visible:ring-transparent"
-                asChild
-              >
-                <Button variant="secondary" size="xs">
+                <Button variant="outline" size="sm" className="w-9">
                   <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
                   <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
                 </Button>
