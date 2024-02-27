@@ -8,21 +8,11 @@ html {
   height: 100%;
 }
 
-@keyframes fadeAnimation {
-  0% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 100;
-  }
-}
-
 .body-dark-gradient {
   margin: 0;
   padding: 0;
   height: 100%;
   background: radial-gradient(circle, #171717bc 20%, rgba(30, 30, 30, 0) 100%);
-  animation: fadeAnimation 2s;
 }
 
 .body-light-gradient {
@@ -34,7 +24,6 @@ html {
     rgba(236, 236, 236, 0.737) 20%,
     rgba(255, 255, 255, 0) 100%
   );
-  animation: fadeAnimation 2s;
 }
 
 .body-dark {
