@@ -13,14 +13,14 @@ export default function RegisterAuth() {
     <>
       <div className={`body-${theme}-gradient`}>
         <div
-          className={`h-[100dvh] flex-col items-center justify-center md:grid lg:px-0 body-${theme}`}
+          className={`h-[100dvh] flex-col items-center justify-center body-${theme}`}
         >
           <HeaderAuth urlLink="/auth/login" buttonText="Login" />
-          <div className="h-full pt-10 flex items-center justify-between">
-            <div className="flex w-full border-0 flex-col justify-center p-10 rounded-3xl gap-3">
+          <div className="h-full pt-10 flex items-center justify-center px-10">
+            <div className="w-full md:w-[550px]">
               <div className="flex flex-col space-y-2 text-center">
-                <h1 className="text-4xl font-bold tracking-tighter">
-                  Creat Your Account
+                <h1 className="text-4xl md:text-5xl font-extrabold tracking-tighter">
+                  Create Account
                 </h1>
                 <p className="text-sm text-muted-foreground">
                   Enter your email below to create your account

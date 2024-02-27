@@ -12,22 +12,21 @@ export default function LoginAuth() {
   return (
     <div className={`body-${theme}-gradient`}>
       <div
-        className={`h-[100dvh] flex-col items-center justify-center md:grid lg:px-0 body-${theme}`}
+        className={`h-[100dvh] flex-col items-center justify-center body-${theme}`}
       >
         <HeaderAuth urlLink="/auth/register" buttonText="Create an Account" />
-        <div className="h-full flex items-center justify-between px-10">
-          <div className="flex w-full border-0 flex-col justify-center p-10 rounded-3xl gap-3">
+        <div className="h-full w-full flex items-center justify-center px-10">
+          <div className="w-full md:w-[400px]">
             <div className="flex flex-col space-y-2 text-center">
-              <h1 className="text-4xl font-bold tracking-tighter">
-                Welcome back
+              <h1 className="text-4xl md:text-5xl font-extrabold tracking-tighter">
+                Welcome Back
               </h1>
               <p className="text-sm text-muted-foreground">
-                Enjoy infinite possibilities in <span translate="no">Mart</span>
-                .
+                Log in with your email and password
               </p>
             </div>
-            <FormLogin />
-            <p className="px-8 text-center text-sm text-muted-foreground whitespace-nowrap w-full">
+            <FormLogin className="pt-3" />
+            <p className="text-center pt-5 text-sm text-muted-foreground whitespace-nowrap">
               First time here?{" "}
               <Link
                 href="/auth/register"
