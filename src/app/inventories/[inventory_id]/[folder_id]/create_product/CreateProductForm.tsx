@@ -18,6 +18,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input as IP } from "./config";
+import { useTheme } from "next-themes";
 
 export function CreateProductForm() {
   const { handleSubmit, register, watch: watchForm, setValue } = useForm();
@@ -26,6 +27,7 @@ export function CreateProductForm() {
   const params = useParams();
   const { taxes, base_price } = watchForm();
   const { tl } = useLanguage();
+  const { theme } = useTheme();
 
   const { t, path } = tl({
     path: "page.inventories.inventory_id.folder_id.create_product",
@@ -111,75 +113,79 @@ export function CreateProductForm() {
   }, []);
 
   return (
-    <Card className="mx-3 mt-3 ">
-      <CardHeader>
-        <CardTitle>{t("title")}</CardTitle>
-        <CardDescription>{t("description")}</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form
-          onSubmit={handleSubmit(async (data) => {
-            await Create({
-              name: data.name,
-              code: data.code,
-              description: data.description,
-              category: data.category,
-              quantity: data.quantity,
-              initial_cost: data.initial_cost,
-              base_price: data.base_price,
-              taxes: data.taxes,
-              final_price: data.final_price,
-              folder_id: String(params.folder_id),
-              inventory_id: String(params.inventory_id),
-            });
-            push(`/inventories/${params.inventory_id}/${params.folder_id}`);
-          })}
-          className="flex flex-col gap-3"
-        >
-          {InputProducts.map((inp, i) => {
-            return (
-              <div key={i} className="flex-col flex gap-2">
-                <div className="flex gap-3">
-                  {InputProducts[i].map((input, i) => {
-                    return (
-                      <div key={i} className="w-full">
-                        <Label>
-                          {input.title}{" "}
-                          {input.required ? (
-                            <span className="opacity-70 text-red-500">*</span>
-                          ) : (
-                            <span className="opacity-70">(optional)</span>
-                          )}
-                        </Label>
-                        <Input
-                          type={input.type}
-                          {...register(input.register, {
-                            required: input.required,
-                          })}
-                        />
-                      </div>
-                    );
-                  })}
+    <div className={`body-${theme}-3 p-3`}>
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-3xl font-black tracking-tighter">
+            {t("title")}
+          </CardTitle>
+          <CardDescription>{t("description")}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form
+            onSubmit={handleSubmit(async (data) => {
+              await Create({
+                name: data.name,
+                code: data.code,
+                description: data.description,
+                category: data.category,
+                quantity: data.quantity,
+                initial_cost: data.initial_cost,
+                base_price: data.base_price,
+                taxes: data.taxes,
+                final_price: data.final_price,
+                folder_id: String(params.folder_id),
+                inventory_id: String(params.inventory_id),
+              });
+              push(`/inventories/${params.inventory_id}/${params.folder_id}`);
+            })}
+            className="flex flex-col gap-3"
+          >
+            {InputProducts.map((inp, i) => {
+              return (
+                <div key={i} className="flex-col flex gap-2">
+                  <div className="flex gap-3">
+                    {InputProducts[i].map((input, i) => {
+                      return (
+                        <div key={i} className="w-full">
+                          <Label>
+                            {input.title}{" "}
+                            {input.required ? (
+                              <span className="opacity-70 text-red-500">*</span>
+                            ) : (
+                              <span className="opacity-70">(optional)</span>
+                            )}
+                          </Label>
+                          <Input
+                            type={input.type}
+                            {...register(input.register, {
+                              required: input.required,
+                            })}
+                          />
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-          <div className="flex justify-between">
-            <Link
-              href={`/inventories/${params.inventory_id}/${params.folder_id}`}
-            >
-              <Button type="button" variant="destructive">
-                {bt.t("cancel")}
-              </Button>
-            </Link>
-            <ButtonLoader
-              isLoading={creatingProduct}
-              baseText={bt.t("create")}
-              loadingText={bt.t("creating")}
-            />
-          </div>
-        </form>
-      </CardContent>
-    </Card>
+              );
+            })}
+            <div className="flex justify-between">
+              <Link
+                href={`/inventories/${params.inventory_id}/${params.folder_id}`}
+              >
+                <Button type="button" variant="destructive">
+                  {bt.t("cancel")}
+                </Button>
+              </Link>
+              <ButtonLoader
+                isLoading={creatingProduct}
+                baseText={bt.t("create")}
+                loadingText={bt.t("creating")}
+              />
+            </div>
+          </form>
+        </CardContent>
+      </Card>
+    </div>
   );
 }

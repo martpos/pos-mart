@@ -133,7 +133,7 @@ export function UserNav() {
           <SheetHeader className="pb-3">
             <SheetTitle>
               <div className="w-full flex items-center gap-3">
-                <Avatar className="h-14 w-14 border-2 border-spacing-9">
+                <Avatar className="h-14 w-14">
                   <AvatarImage
                     src={!picture.url ? not_picture_url : picture.url}
                     alt="@martpos"

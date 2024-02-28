@@ -17,6 +17,7 @@ import { useFolder } from "@/hooks";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { useTheme } from "next-themes";
 
 export function CreateFolderForm() {
   const { handleSubmit, register } = useForm();
@@ -24,72 +25,75 @@ export function CreateFolderForm() {
   const { push } = useRouter();
   const params: any = useParams();
   const { t } = useTranslation("global");
+  const { theme } = useTheme();
 
   useEffect(() => {
     document.title = "Create Folder - Mart";
   }, []);
 
   return (
-    <Card className="mx-3 mt-3">
-      <CardHeader>
-        <CardTitle>
-          {t("page.inventories.inventory_id.create_folder.title")}
-        </CardTitle>
-        <CardDescription>
-          {t("page.inventories.inventory_id.create_folder.description")}
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form
-          onSubmit={handleSubmit(async (data) => {
-            await CreateFolder({
-              name: data.name,
-              description: data.description,
-              inventory_id: String(params.inventory_id),
-            });
-            push(`/inventories/${params.inventory_id}`);
-          })}
-          className="flex flex-col gap-5"
-        >
-          <div className="w-full">
-            <Label>
-              {t("page.inventories.inventory_id.create_folder.inputs.name")}
-              <span className="opacity-70 text-red-500">*</span>
-            </Label>
-            <Input
-              autoFocus
-              type="text"
-              {...register("name", { required: true })}
-            />
-          </div>
-          <div className="w-full">
-            <Label>
-              {t(
-                "page.inventories.inventory_id.create_folder.inputs.description"
-              )}
-            </Label>
-            <Input type="text" {...register("description")} />
-          </div>
-          <div className="flex justify-between">
-            <Button type="button" variant="destructive" asChild>
-              <Link href={`/inventories/${params.inventory_id}`}>
+    <div className={`body-${theme}-3 p-3`}>
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-3xl font-black tracking-tighter">
+            {t("page.inventories.inventory_id.create_folder.title")}
+          </CardTitle>
+          <CardDescription>
+            {t("page.inventories.inventory_id.create_folder.description")}
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form
+            onSubmit={handleSubmit(async (data) => {
+              await CreateFolder({
+                name: data.name,
+                description: data.description,
+                inventory_id: String(params.inventory_id),
+              });
+              push(`/inventories/${params.inventory_id}`);
+            })}
+            className="flex flex-col gap-5"
+          >
+            <div className="w-full">
+              <Label>
+                {t("page.inventories.inventory_id.create_folder.inputs.name")}
+                <span className="opacity-70 text-red-500">*</span>
+              </Label>
+              <Input
+                autoFocus
+                type="text"
+                {...register("name", { required: true })}
+              />
+            </div>
+            <div className="w-full">
+              <Label>
                 {t(
-                  "page.inventories.inventory_id.create_folder.buttons.cancel"
+                  "page.inventories.inventory_id.create_folder.inputs.description"
                 )}
-              </Link>
-            </Button>
-            <ButtonLoader
-              isLoading={creatingFolder}
-              baseText={t(
-                "page.inventories.inventory_id.create_folder.buttons.create"
-              )}
-              loadingText={t(
-                "page.inventories.inventory_id.create_folder.buttons.creating"
-              )}
-            />
-          </div>
-        </form>
-      </CardContent>
-    </Card>
+              </Label>
+              <Input type="text" {...register("description")} />
+            </div>
+            <div className="flex justify-between">
+              <Button type="button" variant="destructive" asChild>
+                <Link href={`/inventories/${params.inventory_id}`}>
+                  {t(
+                    "page.inventories.inventory_id.create_folder.buttons.cancel"
+                  )}
+                </Link>
+              </Button>
+              <ButtonLoader
+                isLoading={creatingFolder}
+                baseText={t(
+                  "page.inventories.inventory_id.create_folder.buttons.create"
+                )}
+                loadingText={t(
+                  "page.inventories.inventory_id.create_folder.buttons.creating"
+                )}
+              />
+            </div>
+          </form>
+        </CardContent>
+      </Card>
+    </div>
   );
 }
