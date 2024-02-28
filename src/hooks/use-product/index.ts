@@ -20,6 +20,7 @@ interface Values {
   DeleteFolderProduct: (folder_uuid: string) => Promise<any>;
   DeleteInventoryProduct: (inventory_id: string) => Promise<any>;
   SearchAllProducts: () => Promise<any>;
+  SearchProductQ: (folder_id: string, query: string) => Promise<any>;
   refreshProducts: () => void;
   Delete: ({ uuid }: { uuid: string }) => Promise<any>;
   creatingProduct: boolean;

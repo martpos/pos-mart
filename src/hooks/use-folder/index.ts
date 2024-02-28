@@ -33,6 +33,7 @@ interface Values {
   CreateFolder: (data: TypeCreateFolder) => Promise<any>;
   EditFolder: (data: TypeEditFolder) => Promise<any>;
   SearchAFolder: (folder_uuid: string) => Promise<any>;
+  SearchFolderQ: (inventory_id: string, query: string) => Promise<any>;
   DeleteInventoryFolder: (inventory_id: string) => Promise<any>;
   DeleteFolder: ({ folder_uuid }: { folder_uuid: string }) => Promise<any>;
   creatingFolder: boolean;

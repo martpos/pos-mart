@@ -10,6 +10,7 @@ import {
   searchAFolder,
   deleteFolder,
   deleteInventoryFolder,
+  searchFolderQ,
 } from "@/endpoint/pos/folder";
 import { useSession } from "next-auth/react";
 import { useToast } from "@/components/ui/use-toast";
@@ -138,6 +139,15 @@ const FolderProvider = ({ children }: children) => {
     );
   };
 
+  const SearchFolderQ = async (inventory_id: string, query: string) => {
+    const res = await searchFolderQ(
+      session?.user?._id ?? session?.user?.id,
+      inventory_id,
+      query
+    );
+    return res.data;
+  };
+
   return (
     <folderContext.Provider
       value={{
@@ -150,6 +160,7 @@ const FolderProvider = ({ children }: children) => {
         updatingFolder,
         DeleteFolder,
         DeleteInventoryFolder,
+        SearchFolderQ,
       }}
     >
       {children}

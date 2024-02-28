@@ -9,6 +9,7 @@ import {
   searchInventoryProducts,
   searchAllProducts,
   deleteInventoryProduct,
+  searchProductQ,
 } from "@/endpoint/pos/product";
 import { children } from "@/types";
 import { useSession } from "next-auth/react";
@@ -145,6 +146,15 @@ export const ProductProvider = ({ children }: children) => {
     );
   };
 
+  const SearchProductQ = async (folder_id: string, query: string) => {
+    const res = await searchProductQ(
+      session?.user?._id ?? session?.user?.id,
+      folder_id,
+      query
+    );
+    return res.data;
+  };
+
   return (
     <productContext.Provider
       value={{
@@ -158,6 +168,7 @@ export const ProductProvider = ({ children }: children) => {
         DeleteInventoryProduct,
         refreshProducts,
         refresh,
+        SearchProductQ,
       }}
     >
       {children}

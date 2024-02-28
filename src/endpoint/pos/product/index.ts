@@ -41,6 +41,16 @@ export const searchAllProducts = async (data: { create_by: string }) => {
   return await pos.post("/product/search/allProducts/1", data);
 };
 
+export const searchProductQ = async (
+  create_by: string,
+  folder_id: string,
+  query: string
+) => {
+  return await pos.get(
+    `/product/search/q/${create_by}/${folder_id}?search=${query}`
+  );
+};
+
 export const createProduct = async (data: Product) => {
   return await pos.post("/product", data);
 };

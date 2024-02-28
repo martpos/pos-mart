@@ -40,6 +40,16 @@ const searchAFolder = async (data: TypeSearchAFolder) => {
   return await pos.post("/folder/search/aFolder", data);
 };
 
+export const searchFolderQ = async (
+  create_by: string,
+  inventory_id: string,
+  query: string
+) => {
+  return await pos.get(
+    `/folder/search/${create_by}/${inventory_id}?search=${query}`
+  );
+};
+
 const searchInventoryFolders = async (data: TypeSearchInventoryFolders) => {
   return await pos.post(
     `/folder/searchInventoryFolders/${data.paginate?.page}`,

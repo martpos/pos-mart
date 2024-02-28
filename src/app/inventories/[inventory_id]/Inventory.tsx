@@ -1,12 +1,13 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 
 "use client";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { ActionPanel } from "@/components/ActionPanel";
 import {
   FetchingInventoryById,
   GetFoldersInventory,
   GetInventoryProducts,
+  useFolder,
 } from "@/hooks";
 import { useParams, usePathname, useRouter } from "next/navigation";
 import { keaworksPanel, PreferencesPanel } from "./config";
@@ -23,6 +24,8 @@ import { LoadingPage } from "../LoadingPage";
 import Navbar from "../Navbar";
 import { LoadingContent } from "../LoadingContent";
 import { useTranslation } from "react-i18next";
+import { TypeFolder } from "@/types/folder";
+import { ComponentValidator } from "@/components/ComponentValidator";
 
 export function Inventory() {
   const { inventory, dataInventory } = FetchingInventoryById();
@@ -33,6 +36,11 @@ export function Inventory() {
   const { push } = useRouter();
   const CountPage = dataFolders?.page ?? 1;
   const { t } = useTranslation("global");
+  const [searchValue, setSearchValue] = useState("");
+  const [resultsSearch, setResultsSearch] = useState<
+    TypeFolder[] | undefined
+  >();
+  const { SearchFolderQ } = useFolder();
 
   const nextPage = () => {
     if (dataFolders === undefined) return;
@@ -146,11 +154,45 @@ export function Inventory() {
     );
   });
 
+  const map_search = resultsSearch?.map(({ _id, name, uuid }) => {
+    return (
+      <TooltipProvider delayDuration={2000} key={_id}>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              className="capitalize w-full flex justify-start text-base"
+              variant="ghost"
+              asChild
+            >
+              <Link className="flex gap-1" href={URL_FOLDER(uuid)}>
+                <Folder
+                  strokeWidth={1}
+                  className="text-amber-500 fill-amber-500"
+                />
+                {name}
+              </Link>
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>
+            <p>
+              {t("page.inventories.inventory_id.map_folders.tooltip")} {name}
+            </p>
+          </TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
+    );
+  });
+
   return (
     <div className="flex flex-col">
       {Panel}
       <div className="px-3 flex flex-col gap-3">
         <Navbar
+          onChange={async (e) => {
+            const res = await SearchFolderQ(inventory_id, e.target.value);
+            setSearchValue(e.target.value);
+            setResultsSearch(res);
+          }}
           funtionRefresh={refreshFolders}
           hrefButtonPrincipal={`/inventories/${inventory_id}/create_folder`}
           placeholderInput={t("page.inventories.inventory_id.nav_bar.input")}
@@ -169,7 +211,16 @@ export function Inventory() {
               </span>
             </div>
           )}
-          {map_folders}
+          {resultsSearch?.length === 0 && (
+            <div className="flex items-center justify-center h-full w-full ">
+              <span className="text-sm text-neutral-500">Folder no found</span>
+            </div>
+          )}
+          <ComponentValidator
+            condition={searchValue === ""}
+            elementCheck={map_folders}
+            elementFaild={map_search}
+          />
         </section>
         <section className="items-center flex justify-between">
           <p className="text-neutral-500 text-sm">

@@ -13,7 +13,7 @@ import {
 } from "@/hooks";
 import { ArrowUpRight } from "lucide-react";
 import { useParams, usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { PreferencesPanel, keaworksPanel } from "./config";
 import {
   Table,
@@ -39,17 +39,22 @@ import {
   DrawerTrigger,
 } from "@/components/ui/drawer";
 import { Badge } from "@/components/ui/badge";
+import { TypeProduct } from "@/types/product";
 
 export function Folder() {
   const { inventory, dataInventory } = FetchingInventoryById();
   const { products, dataProducts, refreshProducts } = GetFolderProducts();
-  const { Delete } = useProduct();
+  const { Delete, SearchProductQ } = useProduct();
   const { folder } = GetAFolder();
   const Pathname = usePathname();
   const { inventory_id, folder_id }: any = useParams();
   const { push } = useRouter();
   const CountPage = dataProducts?.page ?? 1;
   const { tl } = useLanguage();
+  const [searchValue, setSearchValue] = useState("");
+  const [resultsSearch, setResultsSearch] = useState<
+    TypeProduct[] | undefined
+  >();
 
   const { path } = tl({ path: "page.inventories.inventory_id.folder_id" });
   const p = tl({ path: "page.inventories.pagination" });
@@ -280,6 +285,154 @@ export function Folder() {
       );
     }
   );
+  const map_search = resultsSearch?.map(
+    (
+      {
+        _id,
+        code,
+        final_price,
+        name,
+        uuid,
+        base_price,
+        category,
+        quantity,
+        taxes,
+        description,
+      },
+      i
+    ) => {
+      return (
+        <TableRow
+          key={_id}
+          className="cursor-pointer"
+          onClick={() => push(Pathname)}
+        >
+          <TableCell className="first-letter:uppercase">{i + 1}</TableCell>
+          <TableCell className="first-letter:uppercase">{name}</TableCell>
+          <TableCell>{code}</TableCell>
+          <TableCell>{final_price}</TableCell>
+          <TableCell className="p-0 pl-3 ">
+            <Drawer>
+              <DrawerTrigger className="w-full h-[62px]">
+                <ArrowUpRight strokeWidth={1} />
+              </DrawerTrigger>
+              <DrawerContent>
+                <DrawerHeader>
+                  <DrawerTitle className="text-3xl text-center tracking-tighter font-black capitalize">
+                    {name}
+                  </DrawerTitle>
+                  <DrawerDescription className="text-center">
+                    Manage your product, editing, deleting and setting
+                    permissions
+                  </DrawerDescription>
+                </DrawerHeader>
+                <div className="w-full flex gap-2 flex-col items-center">
+                  <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
+                    <Badge
+                      className="w-[120px] h-[20px] rounded-sm"
+                      variant={"secondary"}
+                    >
+                      ID
+                    </Badge>
+                    <span className="text-sm whitespace-nowrap w-full overflow-hidden text-ellipsis">
+                      {uuid}
+                    </span>
+                  </div>
+                  <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
+                    <Badge
+                      className="w-[100px] h-[20px] rounded-sm"
+                      variant={"secondary"}
+                    >
+                      NAME
+                    </Badge>
+                    <span className="text-sm">{name}</span>
+                  </div>
+                  <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
+                    <Badge
+                      className="w-[100px] h-[20px] rounded-sm"
+                      variant={"secondary"}
+                    >
+                      CODE
+                    </Badge>
+                    <span className="text-sm">{code}</span>
+                  </div>
+                  <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
+                    <Badge
+                      className="w-[100px] h-[20px] rounded-sm"
+                      variant={"secondary"}
+                    >
+                      BASE PRICE
+                    </Badge>
+                    <span className="text-sm">{base_price}</span>
+                  </div>
+                  <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
+                    <Badge
+                      className="w-[100px] h-[20px] rounded-sm"
+                      variant={"secondary"}
+                    >
+                      CATEGORY
+                    </Badge>
+                    <span className="text-sm">
+                      {category === "" ? "No category" : category}
+                    </span>
+                  </div>
+                  <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
+                    <Badge
+                      className="w-[100px] h-[20px] rounded-sm"
+                      variant={"secondary"}
+                    >
+                      QUANTITY
+                    </Badge>
+                    <span className="text-sm">{quantity}</span>
+                  </div>
+                  <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
+                    <Badge
+                      className="w-[100px] h-[20px] rounded-sm"
+                      variant={"secondary"}
+                    >
+                      TAXES
+                    </Badge>
+                    <span className="text-sm">{taxes}</span>
+                  </div>
+                  <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
+                    <Badge
+                      className="w-[100px] h-[20px] rounded-sm"
+                      variant={"secondary"}
+                    >
+                      DESCRIPTION
+                    </Badge>
+                    <span className="text-sm">
+                      {description === "" ? "No description" : description}
+                    </span>
+                  </div>
+                </div>
+                <DrawerFooter>
+                  <div className="flex justify-center">
+                    <div className="flex w-full md:w-[600px] justify-start px-1 md:px-0 gap-3">
+                      <DrawerClose>
+                        <Button
+                          variant="destructive"
+                          onClick={async () => {
+                            await Delete({ uuid });
+                            refreshProducts();
+                          }}
+                        >
+                          Delete Product
+                        </Button>
+                      </DrawerClose>
+                      <DrawerClose>
+                        <Button variant="secondary">Close</Button>
+                      </DrawerClose>
+                    </div>
+                  </div>
+                </DrawerFooter>
+              </DrawerContent>
+            </Drawer>
+          </TableCell>
+        </TableRow>
+      );
+    }
+  );
 
   return (
     <ComponentValidator
@@ -294,6 +447,11 @@ export function Folder() {
               placeholderInput={nb.t("input")}
               textButtonPrincipal={nb.t("button")}
               textToolpitButtonPrincipal={nb.t("refresh")}
+              onChange={async (e) => {
+                const res = await SearchProductQ(folder_id, e.target.value);
+                setSearchValue(e.target.value);
+                setResultsSearch(res);
+              }}
             />
             <section className="flex flex-col gap-1 h-[616px]">
               <Table>
@@ -306,11 +464,24 @@ export function Folder() {
                     <TableHead>{mf.t("header_table.action")}</TableHead>
                   </TableRow>
                 </TableHeader>
-                <TableBody>{map_products}</TableBody>
+                <TableBody>
+                  <ComponentValidator
+                    condition={searchValue === ""}
+                    elementCheck={map_products}
+                    elementFaild={map_search}
+                  />
+                </TableBody>
                 {products?.length === 0 && (
                   <TableCaption>
                     <div className="w-full h-[400px] flex items-center justify-center">
                       No Products
+                    </div>
+                  </TableCaption>
+                )}
+                {resultsSearch?.length === 0 && (
+                  <TableCaption>
+                    <div className="w-full h-[400px] flex items-center justify-center">
+                      Product no found
                     </div>
                   </TableCaption>
                 )}

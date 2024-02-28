@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { ActionPanel, ActionPanelSkeleton } from "@/components/ActionPanel";
 import { ComponentValidator } from "@/components/ComponentValidator";
 import { keaworksPanel, preferencesPanel } from "./config";
@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/card";
 import Navbar from "./Navbar";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useTranslation } from "react-i18next";
+import { TypeInventory } from "@/types";
 
 export function Inventories() {
   const { dataInventory: data, refreshInventories } = GetInventories();
@@ -30,6 +30,11 @@ export function Inventories() {
   const { dataFolders } = GetAllFolders();
   const { push } = useRouter();
   const { tl } = useLanguage();
+  const { SearchInventoryQ } = useInventory();
+  const [searchValue, setSearchValue] = useState("");
+  const [resultsSearch, setResultsSearch] = useState<
+    TypeInventory[] | undefined
+  >();
 
   const ap = tl({ path: "page.inventories.action_panel" });
   const nb = tl({ path: "page.inventories.nav_bar" });
@@ -128,11 +133,35 @@ export function Inventories() {
     }
   );
 
+  const map_search = resultsSearch?.map(({ _id, name, uuid, description }) => {
+    const nd = mi.t("no_description");
+    const textCardDescription = description === "" ? nd : description;
+    return (
+      <Link href={`/inventories/${uuid}`} key={_id}>
+        <Card className="w-full h-[65px] cursor-pointer">
+          <CardHeader className="p-2">
+            <CardTitle className="flex relative bottom-1 flex-col text-3xl tracking-tighter font-black">
+              {name}
+            </CardTitle>
+            <CardDescription className="relative bottom-3">
+              {textCardDescription}
+            </CardDescription>
+          </CardHeader>
+        </Card>
+      </Link>
+    );
+  });
+
   const elementCheck = (
     <div className="flex flex-col">
       {panel}
       <div className="px-3 flex flex-col gap-3">
         <Navbar
+          onChange={async (e) => {
+            const res = await SearchInventoryQ(e.target.value);
+            setSearchValue(e.target.value);
+            setResultsSearch(res);
+          }}
           funtionRefresh={refreshInventories}
           hrefButtonPrincipal={`/inventories/create_inventory`}
           placeholderInput={nb.t("input")}
@@ -145,7 +174,16 @@ export function Inventories() {
               {mi.t("no_inventories")}
             </p>
           )}
-          {map_inventories}
+          {resultsSearch?.length === 0 && (
+            <p className="h-full w-full text-sm text-neutral-500 flex items-center justify-center">
+              Inventory no found
+            </p>
+          )}
+          <ComponentValidator
+            condition={searchValue === ""}
+            elementCheck={map_inventories}
+            elementFaild={map_search}
+          />
         </section>
         <section className="items-center flex justify-between">
           <p className="text-neutral-500 text-sm">
