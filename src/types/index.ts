@@ -24,7 +24,7 @@ export interface DataCredsProfile {
   country: string;
   picture: {
     url: string;
-    status: string;
+    status: boolean;
   };
 }
 

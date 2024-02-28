@@ -32,6 +32,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer";
+import { ComponentValidator } from "@/components/ComponentValidator";
 
 function Picture() {
   const {
@@ -61,7 +72,6 @@ function Picture() {
         <div className="w-[85px] h-[85px] flex justify-end">
           <div>
             <Image
-              onClick={handleImageClick}
               className={`rounded-xl w-[75px] h-[75px] cursor-pointer`}
               width={80}
               height={80}
@@ -81,7 +91,11 @@ export default function Settings() {
   const [updateFullName, setUpdateFullName] = useState(false);
   const { handleSubmit, register, setValue } = useForm();
   const {
-    data: { email, fullname },
+    data: {
+      email,
+      fullname,
+      picture: { url, status },
+    },
     updateProfile,
     handleImageClick,
   } = useProfile();
@@ -120,7 +134,39 @@ export default function Settings() {
                 Click on the picture to upload a custom one from your files.
               </CardDescription>
             </div>
-            <Picture />
+            <Drawer>
+              <DrawerTrigger>
+                <Picture />
+              </DrawerTrigger>
+              <DrawerContent className="flex flex-col items-center">
+                <DrawerHeader>
+                  <DrawerTitle className="text-4xl font-black tracking-tighter">
+                    {fullname}
+                  </DrawerTitle>
+                </DrawerHeader>
+                <ComponentValidator
+                  condition={status}
+                  elementCheck={
+                    <Image
+                      className={`rounded-xl`}
+                      width={350}
+                      height={350}
+                      src={url}
+                      alt="@martpos"
+                      priority={true}
+                    />
+                  }
+                  elementFaild={
+                    <Skeleton className="rounded-xl w-[350px] h-[350px] cursor-pointer" />
+                  }
+                />
+                <DrawerFooter>
+                  <DrawerClose>
+                    <Button variant="outline">Close</Button>
+                  </DrawerClose>
+                </DrawerFooter>
+              </DrawerContent>
+            </Drawer>
           </div>
           <Separator />
         </CardHeader>
