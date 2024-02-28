@@ -6,10 +6,12 @@ import {
   apiDeleteProfilePicture,
   apiGetProfileData,
   apiUpdateProfileData,
+  apiChangeProfilePictureURL,
 } from "@/endpoint";
 import { DataCredsProfile, children } from "@/types";
 import { useSession } from "next-auth/react";
 import { createContext, createRef, useEffect, useState } from "react";
+import { toast as sonner } from "sonner";
 
 export const ProfileUserContext = createContext({});
 
@@ -22,6 +24,7 @@ const initalData = {
     url: "https://res.cloudinary.com/jeffersoncloud/image/upload/v1701628837/photos/e9fqfyuthrjjo9ojcw6p.jpg",
     status: false,
   },
+  id: "",
 };
 
 export const ProfileUserProvider = ({ children }: children) => {
@@ -35,7 +38,7 @@ export const ProfileUserProvider = ({ children }: children) => {
 
   const getProfile = async () => {
     const { creds_profile, status, data } = await apiGetProfileData({
-      id: session?.user?._id ? session?.user?._id : session?.user?.id,
+      id: session?.user?._id ?? session?.user?.id,
       fullname: session?.user?.fullname
         ? session?.user?.fullname
         : session?.user?.name,
@@ -66,22 +69,30 @@ export const ProfileUserProvider = ({ children }: children) => {
 
   const changePhoto = async () => {
     if (newPhoto.photo === null) return;
-    toast({
-      title: "Uploading new profile photo. Please wait.",
-      description: "This process may take a moment.",
-    });
     const data = await getProfile();
-    const res = await apiChangeProfilePicture(newPhoto, data.id);
-    if (res.data.status === 200) {
-      await getProfile();
-      setNewPhoto({
-        photo: null,
-      });
-      toast({
-        title: "Profile photo changed successfully!",
-        description: "The new photo is now uploaded.",
-      });
-    }
+    sonner.promise(apiChangeProfilePicture(newPhoto, data.id), {
+      loading: "Loading image",
+      async success(res) {
+        await getProfile();
+        setNewPhoto({
+          photo: null,
+        });
+        return res.data.message;
+      },
+      error: "Error loading image",
+    });
+  };
+
+  const changePhotoURL = async (url: string) => {
+    const data = await getProfile();
+    sonner.promise(apiChangeProfilePictureURL({ id: data.id, url }), {
+      loading: "Loading Avatar",
+      async success(res) {
+        await getProfile();
+        return res.data.message;
+      },
+      error: "Error loading image",
+    });
   };
 
   const deletePhoto = async () => {
@@ -144,6 +155,7 @@ export const ProfileUserProvider = ({ children }: children) => {
         data,
         onLoadImg,
         handleImageLoad,
+        changePhotoURL,
       }}
     >
       {children}

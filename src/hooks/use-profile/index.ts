@@ -14,6 +14,7 @@ interface useProfileProps {
   data: DataCredsProfile;
   onLoadImg: boolean;
   handleImageLoad: () => {};
+  changePhotoURL: (url: string) => {};
 }
 
 export const useProfile = () => {

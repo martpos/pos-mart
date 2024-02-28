@@ -38,8 +38,14 @@ export const apiChangeProfilePicture = async (data: any, id: string) => {
   return await profile.put(`/picture/${id}`, form, header);
 };
 
+export const apiChangeProfilePictureURL = async (data: {
+  url: string;
+  id: string;
+}) => {
+  return await profile.put(`/picture_url/${data.id}`, data);
+};
+
 export const apiDeleteProfilePicture = async (id: string) => {
   const data = await profile.delete(`/picture/${id}`);
-  console.log(data);
   return data;
 };

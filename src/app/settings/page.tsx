@@ -3,12 +3,10 @@
 import React, { useEffect, useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useProfile } from "@/hooks/use-profile";
-import { BellRing, Copy, ImageIcon, Loader2, TrashIcon } from "lucide-react";
 import Image from "next/image";
 import { useForm } from "react-hook-form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { useToast } from "@/components/ui/use-toast";
 import { Separator } from "@/components/ui/separator";
 import { ActionPanel } from "@/components/ActionPanel";
 import { LayoutPage } from "@/components/LayoutPage";
@@ -36,20 +34,21 @@ import {
   Drawer,
   DrawerClose,
   DrawerContent,
-  DrawerDescription,
   DrawerFooter,
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
 import { ComponentValidator } from "@/components/ComponentValidator";
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
+import { avatar } from "./avatars";
+import { useTheme } from "next-themes";
 
 function Picture() {
   const {
     data: {
       picture: { url, status },
     },
-    handleImageClick,
     inputFileRef,
     handleFileChange,
   } = useProfile();
@@ -98,7 +97,9 @@ export default function Settings() {
     },
     updateProfile,
     handleImageClick,
+    changePhotoURL,
   } = useProfile();
+  const { theme } = useTheme();
 
   useEffect(() => {
     setValue("fullname", fullname);
@@ -160,11 +161,32 @@ export default function Settings() {
                     <Skeleton className="rounded-xl w-[350px] h-[350px] cursor-pointer" />
                   }
                 />
-                <DrawerFooter>
-                  <DrawerClose>
-                    <Button variant="outline">Close</Button>
-                  </DrawerClose>
-                </DrawerFooter>
+                <h2 className="text-2xl pt-3 font-black">Avatars</h2>
+                <div className={`body-${theme}-3 flex justify-center h-[75px]`}>
+                  <ScrollArea>
+                    <div className="flex p-3 gap-3 items-center w-full justify-start">
+                      {avatar.map((avatar, i) => {
+                        return (
+                          <Image
+                            className={`cursor-pointer rounded-full opacity-70 ${
+                              url === avatar.url ? "opacity-100" : ""
+                            } hover:opacity-100 transition-all`}
+                            onClick={async () => {
+                              await changePhotoURL(avatar.url);
+                            }}
+                            key={i}
+                            src={avatar.url}
+                            width={50}
+                            height={50}
+                            quality={100}
+                            alt="@avatars_mart"
+                          />
+                        );
+                      })}
+                    </div>
+                    <ScrollBar orientation="horizontal" />
+                  </ScrollArea>
+                </div>
               </DrawerContent>
             </Drawer>
           </div>

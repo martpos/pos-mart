@@ -18,6 +18,7 @@ export interface dataAuth {
 }
 
 export interface DataCredsProfile {
+  id: string;
   email: string;
   fullname: string;
   createdAt: string;
