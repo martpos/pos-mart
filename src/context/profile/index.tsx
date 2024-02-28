@@ -17,7 +17,7 @@ const initalData = {
   country: "",
   createdAt: "",
   email: "",
-  fullname: "",
+  fullname: "Your name",
   picture: {
     url: "",
     status: "",

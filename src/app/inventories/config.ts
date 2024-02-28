@@ -2,7 +2,6 @@ import { Keawork, Preferences } from "@/components/ActionPanel";
 
 export const preferencesPanel: Preferences = {
   iconTitle: {
-    render: true,
     icon: "SquareStack",
   },
   buttonBack: {

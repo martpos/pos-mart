@@ -10,6 +10,7 @@ import { ScrollArea, ScrollBar } from "../ui/scroll-area";
 import { useRouter } from "next/navigation";
 import { ComponentValidator } from "../ComponentValidator";
 import Link from "next/link";
+import { useTheme } from "next-themes";
 
 export interface Preferences {
   buttonPrimary?: {
@@ -82,9 +83,12 @@ export function ActionPanel({
   const { push } = useRouter();
   const IconComponent = iconButtonPrimary && (Icon[iconButtonPrimary] as any);
   const IconTitle = iconTitle && (Icon[iconTitle] as any);
+  const { theme } = useTheme();
 
   return (
-    <nav className="w-full flex h-[160px] flex-col justify-center">
+    <nav
+      className={`w-full flex h-[150px] flex-col justify-center body-${theme}-3`}
+    >
       <header className="w-full h-[40px] px-3 flex items-center justify-between">
         <ComponentValidator
           condition={renderButtonBack}
@@ -111,7 +115,7 @@ export function ActionPanel({
           }
         />
       </header>
-      <section className="w-full h-[60px] px-3 flex flex-col justify-center">
+      <section className="w-ful h-[60px] px-3 flex flex-col justify-center">
         <div className="flex items-center justify-start gap-1">
           {renderIconTitle && (
             <IconTitle
@@ -119,11 +123,11 @@ export function ActionPanel({
               className={iconTitleFill ? "fill-black dark:fill-white" : ""}
             />
           )}
-          <h1 className="text-3xl whitespace-nowrap font-bold w-full text-ellipsis overflow-hidden">
+          <h1 className="text-4xl capitalize tracking-tight whitespace-nowrap font-black w-full text-ellipsis overflow-hidden">
             {title}
           </h1>
         </div>
-        <p className="text-neutral-500 whitespace-nowrap w-full text-ellipsis overflow-hidden text-base">
+        <p className="text-neutral-500 relative bottom-2 whitespace-nowrap w-full text-ellipsis overflow-hidden text-base">
           {description}
         </p>
       </section>
@@ -135,7 +139,7 @@ export function ActionPanel({
               keaworks.map((k, i) => {
                 return (
                   <Badge
-                    className="whitespace-nowrap overflow-hidden text-ellipsis"
+                    className="whitespace-nowrap overflow-hidden text-ellipsis rounded-sm"
                     variant={k.variant ?? "secondary"}
                     key={i}
                   >
@@ -159,7 +163,6 @@ export function ActionPanel({
           }
         />
       </section>
-      <Separator />
     </nav>
   );
 }

@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/sheet";
 import * as IconLucide from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useTheme } from "next-themes";
 
 interface typeButtonSheetMart {
   icon?: keyof typeof IconLucide;
@@ -110,6 +111,7 @@ export function UserNav() {
   } = useProfile();
   const { data: session }: any = useSession();
   const { push } = useRouter();
+  const { theme } = useTheme();
   const not_picture_url =
     "https://res.cloudinary.com/jeffersoncloud/image/upload/v1701628837/photos/e9fqfyuthrjjo9ojcw6p.jpg";
 
@@ -118,7 +120,7 @@ export function UserNav() {
       <Sheet>
         <SheetTrigger asChild>
           <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-            <Avatar className="h-8 w-8">
+            <Avatar className="h-10 w-10">
               <AvatarImage
                 src={!picture.url ? not_picture_url : picture.url}
                 alt="@martpos"
@@ -127,20 +129,19 @@ export function UserNav() {
             </Avatar>
           </Button>
         </SheetTrigger>
-        <SheetContent className="rounded-tl-xl rounded-bl-xl">
+        <SheetContent className={`rounded-tl-xl rounded-bl-xl body-${theme}-3`}>
           <SheetHeader className="pb-3">
             <SheetTitle>
               <div className="w-full flex items-center gap-3">
-                <Avatar className="h-12 w-12">
+                <Avatar className="h-14 w-14 border-2 border-spacing-9">
                   <AvatarImage
                     src={!picture.url ? not_picture_url : picture.url}
                     alt="@martpos"
                   />
-                  <AvatarFallback></AvatarFallback>
                 </Avatar>
                 <div className="w-full flex flex-col items-start">
-                  <span className="w-[250px] text-start text-ellipsis whitespace-nowrap overflow-hidden text-2xl">
-                    {fullname}
+                  <span className="w-[250px] text-start text-ellipsis whitespace-nowrap overflow-hidden text-3xl font-black">
+                    {fullname ?? "Your name"}
                   </span>
                   <div className="w-[250px] text-ellipsis whitespace-nowrap overflow-hidden text-start text-sm text-neutral-500 font-medium">
                     {session?.user?.email}
@@ -150,7 +151,6 @@ export function UserNav() {
             </SheetTitle>
             <SheetDescription></SheetDescription>
           </SheetHeader>
-          <Separator />
           <div className="w-full flex flex-col py-3">
             {buttonsSheetMart[0].map((button, i) => {
               const IconComponent =
@@ -178,7 +178,6 @@ export function UserNav() {
               );
             })}
           </div>
-          <Separator />
           <div className="w-full flex flex-col py-3">
             {buttonsSheetMart[1].map((button, i) => {
               const IconComponent =
@@ -206,7 +205,6 @@ export function UserNav() {
               );
             })}
           </div>
-          <Separator />
           <div className="w-full flex flex-col py-3">
             {buttonsSheetMart[2].map((button, i) => {
               const IconComponent =
@@ -234,7 +232,6 @@ export function UserNav() {
               );
             })}
           </div>
-          <Separator />
           <div className="w-full flex flex-col py-3">
             <Button variant="default" className="w-full">
               <span>Subscription</span>

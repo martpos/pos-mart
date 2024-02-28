@@ -15,8 +15,8 @@ export function MainNav({
 
   return (
     <ScrollArea className="w-full">
-      <nav className={cn("flex items-center gap-1", className)} {...props}>
-        <Button variant={pn === "/" ? "secondary" : "ghost"} size="xs" asChild>
+      <nav className={cn("flex items-start gap-1", className)} {...props}>
+        <Button variant={pn === "/" ? "default" : "ghost"} size="xs" asChild>
           <Link
             href="/"
             className={`break-normal whitespace-nowrap text-sm font-medium transition-colors`}
@@ -24,9 +24,8 @@ export function MainNav({
             {t("header.navbar_button.pos")}
           </Link>
         </Button>
-        <Separator orientation="vertical" className="h-[15px]" />
         <Button
-          variant={pn === "/sales" ? "secondary" : "ghost"}
+          variant={pn === "/sales" ? "default" : "ghost"}
           size="xs"
           asChild
         >
@@ -38,7 +37,7 @@ export function MainNav({
           </Link>
         </Button>
         <Button
-          variant={pn === "/inventories" ? "secondary" : "ghost"}
+          variant={pn === "/inventories" ? "default" : "ghost"}
           size="xs"
           asChild
         >
@@ -50,7 +49,7 @@ export function MainNav({
           </Link>
         </Button>
         <Button
-          variant={pn === "/settings" ? "secondary" : "ghost"}
+          variant={pn === "/settings" ? "default" : "ghost"}
           size="xs"
           asChild
         >

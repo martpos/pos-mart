@@ -15,7 +15,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
-import { Moon, Sun } from "lucide-react";
+import { Home, Moon, Sun } from "lucide-react";
 import { Separator } from "../ui/separator";
 import { useLanguage } from "@/hooks/use-language";
 import {
@@ -65,14 +65,18 @@ export function HeaderPage() {
     <header className="border-b sticky top-0 py-3 bg-inherit z-10">
       <div className="flex flex-col gap-1 px-3">
         <div className="flex justify-between">
-          <Image
-            className="h-[30px] w-[30px] cursor-pointer"
+          <div
             onClick={() => push("/")}
-            src={logo}
-            alt="photo"
-            width={35}
-            height={35}
-          />
+            className="cursor-pointer flex items-center"
+          >
+            <Image
+              className="h-[30px] w-[30px]"
+              src={logo}
+              alt="photo"
+              width={35}
+              height={35}
+            />
+          </div>
           <div className="flex items-center gap-1">
             <Select
               onValueChange={(e: "es" | "en") => {
@@ -93,7 +97,7 @@ export function HeaderPage() {
             <DropdownMenu>
               <DropdownMenuTrigger
                 autoFocus={false}
-                className="outline-none focus:outline-none focus-visible:right-0 focus-visible:ring-offset-0 focus-visible:ring-transparent"
+                className="outline-none mr-1 focus:outline-none focus-visible:right-0 focus-visible:ring-offset-0 focus-visible:ring-transparent"
                 asChild
               >
                 <Button variant="outline" size="sm" className="w-9">
@@ -127,7 +131,6 @@ export function HeaderPage() {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <Separator orientation="vertical" className="h-[20px]" />
             <UserNav />
           </div>
         </div>

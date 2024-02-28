@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: children) {
   return (
     <html lang="en" suppressHydrationWarning className={GeistSans.className}>
-      <body>
+      <body className="tracking-tight">
         <MartProvider>{children}</MartProvider>
       </body>
     </html>

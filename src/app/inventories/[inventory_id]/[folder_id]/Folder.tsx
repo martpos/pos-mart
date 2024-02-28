@@ -141,7 +141,7 @@ export function Folder() {
     <ComponentValidator
       condition={folder?.name !== undefined}
       elementCheck={
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col">
           {panel}
           <div className="flex px-3 flex-col gap-3">
             <Navbar

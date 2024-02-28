@@ -10,7 +10,6 @@ import {
 } from "@/hooks";
 import { useParams, usePathname, useRouter } from "next/navigation";
 import { keaworksPanel, PreferencesPanel } from "./config";
-import { Input } from "@/components/ui/input";
 import {
   Tooltip,
   TooltipContent,
@@ -124,7 +123,7 @@ export function Inventory() {
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
-              className="w-full flex justify-start"
+              className="capitalize w-full flex justify-start text-base"
               variant="ghost"
               asChild
             >
@@ -148,7 +147,7 @@ export function Inventory() {
   });
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col">
       {Panel}
       <div className="px-3 flex flex-col gap-3">
         <Navbar

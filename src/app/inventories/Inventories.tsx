@@ -89,7 +89,7 @@ export function Inventories() {
     );
   }
 
-  const { docs: inventories, totalDocs, page, totalPages } = data;
+  const { docs: inventories, page, totalPages } = data;
 
   const panel = (
     <ActionPanel
@@ -115,8 +115,12 @@ export function Inventories() {
         <Link href={`/inventories/${uuid}`} key={_id}>
           <Card className="w-full h-[65px] cursor-pointer">
             <CardHeader className="p-2">
-              <CardTitle className="flex flex-col">{name}</CardTitle>
-              <CardDescription>{textCardDescription}</CardDescription>
+              <CardTitle className="flex relative bottom-1 flex-col text-3xl tracking-tighter font-black">
+                {name}
+              </CardTitle>
+              <CardDescription className="relative bottom-3">
+                {textCardDescription}
+              </CardDescription>
             </CardHeader>
           </Card>
         </Link>
@@ -125,7 +129,7 @@ export function Inventories() {
   );
 
   const elementCheck = (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col">
       {panel}
       <div className="px-3 flex flex-col gap-3">
         <Navbar
