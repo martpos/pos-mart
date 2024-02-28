@@ -65,7 +65,7 @@ export function Inventory() {
 
   if (!dataFolders) {
     return (
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col">
         <ActionPanel
           title={inventory?.name}
           description={
@@ -79,7 +79,7 @@ export function Inventory() {
           keaworks={keaworksPanel(t, ["...", "...", "...", "..."])}
         />
         <Navbar
-          className="px-3"
+          className="px-3 pb-3"
           funtionRefresh={refreshFolders}
           hrefButtonPrincipal={`/inventories/${inventory_id}/create_folder`}
           placeholderInput={t("page.inventories.inventory_id.nav_bar.input")}

@@ -56,7 +56,7 @@ export function Inventories() {
 
   if (!data) {
     return (
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col">
         <ActionPanel
           title={ap.t("title")}
           description={ap.t("description")}
@@ -80,7 +80,7 @@ export function Inventories() {
           textButtonPrincipal={nb.t("button")}
           textToolpitButtonPrincipal={nb.t("refresh")}
         />
-        <div className="flex flex-col gap-1 px-3">
+        <div className="flex flex-col gap-1 px-3 pt-3">
           {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => {
             return <Skeleton key={i} className="w-full h-[65px]" />;
           })}

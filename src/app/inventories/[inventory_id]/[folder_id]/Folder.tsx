@@ -70,7 +70,7 @@ export function Folder() {
 
   if (!dataProducts) {
     return (
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col">
         <ActionPanel
           title={folder?.name}
           description={folder?.description || ap.t("no_description")}
@@ -87,7 +87,7 @@ export function Folder() {
           ])}
         />
         <Navbar
-          className="px-3"
+          className="px-3 pb-3"
           funtionRefresh={refreshProducts}
           hrefButtonPrincipal={`/inventories/${inventory_id}/${folder_id}/create_product`}
           placeholderInput={nb.t("input")}
