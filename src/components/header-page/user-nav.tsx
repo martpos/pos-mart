@@ -129,7 +129,7 @@ export function UserNav() {
             </Avatar>
           </Button>
         </SheetTrigger>
-        <SheetContent className={`rounded-tl-xl rounded-bl-xl body-${theme}-3`}>
+        <SheetContent className={`rounded-tl-xl rounded-bl-xl`}>
           <SheetHeader className="pb-3">
             <SheetTitle>
               <div className="w-full flex items-center gap-3">
