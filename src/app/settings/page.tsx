@@ -168,9 +168,11 @@ export default function Settings() {
                       {avatar.map((avatar, i) => {
                         return (
                           <Image
-                            className={`cursor-pointer rounded-full opacity-70 ${
-                              url === avatar.url ? "opacity-100" : ""
-                            } hover:opacity-100 transition-all`}
+                            className={`cursor-pointer rounded-full  ${
+                              url === avatar.url
+                                ? "border-blue-500 border-2"
+                                : "border-neutral-500 border"
+                            } transition-all`}
                             onClick={async () => {
                               await changePhotoURL(avatar.url);
                             }}
