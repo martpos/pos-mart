@@ -16,7 +16,11 @@ export const findIdInventory = async (
   inventory_id: string,
   create_by: string
 ) => {
-  return await pos.get(`/inventory/${inventory_id}/${create_by}`);
+  return await pos.get(`/inventory/get/${inventory_id}/${create_by}`);
+};
+
+export const searchInventoryQ = async (create_by: string, query: string) => {
+  return await pos.get(`/inventory/search/${create_by}?search=${query}`);
 };
 
 export const createInventory = async (data: TypeCreateInventoryEndpoint) => {

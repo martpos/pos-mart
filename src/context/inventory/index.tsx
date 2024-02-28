@@ -9,6 +9,7 @@ import {
   updateInventory,
   findIdInventory,
   deleteInventory,
+  searchInventoryQ,
 } from "@/endpoint/pos/inventory";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -91,6 +92,14 @@ const InventoryProvider = ({ children }: children) => {
     }
   };
 
+  const SearchInventoryQ = async (query: string) => {
+    const res = await searchInventoryQ(
+      session?.user?._id ?? session?.user?.id,
+      query
+    );
+    return res.data;
+  };
+
   return (
     <InventoryContext.Provider
       value={{
@@ -101,6 +110,7 @@ const InventoryProvider = ({ children }: children) => {
         creatingInventory,
         updatingInventory,
         DeleteInventory,
+        SearchInventoryQ,
       }}
     >
       {children}
