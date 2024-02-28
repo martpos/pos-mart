@@ -176,12 +176,14 @@ export function Folder() {
                 <div className="w-full flex gap-2 flex-col items-center">
                   <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
                     <Badge
-                      className="w-[100px] h-[20px] rounded-sm"
+                      className="w-[120px] h-[20px] rounded-sm"
                       variant={"secondary"}
                     >
                       ID
                     </Badge>
-                    <span className="text-sm">{uuid}</span>
+                    <span className="text-sm whitespace-nowrap w-full overflow-hidden text-ellipsis">
+                      {uuid}
+                    </span>
                   </div>
                   <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
                     <Badge
