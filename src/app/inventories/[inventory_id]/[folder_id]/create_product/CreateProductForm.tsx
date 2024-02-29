@@ -22,7 +22,7 @@ import { useTheme } from "next-themes";
 
 export function CreateProductForm() {
   const { handleSubmit, register, watch: watchForm, setValue } = useForm();
-  const { Create, creatingProduct } = useProduct();
+  const { CreateProduct, creatingProduct } = useProduct();
   const { push } = useRouter();
   const params = useParams();
   const { taxes, base_price } = watchForm();
@@ -124,7 +124,7 @@ export function CreateProductForm() {
         <CardContent>
           <form
             onSubmit={handleSubmit(async (data) => {
-              await Create({
+              await CreateProduct({
                 name: data.name,
                 code: data.code,
                 description: data.description,
