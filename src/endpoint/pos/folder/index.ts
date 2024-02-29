@@ -70,13 +70,13 @@ export const updateFolder = async (data: updateFolder) => {
   return await pos.put("/folder/updateFolder", data);
 };
 export const deleteFolder = async (folder_id: string) => {
-  return await pos.delete(`/folder/deleteFolder/${folder_id}`);
+  return await pos.delete(`/folder/folder/${folder_id}`);
 };
 export const deleteInventoryFolder = async ({
   create_by,
   inventory_id,
 }: deleteInventoryFolder) => {
   return await pos.delete(
-    `/folder/deleteInventoryFolder/${create_by}/${inventory_id}`
+    `/folder/inventoryFolder/${create_by}/${inventory_id}`
   );
 };

@@ -126,7 +126,6 @@ export const ProductProvider = ({ children }: children) => {
     toast.promise(deleteProduct(uuid), {
       loading: "Deleting product...",
       success: () => {
-        refreshProducts();
         return "Product deleted successfully";
       },
       action: {

@@ -99,7 +99,7 @@ export const updateProduct = async (data: Product) => {
   return await pos.put("/product/updateProduct", data);
 };
 export const deleteProduct = async (product_id: string) => {
-  return await pos.delete(`/product/${product_id}`);
+  return await pos.delete(`/product/product/${product_id}`);
 };
 export const deleteFolderProduct = async ({
   create_by,

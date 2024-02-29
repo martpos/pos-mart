@@ -266,7 +266,9 @@ export function Folder() {
                           variant="destructive"
                           onClick={async () => {
                             await DeleteProduct({ uuid });
-                            refreshProducts();
+                            setTimeout(() => {
+                              refreshProducts();
+                            }, 1000);
                           }}
                         >
                           Delete Product
