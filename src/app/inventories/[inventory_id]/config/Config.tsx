@@ -3,7 +3,7 @@
 
 import { ActionPanel } from "@/components/ActionPanel";
 import {
-  FetchingInventoryById,
+  useGetAInventory,
   useFolder,
   useInventory,
   useLanguage,
@@ -40,11 +40,11 @@ import { Switch } from "@/components/ui/switch";
 import Image from "next/image";
 
 export function Config() {
-  const { updateDataInventory, updatingInventory, DeleteInventory } =
+  const { UpdateInventory, updatingInventory, DeleteInventory } =
     useInventory();
   const { DeleteInventoryFolder } = useFolder();
   const { DeleteInventoryProduct } = useProduct();
-  const { inventory, refreshInventory } = FetchingInventoryById();
+  const { inventory, refreshInventory } = useGetAInventory();
   const { handleSubmit, register, setValue } = useForm();
   const { push } = useRouter();
   const params: any = useParams();
@@ -69,7 +69,7 @@ export function Config() {
   }, [inventory]);
 
   const handleUpdateInventory = handleSubmit(async (data) => {
-    await updateDataInventory({
+    await UpdateInventory({
       name: String(data.name),
       description: String(data.description),
       uuid: String(params.inventory_id),

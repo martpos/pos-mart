@@ -5,7 +5,7 @@ import { ActionPanel } from "@/components/ActionPanel";
 import { ComponentValidator } from "@/components/ComponentValidator";
 import { Button } from "@/components/ui/button";
 import {
-  FetchingInventoryById,
+  useGetAInventory,
   GetAFolder,
   GetFolderProducts,
   useLanguage,
@@ -42,7 +42,7 @@ import { Badge } from "@/components/ui/badge";
 import { TypeProduct } from "@/types/product";
 
 export function Folder() {
-  const { inventory, dataInventory } = FetchingInventoryById();
+  const { inventory, dataInventory } = useGetAInventory();
   const { products, dataProducts, refreshProducts } = GetFolderProducts();
   const { Delete, SearchProductQ } = useProduct();
   const { folder } = GetAFolder();

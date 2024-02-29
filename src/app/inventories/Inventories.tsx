@@ -10,7 +10,7 @@ import { useRouter } from "next/navigation";
 import {
   GetAllFolders,
   GetAllProducts,
-  GetInventories,
+  useGetInventories,
   useInventory,
   useLanguage,
 } from "@/hooks";
@@ -25,12 +25,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { TypeInventory } from "@/types";
 
 export function Inventories() {
-  const { dataInventory: data, refreshInventories } = GetInventories();
+  const { dataInventory: data, refreshInventories } = useGetInventories();
   const { dataProducts } = GetAllProducts();
   const { dataFolders } = GetAllFolders();
   const { push } = useRouter();
   const { tl } = useLanguage();
-  const { SearchInventoryQ } = useInventory();
+  const { SearchInventories } = useInventory();
   const [searchValue, setSearchValue] = useState("");
   const [resultsSearch, setResultsSearch] = useState<
     TypeInventory[] | undefined
@@ -158,7 +158,7 @@ export function Inventories() {
       <div className="px-3 flex flex-col gap-3">
         <Navbar
           onChange={async (e) => {
-            const res = await SearchInventoryQ(e.target.value);
+            const res = await SearchInventories(e.target.value);
             setSearchValue(e.target.value);
             setResultsSearch(res);
           }}

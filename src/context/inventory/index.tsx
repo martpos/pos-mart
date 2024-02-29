@@ -4,12 +4,12 @@
 import { createContext, useState } from "react";
 import { TypeCreateInventory, TypeUpdateInventory, children } from "@/types";
 import {
-  findAllInventories,
+  getInventories,
+  getAInventory,
+  searchInventories,
   createInventory,
   updateInventory,
-  findIdInventory,
   deleteInventory,
-  searchInventoryQ,
 } from "@/endpoint/pos/inventory";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -23,19 +23,13 @@ const InventoryProvider = ({ children }: children) => {
   const { data: session }: any = useSession();
   const { push } = useRouter();
 
-  interface TypeGetInventories {
-    create_by: string;
-    paginate?: {
-      page?: number | string | undefined | null;
-    };
-  }
-
-  const getInventories = async ({
-    create_by,
+  const GetInventories = async ({
     paginate,
-  }: TypeGetInventories) => {
-    const res = await findAllInventories({
-      create_by,
+  }: {
+    paginate: { page: number | string | undefined | null };
+  }) => {
+    const res = await getInventories({
+      create_by: session?.user?._id ?? session?.user?.id,
       paginate: {
         page: paginate?.page ?? 1,
       },
@@ -43,8 +37,19 @@ const InventoryProvider = ({ children }: children) => {
     return res.data;
   };
 
-  const getInventoryById = async (inventory_id: string, create_by: string) => {
-    const res = await findIdInventory(inventory_id, create_by);
+  const GetAInventory = async (inventory_id: string) => {
+    const res = await getAInventory({
+      create_by: session?.user?._id ?? session?.user?.id,
+      inventory_id,
+    });
+    return res.data;
+  };
+
+  const SearchInventories = async (query: string) => {
+    const res = await searchInventories({
+      create_by: session?.user?._id ?? session?.user?.id,
+      query,
+    });
     return res.data;
   };
 
@@ -83,7 +88,7 @@ const InventoryProvider = ({ children }: children) => {
     });
   };
 
-  const updateDataInventory = async (data: TypeUpdateInventory) => {
+  const UpdateInventory = async (data: TypeUpdateInventory) => {
     setUpdatngInventory(true);
     const res = await updateInventory(data);
     if (res.data.status === 204) {
@@ -92,25 +97,17 @@ const InventoryProvider = ({ children }: children) => {
     }
   };
 
-  const SearchInventoryQ = async (query: string) => {
-    const res = await searchInventoryQ(
-      session?.user?._id ?? session?.user?.id,
-      query
-    );
-    return res.data;
-  };
-
   return (
     <InventoryContext.Provider
       value={{
-        getInventories,
+        GetInventories,
+        GetAInventory,
+        SearchInventories,
         CreateInventory,
-        updateDataInventory,
-        getInventoryById,
+        UpdateInventory,
         creatingInventory,
         updatingInventory,
         DeleteInventory,
-        SearchInventoryQ,
       }}
     >
       {children}

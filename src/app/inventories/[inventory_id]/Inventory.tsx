@@ -4,7 +4,7 @@
 import React, { useEffect, useState } from "react";
 import { ActionPanel } from "@/components/ActionPanel";
 import {
-  FetchingInventoryById,
+  useGetAInventory,
   GetFoldersInventory,
   GetInventoryProducts,
   useFolder,
@@ -28,7 +28,7 @@ import { TypeFolder } from "@/types/folder";
 import { ComponentValidator } from "@/components/ComponentValidator";
 
 export function Inventory() {
-  const { inventory, dataInventory } = FetchingInventoryById();
+  const { inventory, dataInventory } = useGetAInventory();
   const { folders, dataFolders, refreshFolders } = GetFoldersInventory();
   const { dataProducts } = GetInventoryProducts();
   const Pathname = usePathname();
@@ -65,7 +65,7 @@ export function Inventory() {
         ? (document.title = inventory?.name + " - Mart")
         : (document.title = "Private Inventory Error - Mart");
     }
-  }, [inventory, Pathname, FetchingInventoryById]);
+  }, [inventory, Pathname, useGetAInventory]);
 
   if (!dataInventory) {
     return <LoadingPage />;

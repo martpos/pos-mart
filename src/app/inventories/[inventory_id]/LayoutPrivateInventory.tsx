@@ -1,12 +1,12 @@
 "use client";
 import { PrivateInventory } from "@/app/inventories/[inventory_id]/PrivateInventory";
 import { ComponentValidator } from "@/components/ComponentValidator";
-import { FetchingInventoryById } from "@/hooks";
+import { useGetAInventory } from "@/hooks";
 import { children } from "@/types";
 import { LoadingPage } from "../LoadingPage";
 
 export function LayoutPrivateInventory({ children }: children) {
-  const { dataInventory } = FetchingInventoryById();
+  const { dataInventory } = useGetAInventory();
 
   const element = (
     <ComponentValidator
