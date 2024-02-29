@@ -2,14 +2,17 @@
 
 import { createContext, useState } from "react";
 import {
-  createProduct,
-  deleteProduct,
+  getProducts,
+  getAProduct,
+  getFolderProducts,
+  getInventoryProducts,
+  searchProducts,
   searchFolderProducts,
+  createProduct,
+  updateProduct,
+  deleteProduct,
   deleteFolderProduct,
-  searchInventoryProducts,
-  searchAllProducts,
   deleteInventoryProduct,
-  searchProductQ,
 } from "@/endpoint/pos/product";
 import { children } from "@/types";
 import { useSession } from "next-auth/react";
@@ -29,6 +32,13 @@ export interface CreateProduct {
   folder_id: string;
 }
 
+interface TypeGetFolderProducts {
+  folder_id: string;
+  paginate?: {
+    page?: number | string | undefined | null;
+  };
+}
+
 export const productContext = createContext({});
 
 export const ProductProvider = ({ children }: children) => {
@@ -40,7 +50,55 @@ export const ProductProvider = ({ children }: children) => {
     setRefresh(!refresh);
   };
 
-  const Create = async (data: CreateProduct) => {
+  const GetProducts = async () => {
+    const res = await getProducts({
+      create_by: session?.user?._id ?? session?.user?.id,
+    });
+    return res.data;
+  };
+  const GetAProduct = async (product_id: string) => {
+    const res = await getAProduct({
+      create_by: session?.user?._id ?? session?.user?.id,
+      product_id,
+    });
+    return res.data;
+  };
+  const GetFolderProducts = async ({
+    folder_id,
+    paginate,
+  }: TypeGetFolderProducts) => {
+    const res = await getFolderProducts({
+      folder_id,
+      create_by: session?.user?._id ?? session?.user?.id,
+      paginate: {
+        page: paginate?.page ?? 1,
+      },
+    });
+    return res.data;
+  };
+  const GetInventoryProducts = async (inventory_id: string) => {
+    const res = await getInventoryProducts({
+      inventory_id,
+      create_by: session?.user?._id ?? session?.user?.id,
+    });
+    return res.data;
+  };
+  const SearchFolderProducts = async (folder_id: string, query: string) => {
+    const res = await searchFolderProducts({
+      create_by: session?.user?._id ?? session?.user?.id,
+      folder_id,
+      query,
+    });
+    return res.data;
+  };
+  const SearchProducts = async (query: string) => {
+    const res = await searchProducts({
+      create_by: session?.user?._id ?? session?.user?.id,
+      query,
+    });
+    return res.data;
+  };
+  const CreateProduct = async (data: CreateProduct) => {
     if (creatingProduct) return;
     if (session?.user === undefined) return;
     setCreatingProduct(true);
@@ -52,8 +110,19 @@ export const ProductProvider = ({ children }: children) => {
     setCreatingProduct(false);
     return res.data;
   };
+  const UpdateProduct = async (data: CreateProduct) => {
+    if (creatingProduct) return;
+    if (session?.user === undefined) return;
+    setCreatingProduct(true);
 
-  const Delete = async ({ uuid }: { uuid: string }) => {
+    const res = await updateProduct({
+      ...data,
+      create_by: session?.user?._id ?? session?.user?.id,
+    });
+    setCreatingProduct(false);
+    return res.data;
+  };
+  const DeleteProduct = async ({ uuid }: { uuid: string }) => {
     toast.promise(deleteProduct(uuid), {
       loading: "Deleting product...",
       success: () => {
@@ -67,49 +136,10 @@ export const ProductProvider = ({ children }: children) => {
       error: "Error deleting",
     });
   };
-
-  interface TypeSearchFolderProducts {
-    folder_uuid: string;
-    create_by: string;
-    paginate?: {
-      page?: number | string | undefined | null;
-    };
-  }
-
-  const SearchFolderProducts = async ({
-    create_by,
-    folder_uuid,
-    paginate,
-  }: TypeSearchFolderProducts) => {
-    const res = await searchFolderProducts({
-      create_by,
-      folder_uuid,
-      paginate: {
-        page: paginate?.page ?? 1,
-      },
-    });
-    return res.data;
-  };
-
-  const SearchInventoryProducts = async (inventory_id: string) => {
-    const res = await searchInventoryProducts({
-      inventory_id,
-      create_by: session?.user?._id ?? session?.user?.id,
-    });
-    return res.data;
-  };
-
-  const SearchAllProducts = async () => {
-    const res = await searchAllProducts({
-      create_by: session?.user?._id ?? session?.user?.id,
-    });
-    return res.data;
-  };
-
-  const DeleteFolderProduct = async (folder_uuid: string) => {
+  const DeleteFolderProduct = async (folder_id: string) => {
     toast.promise(
       deleteFolderProduct({
-        folder_uuid,
+        folder_id,
         create_by: session?.user?._id ?? session?.user?.id,
       }),
       {
@@ -125,7 +155,6 @@ export const ProductProvider = ({ children }: children) => {
       }
     );
   };
-
   const DeleteInventoryProduct = async (inventory_id: string) => {
     toast.promise(
       deleteInventoryProduct({
@@ -146,29 +175,23 @@ export const ProductProvider = ({ children }: children) => {
     );
   };
 
-  const SearchProductQ = async (folder_id: string, query: string) => {
-    const res = await searchProductQ(
-      session?.user?._id ?? session?.user?.id,
-      folder_id,
-      query
-    );
-    return res.data;
-  };
-
   return (
     <productContext.Provider
       value={{
-        Create,
-        Delete,
+        GetFolderProducts,
+        GetInventoryProducts,
+        GetProducts,
+        GetAProduct,
+        SearchProducts,
         SearchFolderProducts,
-        SearchInventoryProducts,
-        SearchAllProducts,
-        creatingProduct,
+        CreateProduct,
+        UpdateProduct,
+        DeleteProduct,
         DeleteFolderProduct,
         DeleteInventoryProduct,
+        creatingProduct,
         refreshProducts,
         refresh,
-        SearchProductQ,
       }}
     >
       {children}

@@ -14,65 +14,104 @@ export interface Product {
   folder_id: string;
   create_by: string;
 }
-
-interface TypeFolderProducts {
-  folder_uuid: string;
+interface getFolderProducts {
+  folder_id: string;
   create_by: string;
   paginate?: {
     page?: number | string | undefined | null;
   };
 }
-
-export const searchFolderProducts = async (data: TypeFolderProducts) => {
-  return await pos.post(
-    `/product/search/folderProducts/${data.paginate?.page}`,
-    data
-  );
-};
-
-export const searchInventoryProducts = async (data: {
+interface getProducts {
+  create_by: string;
+  paginate?: {
+    page?: number | string | undefined | null;
+  };
+}
+interface getAProduct {
+  product_id: string;
+  create_by: string;
+}
+interface getInventoryProducts {
   create_by: string;
   inventory_id: string;
-}) => {
-  return await pos.post("/product/search/inventoryProducts/1", data);
-};
+}
+interface searchFolderProducts {
+  create_by: string;
+  folder_id: string;
+  query: string;
+}
+interface searchProducts {
+  create_by: string;
+  query: string;
+}
+interface deleteFolderProduct {
+  folder_id: string;
+  create_by: string;
+}
+interface deleteInventoryProduct {
+  inventory_id: string;
+  create_by: string;
+}
 
-export const searchAllProducts = async (data: { create_by: string }) => {
-  return await pos.post("/product/search/allProducts/1", data);
-};
-
-export const searchProductQ = async (
-  create_by: string,
-  folder_id: string,
-  query: string
-) => {
+export const getProducts = async ({ create_by, paginate }: getProducts) => {
   return await pos.get(
-    `/product/search/q/${create_by}/${folder_id}?search=${query}`
+    `/product/get/products/${create_by}?page=${paginate?.page}`
   );
 };
-
+export const getAProduct = async ({ create_by, product_id }: getAProduct) => {
+  return await pos.get(`/product/get/aProduct/${create_by}/${product_id}`);
+};
+export const getFolderProducts = async ({
+  create_by,
+  folder_id,
+  paginate,
+}: getFolderProducts) => {
+  return await pos.get(
+    `/product/get/folderProducts/${create_by}/${folder_id}?page=${paginate?.page}`
+  );
+};
+export const getInventoryProducts = async ({
+  create_by,
+  inventory_id,
+}: getInventoryProducts) => {
+  return await pos.get(
+    `/product/get/inventoryProducts/${create_by}/${inventory_id}`
+  );
+};
+export const searchFolderProducts = async ({
+  create_by,
+  folder_id,
+  query,
+}: searchFolderProducts) => {
+  return await pos.get(
+    `/product/search/folderProducts/${create_by}/${folder_id}?search=${query}`
+  );
+};
+export const searchProducts = async ({ create_by, query }: searchProducts) => {
+  return await pos.get(
+    `/product/search/products/${create_by}/?search=${query}`
+  );
+};
 export const createProduct = async (data: Product) => {
-  return await pos.post("/product", data);
+  return await pos.post("/product/createProduct", data);
 };
-
 export const updateProduct = async (data: Product) => {
-  return await pos.put("/product", data);
+  return await pos.put("/product/updateProduct", data);
 };
-
-export const deleteFolderProduct = async (creds: {
-  folder_uuid: string;
-  create_by: string;
-}) => {
-  return await pos.post(`/product/deleteFolderProduct`, creds);
+export const deleteProduct = async (product_id: string) => {
+  return await pos.delete(`/product/${product_id}`);
 };
-
-export const deleteInventoryProduct = async (creds: {
-  inventory_id: string;
-  create_by: string;
-}) => {
-  return await pos.post(`/product/deleteInventoryProduct`, creds);
+export const deleteFolderProduct = async ({
+  create_by,
+  folder_id,
+}: deleteFolderProduct) => {
+  return await pos.delete(`/product/folderProducts/${create_by}/${folder_id}`);
 };
-
-export const deleteProduct = async (product_uuid: string) => {
-  return await pos.delete(`/product/${product_uuid}`);
+export const deleteInventoryProduct = async ({
+  create_by,
+  inventory_id,
+}: deleteInventoryProduct) => {
+  return await pos.delete(
+    `/product/inventoryProducts/${create_by}/${inventory_id}`
+  );
 };

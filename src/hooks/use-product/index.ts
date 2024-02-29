@@ -6,23 +6,25 @@ import { useParams, useSearchParams } from "next/navigation";
 import { TypeFetchProducts, TypeProduct } from "@/types/product";
 
 interface TypeSearchFolderProducts {
-  folder_uuid: string;
-  create_by: string;
+  folder_id: string;
   paginate?: {
     page?: number | string | undefined | null;
   };
 }
 
 interface Values {
-  Create: (data: CreateProduct) => Promise<any>;
-  SearchInventoryProducts: (inventory_id: string) => Promise<any>;
-  SearchFolderProducts: (data: TypeSearchFolderProducts) => Promise<any>;
-  DeleteFolderProduct: (folder_uuid: string) => Promise<any>;
+  GetProducts: () => Promise<any>;
+  GetAProduct: (product_id: string) => Promise<any>;
+  GetFolderProducts: (data: TypeSearchFolderProducts) => Promise<any>;
+  GetInventoryProducts: (inventory_id: string) => Promise<any>;
+  SearchFolderProducts: (folder_id: string, query: string) => Promise<any>;
+  SearchProducts: (query: string) => Promise<any>;
+  CreateProduct: (data: CreateProduct) => Promise<any>;
+  UpdateProduct: (data: CreateProduct) => Promise<any>;
+  DeleteProduct: ({ uuid }: { uuid: string }) => Promise<any>;
+  DeleteFolderProduct: (folder_id: string) => Promise<any>;
   DeleteInventoryProduct: (inventory_id: string) => Promise<any>;
-  SearchAllProducts: () => Promise<any>;
-  SearchProductQ: (folder_id: string, query: string) => Promise<any>;
   refreshProducts: () => void;
-  Delete: ({ uuid }: { uuid: string }) => Promise<any>;
   creatingProduct: boolean;
   refresh: boolean;
 }
@@ -34,17 +36,16 @@ export const useProduct = () => {
   return context;
 };
 
-export const GetFolderProducts = () => {
+export const useGetFolderProducts = () => {
   const [refresh, setRefresh] = useState(false);
   const [products, setProducts] = useState<TypeProduct[] | undefined>([]);
   const [dataProducts, setDataProducts] = useState<
     TypeFetchProducts | undefined
   >();
-
   const { folder_id }: any = useParams();
   const SearchParams = useSearchParams();
   const { data: session }: any = useSession();
-  const { SearchFolderProducts } = useProduct();
+  const { GetFolderProducts } = useProduct();
 
   const product_page = SearchParams.get("product_page");
 
@@ -59,9 +60,8 @@ export const GetFolderProducts = () => {
 
   useEffect(() => {
     async function fetchFolder() {
-      const data = await SearchFolderProducts({
-        folder_uuid: folder_id,
-        create_by: session?.user?._id ?? session?.user?.id,
+      const data = await GetFolderProducts({
+        folder_id: folder_id,
         paginate: {
           page: product_page,
         },
@@ -77,17 +77,16 @@ export const GetFolderProducts = () => {
   return { products, dataProducts, refreshProducts };
 };
 
-export const GetInventoryProducts = () => {
+export const useGetInventoryProducts = () => {
   const [products, setProducts] = useState<TypeProduct[]>([]);
   const [dataProducts, setDataProducts] = useState<TypeFetchProducts>();
-
-  const { SearchInventoryProducts, refresh, refreshProducts } = useProduct();
+  const { GetInventoryProducts, refresh, refreshProducts } = useProduct();
   const { data: session }: any = useSession();
   const params: any = useParams();
 
   useEffect(() => {
     async function fetchInventory() {
-      const res = await SearchInventoryProducts(params.inventory_id);
+      const res = await GetInventoryProducts(params.inventory_id);
       setProducts(res.docs);
       setDataProducts(res);
     }
@@ -99,12 +98,12 @@ export const GetInventoryProducts = () => {
   return { products, dataProducts, refreshProducts };
 };
 
-export const GetAllProducts = () => {
+export const useGetProducts = () => {
   const [products, setProducts] = useState<TypeProduct[]>([]);
   const [dataProducts, setDataProducts] = useState<TypeFetchProducts>();
   const [refresh, setRefresh] = useState(false);
   const { data: session }: any = useSession();
-  const { SearchAllProducts } = useProduct();
+  const { GetProducts } = useProduct();
 
   const refreshAllProducts = () => {
     setRefresh(!refresh);
@@ -112,7 +111,7 @@ export const GetAllProducts = () => {
 
   useEffect(() => {
     async function fetch() {
-      const res = await SearchAllProducts();
+      const res = await GetProducts();
       setProducts(res.docs);
       setDataProducts(res);
     }

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import {
   useGetAInventory,
   useGetAFolder,
-  GetFolderProducts,
+  useGetFolderProducts,
   useLanguage,
   useProduct,
 } from "@/hooks";
@@ -43,8 +43,8 @@ import { TypeProduct } from "@/types/product";
 
 export function Folder() {
   const { inventory, dataInventory } = useGetAInventory();
-  const { products, dataProducts, refreshProducts } = GetFolderProducts();
-  const { Delete, SearchProductQ } = useProduct();
+  const { products, dataProducts, refreshProducts } = useGetFolderProducts();
+  const { DeleteProduct, SearchFolderProducts } = useProduct();
   const { folder } = useGetAFolder();
   const Pathname = usePathname();
   const { inventory_id, folder_id }: any = useParams();
@@ -265,7 +265,7 @@ export function Folder() {
                         <Button
                           variant="destructive"
                           onClick={async () => {
-                            await Delete({ uuid });
+                            await DeleteProduct({ uuid });
                             refreshProducts();
                           }}
                         >
@@ -413,7 +413,7 @@ export function Folder() {
                         <Button
                           variant="destructive"
                           onClick={async () => {
-                            await Delete({ uuid });
+                            await DeleteProduct({ uuid });
                             refreshProducts();
                           }}
                         >
@@ -448,7 +448,10 @@ export function Folder() {
               textButtonPrincipal={nb.t("button")}
               textToolpitButtonPrincipal={nb.t("refresh")}
               onChange={async (e) => {
-                const res = await SearchProductQ(folder_id, e.target.value);
+                const res = await SearchFolderProducts(
+                  folder_id,
+                  e.target.value
+                );
                 setSearchValue(e.target.value);
                 setResultsSearch(res);
               }}

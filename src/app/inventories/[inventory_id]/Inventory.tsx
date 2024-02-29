@@ -6,7 +6,7 @@ import { ActionPanel } from "@/components/ActionPanel";
 import {
   useGetAInventory,
   useGetFoldersInventory,
-  GetInventoryProducts,
+  useGetInventoryProducts,
   useFolder,
 } from "@/hooks";
 import { useParams, usePathname, useRouter } from "next/navigation";
@@ -30,7 +30,7 @@ import { ComponentValidator } from "@/components/ComponentValidator";
 export function Inventory() {
   const { inventory, dataInventory } = useGetAInventory();
   const { folders, dataFolders, refreshFolders } = useGetFoldersInventory();
-  const { dataProducts } = GetInventoryProducts();
+  const { dataProducts } = useGetInventoryProducts();
   const Pathname = usePathname();
   const { inventory_id }: any = useParams();
   const { push } = useRouter();
