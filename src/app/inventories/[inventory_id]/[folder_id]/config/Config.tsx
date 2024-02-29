@@ -2,8 +2,8 @@
 "use client";
 import { ActionPanel } from "@/components/ActionPanel";
 import {
-  GetAFolder,
-  GetFoldersInventory,
+  useGetAFolder,
+  useGetFoldersInventory,
   useFolder,
   useProduct,
 } from "@/hooks";
@@ -36,10 +36,10 @@ import { Copy } from "lucide-react";
 import { toast } from "sonner";
 
 export function Config() {
-  const { folder, refreshFolder } = GetAFolder();
-  const { refreshFolders } = GetFoldersInventory();
+  const { folder, refreshFolder } = useGetAFolder();
+  const { refreshFolders } = useGetFoldersInventory();
   const { DeleteFolderProduct } = useProduct();
-  const { DeleteFolder, EditFolder, updatingFolder } = useFolder();
+  const { DeleteFolder, UpdateFolder, updatingFolder } = useFolder();
   const { push } = useRouter();
   const { handleSubmit, register, setValue } = useForm();
   const params: any = useParams();
@@ -86,7 +86,7 @@ export function Config() {
           <form
             onSubmit={handleSubmit(async (data) => {
               if (folder !== undefined) {
-                await EditFolder({
+                await UpdateFolder({
                   name: data.name,
                   description: data.description,
                   folder_uuid: folder.uuid,

@@ -21,21 +21,21 @@ interface TypeEditFolder {
 
 interface TypeSearchInventoryFolders {
   inventory_id: string;
-  create_by: string;
   paginate?: {
     page?: number | string | undefined | null;
   };
 }
 
 interface Values {
-  SearchInventoryFolders: (data: TypeSearchInventoryFolders) => Promise<any>;
-  allFolders: () => Promise<any>;
+  GetFolders: () => Promise<any>;
+  GetAFolder: (folder_id: string) => Promise<any>;
+  GetInventoryFolders: (data: TypeSearchInventoryFolders) => Promise<any>;
+  SearchInventoryFolders: (inventory_id: string, query: string) => Promise<any>;
+  SearchFolders: (query: string) => Promise<any>;
   CreateFolder: (data: TypeCreateFolder) => Promise<any>;
-  EditFolder: (data: TypeEditFolder) => Promise<any>;
-  SearchAFolder: (folder_uuid: string) => Promise<any>;
-  SearchFolderQ: (inventory_id: string, query: string) => Promise<any>;
-  DeleteInventoryFolder: (inventory_id: string) => Promise<any>;
+  UpdateFolder: (data: TypeEditFolder) => Promise<any>;
   DeleteFolder: ({ folder_uuid }: { folder_uuid: string }) => Promise<any>;
+  DeleteInventoryFolder: (inventory_id: string) => Promise<any>;
   creatingFolder: boolean;
   updatingFolder: boolean;
 }
@@ -47,10 +47,10 @@ export const useFolder = () => {
   return context;
 };
 
-export const GetAFolder = () => {
+export const useGetAFolder = () => {
   const [folder, setFolder] = useState<TypeFolder>();
   const { data: session }: any = useSession();
-  const { SearchAFolder } = useFolder();
+  const { GetAFolder } = useFolder();
   const params: any = useParams();
   const [refresh, setRefresh] = useState(false);
 
@@ -60,7 +60,7 @@ export const GetAFolder = () => {
 
   useEffect(() => {
     async function fetchFolder() {
-      const folder = await SearchAFolder(params.folder_id);
+      const folder = await GetAFolder(params.folder_id);
       setFolder(folder.data);
     }
     if (session?.user !== undefined) {
@@ -74,7 +74,7 @@ export const GetAFolder = () => {
   };
 };
 
-export const GetFoldersInventory = () => {
+export const useGetFoldersInventory = () => {
   const [dataFolders, setDataFolders] = useState<
     TypeFetchFolders | undefined
   >();
@@ -82,7 +82,7 @@ export const GetFoldersInventory = () => {
   const [loadingFolders, setLoadingFolders] = useState(false);
   const [refresh, setRefresh] = useState(false);
 
-  const { SearchInventoryFolders } = useFolder();
+  const { GetInventoryFolders } = useFolder();
   const { inventory_id }: any = useParams();
   const { data: session }: any = useSession();
 
@@ -101,8 +101,7 @@ export const GetFoldersInventory = () => {
   useEffect(() => {
     async function fetchFolders() {
       setLoadingFolders(true);
-      const res = await SearchInventoryFolders({
-        create_by: session?.user?._id ?? session?.user?.id,
+      const res = await GetInventoryFolders({
         inventory_id: inventory_id,
         paginate: {
           page: folder_page,
@@ -125,14 +124,14 @@ export const GetFoldersInventory = () => {
   };
 };
 
-export const GetAllFolders = () => {
+export const useGetFolders = () => {
   const [dataFolders, setDataFolders] = useState<
     TypeFetchFolders | undefined
   >();
   const [folders, seFolders] = useState<TypeFolder[] | undefined>([]);
   const [refresh, setRefresh] = useState(false);
   const { data: session }: any = useSession();
-  const { allFolders } = useFolder();
+  const { GetFolders } = useFolder();
 
   const refreshAllFolders = () => {
     setRefresh(!refresh);
@@ -140,7 +139,7 @@ export const GetAllFolders = () => {
 
   useEffect(() => {
     async function fetch() {
-      const res = await allFolders();
+      const res = await GetFolders();
       seFolders(res.data.docs);
       setDataFolders(res.data);
     }

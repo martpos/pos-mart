@@ -6,7 +6,7 @@ import { ComponentValidator } from "@/components/ComponentValidator";
 import { Button } from "@/components/ui/button";
 import {
   useGetAInventory,
-  GetAFolder,
+  useGetAFolder,
   GetFolderProducts,
   useLanguage,
   useProduct,
@@ -45,7 +45,7 @@ export function Folder() {
   const { inventory, dataInventory } = useGetAInventory();
   const { products, dataProducts, refreshProducts } = GetFolderProducts();
   const { Delete, SearchProductQ } = useProduct();
-  const { folder } = GetAFolder();
+  const { folder } = useGetAFolder();
   const Pathname = usePathname();
   const { inventory_id, folder_id }: any = useParams();
   const { push } = useRouter();
@@ -80,7 +80,7 @@ export function Folder() {
         ? (document.title = folder?.name + " - Mart")
         : (document.title = "Private Inventory Error - Mart");
     }
-  }, [folder, GetAFolder]);
+  }, [folder, useGetAFolder]);
 
   if (!folder) {
     return <LoadingPage />;

@@ -8,8 +8,8 @@ import { keaworksPanel, preferencesPanel } from "./config";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import {
-  GetAllFolders,
   GetAllProducts,
+  useGetFolders,
   useGetInventories,
   useInventory,
   useLanguage,
@@ -27,7 +27,7 @@ import { TypeInventory } from "@/types";
 export function Inventories() {
   const { dataInventory: data, refreshInventories } = useGetInventories();
   const { dataProducts } = GetAllProducts();
-  const { dataFolders } = GetAllFolders();
+  const { dataFolders } = useGetFolders();
   const { push } = useRouter();
   const { tl } = useLanguage();
   const { SearchInventories } = useInventory();

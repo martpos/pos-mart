@@ -3,14 +3,15 @@
 import { children } from "@/types";
 import { createContext, useState } from "react";
 import {
-  searchAllFolder,
+  getAFolder,
+  getFolders,
+  getInventoryFolders,
+  searchFolders,
   searchInventoryFolders,
   createFolder,
-  editFolder,
-  searchAFolder,
+  updateFolder,
   deleteFolder,
   deleteInventoryFolder,
-  searchFolderQ,
 } from "@/endpoint/pos/folder";
 import { useSession } from "next-auth/react";
 import { useToast } from "@/components/ui/use-toast";
@@ -27,7 +28,14 @@ interface TypeCreateFolder {
 interface TypeEditFolder {
   name: string;
   description: string;
-  folder_uuid: string;
+  folder_id: string;
+}
+
+interface TypeSearchInventoryFolders {
+  inventory_id: string;
+  paginate?: {
+    page?: number | string | undefined | null;
+  };
 }
 
 const FolderProvider = ({ children }: children) => {
@@ -38,34 +46,23 @@ const FolderProvider = ({ children }: children) => {
   const { push } = useRouter();
   const { inventory_id }: any = useParams();
 
-  const allFolders = async () => {
-    const res = await searchAllFolder(session?.user?._id ?? session?.user?.id);
+  const GetFolders = async () => {
+    const res = await getFolders(session?.user?._id ?? session?.user?.id);
     return res;
   };
-
-  const SearchAFolder = async (folder_uuid: string) => {
-    const res = await searchAFolder({
+  const GetAFolder = async (folder_id: string) => {
+    const res = await getAFolder({
       create_by: session?.user?._id ?? session?.user?.id,
-      folder_uuid,
+      folder_id,
     });
     return res;
   };
-
-  interface TypeSearchInventoryFolders {
-    inventory_id: string;
-    create_by: string;
-    paginate?: {
-      page?: number | string | undefined | null;
-    };
-  }
-
-  const SearchInventoryFolders = async ({
-    create_by,
+  const GetInventoryFolders = async ({
     inventory_id,
     paginate,
   }: TypeSearchInventoryFolders) => {
-    const res = await searchInventoryFolders({
-      create_by,
+    const res = await getInventoryFolders({
+      create_by: session?.user?._id ?? session?.user?.id,
       inventory_id,
       paginate: {
         page: paginate?.page,
@@ -73,7 +70,24 @@ const FolderProvider = ({ children }: children) => {
     });
     return res.data;
   };
-
+  const SearchInventoryFolders = async (
+    inventory_id: string,
+    query: string
+  ) => {
+    const res = await searchInventoryFolders({
+      create_by: session?.user?._id ?? session?.user?.id,
+      inventory_id,
+      query,
+    });
+    return res.data;
+  };
+  const SearchFolders = async (query: string) => {
+    const res = await searchFolders({
+      create_by: session?.user?._id ?? session?.user?.id,
+      query,
+    });
+    return res.data;
+  };
   const CreateFolder = async (data: TypeCreateFolder) => {
     if (creatingFolder) return;
     setCreatingFolder(true);
@@ -99,16 +113,14 @@ const FolderProvider = ({ children }: children) => {
     setCreatingFolder(false);
     return res;
   };
-
-  const EditFolder = async (data: TypeEditFolder) => {
+  const UpdateFolder = async (data: TypeEditFolder) => {
     if (updatingFolder) return;
     setUpdatingFolder(true);
-    const res = await editFolder(data);
+    const res = await updateFolder(data);
     setUpdatingFolder(false);
     toast({ title: "Successfully updated folder" });
     return res;
   };
-
   const DeleteFolder = async ({ folder_uuid }: { folder_uuid: string }) => {
     toast_sonner.promise(deleteFolder(folder_uuid), {
       loading: "Deleted folder",
@@ -119,7 +131,6 @@ const FolderProvider = ({ children }: children) => {
       },
     });
   };
-
   const DeleteInventoryFolder = async (inventory_id: string) => {
     toast_sonner.promise(
       deleteInventoryFolder({
@@ -139,28 +150,20 @@ const FolderProvider = ({ children }: children) => {
     );
   };
 
-  const SearchFolderQ = async (inventory_id: string, query: string) => {
-    const res = await searchFolderQ(
-      session?.user?._id ?? session?.user?.id,
-      inventory_id,
-      query
-    );
-    return res.data;
-  };
-
   return (
     <folderContext.Provider
       value={{
+        GetFolders,
+        GetAFolder,
+        GetInventoryFolders,
         SearchInventoryFolders,
-        allFolders,
+        SearchFolders,
         CreateFolder,
-        EditFolder,
-        SearchAFolder,
-        creatingFolder,
-        updatingFolder,
+        UpdateFolder,
         DeleteFolder,
         DeleteInventoryFolder,
-        SearchFolderQ,
+        updatingFolder,
+        creatingFolder,
       }}
     >
       {children}

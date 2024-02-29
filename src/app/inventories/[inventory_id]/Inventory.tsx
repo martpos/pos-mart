@@ -5,7 +5,7 @@ import React, { useEffect, useState } from "react";
 import { ActionPanel } from "@/components/ActionPanel";
 import {
   useGetAInventory,
-  GetFoldersInventory,
+  useGetFoldersInventory,
   GetInventoryProducts,
   useFolder,
 } from "@/hooks";
@@ -29,7 +29,7 @@ import { ComponentValidator } from "@/components/ComponentValidator";
 
 export function Inventory() {
   const { inventory, dataInventory } = useGetAInventory();
-  const { folders, dataFolders, refreshFolders } = GetFoldersInventory();
+  const { folders, dataFolders, refreshFolders } = useGetFoldersInventory();
   const { dataProducts } = GetInventoryProducts();
   const Pathname = usePathname();
   const { inventory_id }: any = useParams();
@@ -40,7 +40,7 @@ export function Inventory() {
   const [resultsSearch, setResultsSearch] = useState<
     TypeFolder[] | undefined
   >();
-  const { SearchFolderQ } = useFolder();
+  const { SearchInventoryFolders } = useFolder();
 
   const nextPage = () => {
     if (dataFolders === undefined) return;
@@ -189,7 +189,10 @@ export function Inventory() {
       <div className="px-3 flex flex-col gap-3">
         <Navbar
           onChange={async (e) => {
-            const res = await SearchFolderQ(inventory_id, e.target.value);
+            const res = await SearchInventoryFolders(
+              inventory_id,
+              e.target.value
+            );
             setSearchValue(e.target.value);
             setResultsSearch(res);
           }}
