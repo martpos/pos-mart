@@ -224,7 +224,9 @@ export function Inventory() {
       <div className="px-3 flex flex-col gap-3">
         <Navbar
           onChange={async (e) => {
-            const res = await SearchInventoryFolders(
+            setProductSearchResults(undefined);
+            setResultsSearch(undefined);
+            const folders = await SearchInventoryFolders(
               inventory_id,
               e.target.value
             );
@@ -233,8 +235,8 @@ export function Inventory() {
               e.target.value
             );
             setProductSearchResults(products);
+            setResultsSearch(folders);
             setSearchValue(e.target.value);
-            setResultsSearch(res);
           }}
           funtionRefresh={refreshFolders}
           hrefButtonPrincipal={`/inventories/${inventory_id}/create_folder`}

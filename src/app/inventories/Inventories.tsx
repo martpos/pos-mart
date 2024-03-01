@@ -123,9 +123,9 @@ export function Inventories() {
       keaworks={[
         ...keaworksPanel(ap.t, [
           page,
-          inventories?.length,
-          dataFolders?.docs?.length,
-          dataProducts?.docs?.length,
+          data?.totalDocs,
+          dataFolders?.totalDocs,
+          dataProducts?.totalDocs,
         ]),
       ]}
       preferences={preferencesPanel}

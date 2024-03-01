@@ -11,7 +11,7 @@ import {
   useLanguage,
   useProduct,
 } from "@/hooks";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useParams, usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { PreferencesPanel, keaworksPanel } from "./config";
@@ -162,127 +162,9 @@ export function Folder() {
           <TableCell className="first-letter:uppercase">{i + 1}</TableCell>
           <TableCell className="first-letter:uppercase">{name}</TableCell>
           <TableCell>{code}</TableCell>
-          <TableCell>{final_price}</TableCell>
-          <TableCell className="p-0 pl-3 ">
-            <Drawer>
-              <DrawerTrigger className="w-full h-[62px]">
-                <ArrowUpRight strokeWidth={1} />
-              </DrawerTrigger>
-              <DrawerContent>
-                <DrawerHeader>
-                  <DrawerTitle className="text-3xl text-center tracking-tighter font-black capitalize">
-                    {name}
-                  </DrawerTitle>
-                  <DrawerDescription className="text-center">
-                    Manage your product, editing, deleting and setting
-                    permissions
-                  </DrawerDescription>
-                </DrawerHeader>
-                <div className="w-full flex gap-2 flex-col items-center">
-                  <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
-                    <Badge
-                      className="w-[120px] h-[20px] rounded-sm"
-                      variant={"secondary"}
-                    >
-                      ID
-                    </Badge>
-                    <span className="text-sm whitespace-nowrap w-full overflow-hidden text-ellipsis">
-                      {uuid}
-                    </span>
-                  </div>
-                  <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
-                    <Badge
-                      className="w-[100px] h-[20px] rounded-sm"
-                      variant={"secondary"}
-                    >
-                      NAME
-                    </Badge>
-                    <span className="text-sm">{name}</span>
-                  </div>
-                  <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
-                    <Badge
-                      className="w-[100px] h-[20px] rounded-sm"
-                      variant={"secondary"}
-                    >
-                      CODE
-                    </Badge>
-                    <span className="text-sm">{code}</span>
-                  </div>
-                  <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
-                    <Badge
-                      className="w-[100px] h-[20px] rounded-sm"
-                      variant={"secondary"}
-                    >
-                      BASE PRICE
-                    </Badge>
-                    <span className="text-sm">{base_price}</span>
-                  </div>
-                  <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
-                    <Badge
-                      className="w-[100px] h-[20px] rounded-sm"
-                      variant={"secondary"}
-                    >
-                      CATEGORY
-                    </Badge>
-                    <span className="text-sm">
-                      {category === "" ? "No category" : category}
-                    </span>
-                  </div>
-                  <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
-                    <Badge
-                      className="w-[100px] h-[20px] rounded-sm"
-                      variant={"secondary"}
-                    >
-                      QUANTITY
-                    </Badge>
-                    <span className="text-sm">{quantity}</span>
-                  </div>
-                  <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
-                    <Badge
-                      className="w-[100px] h-[20px] rounded-sm"
-                      variant={"secondary"}
-                    >
-                      TAXES
-                    </Badge>
-                    <span className="text-sm">{taxes}</span>
-                  </div>
-                  <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
-                    <Badge
-                      className="w-[100px] h-[20px] rounded-sm"
-                      variant={"secondary"}
-                    >
-                      DESCRIPTION
-                    </Badge>
-                    <span className="text-sm">
-                      {description === "" ? "No description" : description}
-                    </span>
-                  </div>
-                </div>
-                <DrawerFooter>
-                  <div className="flex justify-center">
-                    <div className="flex w-full md:w-[600px] justify-start px-1 md:px-0 gap-3">
-                      <DrawerClose>
-                        <Button
-                          variant="destructive"
-                          onClick={async () => {
-                            await DeleteProduct({ uuid });
-                            setTimeout(() => {
-                              refreshProducts();
-                            }, 1000);
-                          }}
-                        >
-                          Delete Product
-                        </Button>
-                      </DrawerClose>
-                      <DrawerClose>
-                        <Button variant="secondary">Close</Button>
-                      </DrawerClose>
-                    </div>
-                  </div>
-                </DrawerFooter>
-              </DrawerContent>
-            </Drawer>
-          </TableCell>
+          <TableCell>{taxes}%</TableCell>
+          <TableCell>{quantity}</TableCell>
+          <TableCell>${final_price}</TableCell>
         </TableRow>
       );
     }
@@ -312,125 +194,9 @@ export function Folder() {
           <TableCell className="first-letter:uppercase">{i + 1}</TableCell>
           <TableCell className="first-letter:uppercase">{name}</TableCell>
           <TableCell>{code}</TableCell>
-          <TableCell>{final_price}</TableCell>
-          <TableCell className="p-0 pl-3 ">
-            <Drawer>
-              <DrawerTrigger className="w-full h-[62px]">
-                <ArrowUpRight strokeWidth={1} />
-              </DrawerTrigger>
-              <DrawerContent>
-                <DrawerHeader>
-                  <DrawerTitle className="text-3xl text-center tracking-tighter font-black capitalize">
-                    {name}
-                  </DrawerTitle>
-                  <DrawerDescription className="text-center">
-                    Manage your product, editing, deleting and setting
-                    permissions
-                  </DrawerDescription>
-                </DrawerHeader>
-                <div className="w-full flex gap-2 flex-col items-center">
-                  <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
-                    <Badge
-                      className="w-[120px] h-[20px] rounded-sm"
-                      variant={"secondary"}
-                    >
-                      ID
-                    </Badge>
-                    <span className="text-sm whitespace-nowrap w-full overflow-hidden text-ellipsis">
-                      {uuid}
-                    </span>
-                  </div>
-                  <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
-                    <Badge
-                      className="w-[100px] h-[20px] rounded-sm"
-                      variant={"secondary"}
-                    >
-                      NAME
-                    </Badge>
-                    <span className="text-sm">{name}</span>
-                  </div>
-                  <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
-                    <Badge
-                      className="w-[100px] h-[20px] rounded-sm"
-                      variant={"secondary"}
-                    >
-                      CODE
-                    </Badge>
-                    <span className="text-sm">{code}</span>
-                  </div>
-                  <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
-                    <Badge
-                      className="w-[100px] h-[20px] rounded-sm"
-                      variant={"secondary"}
-                    >
-                      BASE PRICE
-                    </Badge>
-                    <span className="text-sm">{base_price}</span>
-                  </div>
-                  <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
-                    <Badge
-                      className="w-[100px] h-[20px] rounded-sm"
-                      variant={"secondary"}
-                    >
-                      CATEGORY
-                    </Badge>
-                    <span className="text-sm">
-                      {category === "" ? "No category" : category}
-                    </span>
-                  </div>
-                  <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
-                    <Badge
-                      className="w-[100px] h-[20px] rounded-sm"
-                      variant={"secondary"}
-                    >
-                      QUANTITY
-                    </Badge>
-                    <span className="text-sm">{quantity}</span>
-                  </div>
-                  <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
-                    <Badge
-                      className="w-[100px] h-[20px] rounded-sm"
-                      variant={"secondary"}
-                    >
-                      TAXES
-                    </Badge>
-                    <span className="text-sm">{taxes}</span>
-                  </div>
-                  <div className="flex w-full md:w-[600px] justify-start px-5 md:px-0">
-                    <Badge
-                      className="w-[100px] h-[20px] rounded-sm"
-                      variant={"secondary"}
-                    >
-                      DESCRIPTION
-                    </Badge>
-                    <span className="text-sm">
-                      {description === "" ? "No description" : description}
-                    </span>
-                  </div>
-                </div>
-                <DrawerFooter>
-                  <div className="flex justify-center">
-                    <div className="flex w-full md:w-[600px] justify-start px-1 md:px-0 gap-3">
-                      <DrawerClose>
-                        <Button
-                          variant="destructive"
-                          onClick={async () => {
-                            await DeleteProduct({ uuid });
-                            refreshProducts();
-                          }}
-                        >
-                          Delete Product
-                        </Button>
-                      </DrawerClose>
-                      <DrawerClose>
-                        <Button variant="secondary">Close</Button>
-                      </DrawerClose>
-                    </div>
-                  </div>
-                </DrawerFooter>
-              </DrawerContent>
-            </Drawer>
-          </TableCell>
+          <TableCell>{taxes}%</TableCell>
+          <TableCell>{quantity}</TableCell>
+          <TableCell>${final_price}</TableCell>
         </TableRow>
       );
     }
@@ -465,8 +231,9 @@ export function Folder() {
                     <TableHead>#</TableHead>
                     <TableHead>{mf.t("header_table.name")}</TableHead>
                     <TableHead>{mf.t("header_table.code")}</TableHead>
+                    <TableHead>Taxes</TableHead>
+                    <TableHead>Quantity</TableHead>
                     <TableHead>{mf.t("header_table.final_price")}</TableHead>
-                    <TableHead>{mf.t("header_table.action")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
