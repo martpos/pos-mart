@@ -138,26 +138,14 @@ export function Folder() {
   );
 
   const map_products = products?.map(
-    (
-      {
-        _id,
-        code,
-        final_price,
-        name,
-        uuid,
-        base_price,
-        category,
-        quantity,
-        taxes,
-        description,
-      },
-      i
-    ) => {
+    ({ _id, code, final_price, name, uuid, quantity, taxes }, i) => {
       return (
         <TableRow
           key={_id}
           className="cursor-pointer"
-          onClick={() => push(Pathname)}
+          onClick={() => {
+            push(`${Pathname}/${uuid}`);
+          }}
         >
           <TableCell className="first-letter:uppercase">{i + 1}</TableCell>
           <TableCell className="first-letter:uppercase">{name}</TableCell>

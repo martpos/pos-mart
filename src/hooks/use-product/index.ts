@@ -4,6 +4,7 @@ import { productContext, CreateProduct } from "@/context/product";
 import { useSession } from "next-auth/react";
 import { useParams, useSearchParams } from "next/navigation";
 import { TypeFetchProducts, TypeProduct } from "@/types/product";
+import { ProductEdit } from "@/endpoint/pos/product";
 
 interface TypeSearchFolderProducts {
   folder_id: string;
@@ -24,7 +25,7 @@ interface Values {
   ) => Promise<any>;
   SearchProducts: (query: string) => Promise<any>;
   CreateProduct: (data: CreateProduct) => Promise<any>;
-  UpdateProduct: (data: CreateProduct) => Promise<any>;
+  UpdateProduct: (data: ProductEdit) => Promise<any>;
   DeleteProduct: ({ uuid }: { uuid: string }) => Promise<any>;
   DeleteFolderProduct: (folder_id: string) => Promise<any>;
   DeleteInventoryProduct: (inventory_id: string) => Promise<any>;
@@ -125,4 +126,25 @@ export const useGetProducts = () => {
   }, [session?.user?._id, session?.user?.id, refresh]);
 
   return { products, dataProducts, refreshAllProducts };
+};
+
+export const useGetAProduct = () => {
+  const [product, setProduct] = useState<TypeProduct | undefined>();
+  const [refresh, setRefresh] = useState(false);
+  const { product_id } = useParams();
+  const { GetAProduct } = useProduct();
+
+  const refreshAProduct = () => {
+    setRefresh(!refresh);
+  };
+
+  useEffect(() => {
+    const fetch = async () => {
+      const res = await GetAProduct(String(product_id));
+      setProduct(res);
+    };
+    fetch();
+  }, [refresh]);
+
+  return { product, refreshAProduct };
 };

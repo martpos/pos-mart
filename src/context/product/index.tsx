@@ -32,6 +32,18 @@ export interface CreateProduct {
   inventory_id: string;
   folder_id: string;
 }
+interface ProductEdit {
+  name: string;
+  description: string;
+  code: string;
+  quantity: number;
+  initial_cost: number;
+  base_price: number;
+  taxes: string;
+  final_price: number;
+  category: string;
+  product_id: string;
+}
 
 interface TypeGetFolderProducts {
   folder_id: string;
@@ -122,16 +134,10 @@ export const ProductProvider = ({ children }: children) => {
     setCreatingProduct(false);
     return res.data;
   };
-  const UpdateProduct = async (data: CreateProduct) => {
-    if (creatingProduct) return;
+  const UpdateProduct = async (data: ProductEdit) => {
     if (session?.user === undefined) return;
-    setCreatingProduct(true);
-
-    const res = await updateProduct({
-      ...data,
-      create_by: session?.user?._id ?? session?.user?.id,
-    });
-    setCreatingProduct(false);
+    const res = await updateProduct(data);
+    console.log(res);
     return res.data;
   };
   const DeleteProduct = async ({ uuid }: { uuid: string }) => {

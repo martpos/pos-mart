@@ -14,6 +14,18 @@ export interface Product {
   folder_id: string;
   create_by: string;
 }
+export interface ProductEdit {
+  name: string;
+  description: string;
+  code: string;
+  quantity: number;
+  initial_cost: number;
+  base_price: number;
+  taxes: string;
+  final_price: number;
+  category: string;
+  product_id: string;
+}
 interface getFolderProducts {
   folder_id: string;
   create_by: string;
@@ -109,7 +121,7 @@ export const searchProducts = async ({ create_by, query }: searchProducts) => {
 export const createProduct = async (data: Product) => {
   return await pos.post("/product/createProduct", data);
 };
-export const updateProduct = async (data: Product) => {
+export const updateProduct = async (data: ProductEdit) => {
   return await pos.put("/product/updateProduct", data);
 };
 export const deleteProduct = async (product_id: string) => {
