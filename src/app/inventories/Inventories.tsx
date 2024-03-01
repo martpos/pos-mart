@@ -271,7 +271,7 @@ export function Inventories() {
                           <div className="flex w-full justify-center">
                             <Drawer>
                               <DrawerTrigger asChild>
-                                <Button variant="link">Other results</Button>
+                                <Button variant="link">Suggestions</Button>
                               </DrawerTrigger>
                               <DrawerContent>
                                 <DrawerHeader>
