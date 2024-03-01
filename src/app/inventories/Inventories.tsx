@@ -180,17 +180,18 @@ export function Inventories() {
   const map_folders = folderSearchResults?.map(
     ({ name, inventory_id, uuid }, i) => {
       return (
-        <Button
-          className="w-full md:w-[700px] flex justify-start text-2xl capitalize font-black"
-          variant="ghost"
-          key={i}
-        >
+        <Button variant="secondary" key={i}>
           <Folder
             size={24}
             strokeWidth={1}
             className="fill-amber-500 text-amber-500"
           />
-          <Link href={`/inventories/${inventory_id}/${uuid}`}>{name}</Link>
+          <Link
+            className="w-full md:w-[700px] flex justify-start text-2xl capitalize font-black"
+            href={`/inventories/${inventory_id}/${uuid}`}
+          >
+            {name}
+          </Link>
         </Button>
       );
     }
@@ -198,17 +199,18 @@ export function Inventories() {
   const map_products = productSearchResults?.map(
     ({ name, inventory_id, folder_id }, i) => {
       return (
-        <Button
-          className="w-full md:w-[700px] flex justify-start text-2xl capitalize font-black"
-          variant="ghost"
-          key={i}
-        >
+        <Button variant="secondary" key={i}>
           <Circle
             size={24}
             strokeWidth={1}
             className="fill-blue-500 text-blue-500"
           />
-          <Link href={`/inventories/${inventory_id}/${folder_id}`}>{name}</Link>
+          <Link
+            className="w-full md:w-[700px] flex justify-start text-2xl capitalize font-black"
+            href={`/inventories/${inventory_id}/${folder_id}`}
+          >
+            {name}
+          </Link>
         </Button>
       );
     }
@@ -269,7 +271,7 @@ export function Inventories() {
                     }
                     elementFaild={
                       <ScrollArea className="h-[686px]">
-                        <div className="flex flex-col">
+                        <div className="flex flex-col gap-1">
                           {map_search}
                           <div className="flex w-full justify-center">
                             <Drawer>
@@ -293,14 +295,14 @@ export function Inventories() {
                                     </span>
                                   }
                                   elementFaild={
-                                    <section className="flex flex-col gap-1 px-5 h-[400px] md:items-center w-full">
+                                    <section className="flex flex-col gap-1 px-5 h-[400px] md:items-center w-full pb-5">
                                       <ScrollArea>
                                         <ComponentValidator
                                           condition={
                                             folderSearchResults?.length !== 0
                                           }
                                           elementCheck={
-                                            <div className="flex flex-col">
+                                            <div className="flex flex-col gap-1">
                                               <span className="text-sm text-neutral-500">
                                                 Folders
                                               </span>
@@ -313,7 +315,7 @@ export function Inventories() {
                                             productSearchResults?.length !== 0
                                           }
                                           elementCheck={
-                                            <div className="flex flex-col pt-5">
+                                            <div className="flex flex-col pt-5 gap-1">
                                               <span className="text-sm text-neutral-500">
                                                 Products
                                               </span>
