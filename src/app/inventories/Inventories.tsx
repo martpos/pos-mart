@@ -269,7 +269,7 @@ export function Inventories() {
                     }
                     elementFaild={
                       <ScrollArea className="h-[686px]">
-                        <div className="flex flex-col">
+                        <div className="flex flex-col gap-1">
                           {map_search}
                           <div className="flex w-full justify-center">
                             <Drawer>
