@@ -1,4 +1,5 @@
 export interface TypeIdsBase {
+  inventory_id?: string;
   uuid: string;
   _id: string;
   __v: 0;

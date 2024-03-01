@@ -14,6 +14,7 @@ import React from "react";
 interface Props {
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   funtionRefresh: () => void;
+  value?: string;
   hrefButtonPrincipal: string;
   textButtonPrincipal: string;
   textToolpitButtonPrincipal?: string;
@@ -27,12 +28,18 @@ export default function Navbar({
   textButtonPrincipal,
   textToolpitButtonPrincipal = "Refresh",
   placeholderInput,
+  value,
   className,
   onChange,
 }: Props) {
   return (
     <section className={`flex gap-3 ${className}`}>
-      <Input onChange={onChange} placeholder={placeholderInput} />
+      <Input
+        type="search"
+        defaultValue={value}
+        onChange={onChange}
+        placeholder={placeholderInput}
+      />
       <TooltipProvider delayDuration={100}>
         <Tooltip>
           <TooltipTrigger asChild>
