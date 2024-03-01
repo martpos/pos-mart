@@ -8,6 +8,7 @@ import {
   useGetFoldersInventory,
   useGetInventoryProducts,
   useFolder,
+  useProduct,
 } from "@/hooks";
 import { useParams, usePathname, useRouter } from "next/navigation";
 import { keaworksPanel, PreferencesPanel } from "./config";
@@ -18,7 +19,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
-import { Folder } from "lucide-react";
+import { Circle, Folder } from "lucide-react";
 import Link from "next/link";
 import { LoadingPage } from "../LoadingPage";
 import Navbar from "../Navbar";
@@ -26,21 +27,35 @@ import { LoadingContent } from "../LoadingContent";
 import { useTranslation } from "react-i18next";
 import { TypeFolder } from "@/types/folder";
 import { ComponentValidator } from "@/components/ComponentValidator";
+import { TypeProduct } from "@/types/product";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import {
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export function Inventory() {
-  const { inventory, dataInventory } = useGetAInventory();
-  const { folders, dataFolders, refreshFolders } = useGetFoldersInventory();
-  const { dataProducts } = useGetInventoryProducts();
   const Pathname = usePathname();
-  const { inventory_id }: any = useParams();
-  const { push } = useRouter();
-  const CountPage = dataFolders?.page ?? 1;
-  const { t } = useTranslation("global");
   const [searchValue, setSearchValue] = useState("");
   const [resultsSearch, setResultsSearch] = useState<
     TypeFolder[] | undefined
   >();
+  const [productSearchResults, setProductSearchResults] = useState<
+    TypeProduct[] | undefined
+  >();
+  const { inventory, dataInventory } = useGetAInventory();
+  const { folders, dataFolders, refreshFolders } = useGetFoldersInventory();
   const { SearchInventoryFolders } = useFolder();
+  const { SearchInventoryProducts } = useProduct();
+  const { dataProducts } = useGetInventoryProducts();
+  const { inventory_id }: any = useParams();
+  const { push } = useRouter();
+  const { t } = useTranslation("global");
+  const CountPage = dataFolders?.page ?? 1;
 
   const nextPage = () => {
     if (dataFolders === undefined) return;
@@ -183,6 +198,26 @@ export function Inventory() {
     );
   });
 
+  const map_products = productSearchResults?.map(
+    ({ name, inventory_id, folder_id }, i) => {
+      return (
+        <Button variant="secondary" key={i}>
+          <Circle
+            size={24}
+            strokeWidth={1}
+            className="fill-blue-500 text-blue-500"
+          />
+          <Link
+            className="w-full md:w-[700px] flex justify-start text-2xl capitalize font-black"
+            href={`/inventories/${inventory_id}/${folder_id}`}
+          >
+            {name}
+          </Link>
+        </Button>
+      );
+    }
+  );
+
   return (
     <div className="flex flex-col">
       {Panel}
@@ -193,6 +228,11 @@ export function Inventory() {
               inventory_id,
               e.target.value
             );
+            const products = await SearchInventoryProducts(
+              inventory_id,
+              e.target.value
+            );
+            setProductSearchResults(products);
             setSearchValue(e.target.value);
             setResultsSearch(res);
           }}
@@ -214,15 +254,79 @@ export function Inventory() {
               </span>
             </div>
           )}
-          {resultsSearch?.length === 0 && (
-            <div className="flex items-center justify-center h-full w-full ">
-              <span className="text-sm text-neutral-500">Folder no found</span>
-            </div>
-          )}
           <ComponentValidator
             condition={searchValue === ""}
             elementCheck={map_folders}
-            elementFaild={map_search}
+            elementFaild={
+              <ComponentValidator
+                condition={
+                  resultsSearch !== undefined ||
+                  productSearchResults !== undefined
+                }
+                elementCheck={
+                  <ComponentValidator
+                    condition={
+                      resultsSearch?.length === 0 &&
+                      productSearchResults?.length === 0
+                    }
+                    elementCheck={
+                      <p className="h-full w-full text-sm text-neutral-500 flex items-center justify-center">
+                        Without results
+                      </p>
+                    }
+                    elementFaild={
+                      <ScrollArea className="h-[686px]">
+                        <div className="flex flex-col gap-1">
+                          {map_search}
+                          <div className="flex w-full justify-center">
+                            <Drawer>
+                              <DrawerTrigger asChild>
+                                <Button variant="link">Other results</Button>
+                              </DrawerTrigger>
+                              <DrawerContent>
+                                <DrawerHeader>
+                                  <DrawerTitle className="text-3xl text-center font-black tracking-tighter">
+                                    Other results
+                                  </DrawerTitle>
+                                </DrawerHeader>
+                                <ComponentValidator
+                                  condition={productSearchResults?.length === 0}
+                                  elementCheck={
+                                    <span className="w-full text-sm text-neutral-500 h-[60px] flex items-center justify-center">
+                                      without results
+                                    </span>
+                                  }
+                                  elementFaild={
+                                    <section className="flex flex-col gap-1 px-5 h-[400px] md:items-center w-full pb-5">
+                                      <ScrollArea>
+                                        <ComponentValidator
+                                          condition={
+                                            productSearchResults?.length !== 0
+                                          }
+                                          elementCheck={
+                                            <div className="flex flex-col pt-5 gap-1">
+                                              <span className="text-sm text-neutral-500">
+                                                Products
+                                              </span>
+                                              {map_products}
+                                            </div>
+                                          }
+                                        />
+                                      </ScrollArea>
+                                    </section>
+                                  }
+                                />
+                              </DrawerContent>
+                            </Drawer>
+                          </div>
+                        </div>
+                      </ScrollArea>
+                    }
+                  />
+                }
+                elementFaild={<LoadingContent />}
+              />
+            }
           />
         </section>
         <section className="items-center flex justify-between">

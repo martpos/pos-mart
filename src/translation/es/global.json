@@ -83,7 +83,7 @@
           }
         },
         "nav_bar": {
-          "input": "Buscar en este inventario",
+          "input": "Buscar en este inventario una carpeta o producto",
           "refresh": "Actualizar Carpetas",
           "button": "Crear Carpeta"
         },

@@ -40,6 +40,11 @@ interface searchFolderProducts {
   folder_id: string;
   query: string;
 }
+interface searchInventoryProducts {
+  create_by: string;
+  inventory_id: string;
+  query: string;
+}
 interface searchProducts {
   create_by: string;
   query: string;
@@ -85,6 +90,15 @@ export const searchFolderProducts = async ({
 }: searchFolderProducts) => {
   return await pos.get(
     `/product/search/folderProducts/${create_by}/${folder_id}?search=${query}`
+  );
+};
+export const searchInventoryProducts = async ({
+  create_by,
+  inventory_id,
+  query,
+}: searchInventoryProducts) => {
+  return await pos.get(
+    `/product/search/inventoryProducts/${create_by}/${inventory_id}?search=${query}`
   );
 };
 export const searchProducts = async ({ create_by, query }: searchProducts) => {

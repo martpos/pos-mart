@@ -27,19 +27,14 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { TypeInventory } from "@/types";
 import { TypeFolder } from "@/types/folder";
 import { TypeProduct } from "@/types/product";
-import { LoadingContent } from "./LoadingContent";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Drawer,
-  DrawerClose,
   DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
-import { Separator } from "@/components/ui/separator";
 import { Circle, Folder } from "lucide-react";
 
 export function Inventories() {
@@ -335,7 +330,13 @@ export function Inventories() {
                     }
                   />
                 }
-                elementFaild={<LoadingContent />}
+                elementFaild={
+                  <div className="flex flex-col gap-1">
+                    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => {
+                      return <Skeleton key={i} className="w-full h-[65px]" />;
+                    })}
+                  </div>
+                }
               />
             }
           />

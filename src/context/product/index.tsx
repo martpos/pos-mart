@@ -13,6 +13,7 @@ import {
   deleteProduct,
   deleteFolderProduct,
   deleteInventoryProduct,
+  searchInventoryProducts,
 } from "@/endpoint/pos/product";
 import { children } from "@/types";
 import { useSession } from "next-auth/react";
@@ -87,6 +88,17 @@ export const ProductProvider = ({ children }: children) => {
     const res = await searchFolderProducts({
       create_by: session?.user?._id ?? session?.user?.id,
       folder_id,
+      query,
+    });
+    return res.data;
+  };
+  const SearchInventoryProducts = async (
+    inventory_id: string,
+    query: string
+  ) => {
+    const res = await searchInventoryProducts({
+      create_by: session?.user?._id ?? session?.user?.id,
+      inventory_id,
       query,
     });
     return res.data;
@@ -183,6 +195,7 @@ export const ProductProvider = ({ children }: children) => {
         GetAProduct,
         SearchProducts,
         SearchFolderProducts,
+        SearchInventoryProducts,
         CreateProduct,
         UpdateProduct,
         DeleteProduct,

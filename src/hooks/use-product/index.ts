@@ -18,6 +18,10 @@ interface Values {
   GetFolderProducts: (data: TypeSearchFolderProducts) => Promise<any>;
   GetInventoryProducts: (inventory_id: string) => Promise<any>;
   SearchFolderProducts: (folder_id: string, query: string) => Promise<any>;
+  SearchInventoryProducts: (
+    inventory_id: string,
+    query: string
+  ) => Promise<any>;
   SearchProducts: (query: string) => Promise<any>;
   CreateProduct: (data: CreateProduct) => Promise<any>;
   UpdateProduct: (data: CreateProduct) => Promise<any>;

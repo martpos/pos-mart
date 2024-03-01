@@ -47,6 +47,7 @@ const FolderProvider = ({ children }: children) => {
   const { inventory_id }: any = useParams();
 
   const GetFolders = async () => {
+    if (session?.user === undefined) return;
     const res = await getFolders(session?.user?._id ?? session?.user?.id);
     return res;
   };
