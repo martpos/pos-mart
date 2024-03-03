@@ -184,7 +184,7 @@ export function Account() {
                             </DrawerHeader>
                             <DrawerClose>
                               <ScrollArea>
-                                <div className="flex justify-start md:justify-center gap-1">
+                                <div className="flex justify-start md:justify-center gap-1 px-3 pb-3">
                                   {avatar.map(({ url }, i) => {
                                     return (
                                       <Image
