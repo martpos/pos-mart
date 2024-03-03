@@ -23,7 +23,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Switch } from "@/components/ui/switch";
 import { toast } from "sonner";
 import { ButtonLoader } from "@/components/ButtonLoader";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -32,7 +31,6 @@ import {
   DrawerClose,
   DrawerContent,
   DrawerDescription,
-  DrawerFooter,
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
@@ -76,7 +74,7 @@ export function Account() {
   }
 
   const handleSubmitAccount = handleSubmit(async (data) => {
-    if (data === undefined) return;
+    if (account === undefined) return;
     setUpdating(true);
     const res = await UpdateAccount({
       name: data.name,

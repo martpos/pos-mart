@@ -57,6 +57,7 @@ export const AccountProvider = ({ children }: children) => {
         message: res.message,
       };
     }
+    return res;
   };
 
   const UpdateImageAccount = async () => {
