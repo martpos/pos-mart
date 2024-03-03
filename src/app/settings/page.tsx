@@ -1,13 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
-import React, { useEffect, useState } from "react";
-import { Skeleton } from "@/components/ui/skeleton";
-import { useAccount } from "@/hooks/use-account";
 import Image from "next/image";
-import { useForm } from "react-hook-form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import { ActionPanel } from "@/components/ActionPanel";
 import { LayoutPage } from "@/components/LayoutPage";
 import {
@@ -19,74 +14,9 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { ButtonLoader } from "@/components/ButtonLoader";
 import { toast } from "sonner";
-import { Switch } from "@/components/ui/switch";
-import { facebook, google } from "@/lib/svg";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from "@/components/ui/drawer";
-import { ComponentValidator } from "@/components/ComponentValidator";
-import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
-import { avatar } from "./avatars";
-import { useTheme } from "next-themes";
-import { useSession, SessionContext } from "next-auth/react";
-import { Eye, EyeOff } from "lucide-react";
-
-function Picture() {
-  const {
-    data: {
-      picture: { url, status },
-    },
-    inputFileRef,
-    handleFileChange,
-  } = useAccount();
-  return (
-    <>
-      <input
-        accept="image/*"
-        type="file"
-        hidden
-        style={{ display: "none" }}
-        ref={inputFileRef}
-        onChange={handleFileChange}
-      />
-      {!status && (
-        <div className="w-[85px] h-[85px] flex justify-end">
-          <Skeleton className="rounded-xl w-[75px] h-[75px] cursor-pointer" />
-        </div>
-      )}
-      {status && (
-        <div className="w-[85px] h-[85px] flex justify-end">
-          <div>
-            <Image
-              className={`rounded-xl w-[75px] h-[75px] cursor-pointer`}
-              width={80}
-              height={80}
-              src={url}
-              alt="@martpos"
-              priority={true}
-            />
-            <Skeleton className="w-[75px] h-[0px]" />
-          </div>
-        </div>
-      )}
-    </>
-  );
-}
+import { google } from "@/lib/svg";
+import { useSession } from "next-auth/react";
 
 export default function Settings() {
   const { data }: any = useSession();

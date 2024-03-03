@@ -1,15 +1,13 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
-import { toast } from "@/components/ui/use-toast";
 import {
   getAccount,
   updateAccount,
   updateAccountType,
-  apiChangeProfilePicture,
-  apiDeleteProfilePicture,
-  apiChangeProfilePictureURL,
+  updateImageAccount,
+  updateImageAccountUrl,
 } from "@/endpoint/account";
-import { DataCredsProfile, children } from "@/types";
+import { children } from "@/types";
 import { useSession } from "next-auth/react";
 import { createContext, createRef, useEffect, useState } from "react";
 import { toast as sonner } from "sonner";
@@ -17,35 +15,13 @@ import { AccountType } from "./types";
 
 export const AccountContext = createContext({});
 
-const initalData = {
-  country: "",
-  createdAt: "",
-  email: "",
-  fullname: "Your name",
-  picture: {
-    url: "https://res.cloudinary.com/jeffersoncloud/image/upload/v1701628837/photos/e9fqfyuthrjjo9ojcw6p.jpg",
-    status: false,
-  },
-  id: "",
-};
-
 export const AccountProvider = ({ children }: children) => {
   const { data: session }: any = useSession();
-  const [account, setAccount] = useState<AccountType>({
-    account: {
-      name: "Your name",
-      last_name: "",
-      image: {
-        url: "https://res.cloudinary.com/jeffersoncloud/image/upload/v1709414821/avatars-mart/bbnqrcaithflzingndk8.svg",
-      },
-    },
-  });
-  const [profilePhoto, setProfilePhoto] = useState<any>(false);
-  const [onLoadImg, setOnLoadImg] = useState(false);
-  const [data, setData] = useState<DataCredsProfile>(initalData);
+  const [account, setAccount] = useState<AccountType>();
   const [newPhoto, setNewPhoto] = useState<{ photo: File | null }>({
     photo: null,
   });
+  const inputFileRef = createRef<HTMLInputElement>();
 
   const GetAccount = async () => {
     if (session === undefined) return;
@@ -56,7 +32,7 @@ export const AccountProvider = ({ children }: children) => {
         account: session?.user?.account ?? "google",
       },
     });
-    setAccount(data);
+    setAccount(data.account);
     return data;
   };
 
@@ -83,68 +59,41 @@ export const AccountProvider = ({ children }: children) => {
     }
   };
 
-  const changePhoto = async () => {
-    if (newPhoto.photo === null) return;
-    const data = await GetAccount();
-    sonner.promise(apiChangeProfilePicture(newPhoto, data.id), {
+  const UpdateImageAccount = async () => {
+    sonner.promise(updateImageAccount(newPhoto, session?.user?.id), {
       loading: "Loading image",
       async success(res) {
         await GetAccount();
-        setNewPhoto({
-          photo: null,
-        });
-        return res.data.message;
+        setNewPhoto({ photo: null });
+        return res?.data?.message;
       },
       error: "Error loading image",
     });
   };
 
-  const changePhotoURL = async (url: string) => {
-    const data = await GetAccount();
-    sonner.promise(apiChangeProfilePictureURL({ id: data.id, url }), {
-      loading: "Loading Avatar",
-      async success(res) {
-        await GetAccount();
-        return res.data.message;
-      },
-      error: "Error loading image",
-    });
+  const UpdateImageAccountUrl = async (url: string) => {
+    sonner.promise(
+      updateImageAccountUrl({ auth: { id: session?.user?.id }, url }),
+      {
+        loading: "Loading Avatar",
+        async success(res) {
+          await GetAccount();
+          return res.data.message;
+        },
+        error: "Error loading image",
+      }
+    );
   };
 
-  const deletePhoto = async () => {
-    const data = await GetAccount();
-    toast({
-      title: "Deleting profile photo. Please wait.",
-      description: "This process may take a moment.",
-    });
-    const res = await apiDeleteProfilePicture(data.id);
-    if (res.data.status === 200) {
-      await GetAccount();
-      toast({
-        title: "Profile photo deleted successfully!",
-        description: "You no longer have a profile photo.",
-      });
-    }
-  };
-
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const selectImage = (event: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = event.target.files && event.target.files[0];
-    setNewPhoto({
-      photo: selectedFile,
-    });
+    setNewPhoto({ photo: selectedFile });
   };
 
-  const inputFileRef = createRef<HTMLInputElement>();
-  const handleImageClick = () => {
+  const imageClick = () => {
     if (inputFileRef.current) {
       inputFileRef.current.click();
     }
-  };
-
-  const handleImageLoad = () => {
-    setTimeout(() => {
-      setOnLoadImg(true);
-    }, 1000);
   };
 
   useEffect(() => {
@@ -153,26 +102,20 @@ export const AccountProvider = ({ children }: children) => {
 
   useEffect(() => {
     if (newPhoto.photo !== null) {
-      changePhoto();
+      UpdateImageAccount();
     }
   }, [newPhoto]);
 
   return (
     <AccountContext.Provider
       value={{
-        account,
         GetAccount,
         UpdateAccount,
-        changePhoto,
-        deletePhoto,
-        handleFileChange,
-        handleImageClick,
+        UpdateImageAccountUrl,
+        selectImage,
+        imageClick,
         inputFileRef,
-        profilePhoto,
-        data,
-        onLoadImg,
-        handleImageLoad,
-        changePhotoURL,
+        account,
       }}
     >
       {children}

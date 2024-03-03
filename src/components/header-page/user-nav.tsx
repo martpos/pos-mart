@@ -106,9 +106,7 @@ const buttonsSheetMart: typeButtonSheetMart[][] = [
 ];
 
 export function UserNav() {
-  const {
-    data: { picture, fullname },
-  } = useAccount();
+  const { account } = useAccount();
   const { data: session }: any = useSession();
   const { push } = useRouter();
   const { theme } = useTheme();
@@ -122,7 +120,9 @@ export function UserNav() {
           <Button variant="ghost" className="relative h-8 w-8 rounded-full">
             <Avatar className="h-10 w-10">
               <AvatarImage
-                src={!picture.url ? not_picture_url : picture.url}
+                src={
+                  !account?.image?.url ? not_picture_url : account?.image?.url
+                }
                 alt="@martpos"
               />
               <AvatarFallback></AvatarFallback>
@@ -135,13 +135,17 @@ export function UserNav() {
               <div className="w-full flex items-center gap-3">
                 <Avatar className="h-14 w-14">
                   <AvatarImage
-                    src={!picture.url ? not_picture_url : picture.url}
+                    src={
+                      !account?.image?.url
+                        ? not_picture_url
+                        : account?.image?.url
+                    }
                     alt="@martpos"
                   />
                 </Avatar>
                 <div className="w-full flex flex-col items-start">
                   <span className="w-[250px] text-start text-ellipsis whitespace-nowrap overflow-hidden text-3xl font-black">
-                    {fullname ?? "Your name"}
+                    {account?.name ?? "Your name"}
                   </span>
                   <div className="w-[250px] text-ellipsis whitespace-nowrap overflow-hidden text-start text-sm text-neutral-500 font-medium">
                     {session?.user?.email}

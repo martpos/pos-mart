@@ -29,11 +29,6 @@ export interface updateAccountType {
   };
 }
 
-// getAccount,
-// updateAccount,
-// updateImageAccount,
-// updateImageAccountUrl,
-
 export const getAccount = async (data: getAccount) => {
   const res = await account.post("/getAccount", data);
   return res.data;
@@ -44,22 +39,19 @@ export const updateAccount = async (data: updateAccountType) => {
   return res.data;
 };
 
-export const apiChangeProfilePicture = async (data: any, id: string) => {
+export const updateImageAccount = async (data: any, id: string) => {
   const form = new FormData();
   for (let key in data) {
     form.append(key, data[key]);
   }
-  return await account.put(`/picture/${id}`, form, header);
+  return await account.put(`/updateImageAccount/${id}`, form, header);
 };
 
-export const apiChangeProfilePictureURL = async (data: {
+export const updateImageAccountUrl = async (data: {
   url: string;
-  id: string;
+  auth: {
+    id: string;
+  };
 }) => {
-  return await account.put(`/picture_url/${data.id}`, data);
-};
-
-export const apiDeleteProfilePicture = async (id: string) => {
-  const data = await account.delete(`/picture/${id}`);
-  return data;
+  return await account.put(`/updateImageAccountUrl`, data);
 };

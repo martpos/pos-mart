@@ -1,24 +1,16 @@
 import { AccountContext } from "@/context";
 import { AccountType } from "@/context/account/types";
 import { updateAccountType } from "@/endpoint";
-import { DataCredsProfile } from "@/types";
 import React, { RefObject, useContext } from "react";
 
 interface values {
-  updateProfile: (data: object) => Promise<any>;
-  changePhoto: () => Promise<any>;
-  deletePhoto: () => Promise<any>;
   GetAccount: () => Promise<any>;
   UpdateAccount: (data: updateAccountType) => Promise<any>;
-  account: AccountType;
-  handleFileChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  handleImageClick: () => void;
+  UpdateImageAccountUrl: (url: string) => Promise<any>;
+  selectImage: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  imageClick: () => void;
   inputFileRef: RefObject<HTMLInputElement>;
-  profilePhoto: any;
-  data: DataCredsProfile;
-  onLoadImg: boolean;
-  handleImageLoad: () => {};
-  changePhotoURL: (url: string) => {};
+  account: AccountType;
 }
 
 export const useAccount = () => {

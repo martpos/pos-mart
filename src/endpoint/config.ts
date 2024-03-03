@@ -8,7 +8,7 @@ const API_PRODUCTION_POS_URL = `https://api-mart-pos.onrender.com/${ENDPOINT_POS
 const API_LOCAL_POS_URL = `http://localhost:1204/${ENDPOINT_POS}`;
 
 export const account = axios.create({
-  baseURL: API_PRODUCTION_PROFILE_URL,
+  baseURL: API_LOCAL_PROFILE_URL,
   withCredentials: true,
 });
 
