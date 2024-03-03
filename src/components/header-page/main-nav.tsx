@@ -49,6 +49,18 @@ export function MainNav({
           </Link>
         </Button>
         <Button
+          variant={pn === "/account" ? "default" : "ghost"}
+          size="xs"
+          asChild
+        >
+          <Link
+            href="/account"
+            className={`break-normal whitespace-nowrap text-sm font-medium transition-colors`}
+          >
+            Account
+          </Link>
+        </Button>
+        <Button
           variant={pn === "/settings" ? "default" : "ghost"}
           size="xs"
           asChild

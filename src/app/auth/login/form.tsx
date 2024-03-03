@@ -8,11 +8,11 @@ import { Label } from "@/components/ui/label";
 import { useForm } from "react-hook-form";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { useToast } from "@/components/ui/use-toast";
 import { ToastAction } from "@/components/ui/toast";
-import { Loader2 } from "lucide-react";
-import { facebook, google } from "@/lib/svg";
+import { Eye, EyeOff, Loader2 } from "lucide-react";
+import { google } from "@/lib/svg";
 import { useLanguage } from "@/hooks";
+import { toast } from "sonner";
 
 interface UserAuthFormProps extends React.HTMLAttributes<HTMLDivElement> {}
 
@@ -20,9 +20,9 @@ export function FormLogin({ className, ...props }: UserAuthFormProps) {
   const [loading, setLoading] = useState(false);
   const { register, handleSubmit } = useForm();
   const { push } = useRouter();
-  const { toast } = useToast();
   const { tl } = useLanguage();
   const al = tl({ path: "page.auth.login" });
+  const [viewPassword, setViewPassword] = useState(false);
 
   const handleSignIn = async (data: any) => {
     setLoading(true);
@@ -33,16 +33,20 @@ export function FormLogin({ className, ...props }: UserAuthFormProps) {
     });
     if (res?.error) {
       setLoading(false);
-      toast({
-        title: `${res?.error}`,
-        action: <ToastAction altText="Goto schedule to undo">Undo</ToastAction>,
+      toast.error(res.error, {
+        cancel: {
+          label: "Close",
+        },
       });
     }
-    if (res?.ok)
-      toast({
-        title: "Welcome to Mart",
-        action: <ToastAction altText="Goto schedule to undo">Undo</ToastAction>,
+    if (res?.ok) {
+      toast.success("Welcome to mart", {
+        cancel: {
+          label: "Close",
+        },
       });
+    }
+
     if (res?.ok) return push("/");
   };
 
@@ -64,14 +68,26 @@ export function FormLogin({ className, ...props }: UserAuthFormProps) {
             </div>
             <div>
               <Label htmlFor="password">{al.t("inputs.password")}</Label>
-              <Input
-                placeholder="**********"
-                type="password"
-                autoCapitalize="none"
-                autoComplete="email"
-                autoCorrect="off"
-                {...register("password")}
-              />
+              <div className="flex w-full border rounded-md bg-white dark:bg-black">
+                <input
+                  className="w-full text-sm bg-transparent focus:outline-none pl-3"
+                  placeholder="**********"
+                  type={viewPassword ? "text" : "password"}
+                  {...register("password")}
+                />
+                <span
+                  onClick={() => {
+                    setViewPassword(!viewPassword);
+                  }}
+                  className="h-[40px] cursor-pointer w-[50px] flex items-center justify-center"
+                >
+                  {viewPassword ? (
+                    <Eye strokeWidth={1} size={20} />
+                  ) : (
+                    <EyeOff strokeWidth={1} size={20} />
+                  )}
+                </span>
+              </div>
             </div>
           </div>
           <br />

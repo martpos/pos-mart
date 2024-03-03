@@ -242,7 +242,7 @@
         "title": "Create Account",
         "description": "Enter your email below to create your account",
         "inputs": {
-          "fullname": "Full Name",
+          "account": "Account",
           "email": "Correo electrónico",
           "password": "Contraseña",
           "btn": {

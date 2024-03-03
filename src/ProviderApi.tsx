@@ -4,19 +4,19 @@ import {
   AuthProvider,
   FolderProvider,
   InventoryProvider,
-  ProfileUserProvider,
+  AccountProvider,
 } from "./context";
 
 export function ProviderApi({ children }: children) {
   return (
     <AuthProvider>
-      <ProfileUserProvider>
+      <AccountProvider>
         <InventoryProvider>
           <FolderProvider>
             <ProductProvider>{children}</ProductProvider>
           </FolderProvider>
         </InventoryProvider>
-      </ProfileUserProvider>
+      </AccountProvider>
     </AuthProvider>
   );
 }

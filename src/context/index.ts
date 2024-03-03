@@ -1,4 +1,4 @@
 export * from "./auth";
-export * from "./profile";
+export * from "./account";
 export * from "./inventory";
 export * from "./folder";

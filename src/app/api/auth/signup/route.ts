@@ -1,20 +1,14 @@
-import { NextResponse } from "next/server";
-import User from "@/models/user";
-import { connectDB } from "@/lib/mongodb";
 import bcrypt from "bcryptjs";
+import { NextResponse } from "next/server";
+import auth from "@/models/auth_account";
+import { connectDB } from "@/lib/mongodb";
+import { v4 as v4id } from "uuid";
 
 export async function POST(request: Request) {
   try {
     await connectDB();
-    const { email, password, fullname } = await request.json();
-    const userFound = await User.findOne({ email });
-
-    if (fullname === "") {
-      return NextResponse.json({
-        message: "Full name is required",
-        status: 409,
-      });
-    }
+    const { email, password, name } = await request.json();
+    const userFound = await auth.findOne({ email });
 
     if (userFound) {
       return NextResponse.json({
@@ -31,24 +25,23 @@ export async function POST(request: Request) {
     }
 
     const hashedPassword = await bcrypt.hash(password, 12);
+    const generated_id = v4id();
 
-    const user = new User({
-      email,
-      fullname,
+    const user = new auth({
+      id: generated_id,
       password: hashedPassword,
+      email,
+      name,
     });
-    const savedUser = await user.save();
+    await user.save();
 
     return NextResponse.json({
-      status: 204,
       message: "Account created successfully",
-      fullname: savedUser.fullname,
-      email: savedUser.email,
-      id: savedUser._id,
+      status: 204,
     });
   } catch (error) {
     if (error instanceof Error) {
-      return NextResponse.json({ message: error.message }, { status: 400 });
+      return NextResponse.json({ message: error.message }, { status: 200 });
     }
   }
 }

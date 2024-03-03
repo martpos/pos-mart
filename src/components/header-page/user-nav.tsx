@@ -1,7 +1,7 @@
 "use client";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { useProfile } from "@/hooks/use-profile";
+import { useAccount } from "@/hooks/use-account";
 import { useSession, signOut } from "next-auth/react";
 import { Separator } from "../ui/separator";
 import {
@@ -108,7 +108,7 @@ const buttonsSheetMart: typeButtonSheetMart[][] = [
 export function UserNav() {
   const {
     data: { picture, fullname },
-  } = useProfile();
+  } = useAccount();
   const { data: session }: any = useSession();
   const { push } = useRouter();
   const { theme } = useTheme();

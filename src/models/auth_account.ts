@@ -1,6 +1,14 @@
 import { Schema, model, models } from "mongoose";
 
-const userSchema = new Schema({
+const authSchema = new Schema({
+  id: {
+    type: String,
+    required: true,
+  },
+  name: {
+    type: String,
+    required: true,
+  },
   email: {
     type: String,
     unique: true,
@@ -15,13 +23,11 @@ const userSchema = new Schema({
     required: [true, "Password is required"],
     select: false,
   },
-  fullname: {
+  account: {
     type: String,
-    required: [true, "Fullname is required"],
-    mixLength: [3, "Fullname must be at least 3 characters"],
-    maxLength: [50, "Fullname must be at least 50 characters"],
+    default: "mart",
   },
 });
 
-const UserModel = models.User || model("User", userSchema);
-export default UserModel;
+const authModel = models.auth_account || model("auth_account", authSchema);
+export default authModel;

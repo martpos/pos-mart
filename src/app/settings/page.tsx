@@ -2,7 +2,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useProfile } from "@/hooks/use-profile";
+import { useAccount } from "@/hooks/use-account";
 import Image from "next/image";
 import { useForm } from "react-hook-form";
 import { Input } from "@/components/ui/input";
@@ -43,6 +43,8 @@ import { ComponentValidator } from "@/components/ComponentValidator";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { avatar } from "./avatars";
 import { useTheme } from "next-themes";
+import { useSession, SessionContext } from "next-auth/react";
+import { Eye, EyeOff } from "lucide-react";
 
 function Picture() {
   const {
@@ -51,7 +53,7 @@ function Picture() {
     },
     inputFileRef,
     handleFileChange,
-  } = useProfile();
+  } = useAccount();
   return (
     <>
       <input
@@ -87,255 +89,84 @@ function Picture() {
 }
 
 export default function Settings() {
-  const [updateFullName, setUpdateFullName] = useState(false);
-  const { handleSubmit, register, setValue } = useForm();
-  const {
-    data: {
-      email,
-      fullname,
-      picture: { url, status },
-    },
-    updateProfile,
-    handleImageClick,
-    changePhotoURL,
-  } = useProfile();
-  const { theme } = useTheme();
-
-  useEffect(() => {
-    setValue("fullname", fullname);
-    setValue("email", email);
-  }, [fullname, setValue, email]);
-
-  const loadingName =
-    fullname === undefined ? "Loading..." : fullname === "" ? "Name" : fullname;
-  const loadingGmail =
-    fullname === undefined ? "Loading..." : email === "" ? "Gmail" : email;
+  const { data }: any = useSession();
 
   return (
     <LayoutPage>
       <ActionPanel
-        title="Settings"
+        title="Settings Account"
         description="Make the necessary account settings."
-        keaworks={[{ text: loadingName }, { text: loadingGmail }]}
+        keaworks={[{ text: data?.user?.email }]}
         preferences={{
           buttonBack: {
             render: true,
             route: "/",
-            text: "Home",
+            text: "POS",
           },
           viewKeaworks: true,
         }}
       />
       <Card className="mx-3">
         <CardHeader>
-          <div className="flex justify-between items-start gap-5">
-            <div>
-              <CardTitle>Picture</CardTitle>
-              <CardDescription className="w-4/5">
-                Click on the picture to upload a custom one from your files.
-              </CardDescription>
-            </div>
-            <Drawer>
-              <DrawerTrigger>
-                <Picture />
-              </DrawerTrigger>
-              <DrawerContent className="flex flex-col items-center">
-                <DrawerHeader>
-                  <DrawerTitle className="text-4xl font-black tracking-tighter">
-                    {fullname}
-                  </DrawerTitle>
-                </DrawerHeader>
-                <ComponentValidator
-                  condition={status}
-                  elementCheck={
-                    <Image
-                      className={`rounded-xl`}
-                      width={350}
-                      height={350}
-                      src={url}
-                      alt="@martpos"
-                      priority={true}
-                    />
-                  }
-                  elementFaild={
-                    <Skeleton className="rounded-xl w-[350px] h-[350px] cursor-pointer" />
-                  }
-                />
-                <h2 className="text-2xl pt-3 font-black">Avatars</h2>
-                <div className={`body-${theme}-3 flex justify-center h-[75px]`}>
-                  <ScrollArea>
-                    <div className="flex p-3 gap-3 items-center w-full justify-start">
-                      {avatar.map((avatar, i) => {
-                        return (
-                          <Image
-                            className={`cursor-pointer rounded-full  ${
-                              url === avatar.url
-                                ? "border-blue-500 border-2"
-                                : "border-neutral-500 border"
-                            } transition-all`}
-                            onClick={async () => {
-                              await changePhotoURL(avatar.url);
-                            }}
-                            key={i}
-                            src={avatar.url}
-                            width={50}
-                            height={50}
-                            quality={100}
-                            alt="@avatars_mart"
-                          />
-                        );
-                      })}
-                    </div>
-                    <ScrollBar orientation="horizontal" />
-                  </ScrollArea>
-                </div>
-              </DrawerContent>
-            </Drawer>
-          </div>
-          <Separator />
-        </CardHeader>
-        <CardContent className="flex items-center justify-between gap-3">
+          <CardTitle className="text-3xl font-black tracking-tighter capitalize">
+            authenticated
+          </CardTitle>
           <CardDescription>
-            An picture is optional but strongly recommended.
-          </CardDescription>
-          <Button variant="secondary" onClick={handleImageClick}>
-            Upload
-          </Button>
-        </CardContent>
-      </Card>
-      <Card className="mx-3">
-        <CardHeader>
-          <CardTitle>Your information</CardTitle>
-          <CardDescription>
-            You can update your data at any time.
+            You have started section to mart with the following information
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form
-            className="flex flex-col gap-5"
-            onSubmit={handleSubmit(async (data) => {
-              setUpdateFullName(true);
-              const res = await updateProfile(data);
-              if (res.status === 200) {
-                setUpdateFullName(false);
-              }
-            })}
-          >
+          <form className="flex flex-col gap-5">
             <div className="flex flex-col space-y-1.5">
-              <Label htmlFor="name">Full name</Label>
+              <Label htmlFor="name">Email</Label>
               <Input
+                value={data?.user?.email}
                 placeholder="Type your full name"
-                {...register("fullname", {
-                  required: true,
-                  maxLength: 32,
-                })}
-              />
-            </div>
-            <div className="flex flex-col space-y-1.5">
-              <Label htmlFor="name">
-                Email <span className="text-blue-500 opacity-80">(Public)</span>
-              </Label>
-              <Input
-                type="email"
-                placeholder="Place a public email to show"
-                {...register("email", {
-                  required: true,
-                })}
               />
             </div>
             <div className="flex flex-col space-y-1.5">
               <Label>
-                Username <span className="text-neutral-500">(Coming soon)</span>
+                Password <span className="text-neutral-500">(hidden)</span>
               </Label>
-              <Input placeholder="Customize your username" disabled />
+              <Input value={"************"} />
             </div>
             <div className="flex flex-col space-y-1.5">
-              <Label htmlFor="name">
-                Country <span className="text-neutral-500">(Coming soon)</span>
-              </Label>
-              <Input placeholder="Set your country" disabled />
-            </div>
-            <div className="flex flex-col space-y-1.5">
-              <Label htmlFor="framework">
-                Genre <span className="text-neutral-500">(Coming soon)</span>
-              </Label>
-              <Select>
-                <SelectTrigger disabled id="framework">
-                  <SelectValue placeholder="Select your genre" />
-                </SelectTrigger>
-                <SelectContent position="popper">
-                  <SelectItem value="male">Male</SelectItem>
-                  <SelectItem value="female">Female</SelectItem>
-                  <SelectItem value="other">Other</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="w-full flex items-center justify-end">
-              <ButtonLoader
-                isLoading={updateFullName}
-                baseText="Save"
-                loadingText="Saving"
-              />
+              <Label htmlFor="name">Authenticated with</Label>
+              <div className="flex w-full border rounded-md bg-white dark:bg-black">
+                <span className="h-[40px] cursor-pointer w-[45px] flex items-center justify-center">
+                  {data?.user === undefined ? (
+                    ""
+                  ) : data?.user?.account ? (
+                    <Image
+                      src={"/favicon-mart.png"}
+                      alt="@mart"
+                      width={24}
+                      height={24}
+                      priority
+                      quality={100}
+                    />
+                  ) : (
+                    google
+                  )}
+                </span>
+                <input
+                  className="w-full capitalize text-sm bg-transparent focus:outline-none"
+                  value={
+                    data?.user === undefined
+                      ? ""
+                      : data?.user?.account ?? "google"
+                  }
+                  type="text"
+                />
+              </div>
             </div>
           </form>
         </CardContent>
       </Card>
-      <Card className="mx-3">
-        <CardHeader>
-          <CardTitle>Configurations</CardTitle>
-          <CardDescription>Set up your account.</CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-5">
-          <div className=" flex items-center space-x-4 rounded-md">
-            <div className="h-[30px] w-[30px] flex items-center justify-center">
-              <Image
-                src="/favicon-mart.png"
-                alt=""
-                width="25"
-                height="25"
-                quality={100}
-                priority
-              />
-            </div>
-            <div className="flex-1 space-y-1">
-              <p className="text-sm font-medium leading-none">Picture</p>
-              <p className="text-sm text-muted-foreground" translate="no">
-                Mart
-              </p>
-            </div>
-            <Switch disabled checked />
-          </div>
-          <div className=" flex items-center space-x-4 rounded-md">
-            <div className="h-[30px] w-[30px] flex items-center justify-center">
-              {facebook}
-            </div>
-            <div className="flex-1 space-y-1">
-              <p className="text-sm font-medium leading-none">Picture</p>
-              <p className="text-sm text-muted-foreground" translate="no">
-                Facebook
-              </p>
-            </div>
-            <Switch disabled />
-          </div>
-          <div className=" flex items-center space-x-4 rounded-md">
-            <div className="h-[30px] w-[30px] flex items-center justify-center">
-              {google}
-            </div>
-            <div className="flex-1 space-y-1">
-              <p className="text-sm font-medium leading-none">Picture</p>
-              <p className="text-sm text-muted-foreground" translate="no">
-                Google
-              </p>
-            </div>
-            <Switch disabled />
-          </div>
-        </CardContent>
-      </Card>
       <Card className="mx-3 border-red-500">
         <CardHeader>
-          <CardTitle>
-            Delete Account{" "}
-            <span className="text-neutral-500">(Coming soon)</span>
+          <CardTitle className="text-3xl font-black tracking-tighter capitalize">
+            Delete Account
           </CardTitle>
           <CardDescription>
             Permanently remove your Personal Account and all of its contents

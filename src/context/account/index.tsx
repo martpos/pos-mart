@@ -2,18 +2,20 @@
 "use client";
 import { toast } from "@/components/ui/use-toast";
 import {
+  getAccount,
+  updateAccount,
+  updateAccountType,
   apiChangeProfilePicture,
   apiDeleteProfilePicture,
-  apiGetProfileData,
-  apiUpdateProfileData,
   apiChangeProfilePictureURL,
-} from "@/endpoint";
+} from "@/endpoint/account";
 import { DataCredsProfile, children } from "@/types";
 import { useSession } from "next-auth/react";
 import { createContext, createRef, useEffect, useState } from "react";
 import { toast as sonner } from "sonner";
+import { AccountType } from "./types";
 
-export const ProfileUserContext = createContext({});
+export const AccountContext = createContext({});
 
 const initalData = {
   country: "",
@@ -27,8 +29,17 @@ const initalData = {
   id: "",
 };
 
-export const ProfileUserProvider = ({ children }: children) => {
+export const AccountProvider = ({ children }: children) => {
   const { data: session }: any = useSession();
+  const [account, setAccount] = useState<AccountType>({
+    account: {
+      name: "Your name",
+      last_name: "",
+      image: {
+        url: "https://res.cloudinary.com/jeffersoncloud/image/upload/v1709414821/avatars-mart/bbnqrcaithflzingndk8.svg",
+      },
+    },
+  });
   const [profilePhoto, setProfilePhoto] = useState<any>(false);
   const [onLoadImg, setOnLoadImg] = useState(false);
   const [data, setData] = useState<DataCredsProfile>(initalData);
@@ -36,44 +47,49 @@ export const ProfileUserProvider = ({ children }: children) => {
     photo: null,
   });
 
-  const getProfile = async () => {
-    const { creds_profile, status, data } = await apiGetProfileData({
-      id: session?.user?._id ?? session?.user?.id,
-      fullname: session?.user?.fullname
-        ? session?.user?.fullname
-        : session?.user?.name,
-      email: session?.user?.email,
-      url_picture: session?.user?.image ? session?.user?.image : undefined,
+  const GetAccount = async () => {
+    if (session === undefined) return;
+    const data = await getAccount({
+      name: session?.user?.name,
+      auth: {
+        id: session?.user?.id,
+        account: session?.user?.account ?? "google",
+      },
     });
-
-    if (status === 204) {
-      setData(creds_profile);
-      setProfilePhoto(creds_profile.picture.url);
-    }
+    setAccount(data);
     return data;
   };
 
-  const updateProfile = async (data: object) => {
-    const res = await apiUpdateProfileData({
-      id: session?.user?._id ? session?.user?._id : session?.user?.id,
+  const UpdateAccount = async (data: updateAccountType) => {
+    const res = await updateAccount({
       ...data,
+      auth: {
+        id: session?.user?.id,
+        account: session?.user?.account ?? "google",
+      },
     });
-    if (res.data.status === 200) {
-      getProfile();
+    if (res.status === 200) {
+      GetAccount();
       return {
         status: 200,
-        message: res.data.message,
+        message: res.message,
+      };
+    }
+    if (res.status === 409) {
+      return {
+        status: 409,
+        message: res.message,
       };
     }
   };
 
   const changePhoto = async () => {
     if (newPhoto.photo === null) return;
-    const data = await getProfile();
+    const data = await GetAccount();
     sonner.promise(apiChangeProfilePicture(newPhoto, data.id), {
       loading: "Loading image",
       async success(res) {
-        await getProfile();
+        await GetAccount();
         setNewPhoto({
           photo: null,
         });
@@ -84,11 +100,11 @@ export const ProfileUserProvider = ({ children }: children) => {
   };
 
   const changePhotoURL = async (url: string) => {
-    const data = await getProfile();
+    const data = await GetAccount();
     sonner.promise(apiChangeProfilePictureURL({ id: data.id, url }), {
       loading: "Loading Avatar",
       async success(res) {
-        await getProfile();
+        await GetAccount();
         return res.data.message;
       },
       error: "Error loading image",
@@ -96,14 +112,14 @@ export const ProfileUserProvider = ({ children }: children) => {
   };
 
   const deletePhoto = async () => {
-    const data = await getProfile();
+    const data = await GetAccount();
     toast({
       title: "Deleting profile photo. Please wait.",
       description: "This process may take a moment.",
     });
     const res = await apiDeleteProfilePicture(data.id);
     if (res.data.status === 200) {
-      await getProfile();
+      await GetAccount();
       toast({
         title: "Profile photo deleted successfully!",
         description: "You no longer have a profile photo.",
@@ -132,7 +148,7 @@ export const ProfileUserProvider = ({ children }: children) => {
   };
 
   useEffect(() => {
-    getProfile();
+    GetAccount();
   }, [session]);
 
   useEffect(() => {
@@ -142,10 +158,11 @@ export const ProfileUserProvider = ({ children }: children) => {
   }, [newPhoto]);
 
   return (
-    <ProfileUserContext.Provider
+    <AccountContext.Provider
       value={{
-        getProfile,
-        updateProfile,
+        account,
+        GetAccount,
+        UpdateAccount,
         changePhoto,
         deletePhoto,
         handleFileChange,
@@ -159,6 +176,6 @@ export const ProfileUserProvider = ({ children }: children) => {
       }}
     >
       {children}
-    </ProfileUserContext.Provider>
+    </AccountContext.Provider>
   );
 };

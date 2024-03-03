@@ -9,10 +9,9 @@ import { useForm } from "react-hook-form";
 import { useAuth, useLanguage } from "@/hooks";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { useToast } from "@/components/ui/use-toast";
-import { Loader2 } from "lucide-react";
-import { ToastAction } from "@/components/ui/toast";
-import { facebook, google } from "@/lib/svg";
+import { Eye, EyeOff, Loader2 } from "lucide-react";
+import { google } from "@/lib/svg";
+import { toast } from "sonner";
 
 interface UserAuthFormProps extends React.HTMLAttributes<HTMLDivElement> {}
 
@@ -21,9 +20,9 @@ export function FormRegister({ className, ...props }: UserAuthFormProps) {
   const { register, handleSubmit } = useForm();
   const { signUpCredentials } = useAuth();
   const { push } = useRouter();
-  const { toast } = useToast();
   const { tl } = useLanguage();
   const ar = tl({ path: "page.auth.register" });
+  const [viewPassword, setViewPassword] = useState(false);
 
   const handleSignUp = async (data: any) => {
     setLoading(true);
@@ -31,18 +30,19 @@ export function FormRegister({ className, ...props }: UserAuthFormProps) {
 
     if (resonseSignUp.status === 409) {
       setLoading(false);
-      toast({
-        title: `${resonseSignUp.message}`,
-        action: <ToastAction altText="Goto schedule to undo">Undo</ToastAction>,
+      toast.error(resonseSignUp.message, {
+        cancel: {
+          label: "Close",
+        },
       });
       return;
     }
 
     if (resonseSignUp.status === 204) {
-      toast({
-        title: `${resonseSignUp.message}`,
-        description: "Sing In your account",
-        action: <ToastAction altText="Goto schedule to undo">Undo</ToastAction>,
+      toast.success(resonseSignUp.message, {
+        cancel: {
+          label: "Close",
+        },
       });
     }
     const res = await signIn("credentials", {
@@ -52,9 +52,10 @@ export function FormRegister({ className, ...props }: UserAuthFormProps) {
     });
     if (res?.error) {
       setLoading(false);
-      toast({
-        title: res?.error,
-        action: <ToastAction altText="Goto schedule to undo">Undo</ToastAction>,
+      toast.error(res.error, {
+        cancel: {
+          label: "Close",
+        },
       });
       return;
     }
@@ -66,13 +67,22 @@ export function FormRegister({ className, ...props }: UserAuthFormProps) {
       <form onSubmit={handleSubmit(handleSignUp)}>
         <div className="grid gap-2">
           <div className="grid gap-4">
-            <div>
-              <Label htmlFor="fullname">{ar.t("inputs.fullname")}</Label>
-              <Input
-                placeholder="your name completed"
-                type="fullname"
-                {...register("fullname")}
-              />
+            <div className="flex gap-3 w-full">
+              <div className="w-full">
+                <Label>Name</Label>
+                <Input
+                  className="w-full"
+                  placeholder="Jefferson Lopez"
+                  type="text"
+                  {...register("name", {
+                    required: true,
+                  })}
+                />
+              </div>
+              <div className="w-full">
+                <Label>{ar.t("inputs.account")}</Label>
+                <Input className="w-full" type="text" value={"mart"} disabled />
+              </div>
             </div>
             <div>
               <Label htmlFor="email">{ar.t("inputs.email")}</Label>
@@ -84,11 +94,26 @@ export function FormRegister({ className, ...props }: UserAuthFormProps) {
             </div>
             <div>
               <Label htmlFor="email">{ar.t("inputs.password")}</Label>
-              <Input
-                placeholder="**********"
-                type="password"
-                {...register("password")}
-              />
+              <div className="flex w-full border rounded-md bg-white dark:bg-black">
+                <input
+                  className="w-full text-sm bg-transparent focus:outline-none pl-3"
+                  placeholder="**********"
+                  type={viewPassword ? "text" : "password"}
+                  {...register("password")}
+                />
+                <span
+                  onClick={() => {
+                    setViewPassword(!viewPassword);
+                  }}
+                  className="h-[40px] cursor-pointer w-[50px] flex items-center justify-center"
+                >
+                  {viewPassword ? (
+                    <Eye strokeWidth={1} size={20} />
+                  ) : (
+                    <EyeOff strokeWidth={1} size={20} />
+                  )}
+                </span>
+              </div>
             </div>
           </div>
           <br />
