@@ -44,7 +44,7 @@ export function ProviderPage({ children }: children) {
         }
       />
       <Toaster />
-      <ToasterSonner position="top-right" theme="light" duration={3000} />
+      <ToasterSonner position="bottom-right" theme="light" duration={3000} />
     </ThemeProvider>
   );
 }

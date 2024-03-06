@@ -6,7 +6,7 @@ import { Value } from "../components/CardAssignedInventories/AssignedInventories
 interface AssignType {
   value: Value | undefined;
   cashRegister: ACashRegisters | undefined;
-  setValue: React.Dispatch<React.SetStateAction<Value | undefined>>;
+  setValue?: React.Dispatch<React.SetStateAction<Value | undefined>>;
   AssignInventories: (
     cash_registers_id: string,
     assign: AssignInventories[]
@@ -29,15 +29,12 @@ export const handleAssignInventories = async ({
   value,
   AssignInventories,
   RefreshCashRegister,
-  setValue,
 }: AssignType) => {
-  if (value?.value === undefined) return;
   const assign = [{ inventory_id: value?.value, name: value?.name }];
   toast.promise(AssignInventories(cashRegister?.box?.id!, assign), {
     loading: "Assigning",
     success(data) {
       RefreshCashRegister();
-      setValue(undefined);
       return data.message;
     },
     error: "Error assigning",

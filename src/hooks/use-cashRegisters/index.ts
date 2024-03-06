@@ -42,7 +42,8 @@ export const useCashRegisters = () => {
 
 export interface ACashRegisters {
   box: CashRegisters;
-  status: boolean;
+  status: number;
+  message: string;
 }
 
 export const useGetACashRegisters = () => {

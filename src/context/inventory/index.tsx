@@ -30,7 +30,7 @@ const InventoryProvider = ({ children }: children) => {
     paginate: { page: number | string | undefined | null };
   }) => {
     const res = await getInventories({
-      create_by: session?.user?._id ?? session?.user?.id,
+      create_by: session?.user?.id,
       paginate: {
         page: paginate?.page ?? 1,
       },
@@ -40,7 +40,7 @@ const InventoryProvider = ({ children }: children) => {
 
   const GetAInventory = async (inventory_id: string) => {
     const res = await getAInventory({
-      create_by: session?.user?._id ?? session?.user?.id,
+      create_by: session?.user?.id,
       inventory_id,
     });
     return res.data;
@@ -48,7 +48,7 @@ const InventoryProvider = ({ children }: children) => {
 
   const SearchInventories = async (query: string) => {
     const res = await searchInventories({
-      create_by: session?.user?._id ?? session?.user?.id,
+      create_by: session?.user?.id,
       query,
     });
     return res.data;
@@ -59,7 +59,7 @@ const InventoryProvider = ({ children }: children) => {
     setCreatingInventory(true);
     const res = await createInventory({
       ...data,
-      create_by: session?.user?._id ?? session?.user?.id,
+      create_by: session?.user?.id,
     });
     if (res.data.status === 204) {
       setCreatingInventory(false);

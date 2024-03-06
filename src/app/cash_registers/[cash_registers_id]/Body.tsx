@@ -7,6 +7,8 @@ import { AssignedInventories } from "./components/CardAssignedInventories/Assign
 import { Panel } from "./components/Panel";
 import { SkeletonPage } from "./components/Skeleton";
 import { CardEdit } from "./components/CardEdit";
+import { ComponentValidator } from "@/components/ComponentValidator";
+import { Error401 } from "@/components/Error401";
 
 export function Body() {
   const { cashRegister, RefreshCashRegister } = useGetACashRegisters();
@@ -16,18 +18,30 @@ export function Body() {
   }
 
   return (
-    <div>
-      <Panel cashRegister={cashRegister} />
-      <div className="px-3 flex flex-col gap-3">
-        <AssignedInventories
-          RefreshCashRegister={RefreshCashRegister}
-          cashRegister={cashRegister}
+    <ComponentValidator
+      condition={cashRegister?.status! === 401}
+      elementCheck={
+        <Error401
+          message={cashRegister?.message}
+          href="/cash_registers"
+          linkText="Go to back"
         />
-        <CardEdit
-          cashRegister={cashRegister}
-          RefreshCashRegister={RefreshCashRegister}
-        />
-      </div>
-    </div>
+      }
+      elementFaild={
+        <div>
+          <Panel cashRegister={cashRegister} />
+          <div className="px-3 flex flex-col gap-3">
+            <AssignedInventories
+              RefreshCashRegister={RefreshCashRegister}
+              cashRegister={cashRegister}
+            />
+            <CardEdit
+              cashRegister={cashRegister}
+              RefreshCashRegister={RefreshCashRegister}
+            />
+          </div>
+        </div>
+      }
+    />
   );
 }

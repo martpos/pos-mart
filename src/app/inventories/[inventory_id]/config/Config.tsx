@@ -72,7 +72,7 @@ export function Config() {
     await UpdateInventory({
       name: String(data.name),
       description: String(data.description),
-      uuid: String(params.inventory_id),
+      inventory_id: String(params.inventory_id),
     });
     refreshInventory();
   });

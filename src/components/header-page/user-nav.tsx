@@ -48,7 +48,7 @@ export function UserNav() {
       <DropdownMenu>
         <DropdownMenuTrigger className="focus:outline-none" asChild>
           <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-            <Avatar className="h-10 w-10">
+            <Avatar className="h-10 w-10 drop-shadow-2xl outline-neutral-500">
               <AvatarImage
                 src={
                   !account?.image?.url ? not_picture_url : account?.image?.url
@@ -59,8 +59,8 @@ export function UserNav() {
             </Avatar>
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuLabel className="font-normal">
+        <DropdownMenuContent className="w-[200px]" align="end">
+          <DropdownMenuLabel className="font-normal text-ellipsis overflow-hidden">
             {session?.user?.email}
           </DropdownMenuLabel>
           <DropdownMenuSeparator />

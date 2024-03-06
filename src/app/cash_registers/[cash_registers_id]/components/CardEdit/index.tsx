@@ -10,7 +10,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ACashRegisters, useCashRegisters } from "@/hooks/use-cashRegisters";
-import { useRouter } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
@@ -29,6 +29,7 @@ export function CardEdit({ cashRegister, RefreshCashRegister }: Props) {
     DeleteCashRegisters,
     deletingCashRegister,
   } = useCashRegisters();
+  const { cash_registers_id }: any = useParams();
 
   useEffect(() => {
     setValue("name", cashRegister?.box?.name);
@@ -48,8 +49,8 @@ export function CardEdit({ cashRegister, RefreshCashRegister }: Props) {
         </CardHeader>
         <CardContent>
           <form
-            onSubmit={handleSubmit((data) => {
-              UpdateCashRegisters({
+            onSubmit={handleSubmit(async (data) => {
+              await UpdateCashRegisters({
                 cash_registers_id: cashRegister?.box.id!,
                 name: data.name,
                 code: data.code,
@@ -90,7 +91,7 @@ export function CardEdit({ cashRegister, RefreshCashRegister }: Props) {
           </form>
         </CardContent>
       </Card>
-      <Card className="mx-3 border-red-500">
+      <Card className="border-red-500">
         <CardHeader>
           <CardTitle className="text-3xl font-black tracking-tighter capitalize">
             Delete Cash Register
@@ -106,7 +107,7 @@ export function CardEdit({ cashRegister, RefreshCashRegister }: Props) {
             <ButtonLoader
               onClick={() => {
                 if (cashRegister === undefined) return;
-                DeleteCashRegisters(cashRegister?.box?.id!);
+                DeleteCashRegisters(cash_registers_id);
                 RefreshCashRegisters();
                 push("/cash_registers");
               }}

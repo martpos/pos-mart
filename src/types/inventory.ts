@@ -20,7 +20,7 @@ export interface TypeCreateInventoryEndpoint extends TypeCreateInventory {
 export interface TypeUpdateInventory {
   name: string;
   description?: string;
-  uuid: string;
+  inventory_id: string;
 }
 
 export interface TypeFetchInventories {

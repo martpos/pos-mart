@@ -1,8 +1,27 @@
 import { Button } from "@/components/ui/button";
 import { ACashRegisters, useCashRegisters } from "@/hooks/use-cashRegisters";
-import { handleRemoveInventories } from "../../hadlers";
-import { Trash2 } from "lucide-react";
+import {
+  handleAssignInventories,
+  handleRemoveInventories,
+} from "../../hadlers";
+import {
+  ArrowUpRight,
+  ArrowUpRightFromCircle,
+  ArrowUpRightSquare,
+  MoreHorizontal,
+  RefreshCcw,
+  Trash2,
+} from "lucide-react";
 import { AssignInventories } from "@/endpoint/cash_registers/types";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import Link from "next/link";
+import { Value } from "./AssignedInventories";
+import { useInventory } from "@/hooks";
 
 interface Props {
   cashRegister: ACashRegisters | undefined;
@@ -11,13 +30,22 @@ interface Props {
     assign: AssignInventories[]
   ) => Promise<any>;
   RefreshCashRegister: () => void;
+  value: Value | undefined;
+  setValue: React.Dispatch<React.SetStateAction<Value | undefined>>;
+  AssignInventories: (
+    cash_registers_id: string,
+    assign: AssignInventories[]
+  ) => Promise<any>;
 }
 
 export function Inventories({
   cashRegister,
   RemoveInventories,
   RefreshCashRegister,
+  AssignInventories,
+  setValue,
 }: Props) {
+  const { GetAInventory } = useInventory();
   return (
     <>
       {cashRegister?.box?.assigned_inventories?.length === 0 && (
@@ -40,20 +68,69 @@ export function Inventories({
                       ID {inventory_id}
                     </p>
                   </div>
-                  <Button
-                    onClick={() => {
-                      handleRemoveInventories({
-                        cashRegister,
-                        RefreshCashRegister,
-                        RemoveInventories,
-                        id: inventory_id!,
-                      });
-                    }}
-                    variant="ghost"
-                    size="icon"
-                  >
-                    <Trash2 strokeWidth={1.5} className="text-red-500" />
-                  </Button>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" size="icon">
+                        <MoreHorizontal />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuItem
+                        onClick={() => {
+                          handleRemoveInventories({
+                            cashRegister,
+                            RefreshCashRegister,
+                            RemoveInventories,
+                            id: inventory_id!,
+                          });
+                        }}
+                      >
+                        <Trash2 strokeWidth={1.5} className="mr-2 h-4 w-4" />
+                        Remove
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        onClick={async () => {
+                          if (inventory_id !== undefined) {
+                            const data = await GetAInventory(inventory_id!);
+                            if (data === undefined) return;
+                            if (data?.inventory?.name === undefined) {
+                              return handleRemoveInventories({
+                                cashRegister,
+                                RefreshCashRegister,
+                                RemoveInventories,
+                                id: inventory_id!,
+                              });
+                            }
+                            handleAssignInventories({
+                              AssignInventories,
+                              cashRegister,
+                              RefreshCashRegister,
+                              setValue,
+                              value: {
+                                value: inventory_id,
+                                name: data?.inventory?.name,
+                              },
+                            });
+                          }
+                        }}
+                      >
+                        <RefreshCcw
+                          strokeWidth={1.5}
+                          className="mr-2 h-4 w-4"
+                        />
+                        Refresh
+                      </DropdownMenuItem>
+                      <DropdownMenuItem asChild>
+                        <Link href={`/inventories/${inventory_id}`}>
+                          <ArrowUpRightSquare
+                            strokeWidth={1.5}
+                            className="mr-2 h-4 w-4"
+                          />
+                          Go To Inventory
+                        </Link>
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 </section>
               );
             }
