@@ -31,7 +31,7 @@ export function HeaderPage() {
   const { push } = useRouter();
   const { theme, systemTheme, setTheme } = useTheme();
   const [logo, setLogo] = useState("/mart-light.png");
-  const { changeLanguage, tl, lang } = useLanguage();
+  const { changeLanguage, tl } = useLanguage();
   const {
     i18n: { language },
   } = useTranslation();
@@ -78,59 +78,6 @@ export function HeaderPage() {
             />
           </div>
           <div className="flex items-center gap-1">
-            <Select
-              onValueChange={(e: "es" | "en") => {
-                changeLanguage(e);
-              }}
-              defaultValue={language}
-            >
-              <SelectTrigger className="h-9 focus:outline-none">
-                <SelectValue placeholder="Language" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="es">Español</SelectItem>
-                <SelectItem value="en" onClick={() => changeLanguage("en")}>
-                  English
-                </SelectItem>
-              </SelectContent>
-            </Select>
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                autoFocus={false}
-                className="outline-none mr-1 focus:outline-none focus-visible:right-0 focus-visible:ring-offset-0 focus-visible:ring-transparent"
-                asChild
-              >
-                <Button variant="outline" size="sm" className="px-[17px]">
-                  <Sun className="absolute h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-                  <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuLabel>{t("theme.title")}</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  onClick={() => {
-                    setTheme("dark");
-                  }}
-                >
-                  {t("theme.dark")}
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => {
-                    setTheme("light");
-                  }}
-                >
-                  {t("theme.light")}
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => {
-                    setTheme("system");
-                  }}
-                >
-                  {t("theme.system")}
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
             <UserNav />
           </div>
         </div>
