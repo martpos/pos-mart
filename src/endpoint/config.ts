@@ -12,5 +12,5 @@ export const account = axios.create({
 });
 
 export const pos = axios.create({
-  baseURL: API_LOCAL_POS_URL,
+  baseURL: API_PRODUCTION_POS_URL,
 });
