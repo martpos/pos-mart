@@ -16,14 +16,33 @@ import {
 import { useTheme } from "next-themes";
 import { useCashRegisters } from "@/hooks/use-cashRegisters";
 import { useRouter } from "next/navigation";
+import { PlanFree } from "@/subscriptionPlans";
+import { toast } from "sonner";
+import { useAccount } from "@/hooks";
 
 export function CreateForm() {
-  const { CreateCashRegisters, creatingCashRegister } = useCashRegisters();
+  const { CreateCashRegisters, creatingCashRegister, cashRegisters } =
+    useCashRegisters();
   const { handleSubmit, register } = useForm();
+  const { account } = useAccount();
   const { theme } = useTheme();
   const { push } = useRouter();
 
   const handleCreate = handleSubmit(async (data) => {
+    if (account === undefined) return;
+    if (account?.suscription === "free") {
+      if (cashRegisters.boxes.docs?.length! >= PlanFree.cash_register) {
+        toast.info("Upgrade your pro subscription", {
+          cancel: {
+            label: "Close",
+          },
+          description:
+            "You have reached the limit of cash registers to have more cash registers improve your plan",
+        });
+        push("/cash_registers");
+        return;
+      }
+    }
     await CreateCashRegisters({ name: data.name, code: data.code });
     push("/cash_registers");
   });

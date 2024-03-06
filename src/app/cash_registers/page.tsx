@@ -1,5 +1,5 @@
-import { CashRegisters } from "./CashRegisters";
+import { Body } from "./Body";
 
 export default function page() {
-  return <CashRegisters />;
+  return <Body />;
 }
