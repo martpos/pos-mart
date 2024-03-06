@@ -15,7 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { useInventory } from "@/hooks";
 import { TypeInventory } from "@/types";
-import { Value } from "../../page";
+import { Value } from "./AssignedInventories";
 
 interface Props {
   inventories: TypeInventory[] | undefined;
