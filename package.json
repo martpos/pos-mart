@@ -29,6 +29,7 @@
     "axios": "^1.6.2",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.0.0",
+    "cmdk": "^0.2.1",
     "date-fns": "^3.0.6",
     "geist": "^1.2.2",
     "i18next": "^23.10.0",

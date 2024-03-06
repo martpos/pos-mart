@@ -5,17 +5,20 @@ import {
   FolderProvider,
   InventoryProvider,
   AccountProvider,
+  CashRegistersProvider,
 } from "./context";
 
 export function ProviderApi({ children }: children) {
   return (
     <AuthProvider>
       <AccountProvider>
-        <InventoryProvider>
-          <FolderProvider>
-            <ProductProvider>{children}</ProductProvider>
-          </FolderProvider>
-        </InventoryProvider>
+        <CashRegistersProvider>
+          <InventoryProvider>
+            <FolderProvider>
+              <ProductProvider>{children}</ProductProvider>
+            </FolderProvider>
+          </InventoryProvider>
+        </CashRegistersProvider>
       </AccountProvider>
     </AuthProvider>
   );

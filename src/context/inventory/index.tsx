@@ -14,6 +14,7 @@ import {
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { toast as sonner } from "sonner";
+import { PlanFree } from "@/subscriptionPlans";
 
 const InventoryContext = createContext({});
 
