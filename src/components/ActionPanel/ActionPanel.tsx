@@ -154,7 +154,6 @@ export function ActionPanel({
           condition={renderButtonSecondary}
           elementCheck={
             <Button
-              size="xs"
               onClick={() => {
                 push(routeButtonSecondary);
               }}
