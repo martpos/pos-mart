@@ -24,8 +24,11 @@ interface values {
   ) => Promise<any>;
   CreateCashRegisters: (create: CashRegisters) => Promise<any>;
   UpdateCashRegisters: (update: updateCashRegistersTI) => Promise<any>;
+  DeleteCashRegisters: (cash_registers_id: string) => Promise<any>;
   cashRegisters: CashRegistersData;
   creatingCashRegister: boolean;
+  updatingCashRegister: boolean;
+  deletingCashRegister: boolean;
 }
 
 export const useCashRegisters = () => {
@@ -37,7 +40,7 @@ export const useCashRegisters = () => {
   return context;
 };
 
-interface ACashRegisters {
+export interface ACashRegisters {
   box: CashRegisters;
   status: boolean;
 }

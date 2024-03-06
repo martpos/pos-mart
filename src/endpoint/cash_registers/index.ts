@@ -39,3 +39,10 @@ export const updateCashRegisters = async (data: updateCashRegistersTI) => {
   const res = await pos.put(`/cash_registers/updateCashRegisters`, data);
   return res.data;
 };
+
+export const deleteCashRegisters = async (cash_registers_id: string) => {
+  const res = await pos.delete(
+    `/cash_registers/deleteCashRegisters/${cash_registers_id}`
+  );
+  return res.data;
+};

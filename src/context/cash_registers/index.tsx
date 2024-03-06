@@ -8,6 +8,7 @@ import {
   createCashRegisters,
   updateCashRegisters,
   removeInventories,
+  deleteCashRegisters,
 } from "@/endpoint/cash_registers";
 import {
   AssignInventories,
@@ -18,6 +19,7 @@ import {
 import { children } from "@/types";
 import { useSession } from "next-auth/react";
 import { createContext, useEffect, useState } from "react";
+import { toast } from "sonner";
 
 export const CashRegistersContext = createContext({});
 
@@ -25,6 +27,8 @@ export const CashRegistersProvider = ({ children }: children) => {
   const { data: session }: any = useSession();
   const [cashRegisters, setCashRegisters] = useState<CashRegistersData>();
   const [creatingCashRegister, setCreatingCashRegister] = useState(false);
+  const [updatingCashRegister, setUpdatingCashRegister] = useState(false);
+  const [deletingCashRegister, setDeletingCashRegister] = useState(false);
   const [refresh, setRefresh] = useState(false);
 
   const RefreshCashRegisters = () => {
@@ -75,12 +79,24 @@ export const CashRegistersProvider = ({ children }: children) => {
       },
     });
     setCreatingCashRegister(false);
+    toast.success(data.message);
     RefreshCashRegisters();
     return data;
   };
 
   const UpdateCashRegisters = async (update: updateCashRegistersTI) => {
+    setUpdatingCashRegister(true);
     const data = await updateCashRegisters(update);
+    setUpdatingCashRegister(false);
+    toast.success(data.message);
+    return data;
+  };
+
+  const DeleteCashRegisters = async (cash_registers_id: string) => {
+    setDeletingCashRegister(true);
+    const data = await deleteCashRegisters(cash_registers_id);
+    setDeletingCashRegister(false);
+    toast.success(data.message);
     return data;
   };
 
@@ -99,8 +115,11 @@ export const CashRegistersProvider = ({ children }: children) => {
         UpdateCashRegisters,
         cashRegisters,
         creatingCashRegister,
+        updatingCashRegister,
         RefreshCashRegisters,
         RemoveInventories,
+        DeleteCashRegisters,
+        deletingCashRegister,
       }}
     >
       {children}
