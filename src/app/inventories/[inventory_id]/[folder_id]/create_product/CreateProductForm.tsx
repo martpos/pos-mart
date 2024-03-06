@@ -7,7 +7,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useForm } from "react-hook-form";
-import { useLanguage, useProduct } from "@/hooks";
+import {
+  useAccount,
+  useGetFolderProducts,
+  useGetInventoryProducts,
+  useLanguage,
+  useProduct,
+} from "@/hooks";
 import { useParams, useRouter } from "next/navigation";
 import { ButtonLoader } from "@/components/ButtonLoader";
 import {
@@ -19,6 +25,8 @@ import {
 } from "@/components/ui/card";
 import { Input as IP } from "./config";
 import { useTheme } from "next-themes";
+import { PlanFree } from "@/subscriptionPlans";
+import { toast } from "sonner";
 
 export function CreateProductForm() {
   const { handleSubmit, register, watch: watchForm, setValue } = useForm();
@@ -28,6 +36,8 @@ export function CreateProductForm() {
   const { taxes, base_price } = watchForm();
   const { tl } = useLanguage();
   const { theme } = useTheme();
+  const { account } = useAccount();
+  const { dataProducts } = useGetFolderProducts();
 
   const { t, path } = tl({
     path: "page.inventories.inventory_id.folder_id.create_product",
@@ -124,6 +134,19 @@ export function CreateProductForm() {
         <CardContent>
           <form
             onSubmit={handleSubmit(async (data) => {
+              if (account === undefined) return;
+              if (account?.suscription === "free") {
+                if (dataProducts?.docs?.length! >= PlanFree.inventories) {
+                  toast.info("Upgrade your pro subscription", {
+                    cancel: {
+                      label: "Close",
+                    },
+                    description: `You have reached the limit. The maximum inventory you can create is ${PlanFree.inventories}`,
+                  });
+                  push("/inventories");
+                  return;
+                }
+              }
               await CreateProduct({
                 name: data.name,
                 code: data.code,

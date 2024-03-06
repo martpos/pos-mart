@@ -9,6 +9,7 @@ import {
   useGetInventoryProducts,
   useFolder,
   useProduct,
+  useAccount,
 } from "@/hooks";
 import { useParams, usePathname, useRouter } from "next/navigation";
 import { keaworksPanel, PreferencesPanel } from "./config";
@@ -37,6 +38,7 @@ import {
   DrawerTrigger,
 } from "@/components/ui/drawer";
 import { Skeleton } from "@/components/ui/skeleton";
+import { PlanFree } from "@/subscriptionPlans";
 
 export function Inventory() {
   const Pathname = usePathname();
@@ -56,6 +58,7 @@ export function Inventory() {
   const { push } = useRouter();
   const { t } = useTranslation("global");
   const CountPage = dataFolders?.page ?? 1;
+  const { account } = useAccount();
 
   const nextPage = () => {
     if (dataFolders === undefined) return;
@@ -120,6 +123,34 @@ export function Inventory() {
 
   const { page, totalPages } = dataFolders;
 
+  const Free: [
+    string | number | undefined,
+    string | number | undefined,
+    string | number | undefined,
+    string | number | undefined
+  ] = [
+    dataFolders.page ?? 1,
+    dataFolders.docs?.length,
+    `${dataFolders?.totalDocs}/${PlanFree.folders}`,
+    `${dataProducts?.totalDocs}/${(
+      PlanFree.products * PlanFree.folders
+    ).toLocaleString()}`,
+  ];
+
+  const Pro: [
+    string | number | undefined,
+    string | number | undefined,
+    string | number | undefined,
+    string | number | undefined
+  ] = [
+    dataFolders.page ?? 1,
+    dataFolders.docs?.length,
+    dataFolders.totalDocs,
+    dataProducts?.totalDocs,
+  ];
+
+  const keaworks = account?.suscription === "free" ? Free : Pro;
+
   const Panel = (
     <ActionPanel
       title={inventory?.name ?? "Title..."}
@@ -127,12 +158,7 @@ export function Inventory() {
         (inventory?.description ?? "Description...") ||
         t("page.inventories.inventory_id.action_panel.no_description")
       }
-      keaworks={keaworksPanel(t, [
-        dataFolders.page ?? 1,
-        dataFolders.docs?.length,
-        dataFolders.totalDocs,
-        dataProducts?.totalDocs,
-      ])}
+      keaworks={keaworksPanel(t, keaworks)}
       preferences={PreferencesPanel(
         `/inventories/${inventory_id}/config`,
         t("page.inventories.inventory_id.action_panel.btn_back")

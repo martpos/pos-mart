@@ -15,6 +15,7 @@ import {
   useLanguage,
   useFolder,
   useProduct,
+  useAccount,
 } from "@/hooks";
 import {
   Card,
@@ -36,6 +37,7 @@ import {
   DrawerTrigger,
 } from "@/components/ui/drawer";
 import { Circle, Folder } from "lucide-react";
+import { PlanFree } from "@/subscriptionPlans";
 
 export function Inventories() {
   const { dataInventory: data, refreshInventories } = useGetInventories();
@@ -44,6 +46,7 @@ export function Inventories() {
   const { SearchInventories } = useInventory();
   const { SearchFolders } = useFolder();
   const { SearchProducts } = useProduct();
+  const { account } = useAccount();
   const [folderSearchResults, setFolderSearchResults] = useState<
     TypeFolder[] | undefined
   >();
@@ -79,7 +82,7 @@ export function Inventories() {
     document.title = "Inventories - Mart";
   }, []);
 
-  if (!data) {
+  if (!data || account === undefined) {
     return (
       <div className="flex flex-col">
         <ActionPanel
@@ -116,18 +119,36 @@ export function Inventories() {
 
   const { docs: inventories, page, totalPages } = data;
 
+  const Free: [
+    string | number | undefined,
+    string | number | undefined,
+    string | number | undefined,
+    string | number | undefined
+  ] = [
+    page,
+    `${data?.totalDocs}/${PlanFree.inventories}`,
+    `${dataFolders?.totalDocs}/${PlanFree.folders * PlanFree.inventories}`,
+    `${dataProducts?.totalDocs}/${(
+      PlanFree.products *
+      PlanFree.folders *
+      PlanFree.inventories
+    ).toLocaleString()}`,
+  ];
+
+  const Pro: [
+    string | number | undefined,
+    string | number | undefined,
+    string | number | undefined,
+    string | number | undefined
+  ] = [page, data?.totalDocs, dataFolders?.totalDocs, dataProducts?.totalDocs];
+
+  const keaworks = account?.suscription === "free" ? Free : Pro;
+
   const panel = (
     <ActionPanel
       title={ap.t("title")}
       description={ap.t("description")}
-      keaworks={[
-        ...keaworksPanel(ap.t, [
-          page,
-          data?.totalDocs,
-          dataFolders?.totalDocs,
-          dataProducts?.totalDocs,
-        ]),
-      ]}
+      keaworks={[...keaworksPanel(ap.t, keaworks)]}
       preferences={preferencesPanel}
     />
   );

@@ -10,6 +10,7 @@ import {
   useGetFolderProducts,
   useLanguage,
   useProduct,
+  useAccount,
 } from "@/hooks";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useParams, usePathname, useRouter } from "next/navigation";
@@ -28,23 +29,13 @@ import { FolderNotFount } from "./FolderNotFount";
 import { LoadingContent } from "../../LoadingContent";
 import Navbar from "../../Navbar";
 import { LoadingPage } from "../../LoadingPage";
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from "@/components/ui/drawer";
-import { Badge } from "@/components/ui/badge";
 import { TypeProduct } from "@/types/product";
+import { PlanFree } from "@/subscriptionPlans";
 
 export function Folder() {
   const { inventory, dataInventory } = useGetAInventory();
   const { products, dataProducts, refreshProducts } = useGetFolderProducts();
-  const { DeleteProduct, SearchFolderProducts } = useProduct();
+  const { SearchFolderProducts } = useProduct();
   const { folder } = useGetAFolder();
   const Pathname = usePathname();
   const { inventory_id, folder_id }: any = useParams();
@@ -55,6 +46,7 @@ export function Folder() {
   const [resultsSearch, setResultsSearch] = useState<
     TypeProduct[] | undefined
   >();
+  const { account } = useAccount();
 
   const { path } = tl({ path: "page.inventories.inventory_id.folder_id" });
   const p = tl({ path: "page.inventories.pagination" });
@@ -119,6 +111,9 @@ export function Folder() {
 
   const { page, docs, totalDocs, totalPages } = dataProducts;
 
+  const Free = `${totalDocs}/${PlanFree.products}`;
+  const Pro = `${totalDocs}`;
+
   const panel = (
     <ActionPanel
       title={folder?.name}
@@ -128,12 +123,17 @@ export function Folder() {
         `/inventories/${inventory_id}`,
         ap.t("btn_back")
       )}
-      keaworks={keaworksPanel(page, docs?.length, totalDocs, [
-        ap.t("keaworks.1"),
-        ap.t("keaworks.2"),
-        ap.t("keaworks.3"),
-        ap.t("keaworks.4"),
-      ])}
+      keaworks={keaworksPanel(
+        page,
+        docs?.length,
+        account.suscription === "free" ? Free : Pro,
+        [
+          ap.t("keaworks.1"),
+          ap.t("keaworks.2"),
+          ap.t("keaworks.3"),
+          ap.t("keaworks.4"),
+        ]
+      )}
     />
   );
 

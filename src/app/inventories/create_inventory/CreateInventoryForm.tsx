@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useForm } from "react-hook-form";
-import { useInventory } from "@/hooks";
+import { useAccount, useGetInventories, useInventory } from "@/hooks";
 import { ButtonLoader } from "@/components/ButtonLoader";
 import {
   Card,
@@ -17,15 +17,32 @@ import {
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "next-themes";
+import { PlanFree } from "@/subscriptionPlans";
+import { toast } from "sonner";
 
 export function CreateInventoryForm() {
   const { CreateInventory, creatingInventory } = useInventory();
   const { handleSubmit, register } = useForm();
+  const { account } = useAccount();
+  const { dataInventory } = useGetInventories();
   const { push } = useRouter();
   const { t } = useTranslation("global");
   const { theme } = useTheme();
 
   const handleCreateInventory = handleSubmit(async (data) => {
+    if (account === undefined) return;
+    if (account?.suscription === "free") {
+      if (dataInventory?.docs?.length! >= PlanFree.inventories) {
+        toast.info("Upgrade your pro subscription", {
+          cancel: {
+            label: "Close",
+          },
+          description: `You have reached the limit. The maximum inventory you can create is ${PlanFree.inventories}`,
+        });
+        push("/inventories");
+        return;
+      }
+    }
     await CreateInventory({
       name: data.name,
       description: data.description,
