@@ -60,7 +60,7 @@ export const useGetAInventory = () => {
     if (session?.user !== undefined) {
       fetchingInventory();
     }
-  }, [session?.user?._id, session?.user?.id, refresh]);
+  }, [session, refresh]);
   return {
     loadingInventory,
     inventory,

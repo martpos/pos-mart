@@ -3,7 +3,7 @@ import { PrivateInventory } from "@/app/inventories/[inventory_id]/PrivateInvent
 import { ComponentValidator } from "@/components/ComponentValidator";
 import { useAccount, useGetAInventory } from "@/hooks";
 import { children } from "@/types";
-import { LoadingPage } from "../LoadingPage";
+import { GettingInventory } from "./General";
 
 export function LayoutPrivateInventory({ children }: children) {
   const { dataInventory } = useGetAInventory();
@@ -16,7 +16,7 @@ export function LayoutPrivateInventory({ children }: children) {
         <ComponentValidator
           condition={account !== undefined}
           elementCheck={children}
-          elementFaild={<LoadingPage />}
+          elementFaild={<GettingInventory />}
         />
       }
       elementFaild={<PrivateInventory />}
@@ -25,9 +25,9 @@ export function LayoutPrivateInventory({ children }: children) {
 
   return (
     <ComponentValidator
-      condition={dataInventory !== undefined}
-      elementCheck={element}
-      elementFaild={<LoadingPage />}
+      condition={dataInventory === undefined}
+      elementCheck={<GettingInventory />}
+      elementFaild={element}
     />
   );
 }

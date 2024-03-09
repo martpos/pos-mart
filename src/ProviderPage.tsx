@@ -8,7 +8,6 @@ import { ThemeProvider } from "./components/theme/theme-provider";
 import { Skeleton } from "./components/ui/skeleton";
 import { ComponentValidator } from "./components/ComponentValidator";
 import { useLanguage } from "./hooks";
-import { LoadingPage } from "./app/inventories/LoadingPage";
 import { LayoutPage } from "./components/LayoutPage";
 
 export function ProviderPage({ children }: children) {
@@ -37,9 +36,7 @@ export function ProviderPage({ children }: children) {
             <div className="px-3">
               <Skeleton className="h-[85px]" />
             </div>
-            <LayoutPage>
-              <LoadingPage />
-            </LayoutPage>
+            <LayoutPage></LayoutPage>
           </div>
         }
       />

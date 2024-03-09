@@ -10,6 +10,6 @@ export interface TypeDataBasic {
   description: string;
   creation_date: string;
   create_by: string;
-  createdAt: string;
-  updatedAt: string;
+  createdAt: string | Date;
+  updatedAt: string | Date;
 }

@@ -1,28 +1,16 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
-import { ActionPanel } from "@/components/ActionPanel";
+import Image from "next/image";
 import {
   useGetAInventory,
   useFolder,
   useInventory,
   useLanguage,
   useProduct,
+  useGetFoldersInventory,
 } from "@/hooks";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { useForm } from "react-hook-form";
-import { useEffect } from "react";
-import { ButtonLoader } from "@/components/ButtonLoader";
-import { Copy } from "lucide-react";
 import { toast } from "sonner";
 import {
   AlertDialog,
@@ -37,24 +25,26 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useParams, useRouter } from "next/navigation";
 import { Switch } from "@/components/ui/switch";
-import Image from "next/image";
+import { HeaderNav } from "../General";
+import {
+  HeaderSkeleton,
+  InfoBox,
+  NavigationSkeleton,
+  Section,
+} from "@/Patterns";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
 
 export function Config() {
-  const { UpdateInventory, updatingInventory, DeleteInventory } =
-    useInventory();
+  const { DeleteInventory } = useInventory();
   const { DeleteInventoryFolder } = useFolder();
   const { DeleteInventoryProduct } = useProduct();
-  const { inventory, refreshInventory } = useGetAInventory();
-  const { handleSubmit, register, setValue } = useForm();
+  const { inventory, dataInventory } = useGetAInventory();
+  const { refreshFolders } = useGetFoldersInventory();
   const { push } = useRouter();
   const params: any = useParams();
   const { tl } = useLanguage();
-
   const { path } = tl({ path: "page.inventories.inventory_id.config" });
-  const ap = tl({ path: `${path}.action_panel` });
-  const cei = tl({ path: `${path}.card_edit_inventory` });
-  const cp = tl({ path: `${path}.card_privacy` });
-  const cii = tl({ path: `${path}.card_inventory_id` });
   const ce = tl({ path: `${path}.card_elimination` });
 
   const handleDeleteInventory = async (inventory_id: string) => {
@@ -63,139 +53,85 @@ export function Config() {
     await DeleteInventory(inventory_id);
   };
 
-  useEffect(() => {
-    setValue("name", inventory?.name);
-    setValue("description", inventory?.description);
-  }, [inventory]);
-
-  const handleUpdateInventory = handleSubmit(async (data) => {
-    await UpdateInventory({
-      name: String(data.name),
-      description: String(data.description),
-      inventory_id: String(params.inventory_id),
-    });
-    refreshInventory();
-  });
+  if (!dataInventory) {
+    return (
+      <>
+        <HeaderSkeleton />
+        <NavigationSkeleton />
+        <InfoBox loading>Getting inventory. Please wait</InfoBox>
+      </>
+    );
+  }
 
   return (
-    <div className="flex flex-col gap-3">
-      <ActionPanel
-        title={`${ap.t("title")} ${inventory?.name ?? "..."}`}
-        description={ap.t("description")}
-        preferences={{
-          buttonBack: {
-            render: true,
-            route: `/inventories/${params.inventory_id}`,
-            text: ap.t("btn_back"),
-          },
-          viewKeaworks: true,
-        }}
-        keaworks={[
-          { text: ap.t("keaworks.1") },
-          { text: inventory?.name ?? "..." },
-        ]}
-      />
-      <Card className="mx-3">
-        <CardHeader>
-          <CardTitle>{cei.t("title")}</CardTitle>
-          <CardDescription>{cei.t("description")}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form
-            onSubmit={handleUpdateInventory}
-            className="flex flex-col gap-5"
-          >
-            <div className="flex flex-col space-y-1.5">
-              <Label htmlFor="name">
-                {cei.t("inputs.name")}
-                <span className="text-red-500">*</span>
-              </Label>
-              <Input
-                placeholder="Name of your inventory"
-                {...register("name", {
-                  required: true,
-                })}
-              />
-            </div>
-            <div className="flex flex-col space-y-1.5">
-              <Label htmlFor="name">{cei.t("inputs.description.value")}</Label>
-              <Input
-                placeholder={cei.t("inputs.description.placeholder")}
-                {...register("description")}
-              />
-            </div>
-            <div className="w-full flex items-center justify-end">
-              <ButtonLoader
-                isLoading={updatingInventory}
-                baseText={cei.t("btn_submit.default")}
-                loadingText={cei.t("btn_submit.loading")}
-              />
-            </div>
-          </form>
-        </CardContent>
-      </Card>
-      <Card className="mx-3">
-        <CardHeader>
-          <CardTitle>{cp.t("title")}</CardTitle>
-          <CardDescription>{cp.t("description")}</CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-5">
-          <div className=" flex items-center space-x-4 rounded-md">
-            <div className="h-[30px] w-[30px] flex items-center justify-center">
-              <Image
-                src="/favicon-mart.png"
-                alt=""
-                width="25"
-                height="25"
-                quality={100}
-                priority={true}
-              />
-            </div>
-            <div className="flex-1 space-y-1">
-              <p className="text-sm font-medium leading-none">
-                {cp.t("options.1.title")}
-              </p>
-              <p className="text-sm text-muted-foreground" translate="no">
-                {cp.t("options.1.description")}
-              </p>
-            </div>
-            <Switch disabled checked />
+    <div className="">
+      <HeaderNav refreshFolders={refreshFolders} inventory={inventory} />
+      <Section
+        title="Privacy & Security"
+        description="The security of your data comes first"
+      >
+        <div className=" flex items-center space-x-4 rounded-md">
+          <div className="h-[30px] w-[30px] flex items-center justify-center">
+            <Image
+              src="/favicon-mart.png"
+              alt=""
+              width="25"
+              height="25"
+              quality={100}
+              priority={true}
+            />
           </div>
-        </CardContent>
-      </Card>
-      <Card className="mx-3">
-        <CardHeader>
-          <CardTitle>{cii.t("title")}</CardTitle>
-          <CardDescription>{cii.t("description")}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="flex items-center gap-5">
-            <Input placeholder="Unique id" value={inventory?.uuid} />
+          <div className="flex-1 space-y-1">
+            <p className="text-sm font-medium leading-none">Inventory</p>
+            <p className="text-sm opacity-90" translate="no">
+              Private
+            </p>
+          </div>
+          <Switch disabled checked />
+        </div>
+      </Section>
+      <Section
+        title="Inventory Id"
+        description="Used to perform important actions on inventory."
+      >
+        <Badge
+          variant="outline"
+          className="flex font-normal p-0 items-center gap-3 justify-between w-full h-10 rounded-md"
+        >
+          <div className="flex items-center w-full">
+            <input
+              value={inventory?.uuid}
+              autoFocus={false}
+              className="pl-3 bg-transparent text-sm w-full focus:outline-none"
+              placeholder="Search an inventory, folder and producto"
+              type="text"
+            />
+          </div>
+          <div className="flex items-center ">
+            <Separator orientation="vertical" className="h-10 mr-3" />
             <Button
               onClick={() => {
                 navigator.clipboard.writeText(
                   inventory?.uuid ?? "Inventory ID"
                 );
-                toast.success("Inventory id copied successfully", {
-                  position: "top-right",
-                });
+                toast.success("Inventory id copied successfully");
               }}
-              className="w-[45px] h-[40px]"
-              size="icon"
+              className="mr-3 flex items-center gap-1"
+              size="xs"
               variant="secondary"
             >
-              <Copy size={16} />
+              <span>Copy</span>
             </Button>
           </div>
-        </CardContent>
-      </Card>
-      <Card className="mx-3 border-red-500">
-        <CardHeader>
-          <CardTitle>{ce.t("title")}</CardTitle>
-          <CardDescription>{ce.t("description")}</CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-3">
-          <div className=" flex items-center space-x-4 rounded-md border p-4">
+        </Badge>
+      </Section>
+      <Section
+        title="Elimination area"
+        description="The actions you take in this area are not reversible, please continue with caution."
+        variant="secondary"
+      >
+        <div className="flex flex-col gap-5">
+          <div className=" flex items-center space-x-4">
             <div className="flex-1 space-y-1">
               <p className="text-sm font-medium leading-none">
                 {ce.t("options.1.title")}
@@ -206,8 +142,8 @@ export function Config() {
             </div>
             <AlertDialog>
               <AlertDialogTrigger asChild>
-                <Button variant="destructive">
-                  {ce.t("options.1.button")}
+                <Button className="flex gap-1 items-center" variant="default">
+                  <span>Delete Inventory</span>
                 </Button>
               </AlertDialogTrigger>
               <AlertDialogContent>
@@ -235,7 +171,7 @@ export function Config() {
               </AlertDialogContent>
             </AlertDialog>
           </div>
-          <div className=" flex items-center space-x-4 rounded-md border p-4">
+          <div className=" flex items-center space-x-4">
             <div className="flex-1 space-y-1">
               <p className="text-sm font-medium leading-none">
                 {ce.t("options.2.title")}
@@ -246,8 +182,8 @@ export function Config() {
             </div>
             <AlertDialog>
               <AlertDialogTrigger asChild>
-                <Button variant="destructive">
-                  {ce.t("options.2.button")}
+                <Button className="flex gap-1 items-center" variant="default">
+                  <span>Delete Content</span>
                 </Button>
               </AlertDialogTrigger>
               <AlertDialogContent>
@@ -275,8 +211,8 @@ export function Config() {
               </AlertDialogContent>
             </AlertDialog>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </Section>
     </div>
   );
 }

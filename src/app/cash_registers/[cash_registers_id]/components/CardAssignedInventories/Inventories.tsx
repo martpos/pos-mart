@@ -1,12 +1,10 @@
 import { Button } from "@/components/ui/button";
-import { ACashRegisters, useCashRegisters } from "@/hooks/use-cashRegisters";
+import { ACashRegisters } from "@/hooks/use-cashRegisters";
 import {
   handleAssignInventories,
   handleRemoveInventories,
 } from "../../hadlers";
 import {
-  ArrowUpRight,
-  ArrowUpRightFromCircle,
   ArrowUpRightSquare,
   MoreHorizontal,
   RefreshCcw,

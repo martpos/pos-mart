@@ -25,7 +25,7 @@ export function ButtonLoader({
   ...props
 }: ButtonLoaderProps) {
   return (
-    <Button variant={variant} disabled={isLoading} {...props}>
+    <Button size="sm" variant={variant} disabled={isLoading} {...props}>
       <>
         {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
         {isLoading ? loadingText : baseText}

@@ -17,7 +17,7 @@ export function CashRegisters({ code, id, name }: Props) {
     <Link href={`/cash_registers/${id}`}>
       <Card>
         <CardHeader className="p-2">
-          <CardTitle className="text-3xl font-black tracking-tighter capitalize">
+          <CardTitle className="text-2xl font-extrabold tracking-tighter capitalize">
             {name}
           </CardTitle>
           <CardDescription>Code {code}</CardDescription>
