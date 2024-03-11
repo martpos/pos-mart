@@ -1,20 +1,10 @@
 "use client";
 
 import { useGetInventories, useAccount } from "@/hooks";
-import { PanelInventory, PanelOnLoad, useValues } from "./Modules";
-import {
-  InventoriesTable,
-  InventoriesTableOnLoad,
-} from "./Modules/InventoriesTable";
+import { PanelInventory, useValues } from "./Modules";
+import { InventoriesTable } from "./Modules/InventoriesTable";
 import { Badges, InfoBox, Pagination } from "@/Patterns";
 import { ComponentValidator } from "@/components/ComponentValidator";
-import { motion } from "framer-motion";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-} from "@/components/ui/breadcrumb";
 
 export function Inventories() {
   const { dataInventory, refreshInventories } = useGetInventories();
@@ -24,16 +14,10 @@ export function Inventories() {
   if (dataInventory === undefined || account === undefined) {
     return (
       <div className="flex flex-col pt-3">
-        <PanelOnLoad />
-        <ComponentValidator
-          condition={dataInventory?.docs?.length !== 0}
-          elementCheck={
-            <InfoBox loading>
-              Loading inventory, this may take a moment. please wait
-            </InfoBox>
-          }
-          elementFaild={<InfoBox info>Without Inventories</InfoBox>}
-        />
+        <PanelInventory />
+        <InfoBox loading>
+          Loading inventory, this may take a moment. please wait
+        </InfoBox>
       </div>
     );
   }

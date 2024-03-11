@@ -119,9 +119,10 @@ const FolderProvider = ({ children }: children) => {
     setUpdatingFolder(true);
     const res = await updateFolder(data);
     setUpdatingFolder(false);
-    toast({ title: "Successfully updated folder" });
+    toast_sonner.success("Successfully updated folder");
     return res;
   };
+
   const DeleteFolder = async ({ folder_uuid }: { folder_uuid: string }) => {
     toast_sonner.promise(deleteFolder(folder_uuid), {
       loading: "Deleted folder",

@@ -9,6 +9,7 @@ import { Skeleton } from "./components/ui/skeleton";
 import { ComponentValidator } from "./components/ComponentValidator";
 import { useLanguage } from "./hooks";
 import { LayoutPage } from "./components/LayoutPage";
+import { Navigation } from "./Patterns";
 
 export function ProviderPage({ children }: children) {
   const path = usePathname();
@@ -26,7 +27,20 @@ export function ProviderPage({ children }: children) {
         elementCheck={
           <>
             {path !== "/auth/login" && path !== "/auth/register" && (
-              <HeaderPage />
+              <>
+                <HeaderPage />
+                <Navigation
+                  buttons={[
+                    { text: "Check in", href: "/" },
+                    { text: "Dashboard", href: "/dashboard" },
+                    { text: "Cash Registers", href: "/cash_registers" },
+                    { text: "Inventories", href: "/inventories" },
+                    { text: "Account", href: "/account" },
+                    { text: "Settings", href: "/settings" },
+                  ]}
+                  point={{ show: false }}
+                />
+              </>
             )}
             {children}
           </>

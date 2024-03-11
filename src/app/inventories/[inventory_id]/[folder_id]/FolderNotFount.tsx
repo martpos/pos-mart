@@ -1,5 +1,4 @@
 import { ActionPanel } from "@/components/ActionPanel";
-import { keaworksPanelNotFount } from "./config";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
@@ -15,9 +14,7 @@ export function FolderNotFount({ inventory_id }: { inventory_id: string }) {
             text: "My Folders",
             route: `/inventories/${inventory_id}`,
           },
-          viewKeaworks: true,
         }}
-        keaworks={keaworksPanelNotFount()}
       />
       <section className="w-full gap-3 flex items-center h-[60dvh] justify-center flex-col px-3">
         <h2 className="text-5xl font-bold">Error 404</h2>

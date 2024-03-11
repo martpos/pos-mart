@@ -16,7 +16,7 @@ interface TypeCreateFolder {
 interface TypeEditFolder {
   name: string;
   description: string;
-  folder_uuid: string;
+  folder_id: string;
 }
 
 interface TypeSearchInventoryFolders {

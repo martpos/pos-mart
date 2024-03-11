@@ -62,7 +62,7 @@ export function HeaderPage() {
   }, [theme, systemTheme]);
 
   return (
-    <header className="border-b sticky top-0 py-3 bg-inherit z-10">
+    <header className="sticky top-0 pt-3 pb-1 bg-inherit z-10">
       <div className="flex flex-col gap-1 px-3">
         <div className="flex justify-between">
           <div
@@ -81,7 +81,6 @@ export function HeaderPage() {
             <UserNav />
           </div>
         </div>
-        <MainNav className="" />
       </div>
     </header>
   );

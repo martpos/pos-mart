@@ -220,7 +220,7 @@ export function Search() {
                   ({ name, inventory_id, folder_id, uuid }, i) => {
                     return (
                       <TableRow key={i}>
-                        <TableCell className="flex  items-center gap-1">
+                        <TableCell className="flex px-0 items-center gap-1">
                           <Badge
                             variant="secondary"
                             className="w-10 h-10 flex items-center justify-center rounded-md p-0"
