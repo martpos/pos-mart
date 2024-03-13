@@ -16,7 +16,6 @@ import {
   useGetAInventory,
   useGetFolderProducts,
 } from "@/hooks";
-import { useParams } from "next/navigation";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { PanelProduct } from "../Modules";

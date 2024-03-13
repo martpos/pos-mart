@@ -22,7 +22,6 @@ import {
 import { useEffect, useState } from "react";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { TypeFolder } from "@/types/folder";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -31,7 +30,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { TypeProduct } from "@/types/product";
 import { ComponentValidator } from "@/components/ComponentValidator";
-import { PanelFolder } from "../../Modules";
 import { PanelProduct } from "../Modules";
 
 export function Search() {
