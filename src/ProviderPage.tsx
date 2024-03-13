@@ -29,17 +29,6 @@ export function ProviderPage({ children }: children) {
             {path !== "/auth/login" && path !== "/auth/register" && (
               <>
                 <HeaderPage />
-                <Navigation
-                  buttons={[
-                    { text: "Check in", href: "/" },
-                    { text: "Dashboard", href: "/dashboard" },
-                    { text: "Cash Registers", href: "/cash_registers" },
-                    { text: "Inventories", href: "/inventories" },
-                    { text: "Account", href: "/account" },
-                    { text: "Settings", href: "/settings" },
-                  ]}
-                  point={{ show: false }}
-                />
               </>
             )}
             {children}

@@ -7,18 +7,21 @@ import {
   AccountProvider,
   CashRegistersProvider,
 } from "./context";
+import { InventoriesProvider } from "@/context-mart";
 
 export function ProviderApi({ children }: children) {
   return (
     <AuthProvider>
       <AccountProvider>
-        <CashRegistersProvider>
-          <InventoryProvider>
-            <FolderProvider>
-              <ProductProvider>{children}</ProductProvider>
-            </FolderProvider>
-          </InventoryProvider>
-        </CashRegistersProvider>
+        <InventoriesProvider>
+          <CashRegistersProvider>
+            <InventoryProvider>
+              <FolderProvider>
+                <ProductProvider>{children}</ProductProvider>
+              </FolderProvider>
+            </InventoryProvider>
+          </CashRegistersProvider>
+        </InventoriesProvider>
       </AccountProvider>
     </AuthProvider>
   );
