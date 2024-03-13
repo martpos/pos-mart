@@ -1,11 +1,20 @@
-import { Metadata } from "next";
-import { LayoutPrivateInventory } from "./LayoutPrivateInventory";
+import {
+  InventoryProvider,
+  InventoryFoldersProvider,
+  InventoryProductsProvider,
+} from "@/context-mart";
+import { PanelInventory } from "./desing";
 import { children } from "@/types";
 
-export const metadata: Metadata = {
-  title: "Folders Mart",
-};
-
 export default function layout({ children }: children) {
-  return <LayoutPrivateInventory>{children}</LayoutPrivateInventory>;
+  return (
+    <InventoryProvider>
+      <InventoryFoldersProvider>
+        <InventoryProductsProvider>
+          <PanelInventory />
+          {children}
+        </InventoryProductsProvider>
+      </InventoryFoldersProvider>
+    </InventoryProvider>
+  );
 }

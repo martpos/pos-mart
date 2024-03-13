@@ -34,6 +34,7 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { useValuesProducts } from "../use-values";
 import { useEffect } from "react";
+import { useInventoryFolders } from "@/context-mart";
 
 interface PanelProductProps {
   inventory: TypeInventory | undefined;
@@ -62,6 +63,7 @@ export function PanelProduct({
   const { inventory_id, folder_id }: any = useParams();
   const { InputProducts } = useValuesProducts({ dataProducts });
   const { taxes, base_price } = watchForm();
+  const { dataInventoryFolders } = useInventoryFolders();
 
   useEffect(() => {
     if (base_price === "" || taxes === "") {
@@ -96,7 +98,11 @@ export function PanelProduct({
             <BreadcrumbSeparator className="scale-75" />
             <BreadcrumbItem>
               <BreadcrumbLink asChild>
-                <Link href={`/inventories/${inventory?.uuid}`}>
+                <Link
+                  href={`/inventories/${inventory?.uuid}?folder_page=${
+                    dataInventoryFolders?.page ?? 1
+                  }`}
+                >
                   Inventory {inventory?.name}
                 </Link>
               </BreadcrumbLink>
