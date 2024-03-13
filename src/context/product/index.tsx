@@ -67,7 +67,7 @@ export const ProductProvider = ({ children }: children) => {
     const res = await getProducts({
       create_by: session?.user?._id ?? session?.user?.id,
     });
-    return res.data;
+    return res;
   };
   const GetAProduct = async (product_id: string) => {
     const res = await getAProduct({

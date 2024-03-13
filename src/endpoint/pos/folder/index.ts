@@ -37,10 +37,10 @@ interface deleteInventoryFolder {
 }
 
 export const getFolders = async (create_by: string) => {
-  return await pos.get(`/folder/get/folders/${create_by}`);
+  return (await pos.get(`/folder/get/folders/${create_by}`)).data;
 };
 export const getAFolder = async ({ create_by, folder_id }: getAFolder) => {
-  return await pos.get(`/folder/get/Afolder/${create_by}/${folder_id}`);
+  return (await pos.get(`/folder/get/Afolder/${create_by}/${folder_id}`)).data;
 };
 export const getInventoryFolders = async ({
   create_by,

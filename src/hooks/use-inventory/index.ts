@@ -72,7 +72,7 @@ export const useGetAInventory = () => {
 export const useGetInventories = () => {
   const { GetInventories } = useInventory();
   const SearchParams = useSearchParams();
-  const inventory_id = SearchParams.get("inventory_page");
+  const inventory_id = SearchParams.get("ip");
   const { data: session }: any = useSession();
   const [refresh, setRefresh] = useState(false);
   const [inventories, setInventories] = useState<TypeInventory[] | undefined>();

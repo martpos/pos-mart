@@ -71,9 +71,9 @@ interface deleteInventoryProduct {
 }
 
 export const getProducts = async ({ create_by, paginate }: getProducts) => {
-  return await pos.get(
-    `/product/get/products/${create_by}?page=${paginate?.page}`
-  );
+  return (
+    await pos.get(`/product/get/products/${create_by}?page=${paginate?.page}`)
+  ).data;
 };
 export const getAProduct = async ({ create_by, product_id }: getAProduct) => {
   return await pos.get(`/product/get/aProduct/${create_by}/${product_id}`);
@@ -83,9 +83,11 @@ export const getFolderProducts = async ({
   folder_id,
   paginate,
 }: getFolderProducts) => {
-  return await pos.get(
-    `/product/get/folderProducts/${create_by}/${folder_id}?page=${paginate?.page}`
-  );
+  return (
+    await pos.get(
+      `/product/get/folderProducts/${create_by}/${folder_id}?page=${paginate?.page}`
+    )
+  ).data;
 };
 export const getInventoryProducts = async ({
   create_by,

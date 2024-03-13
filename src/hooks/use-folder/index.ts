@@ -87,7 +87,7 @@ export const useGetFoldersInventory = () => {
   const { data: session }: any = useSession();
 
   const SearchParams = useSearchParams();
-  const folder_page = SearchParams.get("folder_page");
+  const fp = SearchParams.get("fp");
 
   const refreshFolders = () => {
     setRefresh(!refresh);
@@ -96,7 +96,7 @@ export const useGetFoldersInventory = () => {
   useEffect(() => {
     setDataFolders(undefined);
     seFolders(undefined);
-  }, [refresh, folder_page]);
+  }, [refresh, fp]);
 
   useEffect(() => {
     async function fetchFolders() {
@@ -104,7 +104,7 @@ export const useGetFoldersInventory = () => {
       const res = await GetInventoryFolders({
         inventory_id: inventory_id,
         paginate: {
-          page: folder_page,
+          page: fp,
         },
       });
       setDataFolders(res);
@@ -115,7 +115,7 @@ export const useGetFoldersInventory = () => {
     if (session?.user !== undefined) {
       fetchFolders();
     }
-  }, [session?.user?._id, session?.user?.id, refresh, folder_page]);
+  }, [session?.user?._id, session?.user?.id, refresh, fp]);
   return {
     dataFolders,
     folders,
@@ -140,8 +140,8 @@ export const useGetFolders = () => {
   useEffect(() => {
     async function fetch() {
       const res = await GetFolders();
-      seFolders(res.data.docs);
-      setDataFolders(res.data);
+      seFolders(res.docs);
+      setDataFolders(res);
     }
     if (session?.user !== undefined) {
       fetch();
