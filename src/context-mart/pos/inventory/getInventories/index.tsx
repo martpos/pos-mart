@@ -21,7 +21,7 @@ const InventoriesProvider = ({ children }: children) => {
     useState<TypeFetchInventories>();
   const [refresh, setRefresh] = useState(false);
   const { data: session }: any = useSession();
-  const page = useSearchParams().get("inventory_page");
+  const page = useSearchParams().get("ip");
 
   const updateInventories = () => {
     setTimeout(() => {

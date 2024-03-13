@@ -23,7 +23,7 @@ const InventoryFoldersProvider = ({ children }: children) => {
   const [refresh, setRefresh] = useState(false);
   const { data: session }: any = useSession();
   const { inventory_id }: any = useParams();
-  const page = useSearchParams().get("folder_page");
+  const page = useSearchParams().get("fp");
 
   const updateInventoryFolders = () => {
     setRefresh(!refresh);

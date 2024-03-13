@@ -4,14 +4,13 @@
 import { children } from "@/types";
 import { createContext, useContext, useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
-import { useParams, useSearchParams } from "next/navigation";
-import { TypeFetchFolders, TypeFolder } from "@/types/folder";
+import { useParams } from "next/navigation";
 import { TypeFetchProducts, TypeProduct } from "@/types/product";
 import { getInventoryProducts } from "@/endpoint/pos/product";
 
 interface Values {
-  inventoryProducts: TypeFolder[];
-  dataInventoryProducts: TypeFetchFolders;
+  inventoryProducts: TypeProduct[];
+  dataInventoryProducts: TypeFetchProducts;
   updateInventoryProducts: () => void;
 }
 
