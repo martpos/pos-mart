@@ -1,3 +1,3 @@
 export * from "./BadgesInventory";
 export * from "./PaginationInventory";
-export * from "./Foldertable";
+export * from "./FolderTable";
