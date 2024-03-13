@@ -2,6 +2,7 @@ import { LayoutPage } from "@/components/LayoutPage";
 import { children } from "@/types";
 import { Metadata } from "next";
 import { PanelInventories } from "./desing";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: "Inventories Mart",
@@ -11,8 +12,10 @@ export const metadata: Metadata = {
 export default function layout({ children }: children) {
   return (
     <LayoutPage>
-      <PanelInventories />
-      {children}
+      <Suspense fallback={<div></div>}>
+        <PanelInventories />
+        {children}
+      </Suspense>
     </LayoutPage>
   );
 }

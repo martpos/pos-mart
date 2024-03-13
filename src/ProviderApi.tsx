@@ -8,21 +8,24 @@ import {
   CashRegistersProvider,
 } from "./context";
 import { InventoriesProvider } from "@/context-mart";
+import { Suspense } from "react";
 
 export function ProviderApi({ children }: children) {
   return (
-    <AuthProvider>
-      <AccountProvider>
-        <InventoriesProvider>
-          <CashRegistersProvider>
-            <InventoryProvider>
-              <FolderProvider>
-                <ProductProvider>{children}</ProductProvider>
-              </FolderProvider>
-            </InventoryProvider>
-          </CashRegistersProvider>
-        </InventoriesProvider>
-      </AccountProvider>
-    </AuthProvider>
+    <Suspense fallback={<div></div>}>
+      <AuthProvider>
+        <AccountProvider>
+          <InventoriesProvider>
+            <CashRegistersProvider>
+              <InventoryProvider>
+                <FolderProvider>
+                  <ProductProvider>{children}</ProductProvider>
+                </FolderProvider>
+              </InventoryProvider>
+            </CashRegistersProvider>
+          </InventoriesProvider>
+        </AccountProvider>
+      </AuthProvider>
+    </Suspense>
   );
 }
