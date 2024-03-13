@@ -94,7 +94,7 @@ export const ProductProvider = ({ children }: children) => {
       inventory_id,
       create_by: session?.user?._id ?? session?.user?.id,
     });
-    return res.data;
+    return res;
   };
   const SearchFolderProducts = async (folder_id: string, query: string) => {
     const res = await searchFolderProducts({

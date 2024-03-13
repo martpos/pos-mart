@@ -35,7 +35,7 @@ const InventoryProvider = ({ children }: children) => {
         page: paginate?.page ?? 1,
       },
     });
-    return res.data;
+    return res;
   };
 
   const GetAInventory = async (inventory_id: string) => {
@@ -43,7 +43,7 @@ const InventoryProvider = ({ children }: children) => {
       create_by: session?.user?.id,
       inventory_id,
     });
-    return res.data;
+    return res;
   };
 
   const SearchInventories = async (query: string) => {

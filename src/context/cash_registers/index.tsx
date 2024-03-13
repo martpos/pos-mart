@@ -88,8 +88,8 @@ export const CashRegistersProvider = ({ children }: children) => {
     setUpdatingCashRegister(true);
     const data = await updateCashRegisters(update);
     setUpdatingCashRegister(false);
-    RefreshCashRegisters();
     toast.success(data.message);
+    RefreshCashRegisters();
     return data;
   };
 
@@ -97,8 +97,8 @@ export const CashRegistersProvider = ({ children }: children) => {
     setDeletingCashRegister(true);
     const data = await deleteCashRegisters(cash_registers_id);
     setDeletingCashRegister(false);
-    RefreshCashRegisters();
     toast.success(data.message);
+    RefreshCashRegisters();
     return data;
   };
 

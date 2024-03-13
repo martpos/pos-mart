@@ -81,7 +81,9 @@ export const useGetInventories = () => {
   >();
 
   const refreshInventories = () => {
-    setRefresh(!refresh);
+    setTimeout(() => {
+      setRefresh(!refresh);
+    }, 10000);
   };
 
   useEffect(() => {
@@ -96,8 +98,8 @@ export const useGetInventories = () => {
           page: inventory_id,
         },
       });
-      setInventories(data.Inventory?.docs);
-      setDataInventory(data.Inventory);
+      setInventories(data?.Inventory?.docs);
+      setDataInventory(data?.Inventory);
     }
     if (session?.user !== undefined) {
       fetch();

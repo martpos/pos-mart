@@ -20,17 +20,18 @@ export const getInventories = async ({
   create_by,
   paginate,
 }: getInventories) => {
-  return await pos.get(
+  const res = await pos.get(
     `/inventory/get/inventories/${create_by}?page=${paginate?.page}`
   );
+  return res.data;
 };
 export const getAInventory = async ({
   create_by,
   inventory_id,
 }: getAInventory) => {
-  return await pos.get(
-    `/inventory/get/aInventory/${create_by}/${inventory_id}`
-  );
+  return (
+    await pos.get(`/inventory/get/aInventory/${create_by}/${inventory_id}`)
+  ).data;
 };
 export const searchInventories = async ({
   create_by,

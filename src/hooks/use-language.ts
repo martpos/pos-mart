@@ -1,6 +1,4 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-"use  client";
-
+"use client";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 

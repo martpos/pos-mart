@@ -91,9 +91,9 @@ export const getInventoryProducts = async ({
   create_by,
   inventory_id,
 }: getInventoryProducts) => {
-  return await pos.get(
-    `/product/get/inventoryProducts/${create_by}/${inventory_id}`
-  );
+  return (
+    await pos.get(`/product/get/inventoryProducts/${create_by}/${inventory_id}`)
+  ).data;
 };
 export const searchFolderProducts = async ({
   create_by,

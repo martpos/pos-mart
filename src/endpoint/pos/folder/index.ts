@@ -47,9 +47,11 @@ export const getInventoryFolders = async ({
   inventory_id,
   paginate,
 }: getInventoryFolders) => {
-  return await pos.get(
-    `/folder/get/inventoryFolders/${create_by}/${inventory_id}?page=${paginate?.page}`
-  );
+  return (
+    await pos.get(
+      `/folder/get/inventoryFolders/${create_by}/${inventory_id}?page=${paginate?.page}`
+    )
+  ).data;
 };
 export const searchInventoryFolders = async ({
   create_by,

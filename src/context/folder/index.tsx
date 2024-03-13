@@ -69,7 +69,7 @@ const FolderProvider = ({ children }: children) => {
         page: paginate?.page,
       },
     });
-    return res.data;
+    return res;
   };
   const SearchInventoryFolders = async (
     inventory_id: string,
