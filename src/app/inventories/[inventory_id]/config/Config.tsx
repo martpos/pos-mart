@@ -95,41 +95,6 @@ export function Config() {
           </div>
         </Section>
         <Section
-          title="Inventory Id"
-          description="Used to perform important actions on inventory."
-        >
-          <Badge
-            variant="outline"
-            className="flex font-normal p-0 items-center gap-3 justify-between w-full h-10 rounded-md"
-          >
-            <div className="flex items-center w-full">
-              <input
-                value={inventory?.uuid}
-                autoFocus={false}
-                className="pl-3 bg-transparent text-sm w-full focus:outline-none"
-                placeholder="Search an inventory, folder and producto"
-                type="text"
-              />
-            </div>
-            <div className="flex items-center ">
-              <Separator orientation="vertical" className="h-10 mr-3" />
-              <Button
-                onClick={() => {
-                  navigator.clipboard.writeText(
-                    inventory?.uuid ?? "Inventory ID"
-                  );
-                  toast.success("Inventory id copied successfully");
-                }}
-                className="mr-3 flex items-center gap-1"
-                size="xs"
-                variant="secondary"
-              >
-                <span>Copy</span>
-              </Button>
-            </div>
-          </Badge>
-        </Section>
-        <Section
           title="Elimination area"
           description="The actions you take in this area are not reversible, please continue with caution."
           variant="secondary"

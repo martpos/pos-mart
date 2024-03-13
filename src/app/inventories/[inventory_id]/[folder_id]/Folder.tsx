@@ -2,12 +2,7 @@
 "use client";
 
 import { ComponentValidator } from "@/components/ComponentValidator";
-import {
-  useGetAInventory,
-  useGetAFolder,
-  useGetFolderProducts,
-  useAccount,
-} from "@/hooks";
+import { useGetAInventory, useAccount } from "@/hooks";
 import { useParams } from "next/navigation";
 import { FolderNotFount } from "./FolderNotFount";
 import { PanelProduct, ProductsTable } from "./Modules";
@@ -21,16 +16,15 @@ import {
   Pagination,
   PaginationSkeleton,
 } from "@/Patterns";
+import { useFolder } from "@/context-mart";
+import { useFolderProducts } from "@/context-mart/pos/products/getFolderProducts";
 
 export function Folder() {
-  const { dataProducts, refreshProducts } = useGetFolderProducts();
-  const { folder } = useGetAFolder();
-  const { inventory } = useGetAInventory();
+  const { dataFolderProducts, updateFolderProducts } = useFolderProducts();
+  const { folder } = useFolder();
   const { inventory_id }: any = useParams();
   const { account } = useAccount();
-  const { back, next, badges, badgesFree } = useValuesProducts({
-    dataProducts,
-  });
+  const { back, next, badges, badgesFree } = useValuesProducts();
 
   if (folder === undefined) {
     return (
@@ -44,15 +38,10 @@ export function Folder() {
     );
   }
 
-  if (dataProducts === undefined) {
+  if (dataFolderProducts === undefined) {
     return (
       <div>
-        <PanelProduct
-          inventory={inventory}
-          folder={folder}
-          dataProducts={dataProducts}
-          refreshProducts={refreshProducts}
-        />
+        <PanelProduct />
         <BadgesSkeleton />
         <PaginationSkeleton />
       </div>
@@ -64,36 +53,37 @@ export function Folder() {
       condition={folder?.name !== undefined}
       elementCheck={
         <div className="">
-          <PanelProduct
-            inventory={inventory}
-            folder={folder}
-            dataProducts={dataProducts}
-            refreshProducts={refreshProducts}
-          />
+          <PanelProduct />
           <Badges
             badges={account?.suscription === "free" ? badgesFree : badges}
           />
           <Pagination
-            results={dataProducts?.docs?.length}
-            page={dataProducts?.page}
-            refresh={refreshProducts}
-            back={{ disabled: (dataProducts?.page ?? 1) === 1, onClick: back }}
+            results={dataFolderProducts?.docs?.length}
+            page={dataFolderProducts?.page}
+            refresh={updateFolderProducts}
+            back={{
+              disabled: (dataFolderProducts?.page ?? 1) === 1,
+              onClick: back,
+            }}
             next={{
-              disabled: (dataProducts?.page! ?? 1) >= dataProducts?.totalPages!,
+              disabled:
+                (dataFolderProducts?.page! ?? 1) >=
+                dataFolderProducts?.totalPages!,
               onClick: next,
             }}
           />
-          {dataProducts?.totalDocs === 0 && (
+          {dataFolderProducts?.totalDocs === 0 && (
             <InfoBox alert>
               You have not created any products in this folder yet.
             </InfoBox>
           )}
-          {dataProducts.totalDocs !== 0 && dataProducts?.docs?.length !== 0 && (
-            <ProductsTable
-              refreshProducts={refreshProducts}
-              dataProducts={dataProducts}
-            />
-          )}
+          {dataFolderProducts.totalDocs !== 0 &&
+            dataFolderProducts?.docs?.length !== 0 && (
+              <ProductsTable
+                refreshProducts={updateFolderProducts}
+                dataProducts={dataFolderProducts}
+              />
+            )}
         </div>
       }
       elementFaild={<FolderNotFount inventory_id={inventory_id} />}

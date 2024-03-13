@@ -64,7 +64,7 @@ export function FolderTable() {
                       <DropdownMenuItem asChild>
                         <Link
                           className="flex gap-1"
-                          href={`${pn}/${uuid}?folder_page=${
+                          href={`${pn}/${uuid}?fp=${
                             dataInventoryFolders?.page ?? 1
                           }`}
                         >
@@ -78,7 +78,7 @@ export function FolderTable() {
                           href={{
                             pathname: `${pn}/${uuid}/info`,
                             query: {
-                              folder_page: dataInventoryFolders?.page ?? 1,
+                              fp: dataInventoryFolders?.page ?? 1,
                             },
                           }}
                         >
@@ -93,7 +93,7 @@ export function FolderTable() {
                           href={{
                             pathname: `${pn}/${uuid}/config`,
                             query: {
-                              folder_page: dataInventoryFolders?.page ?? 1,
+                              fp: dataInventoryFolders?.page ?? 1,
                             },
                           }}
                         >

@@ -1,18 +1,17 @@
 "use client";
 import { BadgesType } from "@/Patterns";
-import { useInventories } from "@/context-mart";
-import { useGetFolders, useGetProducts } from "@/hooks";
+import { useFolders, useInventories, useProducts } from "@/context-mart";
 import { PlanFree } from "@/subscriptionPlans";
 import { useRouter } from "next/navigation";
 
 export const useValues = () => {
   const { dataInventories } = useInventories();
-  const { dataProducts } = useGetProducts();
-  const { dataFolders } = useGetFolders();
+  const { dataProducts } = useProducts();
+  const { dataFolders } = useFolders();
   const { push } = useRouter();
 
   const countPage = dataInventories?.page ?? 1;
-  const route = "/inventories?inventory_page=";
+  const route = "/inventories?ip=";
 
   const next = () => {
     const count = countPage + 1;

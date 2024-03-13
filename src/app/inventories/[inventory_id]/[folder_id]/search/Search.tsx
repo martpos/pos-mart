@@ -9,16 +9,8 @@ import {
   NavigationSkeleton,
 } from "@/Patterns";
 import { Button } from "@/components/ui/button";
-import { FileBox, Folder, MoreHorizontal } from "lucide-react";
-import { usePathname } from "next/navigation";
-import {
-  useFolder,
-  useGetAFolder,
-  useGetAInventory,
-  useGetFolderProducts,
-  useGetFoldersInventory,
-  useProduct,
-} from "@/hooks";
+import { FileBox, MoreHorizontal } from "lucide-react";
+import { useGetAInventory, useProduct } from "@/hooks";
 import { useEffect, useState } from "react";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
@@ -31,6 +23,8 @@ import {
 import { TypeProduct } from "@/types/product";
 import { ComponentValidator } from "@/components/ComponentValidator";
 import { PanelProduct } from "../Modules";
+import { useFolder } from "@/context-mart";
+import { useFolderProducts } from "@/context-mart/pos/products/getFolderProducts";
 
 export function Search() {
   const { SearchFolderProducts } = useProduct();
@@ -38,8 +32,8 @@ export function Search() {
   const [resProducts, setResProducts] = useState<TypeProduct[]>();
   const [totalResults, setTotalResults] = useState(0);
   const { inventory } = useGetAInventory();
-  const { folder } = useGetAFolder();
-  const { dataProducts, refreshProducts } = useGetFolderProducts();
+  const { folder } = useFolder();
+  const { dataFolderProducts, updateFolderProducts } = useFolderProducts();
 
   useEffect(() => {
     async function petition() {
@@ -68,12 +62,7 @@ export function Search() {
 
   return (
     <div>
-      <PanelProduct
-        inventory={inventory}
-        folder={folder}
-        dataProducts={dataProducts}
-        refreshProducts={refreshProducts}
-      />
+      <PanelProduct />
       <BarSearch
         placeholder="Search this inventory for a folder or product"
         onChangeValue={(e) => {

@@ -12,9 +12,10 @@ import {
   NavigationSkeleton,
   PaginationSkeleton,
 } from "@/Patterns";
+import { useFolder } from "@/context-mart";
 
 export function LayoutFolderNotFount({ children }: children) {
-  const { folder } = useGetAFolder();
+  const { folder } = useFolder();
   const { inventory_id }: any = useParams();
 
   if (folder === undefined) {
@@ -24,7 +25,7 @@ export function LayoutFolderNotFount({ children }: children) {
         <NavigationSkeleton />
         <BadgesSkeleton />
         <PaginationSkeleton />
-        <InfoBox loading>Getting folder. Please wait</InfoBox>
+        <InfoBox loading>Getting Folder. Please wait</InfoBox>
       </>
     );
   }

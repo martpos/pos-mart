@@ -92,7 +92,7 @@ export function PanelInventory() {
               title={inventory?.name}
               action={
                 <Sheet>
-                  <SheetTrigger>
+                  <SheetTrigger asChild>
                     <Button
                       variant="secondary"
                       className="flex gap-1"
@@ -176,28 +176,28 @@ export function PanelInventory() {
                   text: "All folders",
                   href: `/inventories/${inventory?.uuid}`,
                   queryKey: {
-                    folder_page: dataInventoryFolders?.page ?? "1",
+                    fp: dataInventoryFolders?.page ?? "1",
                   },
                 },
                 {
                   text: "Search",
                   href: `/inventories/${inventory?.uuid}/search`,
                   queryKey: {
-                    folder_page: dataInventoryFolders?.page ?? "1",
+                    fp: dataInventoryFolders?.page ?? "1",
                   },
                 },
                 {
-                  text: "Edit Info",
+                  text: "Info",
                   href: `/inventories/${inventory?.uuid}/info`,
                   queryKey: {
-                    folder_page: dataInventoryFolders?.page ?? "1",
+                    fp: dataInventoryFolders?.page ?? "1",
                   },
                 },
                 {
                   text: "Config",
                   href: `/inventories/${inventory?.uuid}/config`,
                   queryKey: {
-                    folder_page: dataInventoryFolders?.page ?? "1",
+                    fp: dataInventoryFolders?.page ?? "1",
                   },
                 },
               ]}

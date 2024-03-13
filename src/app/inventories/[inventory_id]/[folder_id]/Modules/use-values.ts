@@ -1,12 +1,8 @@
 import { BadgesType } from "@/Patterns";
+import { useFolderProducts } from "@/context-mart/pos/products/getFolderProducts";
 import { useLanguage } from "@/hooks";
 import { PlanFree } from "@/subscriptionPlans";
-import { TypeFetchProducts } from "@/types/product";
 import { useParams, useRouter } from "next/navigation";
-
-interface useValuesProductsProps {
-  dataProducts: TypeFetchProducts | undefined;
-}
 
 type TypeInput = "text" | "password" | "email" | "number";
 
@@ -17,25 +13,26 @@ interface Input {
   register: string;
 }
 
-export const useValuesProducts = ({ dataProducts }: useValuesProductsProps) => {
+export const useValuesProducts = () => {
   const { tl } = useLanguage();
   const { push } = useRouter();
   const { inventory_id, folder_id }: any = useParams();
+  const { dataFolderProducts } = useFolderProducts();
 
-  const CountPage = dataProducts?.page ?? 1;
+  const CountPage = dataFolderProducts?.page ?? 1;
   const { path } = tl({
     path: "page.inventories.inventory_id.folder_id.create_product",
   });
   const ip = tl({ path: `${path}.input` });
 
   const next = () => {
-    if (dataProducts === undefined) return;
+    if (dataFolderProducts === undefined) return;
     const count = CountPage + 1;
     push(`/inventories/${inventory_id}/${folder_id}?product_page=${count}`);
   };
 
   const back = () => {
-    if (dataProducts === undefined) return;
+    if (dataFolderProducts === undefined) return;
     const count = CountPage - 1;
     push(`/inventories/${inventory_id}/${folder_id}?product_page=${count}`);
   };
@@ -43,7 +40,7 @@ export const useValuesProducts = ({ dataProducts }: useValuesProductsProps) => {
     {
       label: "Products",
       fact: `${
-        dataProducts?.totalDocs ?? 0
+        dataFolderProducts?.totalDocs ?? 0
       }/${PlanFree.products.toLocaleString()}`,
     },
   ];
@@ -51,7 +48,7 @@ export const useValuesProducts = ({ dataProducts }: useValuesProductsProps) => {
   const badges: BadgesType[] = [
     {
       label: "Products",
-      fact: `${dataProducts?.totalDocs ?? 0}`,
+      fact: `${dataFolderProducts?.totalDocs ?? 0}`,
     },
   ];
 

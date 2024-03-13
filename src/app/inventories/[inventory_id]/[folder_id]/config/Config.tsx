@@ -1,12 +1,10 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 import {
-  useGetAFolder,
   useGetFoldersInventory,
-  useFolder,
+  useFolder as useFolderV1,
   useProduct,
   useGetAInventory,
-  useGetFolderProducts,
 } from "@/hooks";
 import { Button } from "@/components/ui/button";
 import {
@@ -23,21 +21,22 @@ import {
 import { useParams, useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { useEffect } from "react";
-import { toast } from "sonner";
 import { Section } from "@/Patterns";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import { PanelProduct } from "../Modules";
+import Image from "next/image";
+import { Switch } from "@/components/ui/switch";
+import { useFolder } from "@/context-mart";
+import { useFolderProducts } from "@/context-mart/pos/products/getFolderProducts";
 
 export function Config() {
-  const { folder } = useGetAFolder();
+  const { folder } = useFolder();
   const { refreshFolders } = useGetFoldersInventory();
   const { DeleteFolderProduct } = useProduct();
-  const { DeleteFolder } = useFolder();
+  const { DeleteFolder } = useFolderV1();
   const { push } = useRouter();
   const { setValue } = useForm();
   const { inventory } = useGetAInventory();
-  const { refreshProducts, dataProducts } = useGetFolderProducts();
+  const { dataFolderProducts, updateFolderProducts } = useFolderProducts();
   const params: any = useParams();
 
   const handleDeleteProducts = async (folder_uuid: string) => {
@@ -53,44 +52,30 @@ export function Config() {
 
   return (
     <div className="flex flex-col gap-3">
-      <PanelProduct
-        inventory={inventory}
-        folder={folder}
-        refreshProducts={refreshProducts}
-        dataProducts={dataProducts}
-      />
+      <PanelProduct />
       <Section
-        title="Folder Id"
-        description="Used to perform important actions on folder."
+        title="Privacy & Security"
+        description="The security of your data comes first"
       >
-        <Badge
-          variant="outline"
-          className="flex font-normal p-0 items-center gap-3 justify-between w-full h-10 rounded-md"
-        >
-          <div className="flex items-center w-full">
-            <input
-              value={folder?.uuid}
-              autoFocus={false}
-              className="pl-3 bg-transparent text-sm w-full focus:outline-none"
-              placeholder="Search an inventory, folder and producto"
-              type="text"
+        <div className=" flex items-center space-x-4 rounded-md">
+          <div className="h-[30px] w-[30px] flex items-center justify-center">
+            <Image
+              src="/favicon-mart.png"
+              alt=""
+              width="25"
+              height="25"
+              quality={100}
+              priority={true}
             />
           </div>
-          <div className="flex items-center ">
-            <Separator orientation="vertical" className="h-10 mr-3" />
-            <Button
-              onClick={() => {
-                navigator.clipboard.writeText(folder?.uuid ?? "Inventory ID");
-                toast.success("Folder id copied successfully");
-              }}
-              className="mr-3 flex items-center gap-1"
-              size="xs"
-              variant="secondary"
-            >
-              <span>Copy</span>
-            </Button>
+          <div className="flex-1 space-y-1">
+            <p className="text-sm font-medium leading-none">Folder</p>
+            <p className="text-sm opacity-90" translate="no">
+              Private
+            </p>
           </div>
-        </Badge>
+          <Switch disabled checked />
+        </div>
       </Section>
       <Section
         title="Elimination area"

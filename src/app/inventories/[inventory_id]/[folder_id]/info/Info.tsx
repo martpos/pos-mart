@@ -10,22 +10,23 @@ import {
 import { ButtonLoader } from "@/components/ButtonLoader";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  useFolder,
-  useGetAFolder,
-  useGetAInventory,
-  useGetFolderProducts,
-} from "@/hooks";
+import { useFolder as useFolderV1 } from "@/hooks";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { PanelProduct } from "../Modules";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
+import { useFolder, useInventory } from "@/context-mart";
+import { useFolderProducts } from "@/context-mart/pos/products/getFolderProducts";
 
 export function Info() {
-  const { inventory, dataInventory } = useGetAInventory();
-  const { dataProducts, refreshProducts } = useGetFolderProducts();
+  const { inventory, dataInventory } = useInventory();
+  const { dataFolderProducts, updateFolderProducts } = useFolderProducts();
   const { handleSubmit, register, setValue } = useForm();
-  const { UpdateFolder, updatingFolder } = useFolder();
-  const { folder, refreshFolder } = useGetAFolder();
+  const { UpdateFolder, updatingFolder } = useFolderV1();
+  const { folder, updateFolder } = useFolder();
 
   const handleUpdateInventory = handleSubmit(async (data) => {
     await UpdateFolder({
@@ -33,7 +34,7 @@ export function Info() {
       description: String(data.description),
       folder_id: String(folder?.uuid),
     });
-    refreshFolder();
+    updateFolder();
   });
 
   useEffect(() => {
@@ -53,12 +54,75 @@ export function Info() {
 
   return (
     <div>
-      <PanelProduct
-        inventory={inventory}
-        folder={folder}
-        dataProducts={dataProducts}
-        refreshProducts={refreshProducts}
-      />
+      <PanelProduct />
+      <Section
+        title="Folder Id"
+        description="Used to perform important actions on folder."
+      >
+        <Badge
+          variant="outline"
+          className="flex font-normal p-0 items-center gap-3 justify-between w-full h-10 rounded-md"
+        >
+          <div className="flex items-center w-full">
+            <input
+              value={folder?.uuid}
+              autoFocus={false}
+              className="pl-3 bg-transparent text-sm w-full focus:outline-none"
+              placeholder="Search an inventory, folder and producto"
+              type="text"
+            />
+          </div>
+          <div className="flex items-center ">
+            <Separator orientation="vertical" className="h-10 mr-3" />
+            <Button
+              onClick={() => {
+                navigator.clipboard.writeText(folder?.uuid ?? "Inventory ID");
+                toast.success("Folder id copied successfully");
+              }}
+              className="mr-3 flex items-center gap-1"
+              size="xs"
+              variant="secondary"
+            >
+              <span>Copy</span>
+            </Button>
+          </div>
+        </Badge>
+      </Section>
+      <Section
+        title="Inventory Id"
+        description="Used to perform important actions on inventory."
+      >
+        <Badge
+          variant="outline"
+          className="flex font-normal p-0 items-center gap-3 justify-between w-full h-10 rounded-md"
+        >
+          <div className="flex items-center w-full">
+            <input
+              value={inventory?.uuid}
+              autoFocus={false}
+              className="pl-3 bg-transparent text-sm w-full focus:outline-none"
+              placeholder="Search an inventory, folder and producto"
+              type="text"
+            />
+          </div>
+          <div className="flex items-center ">
+            <Separator orientation="vertical" className="h-10 mr-3" />
+            <Button
+              onClick={() => {
+                navigator.clipboard.writeText(
+                  inventory?.uuid ?? "Inventory ID"
+                );
+                toast.success("Inventory id copied successfully");
+              }}
+              className="mr-3 flex items-center gap-1"
+              size="xs"
+              variant="secondary"
+            >
+              <span>Copy</span>
+            </Button>
+          </div>
+        </Badge>
+      </Section>
       <Section
         variant="secondary"
         title="Edit Folder"

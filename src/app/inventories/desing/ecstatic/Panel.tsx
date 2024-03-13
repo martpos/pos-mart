@@ -36,7 +36,7 @@ export function PanelInventories() {
           title="Inventories"
           action={
             <Sheet>
-              <SheetTrigger>
+              <SheetTrigger asChild>
                 <Button variant="secondary" className="flex gap-1" size="xs">
                   <Plus className="w-4 h-4" />
                   <span>Create Inventory</span>
@@ -57,12 +57,13 @@ export function PanelInventories() {
                     if (account === undefined) return;
                     if (account?.suscription === "free") {
                       if (dataInventories?.totalDocs! >= PlanFree.inventories) {
-                        toast.info("Upgrade your pro subscription", {
+                        toast.warning("Upgrade your pro subscription", {
                           cancel: {
                             label: "Close",
                           },
 
-                          description: `You have reached the limit. The maximum folders you can create is ${PlanFree.folders}`,
+                          description: `You have reached the limit. The maximum inventories you can create is ${PlanFree.inventories}`,
+                          important: true,
                         });
                         return;
                       }

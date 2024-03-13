@@ -21,6 +21,10 @@ import { useForm } from "react-hook-form";
 import { useInventory } from "@/context-mart";
 import { Validator } from "@/components/Validator";
 import { GettingInventory } from "../desing";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 
 export function Info() {
   const { handleSubmit, register, setValue } = useForm();
@@ -49,6 +53,41 @@ export function Info() {
         isValid={dataInventory !== undefined}
         error={<GettingInventory />}
       >
+        <Section
+          title="Inventory Id"
+          description="Used to perform important actions on inventory."
+        >
+          <Badge
+            variant="outline"
+            className="flex font-normal p-0 items-center gap-3 justify-between w-full h-10 rounded-md"
+          >
+            <div className="flex items-center w-full">
+              <input
+                value={inventory?.uuid}
+                autoFocus={false}
+                className="pl-3 bg-transparent text-sm w-full focus:outline-none"
+                placeholder="Search an inventory, folder and producto"
+                type="text"
+              />
+            </div>
+            <div className="flex items-center ">
+              <Separator orientation="vertical" className="h-10 mr-3" />
+              <Button
+                onClick={() => {
+                  navigator.clipboard.writeText(
+                    inventory?.uuid ?? "Inventory ID"
+                  );
+                  toast.success("Inventory id copied successfully");
+                }}
+                className="mr-3 flex items-center gap-1"
+                size="xs"
+                variant="secondary"
+              >
+                <span>Copy</span>
+              </Button>
+            </div>
+          </Badge>
+        </Section>
         <Section
           variant="secondary"
           title="Edit Inventory"

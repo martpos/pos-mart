@@ -14,13 +14,13 @@ export const useValuesInventory = () => {
   const next = () => {
     if (dataInventoryFolders === undefined) return;
     const count = CountPage + 1;
-    push(`/inventories/${inventory_id}/?folder_page=${count}`);
+    push(`/inventories/${inventory_id}/?fp=${count}`);
   };
 
   const back = () => {
     if (dataInventoryFolders === undefined) return;
     const count = CountPage - 1;
-    push(`/inventories/${inventory_id}/?folder_page=${count}`);
+    push(`/inventories/${inventory_id}/?fp=${count}`);
   };
 
   const badgesFree: BadgesType[] = [

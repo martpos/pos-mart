@@ -3,6 +3,7 @@ import { Header, Navigation } from "@/Patterns";
 import { ButtonLoader } from "@/components/ButtonLoader";
 import {
   Breadcrumb,
+  BreadcrumbEllipsis,
   BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbList,
@@ -24,32 +25,28 @@ import {
 } from "@/components/ui/sheet";
 import { useAccount, useProduct } from "@/hooks";
 import { PlanFree } from "@/subscriptionPlans";
-import { TypeInventory } from "@/types";
-import { TypeFolder } from "@/types/folder";
-import { TypeFetchProducts } from "@/types/product";
-import { Plus } from "lucide-react";
+import { Folders, Plus, Search, Settings } from "lucide-react";
 import Link from "next/link";
-import { useParams, usePathname, useRouter } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { useValuesProducts } from "../use-values";
 import { useEffect } from "react";
-import { useInventoryFolders } from "@/context-mart";
+import { useFolder, useInventory, useInventoryFolders } from "@/context-mart";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { useFolderProducts } from "@/context-mart/pos/products/getFolderProducts";
 
-interface PanelProductProps {
-  inventory: TypeInventory | undefined;
-  dataProducts: TypeFetchProducts | undefined;
-  folder: TypeFolder | undefined;
-  refreshProducts: () => void;
-}
+export function PanelProduct() {
+  const { inventory } = useInventory();
+  const { folder } = useFolder();
 
-export function PanelProduct({
-  inventory,
-  dataProducts,
-  refreshProducts,
-  folder,
-}: PanelProductProps) {
-  const pn = usePathname();
   const {
     handleSubmit,
     register,
@@ -58,10 +55,11 @@ export function PanelProduct({
     watch: watchForm,
   } = useForm();
   const { CreateProduct, creatingProduct } = useProduct();
+  const { dataFolderProducts, updateFolderProducts } = useFolderProducts();
   const { account } = useAccount();
   const { push } = useRouter();
   const { inventory_id, folder_id }: any = useParams();
-  const { InputProducts } = useValuesProducts({ dataProducts });
+  const { InputProducts } = useValuesProducts();
   const { taxes, base_price } = watchForm();
   const { dataInventoryFolders } = useInventoryFolders();
 
@@ -97,15 +95,58 @@ export function PanelProduct({
             </BreadcrumbItem>
             <BreadcrumbSeparator className="scale-75" />
             <BreadcrumbItem>
-              <BreadcrumbLink asChild>
-                <Link
-                  href={`/inventories/${inventory?.uuid}?folder_page=${
-                    dataInventoryFolders?.page ?? 1
-                  }`}
-                >
-                  Inventory {inventory?.name}
-                </Link>
-              </BreadcrumbLink>
+              <DropdownMenu>
+                <DropdownMenuTrigger className="flex items-center gap-1">
+                  <BreadcrumbEllipsis className="h-4 w-4" />
+                  <span className="sr-only">Toggle menu</span>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start">
+                  <DropdownMenuLabel>{inventory?.name}</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem>
+                    <BreadcrumbLink asChild>
+                      <Link
+                        className="flex items-center gap-1"
+                        href={`/inventories/${inventory?.uuid}?fp=${
+                          dataInventoryFolders?.page ?? 1
+                        }`}
+                      >
+                        <Folders strokeWidth={1.5} className="w-4 h-4" />
+                        Folders
+                      </Link>
+                    </BreadcrumbLink>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <BreadcrumbLink asChild>
+                      <Link
+                        className="flex items-center gap-1"
+                        href={`/inventories/${inventory?.uuid}/search?fp=${
+                          dataInventoryFolders?.page ?? 1
+                        }`}
+                      >
+                        <Search strokeWidth={1.5} className="w-4 h-4" />
+                        Search
+                      </Link>
+                    </BreadcrumbLink>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <BreadcrumbLink asChild>
+                      <Link
+                        className="flex items-center gap-1"
+                        href={`/inventories/${inventory?.uuid}/config?fp=${
+                          dataInventoryFolders?.page ?? 1
+                        }`}
+                      >
+                        <Settings strokeWidth={1.5} className="w-4 h-4" />
+                        Config
+                      </Link>
+                    </BreadcrumbLink>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </BreadcrumbItem>
+            <BreadcrumbItem>
+              <BreadcrumbLink asChild></BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator className="scale-75" />
             <BreadcrumbItem>
@@ -138,7 +179,7 @@ export function PanelProduct({
                 onSubmit={handleSubmit(async (data) => {
                   if (account === undefined) return;
                   if (account?.suscription === "free") {
-                    if (dataProducts?.totalDocs! >= PlanFree.products) {
+                    if (dataFolderProducts?.totalDocs! >= PlanFree.products) {
                       toast.info("Upgrade your pro subscription", {
                         cancel: {
                           label: "Close",
@@ -163,7 +204,7 @@ export function PanelProduct({
                     inventory_id: String(inventory_id),
                   });
                   // reset();
-                  refreshProducts();
+                  updateFolderProducts();
                 })}
                 className="flex flex-col gap-1 py-3"
               >
@@ -222,7 +263,7 @@ export function PanelProduct({
             href: `/inventories/${inventory_id}/${folder_id}/search`,
           },
           {
-            text: "Edit Info",
+            text: "Info",
             href: `/inventories/${inventory_id}/${folder_id}/info`,
           },
           {

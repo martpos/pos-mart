@@ -47,13 +47,11 @@ const MotionDiv = ({
       variants={{
         hidden: {
           opacity: 0,
-          position: "relative",
-          left: -100,
+          y: -10,
         },
         visible: ({ delay }) => ({
           opacity: 1,
-          position: "relative",
-          left: 0,
+          y: 0,
           transition: {
             delay,
             duration: 0.2,

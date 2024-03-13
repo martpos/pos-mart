@@ -27,7 +27,6 @@ import {
 } from "@/components/ui/table";
 import { TypeFetchProducts, TypeProduct } from "@/types/product";
 import { FileBox, MoreHorizontal, Pen, Trash2 } from "lucide-react";
-import Link from "next/link";
 import { useValuesProducts } from "../use-values";
 import { useProduct } from "@/hooks";
 import { useForm } from "react-hook-form";
@@ -44,7 +43,7 @@ export function ProductsTable({
   dataProducts,
   refreshProducts,
 }: ProductsTableProps) {
-  const { InputProducts } = useValuesProducts({ dataProducts });
+  const { InputProducts } = useValuesProducts();
   const { UpdateProduct, DeleteProduct } = useProduct();
   const { handleSubmit, register, setValue, watch: watchForm } = useForm();
   const [product, setProduct] = useState<TypeProduct | any>();
