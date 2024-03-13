@@ -1,10 +1,10 @@
 import { Suspense } from "react";
-import { Inventories } from "./Inventories";
+import { Validations } from "./desing";
 
-export default function page() {
+export default function Inventories() {
   return (
     <Suspense fallback={<div></div>}>
-      <Inventories />
+      <Validations />
     </Suspense>
   );
 }

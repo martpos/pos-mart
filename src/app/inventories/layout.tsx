@@ -1,6 +1,7 @@
 import { LayoutPage } from "@/components/LayoutPage";
 import { children } from "@/types";
 import { Metadata } from "next";
+import { PanelInventories } from "./desing";
 
 export const metadata: Metadata = {
   title: "Inventories Mart",
@@ -8,5 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function layout({ children }: children) {
-  return <LayoutPage>{children}</LayoutPage>;
+  return (
+    <LayoutPage>
+      <PanelInventories />
+      {children}
+    </LayoutPage>
+  );
 }

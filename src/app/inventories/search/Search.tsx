@@ -75,26 +75,7 @@ export function Search() {
   }, [searchValue]);
 
   return (
-    <div className="pt-3">
-      <Header
-        title="Inventories"
-        action={
-          <Button variant="secondary" className="flex gap-1" size="xs" asChild>
-            <Link href={`${pn}/create_inventory`}>
-              <Plus className="w-4 h-4" />
-              <span>Create a inventory</span>
-            </Link>
-          </Button>
-        }
-        back="/"
-      />
-      <Navigation
-        buttons={[
-          { text: "All inventories", href: "/inventories" },
-          { text: "Search", href: `/inventories/search` },
-        ]}
-        point={{ show: true, animation: false }}
-      />
+    <div>
       <BarSearch
         onChangeValue={(e) => {
           setTotalResults(0);
