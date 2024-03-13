@@ -27,10 +27,7 @@ export function Header(props: HeaderProps) {
           {title}
         </span>
       </h1>
-      <ScrollArea className="flex items-center gap-1">
-        <div className="flex items-center gap-1">{action}</div>
-        <ScrollBar orientation="horizontal" />
-      </ScrollArea>
+      <div className="flex items-center gap-1 sticky right-3">{action}</div>
     </header>
   );
 }
