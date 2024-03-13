@@ -2,7 +2,17 @@
 
 import { useCashRegisters } from "@/hooks/use-cashRegisters";
 import { Panel as ActionPanel } from "./components/Panel";
-import { Header, Navigation, Badges } from "@/Patterns";
+import {
+  Header,
+  Navigation,
+  Badges,
+  Pagination,
+  HeaderSkeleton,
+  NavigationSkeleton,
+  BadgesSkeleton,
+  InfoBox,
+  PaginationSkeleton,
+} from "@/Patterns";
 import { MapCashRegisters } from "./components/MapCashRegisters";
 import { SkeletonPage } from "./[cash_registers_id]/components/Skeleton";
 import { PlanFree } from "@/subscriptionPlans";
@@ -12,11 +22,38 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
 export function Body() {
-  const { cashRegisters } = useCashRegisters();
+  const { cashRegisters, RefreshCashRegisters } = useCashRegisters();
   const { account } = useAccount();
 
   if (cashRegisters === undefined) {
-    return <SkeletonPage />;
+    return (
+      <div className="pt-3">
+        <Header
+          title="Cash Registers"
+          back="/"
+          action={
+            <Button
+              variant="secondary"
+              className="flex gap-1"
+              size="xs"
+              asChild
+            >
+              <Link href={"cash_registers/create"}>
+                <Plus className="w-4 h-4" />
+                <span>Create</span>
+              </Link>
+            </Button>
+          }
+        />
+        <Navigation
+          buttons={[{ text: "All Boxes", href: "/cash_registers" }]}
+          point={{ show: true, animation: true }}
+        />
+        <BadgesSkeleton />
+        <PaginationSkeleton />
+        <InfoBox loading>Gettings cash registers. Please wait</InfoBox>
+      </div>
+    );
   }
 
   const badgesPlanFree = [
@@ -38,15 +75,15 @@ export function Body() {
   ];
 
   return (
-    <div>
+    <div className="pt-3">
       <Header
         title="Cash Registers"
         back="/"
         action={
-          <Button className="rounded-md flex gap-1" size="xs" asChild>
-            <Link href={"/"}>
+          <Button variant="secondary" className="flex gap-1" size="xs" asChild>
+            <Link href={"cash_registers/create"}>
               <Plus className="w-4 h-4" />
-              <span>Create a cash register</span>
+              <span>Create</span>
             </Link>
           </Button>
         }
@@ -58,7 +95,14 @@ export function Body() {
       <Badges
         badges={account?.suscription === "free" ? badgesPlanFree : badges}
       />
-      <div className="px-3 flex flex-col gap-1">
+      <Pagination
+        refresh={RefreshCashRegisters}
+        page={cashRegisters?.boxes?.page}
+        results={cashRegisters?.boxes?.docs?.length}
+        back={{ disabled: true }}
+        next={{ disabled: true }}
+      />
+      <div className="flex flex-col gap-1">
         <MapCashRegisters cashRegisters={cashRegisters!} />
       </div>
     </div>

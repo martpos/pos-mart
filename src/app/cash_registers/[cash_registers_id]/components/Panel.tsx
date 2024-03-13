@@ -1,5 +1,14 @@
-import { ActionPanel } from "@/components/ActionPanel";
+import { Header, Navigation } from "@/Patterns";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 import { ACashRegisters } from "@/hooks/use-cashRegisters";
+import Link from "next/link";
 
 interface Props {
   cashRegister: ACashRegisters | undefined;
@@ -7,18 +16,37 @@ interface Props {
 
 export function Panel({ cashRegister }: Props) {
   return (
-    <ActionPanel
-      title={cashRegister?.box?.name}
-      description={`Code ${cashRegister?.box?.code}`}
-      keaworks={[{ text: "Cash Register Settings", variant: "default" }]}
-      preferences={{
-        viewKeaworks: true,
-        buttonBack: {
-          render: true,
-          text: "Back",
-          route: "/cash_registers",
-        },
-      }}
-    />
+    <>
+      <div className="px-3 pt-3">
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink asChild>
+                <Link href="/cash_registers">Cash Registers</Link>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator className="scale-75" />
+            <BreadcrumbItem>
+              <BreadcrumbPage>Box {cashRegister?.box?.name}</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </div>
+      <Header title={cashRegister?.box?.name} action={<></>} />
+      <Navigation
+        buttons={[
+          { text: "General", href: `/cash_registers/${cashRegister?.box?.id}` },
+          {
+            text: "Assigned Inventories",
+            href: `/cash_registers/${cashRegister?.box?.id}/assign`,
+          },
+          {
+            text: "Config",
+            href: `/cash_registers/${cashRegister?.box?.id}/config`,
+          },
+        ]}
+        point={{ show: true, animation: false }}
+      />
+    </>
   );
 }

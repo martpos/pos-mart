@@ -7,10 +7,9 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { ACashRegisters, useCashRegisters } from "@/hooks/use-cashRegisters";
-import { TypeInventory } from "@/types";
-import { handleAssignInventories } from "../../hadlers";
 import { Inventories } from "./Inventories";
 import { DrawerSearchInventory } from "./Drawer";
+import { Section } from "@/Patterns";
 
 interface Props {
   cashRegister: ACashRegisters | undefined;
@@ -30,17 +29,12 @@ export function AssignedInventories({
   const [value, setValue] = React.useState<Value | undefined>();
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-3xl tracking-tighter capitalize font-black">
-          Assigned inventories
-        </CardTitle>
-        <CardDescription>
-          Assign the necessary inventories to this cash register, to record
-          sales from the added inventories
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
+    <>
+      <Section
+        title="Assigned inventories"
+        description="Assign the necessary inventories to this cash register, to record
+          sales from the added inventories"
+      >
         <div className="w-full">
           <DrawerSearchInventory
             cashRegister={cashRegister}
@@ -55,7 +49,7 @@ export function AssignedInventories({
           setValue={setValue}
           value={value}
         />
-      </CardContent>
-    </Card>
+      </Section>
+    </>
   );
 }

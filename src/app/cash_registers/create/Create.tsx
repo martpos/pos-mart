@@ -31,7 +31,7 @@ export function CreateForm() {
   const handleCreate = handleSubmit(async (data) => {
     if (account === undefined) return;
     if (account?.suscription === "free") {
-      if (cashRegisters.boxes.docs?.length! >= PlanFree.cash_register) {
+      if (cashRegisters.boxes.totalDocs! >= PlanFree.cash_register) {
         toast.info("Upgrade your pro subscription", {
           cancel: {
             label: "Close",
@@ -43,7 +43,10 @@ export function CreateForm() {
         return;
       }
     }
-    await CreateCashRegisters({ name: data.name, code: data.code });
+    await CreateCashRegisters({
+      name: data.name,
+      code: data.code === "" ? 0 : data.code,
+    });
     push("/cash_registers");
   });
 
@@ -65,22 +68,11 @@ export function CreateForm() {
                 Name
                 <span className="opacity-70 text-red-500">*</span>
               </Label>
-              <Input
-                autoFocus
-                type="text"
-                {...register("name", { required: true })}
-              />
+              <Input type="text" {...register("name", { required: true })} />
             </div>
             <div className="w-full">
-              <Label>
-                Code
-                <span className="opacity-70 text-red-500">*</span>
-              </Label>
-              <Input
-                autoFocus
-                type="text"
-                {...register("code", { required: true })}
-              />
+              <Label>Code</Label>
+              <Input type="text" {...register("code")} />
             </div>
             <div className="flex justify-between">
               <Button type="button" variant="destructive" asChild>

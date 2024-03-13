@@ -9,6 +9,7 @@ import { SkeletonPage } from "./components/Skeleton";
 import { CardEdit } from "./components/CardEdit";
 import { ComponentValidator } from "@/components/ComponentValidator";
 import { Error401 } from "@/components/Error401";
+import { InfoBox } from "@/Patterns";
 
 export function Body() {
   const { cashRegister, RefreshCashRegister } = useGetACashRegisters();
@@ -30,7 +31,10 @@ export function Body() {
       elementFaild={
         <div>
           <Panel cashRegister={cashRegister} />
-          <div className="px-3 flex flex-col gap-3">
+          <InfoBox alert>
+            You still do not have any sales records in this box
+          </InfoBox>
+          {/* <div className="px-3 flex flex-col gap-3">
             <AssignedInventories
               RefreshCashRegister={RefreshCashRegister}
               cashRegister={cashRegister}
@@ -39,7 +43,7 @@ export function Body() {
               cashRegister={cashRegister}
               RefreshCashRegister={RefreshCashRegister}
             />
-          </div>
+          </div> */}
         </div>
       }
     />

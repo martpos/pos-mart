@@ -20,6 +20,7 @@ import {
 import Link from "next/link";
 import { Value } from "./AssignedInventories";
 import { useInventory } from "@/hooks";
+import { motion } from "framer-motion";
 
 interface Props {
   cashRegister: ACashRegisters | undefined;
@@ -52,16 +53,40 @@ export function Inventories({
         </span>
       )}
       {cashRegister?.box?.assigned_inventories?.length !== 0 && (
-        <div className="flex flex-col pt-3 gap-1">
-          {cashRegister?.box?.assigned_inventories?.map(
-            ({ inventory_id, name }) => {
+        <motion.div layout className="flex flex-col pt-3 gap-1">
+          {cashRegister?.box?.assigned_inventories
+            ?.map(({ inventory_id, name }, i) => {
               return (
-                <section
+                <motion.section
+                  initial="hidden"
+                  animate="visible"
+                  variants={{
+                    hidden: ({ delay }) => ({
+                      opacity: 0,
+                      position: "relative",
+                      left: -100,
+                      transition: {
+                        delay,
+                        duration: 0.2,
+                      },
+                    }),
+                    visible: ({ delay }) => ({
+                      opacity: 1,
+                      position: "relative",
+                      left: 0,
+                      transition: {
+                        delay,
+                        duration: 0.2,
+                      },
+                    }),
+                  }}
+                  custom={{ delay: (i + 1) * 0.1 }}
+                  layoutId={inventory_id}
                   className="flex justify-between items-center border rounded-lg p-2"
                   key={inventory_id}
                 >
                   <div>
-                    <span>{name}</span>
+                    <span className="text-sm capitalize">{name}</span>
                     <p className="text-sm text-neutral-500">
                       ID {inventory_id}
                     </p>
@@ -69,7 +94,7 @@ export function Inventories({
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <Button variant="ghost" size="icon">
-                        <MoreHorizontal />
+                        <MoreHorizontal className="h-4 w-4" />
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
@@ -129,11 +154,11 @@ export function Inventories({
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
-                </section>
+                </motion.section>
               );
-            }
-          )}
-        </div>
+            })
+            .reverse()}
+        </motion.div>
       )}
     </>
   );
