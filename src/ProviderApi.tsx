@@ -7,7 +7,11 @@ import {
   AccountProvider,
   CashRegistersProvider,
 } from "./context";
-import { InventoriesProvider } from "@/context-mart";
+import {
+  FoldersProvider,
+  InventoriesProvider,
+  ProductsProvider,
+} from "@/context-mart";
 import { Suspense } from "react";
 
 export function ProviderApi({ children }: children) {
@@ -16,13 +20,17 @@ export function ProviderApi({ children }: children) {
       <AuthProvider>
         <AccountProvider>
           <InventoriesProvider>
-            <CashRegistersProvider>
-              <InventoryProvider>
-                <FolderProvider>
-                  <ProductProvider>{children}</ProductProvider>
-                </FolderProvider>
-              </InventoryProvider>
-            </CashRegistersProvider>
+            <FoldersProvider>
+              <ProductsProvider>
+                <CashRegistersProvider>
+                  <InventoryProvider>
+                    <FolderProvider>
+                      <ProductProvider>{children}</ProductProvider>
+                    </FolderProvider>
+                  </InventoryProvider>
+                </CashRegistersProvider>
+              </ProductsProvider>
+            </FoldersProvider>
           </InventoriesProvider>
         </AccountProvider>
       </AuthProvider>

@@ -10,10 +10,12 @@ import { ComponentValidator } from "./components/ComponentValidator";
 import { useLanguage } from "./hooks";
 import { LayoutPage } from "./components/LayoutPage";
 import { Navigation } from "./Patterns";
+import { useTheme } from "next-themes";
 
 export function ProviderPage({ children }: children) {
   const path = usePathname();
   const { lang } = useLanguage();
+  const { systemTheme } = useTheme();
 
   return (
     <ThemeProvider
@@ -44,7 +46,7 @@ export function ProviderPage({ children }: children) {
         }
       />
       <Toaster />
-      <ToasterSonner position="bottom-right" theme="light" duration={3000} />
+      <ToasterSonner position="bottom-right" richColors duration={3000} />
     </ThemeProvider>
   );
 }
