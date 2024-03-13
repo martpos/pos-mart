@@ -1,3 +1,4 @@
+"use client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -5,7 +6,7 @@ import { Search } from "lucide-react";
 import { useState } from "react";
 
 interface BarSearchProps {
-  onChangeValue?: (value: string) => void;
+  onChangeValue?: (value: string) => any;
   placeholder?: string;
 }
 

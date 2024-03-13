@@ -1,13 +1,16 @@
+"use client";
 import { ButtonNav } from "@/components/ButtonNav";
 import { Button } from "@/components/ui/button";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Circle } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 
 export interface Buttons {
   href?: string;
   text?: string;
+  queryKey?: { [key: string]: string | number };
 }
 
 export interface NavigationProps {
@@ -22,14 +25,14 @@ export function Navigation(props: NavigationProps) {
   const pn = usePathname();
   const {
     buttons = [
-      { text: "Button 1", href: pn },
-      { text: "Button 2", href: "" },
+      { text: "Button 1", href: pn, queryKey: {} },
+      { text: "Button 2", href: "", queryKey: {} },
     ],
     point = { show: true, animation: true },
   } = props;
   return (
     <ScrollArea>
-      <nav className="mx-3 pt-1 border-b flex items-center transition-colors">
+      <nav className="mx-3 border-b flex items-center transition-colors">
         {point.show && (
           <Button className="mb-1" size="xs" variant="ghost">
             <div className="w-4  h-4 flex items-center justify-center">
@@ -45,11 +48,18 @@ export function Navigation(props: NavigationProps) {
           </Button>
         )}
         <div className="flex items-center gap-3">
-          {buttons.map(({ text, href }, i) => {
+          {buttons.map(({ text, href, queryKey }, i) => {
             return (
-              <ButtonNav active={href === pn} href={href} key={i}>
-                {text}
-              </ButtonNav>
+              <>
+                <ButtonNav
+                  queryKey={queryKey}
+                  active={href === pn}
+                  href={href}
+                  key={i}
+                >
+                  {text}
+                </ButtonNav>
+              </>
             );
           })}
         </div>

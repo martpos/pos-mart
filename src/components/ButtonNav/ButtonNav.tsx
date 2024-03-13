@@ -5,12 +5,14 @@ interface ButtonNavLinkProps {
   active?: boolean;
   children?: string;
   href?: string;
+  queryKey?: { [key: string]: string | number };
 }
 
 export function ButtonNav({
   active = false,
   children = "Button",
   href = "",
+  queryKey = { name: "" },
 }: ButtonNavLinkProps) {
   return (
     <div
@@ -24,7 +26,14 @@ export function ButtonNav({
         size="xs"
         asChild
       >
-        <Link href={href}>{children}</Link>
+        <Link
+          href={{
+            pathname: href,
+            query: queryKey,
+          }}
+        >
+          {children}
+        </Link>
       </Button>
     </div>
   );

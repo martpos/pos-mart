@@ -23,7 +23,7 @@ export function Header(props: HeaderProps) {
   return (
     <header className="h-12 px-3 gap-2 flex items-center justify-between">
       <h1 className="text-3xl flex capitalize items-center gap-1 font-extrabold tracking-tighter">
-        <span className="whitespace-nowrap w-[200px] md:w-[500px] overflow-hidden text-ellipsis">
+        <span className="whitespace-nowrap w-full md:w-[500px] overflow-hidden text-ellipsis">
           {title}
         </span>
       </h1>

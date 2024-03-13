@@ -22,7 +22,7 @@ export function Pagination(props: PaginationProps) {
   const { page = 2, results = 10, refresh, back, next, className } = props;
   return (
     <section
-      className={`h-12 flex items-center justify-between px-3 ${className}`}
+      className={`h-10 flex items-center justify-between px-3 ${className}`}
     >
       <div className="flex items-center gap-1">
         <Button

@@ -26,6 +26,7 @@ import {
   SelectValue,
 } from "../ui/select";
 import { useTranslation } from "react-i18next";
+import { Navigation } from "@/Patterns";
 
 export function HeaderPage() {
   const { push } = useRouter();
@@ -82,6 +83,16 @@ export function HeaderPage() {
           </div>
         </div>
       </div>
+      <Navigation
+        buttons={[
+          { text: "Check in", href: "/" },
+          { text: "Cash Registers", href: "/cash_registers" },
+          { text: "Inventories", href: "/inventories" },
+          { text: "Account", href: "/account" },
+          { text: "Settings", href: "/settings" },
+        ]}
+        point={{ show: false }}
+      />
     </header>
   );
 }
