@@ -109,8 +109,20 @@ export function PanelInventories() {
         />
         <Navigation
           buttons={[
-            { text: "All inventories", href: "/inventories" },
-            { text: "Search", href: `/inventories/search` },
+            {
+              text: "All inventories",
+              href: "/inventories",
+              queryKey: {
+                ip: dataInventories?.page ?? "1",
+              },
+            },
+            {
+              text: "Search",
+              href: `/inventories/search`,
+              queryKey: {
+                ip: dataInventories?.page ?? "1",
+              },
+            },
           ]}
           point={{ show: true, animation: false }}
         />

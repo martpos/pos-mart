@@ -3,6 +3,7 @@ import {
   InventoryFoldersProvider,
   InventoryProductsProvider,
 } from "@/context-mart";
+import { LayoutPrivate } from "./desing/components/LayoutPrivate";
 import { PanelInventory } from "./desing";
 import { children } from "@/types";
 import { Suspense } from "react";
@@ -13,8 +14,10 @@ export default function layout({ children }: children) {
       <InventoryProvider>
         <InventoryFoldersProvider>
           <InventoryProductsProvider>
-            <PanelInventory />
-            {children}
+            <LayoutPrivate>
+              <PanelInventory />
+              {children}
+            </LayoutPrivate>
           </InventoryProductsProvider>
         </InventoryFoldersProvider>
       </InventoryProvider>

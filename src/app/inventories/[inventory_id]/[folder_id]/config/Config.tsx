@@ -4,7 +4,6 @@ import {
   useGetFoldersInventory,
   useFolder as useFolderV1,
   useProduct,
-  useGetAInventory,
 } from "@/hooks";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,11 +21,9 @@ import { useParams, useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { useEffect } from "react";
 import { Section } from "@/Patterns";
-import { PanelProduct } from "../Modules";
 import Image from "next/image";
 import { Switch } from "@/components/ui/switch";
 import { useFolder } from "@/context-mart";
-import { useFolderProducts } from "@/context-mart/pos/products/getFolderProducts";
 
 export function Config() {
   const { folder } = useFolder();
@@ -35,13 +32,11 @@ export function Config() {
   const { DeleteFolder } = useFolderV1();
   const { push } = useRouter();
   const { setValue } = useForm();
-  const { inventory } = useGetAInventory();
-  const { dataFolderProducts, updateFolderProducts } = useFolderProducts();
-  const params: any = useParams();
+  const { folder_id, inventory_id }: any = useParams();
 
-  const handleDeleteProducts = async (folder_uuid: string) => {
-    await DeleteFolderProduct(folder_uuid);
-    await DeleteFolder({ folder_uuid });
+  const handleDeleteProducts = async () => {
+    await DeleteFolderProduct(folder_id);
+    await DeleteFolder({ folder_uuid: folder_id });
     refreshFolders();
   };
 
@@ -52,7 +47,6 @@ export function Config() {
 
   return (
     <div className="flex flex-col gap-3">
-      <PanelProduct />
       <Section
         title="Privacy & Security"
         description="The security of your data comes first"
@@ -112,8 +106,8 @@ export function Config() {
                   <AlertDialogCancel>Cancel</AlertDialogCancel>
                   <AlertDialogAction
                     onClick={() => {
-                      handleDeleteProducts(params.folder_id);
-                      push(`/inventories/${params.inventory_id}`);
+                      handleDeleteProducts();
+                      push(`/inventories/${inventory_id}`);
                     }}
                   >
                     Yes Delete
@@ -149,7 +143,7 @@ export function Config() {
                   <AlertDialogCancel>Cancel</AlertDialogCancel>
                   <AlertDialogAction
                     onClick={async () => {
-                      await DeleteFolderProduct(params.folder_id);
+                      await DeleteFolderProduct(folder_id);
                     }}
                   >
                     Yes Delete Products

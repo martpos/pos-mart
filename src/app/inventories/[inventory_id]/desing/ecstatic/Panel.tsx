@@ -31,7 +31,11 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { useInventory, useInventoryFolders } from "@/context-mart";
+import {
+  useInventories,
+  useInventory,
+  useInventoryFolders,
+} from "@/context-mart";
 import { useAccount, useFolder, useGetFoldersInventory } from "@/hooks";
 import { PlanFree } from "@/subscriptionPlans";
 import { Plus } from "lucide-react";
@@ -48,6 +52,7 @@ export function PanelInventory() {
   const { CreateFolder, creatingFolder } = useFolder();
   const { inventory_id } = useParams();
   const { register, handleSubmit, reset } = useForm();
+  const { dataInventories } = useInventories();
   const pn = usePathname();
 
   return (
@@ -66,9 +71,6 @@ export function PanelInventory() {
             <>
               <HeaderSkeleton />
               <NavigationSkeleton />
-              <BadgesSkeleton />
-              <PaginationSkeleton />
-              <InfoBox loading>Getting inventory. Please wait</InfoBox>
             </>
           }
         >
@@ -78,7 +80,11 @@ export function PanelInventory() {
                 <BreadcrumbList>
                   <BreadcrumbItem>
                     <BreadcrumbLink asChild>
-                      <Link href="/inventories">Inventories</Link>
+                      <Link
+                        href={`/inventories?ip=${dataInventories?.page ?? 1}`}
+                      >
+                        Inventories
+                      </Link>
                     </BreadcrumbLink>
                   </BreadcrumbItem>
                   <BreadcrumbSeparator className="scale-75" />
@@ -176,6 +182,7 @@ export function PanelInventory() {
                   text: "All folders",
                   href: `/inventories/${inventory?.uuid}`,
                   queryKey: {
+                    ip: dataInventories?.page ?? "1",
                     fp: dataInventoryFolders?.page ?? "1",
                   },
                 },
@@ -183,6 +190,7 @@ export function PanelInventory() {
                   text: "Search",
                   href: `/inventories/${inventory?.uuid}/search`,
                   queryKey: {
+                    ip: dataInventories?.page ?? "1",
                     fp: dataInventoryFolders?.page ?? "1",
                   },
                 },
@@ -190,6 +198,7 @@ export function PanelInventory() {
                   text: "Info",
                   href: `/inventories/${inventory?.uuid}/info`,
                   queryKey: {
+                    ip: dataInventories?.page ?? "1",
                     fp: dataInventoryFolders?.page ?? "1",
                   },
                 },
@@ -197,6 +206,7 @@ export function PanelInventory() {
                   text: "Config",
                   href: `/inventories/${inventory?.uuid}/config`,
                   queryKey: {
+                    ip: dataInventories?.page ?? "1",
                     fp: dataInventoryFolders?.page ?? "1",
                   },
                 },

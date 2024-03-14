@@ -28,44 +28,6 @@ import {
   Trash2,
 } from "lucide-react";
 
-const MotionDiv = ({
-  uuid,
-  i,
-  children,
-  className,
-}: {
-  uuid: string;
-  i: number;
-  children: React.ReactNode;
-  className?: string;
-}) => {
-  return (
-    <motion.div
-      className={className}
-      initial="hidden"
-      animate="visible"
-      variants={{
-        hidden: {
-          opacity: 0,
-          y: -10,
-        },
-        visible: ({ delay }) => ({
-          opacity: 1,
-          y: 0,
-          transition: {
-            delay,
-            duration: 0.2,
-          },
-        }),
-      }}
-      custom={{ delay: (i + 1) * 0.1 }}
-      layoutId={uuid}
-    >
-      {children}
-    </motion.div>
-  );
-};
-
 export function InventoriesTable() {
   const { dataInventories } = useInventories();
   const pn = usePathname();
@@ -86,20 +48,14 @@ export function InventoriesTable() {
             const updated = new Date(updatedAt).toDateString();
             return (
               <TableRow key={i}>
-                <TableCell>
-                  <MotionDiv
-                    i={i}
-                    uuid={uuid}
-                    className="flex items-center gap-1"
+                <TableCell className="flex items-center gap-1">
+                  <Badge
+                    variant="secondary"
+                    className="w-10 h-10 flex items-center justify-center rounded-md p-0"
                   >
-                    <Badge
-                      variant="secondary"
-                      className="w-10 h-10 flex items-center justify-center rounded-md p-0"
-                    >
-                      <Box strokeWidth={1.5} className="w-4 h-4 opacity-50" />
-                    </Badge>
-                    <span>{name}</span>
-                  </MotionDiv>
+                    <Box strokeWidth={1.5} className="w-4 h-4 opacity-50" />
+                  </Badge>
+                  <span>{name}</span>
                 </TableCell>
                 <TableCell>{created}</TableCell>
                 <TableCell>{updated}</TableCell>
@@ -112,7 +68,15 @@ export function InventoriesTable() {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuItem asChild>
-                        <Link className="flex gap-1" href={`${pn}/${uuid}`}>
+                        <Link
+                          className="flex gap-1"
+                          href={{
+                            pathname: `${pn}/${uuid}`,
+                            query: {
+                              ip: dataInventories?.page ?? 1,
+                            },
+                          }}
+                        >
                           <FileSymlink strokeWidth={1.5} className="h-4 w-4" />
                           <span>Go to {name}</span>
                         </Link>
@@ -120,7 +84,12 @@ export function InventoriesTable() {
                       <DropdownMenuItem asChild>
                         <Link
                           className="flex gap-1"
-                          href={`${pn}/${uuid}/info`}
+                          href={{
+                            pathname: `${pn}/${uuid}/info`,
+                            query: {
+                              ip: dataInventories?.page ?? 1,
+                            },
+                          }}
                         >
                           <Pen strokeWidth={1.5} className="h-4 w-4" />
                           <span>Edit inventory</span>
@@ -129,7 +98,12 @@ export function InventoriesTable() {
                       <DropdownMenuItem asChild>
                         <Link
                           className="flex gap-1"
-                          href={`${pn}/${uuid}/search`}
+                          href={{
+                            pathname: `${pn}/${uuid}/search`,
+                            query: {
+                              ip: dataInventories?.page ?? 1,
+                            },
+                          }}
                         >
                           <Search strokeWidth={1.5} className="h-4 w-4" />
                           <span>Search {name}</span>
@@ -138,7 +112,12 @@ export function InventoriesTable() {
                       <DropdownMenuItem asChild>
                         <Link
                           className="flex gap-1"
-                          href={`${pn}/${uuid}/config`}
+                          href={{
+                            pathname: `${pn}/${uuid}/config`,
+                            query: {
+                              ip: dataInventories?.page ?? 1,
+                            },
+                          }}
                         >
                           <Trash2 strokeWidth={1.5} className="h-4 w-4" />
                           Delete inventory

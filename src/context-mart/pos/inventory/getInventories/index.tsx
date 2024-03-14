@@ -39,9 +39,13 @@ const InventoriesProvider = ({ children }: children) => {
   };
 
   useEffect(() => {
+    setInventories(undefined);
+  }, [page]);
+
+  useEffect(() => {
     if (session === undefined) return;
     GettingsInventories();
-  }, [session, refresh]);
+  }, [session, refresh, page]);
 
   return (
     <InventoriesContext.Provider

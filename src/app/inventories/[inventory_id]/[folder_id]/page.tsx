@@ -1,5 +1,5 @@
-import { Folder } from "./Folder";
+import { Validations } from "./desing/Validations";
 
 export default function page() {
-  return <Folder />;
+  return <Validations />;
 }

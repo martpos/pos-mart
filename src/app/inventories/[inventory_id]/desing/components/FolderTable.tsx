@@ -18,10 +18,11 @@ import {
 } from "@/components/ui/table";
 import { FileSymlink, Folder, MoreHorizontal, Pen, Trash2 } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useInventoryFolders } from "@/context-mart";
+import { useInventories, useInventoryFolders } from "@/context-mart";
 
 export function FolderTable() {
   const { dataInventoryFolders, inventoryFolders } = useInventoryFolders();
+  const { dataInventories } = useInventories();
   const pn = usePathname();
 
   return (
@@ -64,9 +65,9 @@ export function FolderTable() {
                       <DropdownMenuItem asChild>
                         <Link
                           className="flex gap-1"
-                          href={`${pn}/${uuid}?fp=${
-                            dataInventoryFolders?.page ?? 1
-                          }`}
+                          href={`${pn}/${uuid}?ip=${
+                            dataInventories?.page ?? 1
+                          }&fp=${dataInventoryFolders?.page ?? 1}`}
                         >
                           <FileSymlink strokeWidth={1.5} className="w-4 h-4" />
                           <span>Go to {name}</span>
@@ -78,6 +79,7 @@ export function FolderTable() {
                           href={{
                             pathname: `${pn}/${uuid}/info`,
                             query: {
+                              ip: dataInventories?.page ?? 1,
                               fp: dataInventoryFolders?.page ?? 1,
                             },
                           }}
@@ -93,6 +95,7 @@ export function FolderTable() {
                           href={{
                             pathname: `${pn}/${uuid}/config`,
                             query: {
+                              ip: dataInventories?.page ?? 1,
                               fp: dataInventoryFolders?.page ?? 1,
                             },
                           }}

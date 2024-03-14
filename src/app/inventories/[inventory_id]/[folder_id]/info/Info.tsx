@@ -13,7 +13,6 @@ import { Label } from "@/components/ui/label";
 import { useFolder as useFolderV1 } from "@/hooks";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { PanelProduct } from "../Modules";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
@@ -54,7 +53,6 @@ export function Info() {
 
   return (
     <div>
-      <PanelProduct />
       <Section
         title="Folder Id"
         description="Used to perform important actions on folder."

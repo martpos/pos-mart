@@ -22,7 +22,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { TypeProduct } from "@/types/product";
 import { ComponentValidator } from "@/components/ComponentValidator";
-import { PanelProduct } from "../Modules";
 import { useFolder } from "@/context-mart";
 import { useFolderProducts } from "@/context-mart/pos/products/getFolderProducts";
 
@@ -62,7 +61,6 @@ export function Search() {
 
   return (
     <div>
-      <PanelProduct />
       <BarSearch
         placeholder="Search this inventory for a folder or product"
         onChangeValue={(e) => {
