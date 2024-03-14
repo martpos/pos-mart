@@ -10,7 +10,7 @@ import { motion } from "framer-motion";
 export interface Buttons {
   href?: string;
   text?: string;
-  queryKey?: { [key: string]: string | number };
+  queryKey?: { [key: string]: string | number } | null | undefined;
 }
 
 export interface NavigationProps {
