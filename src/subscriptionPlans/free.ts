@@ -1,9 +1,9 @@
 import { PlanType } from "./type";
 
 export const PlanFree: PlanType = {
-  inventories: 3,
+  inventories: 1,
   folders: 25,
-  products: 3000,
+  products: 250,
   cash_register: 1,
   sales: undefined,
   employees: 2,
