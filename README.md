@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://mart-pos.vercel.app/">
-    <img src="https://raw.githubusercontent.com/mart-org/mart-pos-app/master/public/favicon-mart.png?token=GHSAT0AAAAAACNVPATCI6ZD2PHSTZKR2OHEZPXEQRQ" height="96">
+    <img src="https://res.cloudinary.com/jeffersoncloud/image/upload/v1710696027/images_mart/lyokuaslfftwalcsgu6v.png" height="96">
     <h3 align="center">Mart POS</h3>
   </a>
 </p>
