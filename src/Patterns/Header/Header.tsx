@@ -1,28 +1,58 @@
 import { Button } from "@/components/ui/button";
-import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ChevronLeft } from "lucide-react";
-import Link from "next/link";
+import { Box, ChevronLeft, File, Folder, Package2, User } from "lucide-react";
 
 interface HeaderProps {
   title?: string;
   action?: React.ReactNode;
   back?: string;
+  icon?:
+    | "cash_register"
+    | "inventory"
+    | "folder"
+    | "product"
+    | "account"
+    | null
+    | undefined;
 }
 
 export function Header(props: HeaderProps) {
-  const {
-    title = "Header",
-    action = (
-      <Button className="rounded-md flex gap-1" asChild>
-        <Link href={"/"}>New</Link>
-      </Button>
-    ),
-    back = "",
-  } = props;
+  const { title = "Header", action = <></>, back = "", icon } = props;
   return (
-    <header className="h-12 px-3 gap-2 flex items-center justify-between">
-      <h1 className="text-3xl flex capitalize items-center gap-1 font-extrabold tracking-tighter">
+    <header className="h-12 px-3 gap-2 flex items-center justify-between overflow-hidden">
+      <h1 className="text-3xl w-full flex capitalize items-center gap-1 font-extrabold tracking-tighter">
+        {icon && (
+          <Button variant="secondary" size="xs" className="cursor-default">
+            {icon === "cash_register" && (
+              <Package2
+                strokeWidth={1.5}
+                className="w-4 h-4 scale-125 opacity-25"
+              />
+            )}
+            {icon === "folder" && (
+              <Folder
+                strokeWidth={1.5}
+                className="w-4 h-4 scale-125 opacity-25"
+              />
+            )}
+            {icon === "inventory" && (
+              <Box strokeWidth={1.5} className="w-4 h-4 scale-125 opacity-25" />
+            )}
+            {icon === "product" && (
+              <File
+                strokeWidth={1.5}
+                className="w-4 h-4 scale-125 opacity-25"
+              />
+            )}
+            {icon === "account" && (
+              <User
+                strokeWidth={1.5}
+                className="w-4 h-4 scale-125 opacity-25"
+              />
+            )}
+          </Button>
+        )}
+
         <span className="whitespace-nowrap w-full md:w-[500px] overflow-hidden text-ellipsis">
           {title}
         </span>

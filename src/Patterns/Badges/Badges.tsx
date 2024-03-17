@@ -1,10 +1,12 @@
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Box, File, Folder } from "lucide-react";
 
 export interface BadgesType {
   label?: string;
   fact?: string | number;
+  icon?: "box" | "folder" | "file" | null | undefined;
 }
 
 export interface BadgesProps {
@@ -24,17 +26,28 @@ export function Badges(props: BadgesProps) {
     <section className={`mx-3 h-24 flex items-center ${className}`}>
       <ScrollArea className="w-full">
         <div className="w-full flex gap-1">
-          {badges.map(({ label, fact }, i) => {
+          {badges.map(({ label, fact, icon }, i) => {
             return (
               <Badge
                 key={i}
                 variant="secondary"
                 className="w-full text-base h-16 rounded-lg flex flex-col items-start justify-center"
               >
-                <span className="flex items-center font-normal opacity-60">
-                  {label}
+                <div className="flex gap-1 items-center font-normal opacity-60">
+                  {icon === "box" && (
+                    <Box strokeWidth={1.5} className="w-4 h-4" />
+                  )}
+                  {icon === "file" && (
+                    <File strokeWidth={1.5} className="w-4 h-4" />
+                  )}
+                  {icon === "folder" && (
+                    <Folder strokeWidth={1.5} className="w-4 h-4" />
+                  )}
+                  <span>{label}</span>
+                </div>
+                <span className="font-normal flex items-center">
+                  {fact?.toLocaleString()}
                 </span>
-                <span className="font-normal">{fact?.toLocaleString()}</span>
               </Badge>
             );
           })}

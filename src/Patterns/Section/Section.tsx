@@ -27,12 +27,14 @@ export function Section(props: SectionProps) {
         variant={variant ?? "secondary"}
         className="rounded-lg items-start font-normal p-5 w-full flex flex-col gap-3"
       >
-        <CardHeader className="pt-5 p-0">
-          <CardTitle className="font-bold capitalize">{title}</CardTitle>
-          <CardDescription className="opacity-90">
-            {description}
-          </CardDescription>
-        </CardHeader>
+        {title !== "" && description !== "" && (
+          <CardHeader className="pt-5 p-0">
+            <CardTitle className="font-bold">{title}</CardTitle>
+            <CardDescription className="opacity-90">
+              {description}
+            </CardDescription>
+          </CardHeader>
+        )}
         <CardContent className="w-full px-0 py-0">{children}</CardContent>
       </Badge>
     </div>

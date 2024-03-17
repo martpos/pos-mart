@@ -33,7 +33,7 @@ export function Navigation(props: NavigationProps) {
   return (
     <ScrollArea>
       <nav className="mx-3 border-b flex items-center transition-colors">
-        {point.show && (
+        {/* {point.show && (
           <Button className="mb-1" size="xs" variant="ghost">
             <div className="w-4  h-4 flex items-center justify-center">
               <span className="relative flex h-3 w-3">
@@ -46,20 +46,18 @@ export function Navigation(props: NavigationProps) {
               </span>
             </div>
           </Button>
-        )}
+        )} */}
         <div className="flex items-center gap-3">
           {buttons.map(({ text, href, queryKey }, i) => {
             return (
-              <>
-                <ButtonNav
-                  queryKey={queryKey}
-                  active={href === pn}
-                  href={href}
-                  key={i}
-                >
-                  {text}
-                </ButtonNav>
-              </>
+              <ButtonNav
+                queryKey={queryKey}
+                active={href === pn}
+                href={href}
+                key={i}
+              >
+                {text}
+              </ButtonNav>
             );
           })}
         </div>
