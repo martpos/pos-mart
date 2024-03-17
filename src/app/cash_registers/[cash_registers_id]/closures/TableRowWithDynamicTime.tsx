@@ -48,11 +48,20 @@ const TableRowWithDynamicTime = ({
         const closeMin = now.diff(dateCloseMoment, "minutes");
         const closeHours = now.diff(dateCloseMoment, "hours");
         const closeDays = now.diff(dateCloseMoment, "days");
+        const closeWeeks = now.diff(dateCloseMoment, "weeks");
+        const closeMonths = now.diff(dateCloseMoment, "months");
+        const closeYears = now.diff(dateCloseMoment, "years");
 
         let closeDate;
 
         if (DateClose !== null) {
-          if (closeDays > 0) {
+          if (closeYears > 0) {
+            closeDate = `${closeYears} year${closeYears > 1 ? "s" : ""} ago`;
+          } else if (closeMonths > 0) {
+            closeDate = `${closeMonths} month${closeMonths > 1 ? "s" : ""} ago`;
+          } else if (closeWeeks > 0) {
+            closeDate = `${closeWeeks} week${closeWeeks > 1 ? "s" : ""} ago`;
+          } else if (closeDays > 0) {
             closeDate = `${closeDays} day${closeDays > 1 ? "s" : ""} ago`;
           } else if (closeHours > 0) {
             closeDate = `${closeHours} hour${closeHours > 1 ? "s" : ""} ago`;
@@ -69,7 +78,7 @@ const TableRowWithDynamicTime = ({
           closeDate = "Unclosed";
         }
         setCloseDate(closeDate);
-      }, 100);
+      }, 1000);
 
       return () => clearInterval(intervalId);
     }
@@ -101,7 +110,7 @@ const TableRowWithDynamicTime = ({
         </span>
       </TableCell>
       <TableCell>{open}</TableCell>
-      <TableCell>{closeDate}</TableCell>
+      <TableCell>{DateClose === null ? "Unclosed" : closeDate}</TableCell>
       <TableCell>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
