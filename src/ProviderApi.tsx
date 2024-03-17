@@ -16,9 +16,9 @@ import { Suspense } from "react";
 
 export function ProviderApi({ children }: children) {
   return (
-    <Suspense fallback={<div></div>}>
-      <AuthProvider>
-        <AccountProvider>
+    <AuthProvider>
+      <AccountProvider>
+        <Suspense fallback={<div></div>}>
           <InventoriesProvider>
             <FoldersProvider>
               <ProductsProvider>
@@ -32,8 +32,8 @@ export function ProviderApi({ children }: children) {
               </ProductsProvider>
             </FoldersProvider>
           </InventoriesProvider>
-        </AccountProvider>
-      </AuthProvider>
-    </Suspense>
+        </Suspense>
+      </AccountProvider>
+    </AuthProvider>
   );
 }
