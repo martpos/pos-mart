@@ -18,7 +18,7 @@ import {
 import { useParams } from "next/navigation";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { useInventory } from "@/context-mart";
+import { useInventories, useInventory } from "@/context-mart";
 import { Validator } from "@/components/Validator";
 import { GettingInventory } from "../desing";
 import { Badge } from "@/components/ui/badge";
@@ -30,6 +30,7 @@ export function Info() {
   const { handleSubmit, register, setValue } = useForm();
   const { UpdateInventory, updatingInventory } = useInventoryContext();
   const { dataInventory, inventory, updateInventory } = useInventory();
+  const { updateInventories } = useInventories();
 
   const { inventory_id } = useParams();
 
@@ -40,6 +41,7 @@ export function Info() {
       inventory_id: String(inventory_id),
     });
     updateInventory();
+    updateInventories();
   });
 
   useEffect(() => {

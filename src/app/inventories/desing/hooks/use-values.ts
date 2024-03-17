@@ -27,12 +27,14 @@ export const useValues = () => {
     {
       label: "Inventories",
       fact: `${dataInventories?.totalDocs ?? 0}/${PlanFree.inventories}`,
+      icon: "box",
     },
     {
       label: "Folders",
       fact: `${dataFolders?.totalDocs ?? 0}/${
         PlanFree.folders * PlanFree.inventories
       }`,
+      icon: "folder",
     },
     {
       label: "Products",
@@ -41,6 +43,7 @@ export const useValues = () => {
         PlanFree.folders *
         PlanFree.inventories
       ).toLocaleString()}`,
+      icon: "file",
     },
   ];
 
@@ -48,14 +51,17 @@ export const useValues = () => {
     {
       label: "Inventories",
       fact: `${dataInventories?.totalDocs ?? 0}`,
+      icon: "box",
     },
     {
       label: "Folders",
       fact: `${dataFolders?.totalDocs ?? 0}`,
+      icon: "folder",
     },
     {
       label: "Products",
       fact: `${dataProducts?.totalDocs ?? 0}`,
+      icon: "file",
     },
   ];
 

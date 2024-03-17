@@ -1,7 +1,7 @@
 "use client";
 import { InfoBox } from "@/Patterns";
 import { Validator } from "@/components/Validator";
-import { WithInventories } from ".";
+import { BadgesInventories, PaginationInventories, WithInventories } from ".";
 import { useInventories } from "@/context-mart";
 import { useAccount } from "@/hooks";
 
@@ -18,6 +18,8 @@ export function Validations() {
         </InfoBox>
       }
     >
+      <BadgesInventories />
+      <PaginationInventories />
       <Validator
         isValid={dataInventories?.docs?.length !== 0}
         error={<InfoBox info>Without Inventories</InfoBox>}

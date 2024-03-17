@@ -10,7 +10,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { MoreHorizontal, WalletCards } from "lucide-react";
+import { MoreHorizontal, Package2, WalletCards } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -46,7 +46,7 @@ export function MapCashRegisters({ cashRegisters }: Props) {
                         variant="secondary"
                         className="w-10 h-10 flex items-center justify-center rounded-md p-0"
                       >
-                        <WalletCards
+                        <Package2
                           strokeWidth={1.5}
                           className="w-4 h-4 opacity-50"
                         />
@@ -68,10 +68,7 @@ export function MapCashRegisters({ cashRegisters }: Props) {
                               className="flex gap-1"
                               href={`/cash_registers/${id}`}
                             >
-                              <WalletCards
-                                strokeWidth={1.5}
-                                className="h-4 w-4"
-                              />
+                              <Package2 strokeWidth={1.5} className="h-4 w-4" />
                               <span>Go to {name}</span>
                             </Link>
                           </DropdownMenuItem>

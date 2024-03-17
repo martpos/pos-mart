@@ -172,7 +172,9 @@ export function PanelProduct() {
             </BreadcrumbItem>
             <BreadcrumbSeparator className="scale-75" />
             <BreadcrumbItem>
-              <BreadcrumbPage>Folder {folder?.name}</BreadcrumbPage>
+              <BreadcrumbPage className="max-w-[200px] whitespace-nowrap overflow-hidden text-ellipsis">
+                Folder {folder?.name}
+              </BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -273,11 +275,12 @@ export function PanelProduct() {
             </SheetContent>
           </Sheet>
         }
+        icon="folder"
       />
       <Navigation
         buttons={[
           {
-            text: "All products",
+            text: "Products",
             href: `/inventories/${inventory_id}/${folder_id}`,
             queryKey: {
               ip: dataInventories?.page ?? "1",

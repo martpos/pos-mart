@@ -110,7 +110,7 @@ export function PanelInventories() {
         <Navigation
           buttons={[
             {
-              text: "All inventories",
+              text: "Inventories",
               href: "/inventories",
               queryKey: {
                 ip: dataInventories?.page ?? "1",

@@ -27,7 +27,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { TypeFetchProducts, TypeProduct } from "@/types/product";
-import { FileBox, MoreHorizontal, Pen, Trash2 } from "lucide-react";
+import { File, FileBox, MoreHorizontal, Pen, Trash2 } from "lucide-react";
 import { useValuesProducts } from "../hooks/use-values";
 import { useProduct } from "@/hooks";
 import { useForm } from "react-hook-form";
@@ -97,12 +97,11 @@ export function ProductsTable() {
                       variant="secondary"
                       className="w-10 h-10 flex items-center justify-center rounded-md p-0"
                     >
-                      <FileBox
-                        strokeWidth={1.5}
-                        className="w-4 h-4 opacity-50"
-                      />
+                      <File strokeWidth={1.5} className="w-4 h-4 opacity-50" />
                     </Badge>
-                    <span>{name}</span>
+                    <span className="capitalize max-w-[100px] whitespace-nowrap overflow-hidden text-ellipsis">
+                      {name}
+                    </span>
                   </TableCell>
                   <TableCell>{code}</TableCell>
                   <TableCell>{taxes}%</TableCell>

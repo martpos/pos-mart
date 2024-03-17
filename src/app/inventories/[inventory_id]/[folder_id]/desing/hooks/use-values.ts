@@ -52,6 +52,7 @@ export const useValuesProducts = () => {
       fact: `${
         dataFolderProducts?.totalDocs ?? 0
       }/${PlanFree.products.toLocaleString()}`,
+      icon: "file",
     },
   ];
 
@@ -59,6 +60,7 @@ export const useValuesProducts = () => {
     {
       label: "Products",
       fact: `${dataFolderProducts?.totalDocs ?? 0}`,
+      icon: "file",
     },
   ];
 

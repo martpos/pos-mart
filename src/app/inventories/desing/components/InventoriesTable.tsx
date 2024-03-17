@@ -55,7 +55,9 @@ export function InventoriesTable() {
                   >
                     <Box strokeWidth={1.5} className="w-4 h-4 opacity-50" />
                   </Badge>
-                  <span>{name}</span>
+                  <span className="capitalize max-w-[100px] whitespace-nowrap overflow-hidden text-ellipsis">
+                    {name}
+                  </span>
                 </TableCell>
                 <TableCell>{created}</TableCell>
                 <TableCell>{updated}</TableCell>

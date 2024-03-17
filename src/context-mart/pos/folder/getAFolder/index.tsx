@@ -21,7 +21,7 @@ const FolderProvider = ({ children }: children) => {
   const { data: session }: any = useSession();
   const { folder_id }: any = useParams();
 
-  const updatefolder = () => {
+  const updateFolder = () => {
     setTimeout(() => {
       setRefresh(!refresh);
     }, 500);
@@ -44,7 +44,7 @@ const FolderProvider = ({ children }: children) => {
     <FolderContext.Provider
       value={{
         folder,
-        updatefolder,
+        updateFolder,
       }}
     >
       {children}

@@ -3,10 +3,8 @@
 
 import * as React from "react";
 import { useGetACashRegisters } from "@/hooks/use-cashRegisters";
-import { AssignedInventories } from "./components/CardAssignedInventories/AssignedInventories";
 import { Panel } from "./components/Panel";
 import { SkeletonPage } from "./components/Skeleton";
-import { CardEdit } from "./components/CardEdit";
 import { ComponentValidator } from "@/components/ComponentValidator";
 import { Error401 } from "@/components/Error401";
 import { InfoBox } from "@/Patterns";

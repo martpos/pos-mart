@@ -27,12 +27,14 @@ export const useValuesInventory = () => {
     {
       label: "Folders",
       fact: `${dataInventoryFolders?.totalDocs ?? 0}/${PlanFree.folders}`,
+      icon: "folder",
     },
     {
       label: "Products",
       fact: `${dataInventoryProducts?.totalDocs ?? 0}/${(
         PlanFree.products * PlanFree.folders
       ).toLocaleString()}`,
+      icon: "file",
     },
   ];
 
@@ -40,10 +42,12 @@ export const useValuesInventory = () => {
     {
       label: "Folders",
       fact: `${dataInventoryFolders?.totalDocs ?? 0}`,
+      icon: "folder",
     },
     {
       label: "Products",
       fact: `${dataInventoryProducts?.totalDocs ?? 0}`,
+      icon: "file",
     },
   ];
 

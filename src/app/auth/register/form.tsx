@@ -94,9 +94,9 @@ export function FormRegister({ className, ...props }: UserAuthFormProps) {
             </div>
             <div>
               <Label htmlFor="email">{ar.t("inputs.password")}</Label>
-              <div className="flex w-full border rounded-md bg-white dark:bg-black">
+              <div className="flex h-10 items-center w-full rounded-md border border-input bg-background text-sm">
                 <input
-                  className="w-full text-sm bg-transparent focus:outline-none pl-3"
+                  className="w-full h-full text-sm bg-transparent focus:outline-none pl-3"
                   placeholder="**********"
                   type={viewPassword ? "text" : "password"}
                   {...register("password")}

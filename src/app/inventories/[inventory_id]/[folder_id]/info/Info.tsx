@@ -22,7 +22,6 @@ import { useFolderProducts } from "@/context-mart/pos/products/getFolderProducts
 
 export function Info() {
   const { inventory, dataInventory } = useInventory();
-  const { dataFolderProducts, updateFolderProducts } = useFolderProducts();
   const { handleSubmit, register, setValue } = useForm();
   const { UpdateFolder, updatingFolder } = useFolderV1();
   const { folder, updateFolder } = useFolder();

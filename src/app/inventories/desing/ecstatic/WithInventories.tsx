@@ -1,10 +1,8 @@
-import { BadgesInventories, InventoriesTable, PaginationInventories } from "..";
+import { InventoriesTable } from "..";
 
 export function WithInventories() {
   return (
     <>
-      <BadgesInventories />
-      <PaginationInventories />
       <InventoriesTable />
     </>
   );

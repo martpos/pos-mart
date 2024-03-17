@@ -2,53 +2,29 @@
 "use client";
 import Image from "next/image";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { ActionPanel } from "@/components/ActionPanel";
 import { LayoutPage } from "@/components/LayoutPage";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { toast } from "sonner";
 import { google } from "@/lib/svg";
 import { useSession } from "next-auth/react";
+import { Header, Navigation, Section } from "@/Patterns";
 
 export default function Settings() {
   const { data }: any = useSession();
 
   return (
     <LayoutPage>
-      <ActionPanel
-        title="Settings Account"
-        description="Make the necessary account settings."
-        keaworks={[{ text: data?.user?.email }]}
-        preferences={{
-          buttonBack: {
-            render: true,
-            route: "/",
-            text: "POS",
-          },
-          viewKeaworks: true,
-        }}
-      />
-      <Card className="mx-3">
-        <CardHeader>
-          <CardTitle className="text-3xl font-black tracking-tighter capitalize">
-            authenticated
-          </CardTitle>
-          <CardDescription>
-            You have started section to mart with the following information
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+      <div className="pt-3">
+        <Header title="Settings Account" />
+        <Navigation buttons={[{ text: "Auth", href: "/settings" }]} />
+        <Section
+          title="Authenticated"
+          description="You have started section to mart with the following information"
+        >
           <form className="flex flex-col gap-5">
             <div className="flex flex-col space-y-1.5">
-              <Label htmlFor="name">Email</Label>
+              <Label htmlFor="name">
+                Email <span className="text-neutral-500">(private)</span>
+              </Label>
               <Input
                 value={data?.user?.email}
                 placeholder="Type your full name"
@@ -62,7 +38,7 @@ export default function Settings() {
             </div>
             <div className="flex flex-col space-y-1.5">
               <Label htmlFor="name">Authenticated with</Label>
-              <div className="flex w-full border rounded-md bg-white dark:bg-black">
+              <div className="flex h-10 items-center w-full rounded-md border border-input bg-background py-2 text-sm">
                 <span className="h-[40px] cursor-pointer w-[45px] flex items-center justify-center">
                   {data?.user === undefined ? (
                     ""
@@ -91,39 +67,8 @@ export default function Settings() {
               </div>
             </div>
           </form>
-        </CardContent>
-      </Card>
-      <Card className="mx-3 border-red-500">
-        <CardHeader>
-          <CardTitle className="text-3xl font-black tracking-tighter capitalize">
-            Delete Account
-          </CardTitle>
-          <CardDescription>
-            Permanently remove your Personal Account and all of its contents
-            from Mart. This action is not reversible, so please continue with
-            caution.
-          </CardDescription>
-        </CardHeader>
-        <CardFooter>
-          <div className="w-full flex items-center justify-end">
-            <Button
-              onClick={() => {
-                toast.error("You try to delete your account", {
-                  description:
-                    "This action is not allowed at the moment, try it later",
-                  closeButton: false,
-                  cancel: {
-                    label: "Close",
-                  },
-                });
-              }}
-              variant="destructive"
-            >
-              Delete Personal Account
-            </Button>
-          </div>
-        </CardFooter>
-      </Card>
+        </Section>
+      </div>
     </LayoutPage>
   );
 }

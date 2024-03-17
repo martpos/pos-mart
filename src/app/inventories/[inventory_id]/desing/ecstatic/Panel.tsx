@@ -89,7 +89,9 @@ export function PanelInventory() {
                   </BreadcrumbItem>
                   <BreadcrumbSeparator className="scale-75" />
                   <BreadcrumbItem>
-                    <BreadcrumbPage>Inventory {inventory?.name}</BreadcrumbPage>
+                    <BreadcrumbPage className="max-w-[200px] whitespace-nowrap overflow-hidden text-ellipsis">
+                      Inventory {inventory?.name}
+                    </BreadcrumbPage>
                   </BreadcrumbItem>
                 </BreadcrumbList>
               </Breadcrumb>
@@ -174,12 +176,13 @@ export function PanelInventory() {
                   </SheetContent>
                 </Sheet>
               }
+              icon="inventory"
               back="/inventories"
             />
             <Navigation
               buttons={[
                 {
-                  text: "All folders",
+                  text: "Folders",
                   href: `/inventories/${inventory?.uuid}`,
                   queryKey: {
                     ip: dataInventories?.page ?? "1",
