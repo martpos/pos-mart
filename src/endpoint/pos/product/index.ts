@@ -123,6 +123,13 @@ export const searchProducts = async ({ create_by, query }: searchProducts) => {
 export const createProduct = async (data: Product) => {
   return await pos.post("/product/createProduct", data);
 };
+export const getProductsFromInventories = async (data: {
+  data: {
+    inventory_id: string | undefined;
+  }[];
+}) => {
+  return await pos.post("/product/getProductsFromInventories", data);
+};
 export const updateProduct = async (data: ProductEdit) => {
   return await pos.put("/product/updateProduct", data);
 };

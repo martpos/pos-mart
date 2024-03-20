@@ -53,18 +53,27 @@ export const CashRegistersProvider = ({ children }: children) => {
     cash_registers_id: string,
     assign: AssignInventories[]
   ) => {
-    const data = await assignInventories({ cash_registers_id, assign });
-    RefreshCashRegisters();
-    return data;
+    toast.promise(assignInventories({ cash_registers_id, assign }), {
+      loading: "Assigning",
+      success(data) {
+        return data.message;
+      },
+      error(error) {
+        return error.message;
+      },
+    });
   };
 
   const RemoveInventories = async (
     cash_registers_id: string,
     assign: AssignInventories[]
   ) => {
-    const data = await removeInventories({ cash_registers_id, assign });
-    RefreshCashRegisters();
-    return data;
+    toast.promise(removeInventories({ cash_registers_id, assign }), {
+      loading: "Removing",
+      success(data) {
+        return data.message;
+      },
+    });
   };
 
   const CreateCashRegisters = async (create: CashRegisters) => {
