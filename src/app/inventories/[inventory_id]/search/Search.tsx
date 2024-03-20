@@ -11,12 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { FileBox, Folder, MoreHorizontal } from "lucide-react";
 import { usePathname } from "next/navigation";
-import {
-  useFolder,
-  useGetAInventory,
-  useGetFoldersInventory,
-  useProduct,
-} from "@/hooks";
+import { useFolder, useGetFoldersInventory, useProduct } from "@/hooks";
 import { useEffect, useState } from "react";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";

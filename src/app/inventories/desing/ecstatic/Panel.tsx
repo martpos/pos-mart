@@ -13,9 +13,9 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { useAccount, useInventory } from "@/hooks";
+import { useAccount } from "@/hooks";
 import { useForm } from "react-hook-form";
-import { useInventories } from "@/context-mart";
+import { useCudsInventory, useInventories } from "@/context-mart";
 import { PlanFree } from "@/subscriptionPlans";
 import { toast } from "sonner";
 import { Label } from "@/components/ui/label";
@@ -25,7 +25,7 @@ import { ButtonLoader } from "@/components/ButtonLoader";
 export function PanelInventories() {
   const pn = usePathname();
   const { updateInventories, dataInventories } = useInventories();
-  const { CreateInventory, creatingInventory } = useInventory();
+  const { CreateInventory, creatingInventory } = useCudsInventory();
   const { register, handleSubmit, reset } = useForm();
   const { account } = useAccount();
 

@@ -2,15 +2,14 @@
 "use client";
 
 import * as React from "react";
-import { useGetACashRegisters } from "@/hooks/use-cashRegisters";
-import { Panel } from "./components/Panel";
-import { SkeletonPage } from "./components/Skeleton";
+import { SkeletonPage } from "./desing/components/Skeleton";
 import { ComponentValidator } from "@/components/ComponentValidator";
 import { Error401 } from "@/components/Error401";
 import { InfoBox } from "@/Patterns";
+import { useCashRegister } from "@/context-mart";
 
 export function Body() {
-  const { cashRegister, RefreshCashRegister } = useGetACashRegisters();
+  const { cashRegister } = useCashRegister();
 
   if (cashRegister === undefined) {
     return <SkeletonPage />;
@@ -28,20 +27,9 @@ export function Body() {
       }
       elementFaild={
         <div>
-          <Panel cashRegister={cashRegister} />
           <InfoBox alert>
             You still do not have any sales records in this box
           </InfoBox>
-          {/* <div className="px-3 flex flex-col gap-3">
-            <AssignedInventories
-              RefreshCashRegister={RefreshCashRegister}
-              cashRegister={cashRegister}
-            />
-            <CardEdit
-              cashRegister={cashRegister}
-              RefreshCashRegister={RefreshCashRegister}
-            />
-          </div> */}
         </div>
       }
     />

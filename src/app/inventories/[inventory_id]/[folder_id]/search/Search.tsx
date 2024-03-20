@@ -10,7 +10,7 @@ import {
 } from "@/Patterns";
 import { Button } from "@/components/ui/button";
 import { FileBox, MoreHorizontal } from "lucide-react";
-import { useGetAInventory, useProduct } from "@/hooks";
+import { useProduct } from "@/hooks";
 import { useEffect, useState } from "react";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
@@ -30,7 +30,6 @@ export function Search() {
   const [searchValue, setSearchValue] = useState<string>("");
   const [resProducts, setResProducts] = useState<TypeProduct[]>();
   const [totalResults, setTotalResults] = useState(0);
-  const { inventory } = useGetAInventory();
   const { folder } = useFolder();
   const { dataFolderProducts, updateFolderProducts } = useFolderProducts();
 

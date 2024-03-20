@@ -10,15 +10,10 @@ import {
 import { ButtonLoader } from "@/components/ButtonLoader";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  useGetAInventory,
-  useGetFoldersInventory,
-  useInventory as useInventoryContext,
-} from "@/hooks";
 import { useParams } from "next/navigation";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { useInventories, useInventory } from "@/context-mart";
+import { useCudsInventory, useInventories, useInventory } from "@/context-mart";
 import { Validator } from "@/components/Validator";
 import { GettingInventory } from "../desing";
 import { Badge } from "@/components/ui/badge";
@@ -28,7 +23,7 @@ import { toast } from "sonner";
 
 export function Info() {
   const { handleSubmit, register, setValue } = useForm();
-  const { UpdateInventory, updatingInventory } = useInventoryContext();
+  const { UpdateInventory, updatingInventory } = useCudsInventory();
   const { dataInventory, inventory, updateInventory } = useInventory();
   const { updateInventories } = useInventories();
 
@@ -91,7 +86,6 @@ export function Info() {
           </Badge>
         </Section>
         <Section
-          variant="secondary"
           title="Edit Inventory"
           description="You can update your inventory information at any time."
         >

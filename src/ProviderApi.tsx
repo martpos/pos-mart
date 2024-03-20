@@ -3,35 +3,36 @@ import { ProductProvider } from "./context/product";
 import {
   AuthProvider,
   FolderProvider,
-  InventoryProvider,
   AccountProvider,
   CashRegistersProvider,
 } from "./context";
 import {
+  CudsInventoryProvider,
   FoldersProvider,
   InventoriesProvider,
   ProductsProvider,
 } from "@/context-mart";
 import { Suspense } from "react";
+import { Loader } from "./components/Loader";
 
 export function ProviderApi({ children }: children) {
   return (
     <AuthProvider>
       <AccountProvider>
-        <Suspense fallback={<div></div>}>
-          <InventoriesProvider>
-            <FoldersProvider>
-              <ProductsProvider>
-                <CashRegistersProvider>
-                  <InventoryProvider>
+        <Suspense fallback={<Loader />}>
+          <CudsInventoryProvider>
+            <InventoriesProvider>
+              <FoldersProvider>
+                <ProductsProvider>
+                  <CashRegistersProvider>
                     <FolderProvider>
                       <ProductProvider>{children}</ProductProvider>
                     </FolderProvider>
-                  </InventoryProvider>
-                </CashRegistersProvider>
-              </ProductsProvider>
-            </FoldersProvider>
-          </InventoriesProvider>
+                  </CashRegistersProvider>
+                </ProductsProvider>
+              </FoldersProvider>
+            </InventoriesProvider>
+          </CudsInventoryProvider>
         </Suspense>
       </AccountProvider>
     </AuthProvider>

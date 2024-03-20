@@ -8,10 +8,8 @@ import { Label } from "@/components/ui/label";
 import { useForm } from "react-hook-form";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { ToastAction } from "@/components/ui/toast";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { google } from "@/lib/svg";
-import { useLanguage } from "@/hooks";
 import { toast } from "sonner";
 
 interface UserAuthFormProps extends React.HTMLAttributes<HTMLDivElement> {}
@@ -20,8 +18,6 @@ export function FormLogin({ className, ...props }: UserAuthFormProps) {
   const [loading, setLoading] = useState(false);
   const { register, handleSubmit } = useForm();
   const { push } = useRouter();
-  const { tl } = useLanguage();
-  const al = tl({ path: "page.auth.login" });
   const [viewPassword, setViewPassword] = useState(false);
 
   const handleSignIn = async (data: any) => {
@@ -56,7 +52,7 @@ export function FormLogin({ className, ...props }: UserAuthFormProps) {
         <div className="grid gap-2">
           <div className="grid gap-4">
             <div>
-              <Label htmlFor="email">{al.t("inputs.email")}</Label>
+              <Label htmlFor="email">Email</Label>
               <Input
                 placeholder="name@example.com"
                 type="email"
@@ -67,7 +63,7 @@ export function FormLogin({ className, ...props }: UserAuthFormProps) {
               />
             </div>
             <div>
-              <Label htmlFor="password">{al.t("inputs.password")}</Label>
+              <Label htmlFor="password">Password</Label>
               <div className="flex h-10 items-center w-full rounded-md border border-input bg-background text-sm">
                 <input
                   className="w-full h-full text-sm bg-transparent focus:outline-none pl-3"
@@ -93,7 +89,7 @@ export function FormLogin({ className, ...props }: UserAuthFormProps) {
           <br />
           <Button disabled={loading} size="lg" variant="default" type="submit">
             {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            {loading ? al.t("inputs.btn.loading") : al.t("inputs.btn.base")}
+            {loading ? "Loading" : "Log in"}
           </Button>
         </div>
       </form>
@@ -102,7 +98,7 @@ export function FormLogin({ className, ...props }: UserAuthFormProps) {
           <span className="w-full border-t" />
         </div>
         <div className="relative flex justify-center text-xs uppercase">
-          <span className="px-2 text-muted-foreground">{al.t("or")}</span>
+          <span className="px-2 text-muted-foreground">OR CONTINUE WITH</span>
         </div>
       </div>
       <div className="flex gap-3 w-full justify-center">
@@ -119,7 +115,7 @@ export function FormLogin({ className, ...props }: UserAuthFormProps) {
           type="button"
         >
           {google}
-          {al.t("btn_google")}
+          Start with Google
         </Button>
       </div>
     </div>

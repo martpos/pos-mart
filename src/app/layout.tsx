@@ -6,7 +6,7 @@ import "@/sass/index.css";
 import "@/sass/tailwind.css";
 
 export const metadata: Metadata = {
-  title: "Mart",
+  title: "Mart POS",
   description: "Mart POS",
   icons: [
     {

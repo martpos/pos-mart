@@ -12,7 +12,6 @@ import {
 import { ListChecks, Lock, LockOpen, MoreHorizontal } from "lucide-react";
 import { Validator } from "@/components/Validator";
 import Link from "next/link";
-import { useGetACashRegisters } from "@/hooks/use-cashRegisters";
 import {
   useACashRegisterStatus,
   useCashRegistersStatus,
@@ -24,14 +23,21 @@ interface TableRowProps {
   status: boolean;
   DateOpen: string | null;
   DateClose: string | null;
+  createdAt: string | null;
+  updatedAt: string | null;
+  refe: string | null;
 }
 
 const TableRowWithDynamicTime = ({
   status,
   DateOpen,
   DateClose,
+  createdAt,
+  updatedAt,
+  refe,
 }: TableRowProps) => {
   const [closeDate, setCloseDate] = useState(status ? "Unclosed" : "Closed");
+  const [wasOpen, setWasOpen] = useState(status && "Calculated");
   const { cashRegisterStatus, updateStatus: updateStatusCashRegister } =
     useACashRegisterStatus();
   const { updateStatus } = useCashRegistersStatus();
@@ -39,10 +45,48 @@ const TableRowWithDynamicTime = ({
   const { CloseCashRegister } = useCloseCashRegister();
 
   useEffect(() => {
-    if (DateClose) {
+    if (DateClose || createdAt) {
       const intervalId = setInterval(() => {
         const dateCloseMoment = moment(DateClose);
         const now = moment();
+        const dateOpenMoment = moment(createdAt);
+        const dateCLs = moment(updatedAt);
+
+        let WasOpen;
+
+        const wasOpenSeconds = dateCLs.diff(dateOpenMoment, "seconds");
+        const wasOpenMin = dateCLs.diff(dateOpenMoment, "minutes");
+        const wasOpenHours = dateCLs.diff(dateOpenMoment, "hours");
+        const wasOpenDays = dateCLs.diff(dateOpenMoment, "days");
+        const wasOpenWeeks = dateCLs.diff(dateOpenMoment, "weeks");
+        const wasOpenMonths = dateCLs.diff(dateOpenMoment, "months");
+        const wasOpenYears = dateCLs.diff(dateOpenMoment, "years");
+
+        if (DateClose !== null) {
+          if (wasOpenYears > 0) {
+            WasOpen = `${wasOpenYears} year${wasOpenYears > 1 ? "s" : ""} ago`;
+          } else if (wasOpenMonths > 0) {
+            WasOpen = `${wasOpenMonths} month${
+              wasOpenMonths > 1 ? "s" : ""
+            } ago`;
+          } else if (wasOpenWeeks > 0) {
+            WasOpen = `${wasOpenWeeks} week${wasOpenWeeks > 1 ? "s" : ""} ago`;
+          } else if (wasOpenDays > 0) {
+            WasOpen = `${wasOpenDays} day${wasOpenDays > 1 ? "s" : ""} ago`;
+          } else if (wasOpenHours > 0) {
+            WasOpen = `${wasOpenHours} hour${wasOpenHours > 1 ? "s" : ""} ago`;
+          } else if (wasOpenMin > 0) {
+            WasOpen = `${wasOpenMin} minute${wasOpenMin > 1 ? "s" : ""} ago`;
+          } else if (wasOpenSeconds > 0) {
+            WasOpen = `${wasOpenSeconds} second${
+              wasOpenSeconds > 1 ? "s" : ""
+            } ago`;
+          }
+        } else {
+          WasOpen = "Calculated";
+        }
+
+        setWasOpen(WasOpen!);
 
         const closeSeconds = now.diff(dateCloseMoment, "seconds");
         const closeMin = now.diff(dateCloseMoment, "minutes");
@@ -82,34 +126,44 @@ const TableRowWithDynamicTime = ({
 
       return () => clearInterval(intervalId);
     }
-  }, [DateClose]);
+  }, [DateClose, DateOpen, createdAt, updatedAt, status]);
 
   const open = new Date(DateOpen!).toLocaleDateString();
 
   return (
-    <TableRow>
+    <TableRow className="">
       <TableCell className="flex items-center gap-1">
         <Badge
           variant="secondary"
-          className="w-10 h-10 flex items-center justify-center rounded-md p-0"
+          className={`w-10 h-10 flex items-center justify-center rounded-md p-0 ${
+            status
+              ? "bg-green-500/10 hover:bg-green-500/10"
+              : "bg-red-500/10 hover:bg-red-500/10"
+          }`}
         >
           {status ? (
             <LockOpen
               strokeWidth={1.5}
-              className="w-4 h-4 opacity-50 text-green-500"
+              className="w-4 h-4 text-green-500 dark:text-green-400"
             />
           ) : (
             <Lock
               strokeWidth={1.5}
-              className="w-4 h-4 opacity-50 text-red-500"
+              className="w-4 h-4 text-red-500 dark:text-red-400"
             />
           )}
         </Badge>
-        <span className="capitalize max-w-[100px] whitespace-nowrap overflow-hidden text-ellipsis">
-          {status ? "Open" : "Closed"}
-        </span>
+        <div>
+          <span className="capitalize max-w-[100px] text-base whitespace-nowrap overflow-hidden text-ellipsis">
+            {status ? "Open" : "Closed"}
+          </span>
+          <p className="md:w-full w-[100px] opacity-50 text-xs overflow-hidden text-ellipsis whitespace-nowrap">
+            Ref:{refe}
+          </p>
+        </div>
       </TableCell>
       <TableCell>{open}</TableCell>
+      <TableCell>{wasOpen}</TableCell>
       <TableCell>{DateClose === null ? "Unclosed" : closeDate}</TableCell>
       <TableCell>
         <DropdownMenu>
@@ -138,12 +192,12 @@ const TableRowWithDynamicTime = ({
                     isValid={cashRegisterStatus?.status}
                     error={
                       <>
-                        <Lock className="w-4 h-4 text-red-500" />
+                        <Lock className="w-4 h-4 text-red-500 dark:text-red-400" />
                         <span>Open cash register</span>
                       </>
                     }
                   >
-                    <LockOpen className="w-4 h-4 text-green-500" />
+                    <LockOpen className="w-4 h-4 text-green-500 dark:text-green-400" />
                     <span>Close cash register</span>
                   </Validator>
                 </DropdownMenuItem>

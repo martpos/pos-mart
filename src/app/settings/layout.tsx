@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { children } from "@/types";
 
 export const metadata: Metadata = {
-  title: "Settings - Mart",
+  title: "Settings - Mart POS",
   description: "Mart POS",
 };
 

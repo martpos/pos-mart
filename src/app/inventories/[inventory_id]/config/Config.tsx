@@ -2,16 +2,8 @@
 "use client";
 
 import Image from "next/image";
-import {
-  useGetAInventory,
-  useFolder,
-  useInventory as useInventoryContext,
-  useLanguage,
-  useProduct,
-  useGetFoldersInventory,
-} from "@/hooks";
+import { useFolder, useLanguage, useProduct } from "@/hooks";
 import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -25,21 +17,14 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useParams, useRouter } from "next/navigation";
 import { Switch } from "@/components/ui/switch";
-import {
-  HeaderSkeleton,
-  InfoBox,
-  NavigationSkeleton,
-  Section,
-} from "@/Patterns";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
-import { useInventories, useInventory } from "@/context-mart";
+import { InfoBox, Section } from "@/Patterns";
+import { useCudsInventory, useInventories, useInventory } from "@/context-mart";
 import { Validator } from "@/components/Validator";
 import { GettingInventory } from "../desing";
 
 export function Config() {
-  const { DeleteInventory } = useInventoryContext();
-  const { dataInventory, inventory } = useInventory();
+  const { DeleteInventory } = useCudsInventory();
+  const { dataInventory } = useInventory();
   const { DeleteInventoryFolder } = useFolder();
   const { DeleteInventoryProduct } = useProduct();
   const { push } = useRouter();
@@ -97,7 +82,6 @@ export function Config() {
         <Section
           title="Elimination area"
           description="The actions you take in this area are not reversible, please continue with caution."
-          variant="secondary"
         >
           <div className="flex flex-col gap-5">
             <div className=" flex items-center space-x-4">

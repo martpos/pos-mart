@@ -13,7 +13,7 @@ import {
   Plus,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useFolder, useInventory, useProduct } from "@/hooks";
+import { useFolder, useProduct } from "@/hooks";
 import { useEffect, useState } from "react";
 import { TypeInventory } from "@/types";
 import {
@@ -41,10 +41,10 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
 } from "@/components/ui/breadcrumb";
+import { useCudsInventory } from "@/context-mart";
 
 export function Search() {
-  const pn = usePathname();
-  const { SearchInventories } = useInventory();
+  const { SearchInventories } = useCudsInventory();
   const { SearchFolders } = useFolder();
   const { SearchProducts } = useProduct();
   const [searchValue, setSearchValue] = useState<string>("");

@@ -14,7 +14,7 @@ import {
   PaginationSkeleton,
 } from "@/Patterns";
 import { MapCashRegisters } from "./components/MapCashRegisters";
-import { SkeletonPage } from "./[cash_registers_id]/components/Skeleton";
+import { SkeletonPage } from "./[cash_registers_id]/desing/components/Skeleton";
 import { PlanFree } from "@/subscriptionPlans";
 import { Plus } from "lucide-react";
 import { useAccount } from "@/hooks";

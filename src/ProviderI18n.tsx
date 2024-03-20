@@ -7,21 +7,21 @@ import { I18nextProvider } from "react-i18next";
 import { children } from "./types";
 import { useLanguage } from "./hooks/use-language";
 
+i18next.init({
+  interpolation: { escapeValue: false },
+  lng: "en",
+  resources: {
+    es: {
+      global: LenguageEs,
+    },
+    en: {
+      global: LenguageEn,
+    },
+  },
+});
+
 export function ProviderI18n({ children }: children) {
   const { lang } = useLanguage();
-
-  i18next.init({
-    interpolation: { escapeValue: false },
-    lng: lang,
-    resources: {
-      es: {
-        global: LenguageEs,
-      },
-      en: {
-        global: LenguageEn,
-      },
-    },
-  });
 
   return <I18nextProvider i18n={i18next}>{children}</I18nextProvider>;
 }

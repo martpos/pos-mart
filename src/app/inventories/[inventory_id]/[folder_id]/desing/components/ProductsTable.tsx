@@ -95,9 +95,12 @@ export function ProductsTable() {
                   <TableCell className="flex items-center gap-1">
                     <Badge
                       variant="secondary"
-                      className="w-10 h-10 flex items-center justify-center rounded-md p-0"
+                      className="w-10 h-10 flex items-center justify-center rounded-md p-0 bg-emerald-500/20 hover:bg-emerald-500/20"
                     >
-                      <File strokeWidth={1.5} className="w-4 h-4 opacity-50" />
+                      <File
+                        strokeWidth={1.5}
+                        className="w-4 h-4 opacity-50 text-emerald-500"
+                      />
                     </Badge>
                     <span className="capitalize max-w-[100px] whitespace-nowrap overflow-hidden text-ellipsis">
                       {name}
