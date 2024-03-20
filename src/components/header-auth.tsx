@@ -34,13 +34,8 @@ export function HeaderAuth({
   buttonText = "Text",
   urlLink = "/auth/login",
 }: Props) {
-  const { theme, systemTheme, setTheme } = useTheme();
+  const { theme, systemTheme } = useTheme();
   const [logo, setLogo] = useState("");
-  const {
-    i18n: { language },
-  } = useTranslation();
-  const { changeLanguage, tl } = useLanguage();
-  const { t } = tl({ path: "header.navbar_top" });
 
   useEffect(() => {
     function logoMart() {
@@ -66,22 +61,6 @@ export function HeaderAuth({
           />
         </div>
         <div className="flex items-center gap-1">
-          <Select
-            onValueChange={(e: "es" | "en") => {
-              changeLanguage(e);
-            }}
-            defaultValue={language}
-          >
-            <SelectTrigger className="h-9 focus:outline-none">
-              <SelectValue placeholder="Language" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="es">Español</SelectItem>
-              <SelectItem value="en" onClick={() => changeLanguage("en")}>
-                English
-              </SelectItem>
-            </SelectContent>
-          </Select>
           <Button size="sm" variant="outline" asChild>
             <Link href={`${urlLink}`}>{buttonText}</Link>
           </Button>

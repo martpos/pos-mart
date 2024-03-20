@@ -16,17 +16,19 @@ export function ButtonNav({
 }: ButtonNavLinkProps) {
   return (
     <div
-      className={`w-fit pb-1 border-b-2 transition-colors ${
-        active ? "border-blue-500" : "border-transparent"
+      className={`w-fit pb-2 border-b transition-colors ${
+        active
+          ? "border-neutral-950 dark:border-neutral-50 "
+          : "border-transparent"
       } `}
     >
-      <Button
-        className={`${active && "text-blue-500 hover:text-blue-500"}`}
-        variant="ghost"
-        size="xs"
-        asChild
-      >
+      <Button className="px-3" variant="ghost" size="xs" asChild>
         <Link
+          className={
+            active
+              ? "dark:text-neutral-50 text-neutral-950"
+              : "dark:text-neutral-50/70 text-neutral-950/50"
+          }
           href={{
             pathname: href,
             query: queryKey,
