@@ -16,10 +16,10 @@ export function BarSearch({
 }: BarSearchProps) {
   const [searchValue, setSearchValue] = useState("");
   return (
-    <section className="px-3 h-14 flex items-center w-full">
+    <section className="px-3 gap-1 h-14 flex justify-between items-center w-full">
       <Badge
-        variant="secondary"
-        className="flex font-normal p-0 items-center gap-3 justify-between w-full h-10 rounded-md"
+        variant="outline"
+        className="flex font-normal bg-input p-0 items-center justify-between w-full h-10 rounded-md"
       >
         <div className="flex items-center w-full">
           <span className="w-10 h-10 flex items-center justify-center">
@@ -31,26 +31,24 @@ export function BarSearch({
               setSearchValue(e.target.value);
             }}
             value={searchValue}
-            className="bg-transparent text-sm w-full focus:outline-none"
+            className="bg-transparent text-sm w-full focus:outline-none placeholder:text-neutral-500"
             placeholder={placeholder}
             type="text"
           />
         </div>
-        <div className="flex items-center ">
-          <Separator orientation="vertical" className="h-10 mr-3" />
-          <Button
-            onClick={() => {
-              setSearchValue("");
-              onChangeValue("");
-            }}
-            className="mr-3"
-            size="xs"
-            variant="secondary"
-          >
-            Clear
-          </Button>
-        </div>
       </Badge>
+      <div className="flex items-center justify-end">
+        <Button
+          onClick={() => {
+            setSearchValue("");
+            onChangeValue("");
+          }}
+          size="default"
+          variant="default"
+        >
+          Clear
+        </Button>
+      </div>
     </section>
   );
 }

@@ -1,12 +1,32 @@
+"use client";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Box, File, Folder } from "lucide-react";
+import {
+  Box,
+  Clock,
+  File,
+  Folder,
+  History,
+  Lock,
+  LockOpen,
+  Package,
+} from "lucide-react";
+import { useTheme } from "next-themes";
 
 export interface BadgesType {
   label?: string;
   fact?: string | number;
-  icon?: "box" | "folder" | "file" | null | undefined;
+  icon?:
+    | "box"
+    | "folder"
+    | "file"
+    | "history"
+    | "lock"
+    | "lockOpen"
+    | "clock"
+    | null
+    | undefined;
 }
 
 export interface BadgesProps {
@@ -22,20 +42,21 @@ export function Badges(props: BadgesProps) {
     ],
     className,
   } = props;
+  const { theme } = useTheme();
   return (
-    <section className={`mx-3 h-24 flex items-center ${className}`}>
+    <section className={`mx-3 py-2 flex items-center ${className}`}>
       <ScrollArea className="w-full">
-        <div className="w-full flex gap-1">
+        <div className="w-full flex gap-2">
           {badges.map(({ label, fact, icon }, i) => {
             return (
               <Badge
                 key={i}
-                variant="secondary"
+                variant={theme === "dark" ? "default" : "secondary"}
                 className="w-full text-base h-16 rounded-lg flex flex-col items-start justify-center"
               >
-                <div className="flex gap-1 items-center font-normal opacity-60">
+                <div className="flex gap-1 items-center font-normal">
                   {icon === "box" && (
-                    <Box strokeWidth={1.5} className="w-4 h-4" />
+                    <Package strokeWidth={1.5} className="w-4 h-4" />
                   )}
                   {icon === "file" && (
                     <File strokeWidth={1.5} className="w-4 h-4" />
@@ -43,9 +64,21 @@ export function Badges(props: BadgesProps) {
                   {icon === "folder" && (
                     <Folder strokeWidth={1.5} className="w-4 h-4" />
                   )}
+                  {icon === "history" && (
+                    <History strokeWidth={1.5} className="w-4 h-4" />
+                  )}
+                  {icon === "lock" && (
+                    <Lock strokeWidth={1.5} className="w-4 h-4" />
+                  )}
+                  {icon === "lockOpen" && (
+                    <LockOpen strokeWidth={1.5} className="w-4 h-4" />
+                  )}
+                  {icon === "clock" && (
+                    <Clock strokeWidth={1.5} className="w-4 h-4" />
+                  )}
                   <span>{label}</span>
                 </div>
-                <span className="font-normal flex items-center">
+                <span className="font-normal flex items-center opacity-70">
                   {fact?.toLocaleString()}
                 </span>
               </Badge>
