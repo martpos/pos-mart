@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ChevronLeft, ChevronRight, RefreshCcw } from "lucide-react";
+import { ChevronLeft, ChevronRight, Home, RefreshCcw } from "lucide-react";
 
 interface PaginationProps {
   page?: number | string;
@@ -25,19 +25,19 @@ export function Pagination(props: PaginationProps) {
       className={`h-10 flex items-center justify-between px-3 ${className}`}
     >
       <div className="flex items-center gap-1">
+        <Button className="flex gap-1" variant="secondary" size="xs">
+          <Home strokeWidth={1.5} className="w-4 h-4" />
+        </Button>
         <Button
           onClick={refresh}
-          className="flex gap-1 opacity-50 hover:opacity-100"
-          variant="ghost"
+          className="flex gap-1"
+          variant="secondary"
           size="xs"
         >
           <RefreshCcw strokeWidth={1.5} className="w-4 h-4" />
         </Button>
-        <span className="text-sm opacity-50">Page {page ?? 1}</span>
-        <Separator orientation="vertical" className="h-4 mx-3" />
-        <span className="text-sm opacity-50">Results {results ?? 0}</span>
       </div>
-      <div className="flex gap-1">
+      <div className="flex gap-1 items-center">
         <Button
           disabled={back?.disabled}
           onClick={back?.onClick}
@@ -47,6 +47,7 @@ export function Pagination(props: PaginationProps) {
         >
           <ChevronLeft strokeWidth={1.5} className="w-4 h-4" />
         </Button>
+        <span className="text-sm">{page ?? 1}</span>
         <Button
           disabled={next?.disabled}
           onClick={next?.onClick}
