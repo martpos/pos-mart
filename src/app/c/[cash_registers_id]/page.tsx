@@ -58,26 +58,38 @@ import { useProduct } from "@/hooks";
 import { Switch } from "@/components/ui/switch";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useSession } from "next-auth/react";
+import { useLocalStorage } from "../hooks/use-localStorage";
 
 export default function Page() {
   const [products, setProducts] = useState<TypeProduct[]>();
   const { cashRegister } = useCashRegister();
   const { cashRegisterStatus } = useACashRegisterStatus();
   const [changes, setChanges] = useState(false);
-  const [productsSales, setProductsSales] = useState<productSold[]>([]);
-  const [addedsProducts, setAddedsProducts] = useState<TypeProduct[]>([]);
+  const [productsSales, setProductsSales] = useLocalStorage<productSold[]>(
+    "productsSales",
+    []
+  );
+  const [addedsProducts, setAddedsProducts] = useLocalStorage<TypeProduct[]>(
+    "addedsProducts",
+    []
+  );
   const { data: session }: any = useSession();
-
-  const [sale, setSale] = useState<salesEntity>({
+  const saleDefault: salesEntity = {
     cash_register_id: cashRegister?.box?.id!,
     cash_register_status_ref: cashRegisterStatus?.ref!,
     total_articles: 0,
     change: 0,
     money_received: 0,
     payment_method: "Cash",
-    sale_status: false,
+    sale_status: true,
     total_amount: 0,
-  });
+    customer_id: null,
+    employee_id: null,
+  };
+
+  // const [sale, setSale] = useState<salesEntity>(saleDefault);
+
+  const [sale, setSale] = useLocalStorage<salesEntity>("sale", saleDefault);
 
   useEffect(() => {
     let total_amount = 0;
@@ -102,12 +114,11 @@ export default function Page() {
       auth: {
         id: session?.user?.id,
       },
-      sale_status: true,
       change: sale.money_received - sale.total_amount,
       cash_register_id: cashRegister?.box?.id!,
       cash_register_status_ref: cashRegisterStatus?.ref!,
     });
-  }, [changes]);
+  }, [changes, session, cashRegister, cashRegisterStatus]);
 
   const ids = cashRegister?.box?.assigned_inventories
     ?.map((item) => item?.inventory_id)
@@ -134,7 +145,7 @@ export default function Page() {
       <Validator
         isValid={cashRegisterStatus !== null}
         error={
-          <div className="fixed flex items-center justify-center w-full h-screen bg-neutral-500/50 z-20">
+          <div className="fixed flex items-center justify-center w-full h-screen bg-neutral-500/50 z-50">
             <Section
               variant="secondary"
               title="Warning"
@@ -273,7 +284,7 @@ export default function Page() {
                         </Badge>
                         <div className="flex flex-col">
                           <span className="capitalize text-base max-w-[100px] whitespace-nowrap overflow-hidden text-ellipsis">
-                            {name} {no_item && "yes"}
+                            {name}
                           </span>
                           <p className="text-xs opacity-50">
                             ${price.toLocaleString()}
@@ -371,7 +382,9 @@ export default function Page() {
                       received and the status of the invoice
                     </DialogDescription>
                     <div className="">
-                      <span className="text-base">Payment method</span>
+                      <span className="text-base w-full flex justify-start">
+                        Payment method
+                      </span>
                       <div className="flex gap-2">
                         <Badge
                           onClick={() => {
@@ -396,7 +409,12 @@ export default function Page() {
                         </Badge>
                         <Badge
                           onClick={() => {
-                            setSale({ ...sale, payment_method: "CreditCard" });
+                            setSale({
+                              ...sale,
+                              payment_method: "CreditCard",
+                              change: 0,
+                              money_received: 0,
+                            });
                           }}
                           variant="secondary"
                           className={`h-10 cursor-pointer gap-2 flex items-center justify-center rounded-md p-0 px-3 ${
@@ -441,7 +459,9 @@ export default function Page() {
                     {sale.payment_method !== "CreditCard" && (
                       <>
                         <div className="pt-3">
-                          <span>Money received</span>
+                          <span className="text-base w-full flex justify-start">
+                            Money received
+                          </span>
                           <div className="w-full h-fit flex items-center">
                             <Input
                               autoFocus={false}
@@ -482,8 +502,8 @@ export default function Page() {
                       <Checkbox disabled checked />
                     </div>
                     <Separator />
-                    <div className="flex justify-between items-center pt-3">
-                      <div className="flex flex-col">
+                    <div className="flex flex-col justify-between gap-3 pt-3">
+                      <div className="flex justify-between items-center bg-muted h-[40px] px-3 rounded-md">
                         <div className="flex gap-1">
                           <span>Total</span>
                           <span>${sale.total_amount.toLocaleString()}</span>
@@ -497,11 +517,16 @@ export default function Page() {
                           </span>
                         </div>
                       </div>
-                      <div className="flex gap-2">
+                      <div className="flex justify-between gap-2">
                         <DialogClose asChild>
-                          <Button variant="secondary">Cancel</Button>
+                          <Button size="default" variant="secondary">
+                            Closed
+                          </Button>
                         </DialogClose>
-                        <Button className="bg-green-500 hover:bg-green-500/90">
+                        <Button
+                          size="default"
+                          className="bg-green-500 hover:bg-green-500/90"
+                        >
                           Sell
                         </Button>
                       </div>
@@ -550,7 +575,12 @@ export default function Page() {
                         </Badge>
                         <Badge
                           onClick={() => {
-                            setSale({ ...sale, payment_method: "CreditCard" });
+                            setSale({
+                              ...sale,
+                              payment_method: "CreditCard",
+                              change: 0,
+                              money_received: 0,
+                            });
                           }}
                           variant="secondary"
                           className={`h-10 cursor-pointer gap-2 flex items-center justify-center rounded-md p-0 px-3 ${
@@ -636,8 +666,8 @@ export default function Page() {
                       <Checkbox disabled checked />
                     </div>
                     <Separator />
-                    <div className="flex justify-between items-center pt-3">
-                      <div className="flex flex-col">
+                    <div className="flex flex-col gap-3 pt-3">
+                      <div className="flex justify-between items-center bg-muted h-[40px] px-3 rounded-md">
                         <div className="flex gap-1">
                           <span>Total</span>
                           <span>${sale.total_amount.toLocaleString()}</span>
@@ -651,11 +681,16 @@ export default function Page() {
                           </span>
                         </div>
                       </div>
-                      <div className="flex gap-2">
+                      <div className="flex justify-between gap-2">
                         <DrawerClose asChild>
-                          <Button variant="secondary">Cancel</Button>
+                          <Button size="default" variant="secondary">
+                            Closed
+                          </Button>
                         </DrawerClose>
-                        <Button className="bg-green-500 hover:bg-green-500/90">
+                        <Button
+                          size="default"
+                          className="bg-green-500 hover:bg-green-500/90"
+                        >
                           Sell
                         </Button>
                       </div>
@@ -663,8 +698,24 @@ export default function Page() {
                   </div>
                 </DrawerContent>
               </Drawer>
-
-              <Button className="bg-red-500 hover:bg-red-500/90">Cancel</Button>
+              <Button
+                onClick={() => {
+                  setSale({
+                    ...sale,
+                    total_amount: 0,
+                    money_received: 0,
+                    change: 0,
+                    payment_method: "Cash",
+                    total_articles: 0,
+                    products: [],
+                  });
+                  setProductsSales([]);
+                  setAddedsProducts([]);
+                }}
+                className="bg-red-500 hover:bg-red-500/90"
+              >
+                Cancel
+              </Button>
             </div>
           </div>
         </section>
@@ -690,7 +741,7 @@ export default function Page() {
                       }
 
                       setChanges(!changes);
-                      setAddedsProducts([{ ...item }]);
+                      setAddedsProducts([...addedsProducts, { ...item }]);
                       setProductsSales([
                         ...productsSales,
                         {
