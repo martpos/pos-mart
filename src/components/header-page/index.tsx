@@ -1,30 +1,11 @@
 "use client";
 import React from "react";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
-import { MainNav } from "./main-nav";
 import { UserNav } from "./user-nav";
-import Image from "next/image";
-import { Button } from "../ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-} from "@/components/ui/dropdown-menu";
-import { Home, Moon, Sun } from "lucide-react";
-import { Separator } from "../ui/separator";
 import { useLanguage } from "@/hooks/use-language";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../ui/select";
 import { useTranslation } from "react-i18next";
 import { Navigation } from "@/Patterns";
 

@@ -31,7 +31,7 @@ export function BarSearch({
               setSearchValue(e.target.value);
             }}
             value={searchValue}
-            className="bg-transparent text-sm w-full focus:outline-none placeholder:text-neutral-500"
+            className="bg-input text-sm w-full focus:outline-none placeholder:text-neutral-500"
             placeholder={placeholder}
             type="text"
           />

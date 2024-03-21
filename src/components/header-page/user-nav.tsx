@@ -33,15 +33,14 @@ import {
 import { Badge } from "../ui/badge";
 import { useLanguage } from "@/hooks";
 import Link from "next/link";
+export const not_picture_url =
+  "https://res.cloudinary.com/jeffersoncloud/image/upload/v1701628837/photos/e9fqfyuthrjjo9ojcw6p.jpg";
 
 export function UserNav() {
   const { account } = useAccount();
   const { data: session }: any = useSession();
   const { changeLanguage, lang } = useLanguage();
   const { setTheme } = useTheme();
-
-  const not_picture_url =
-    "https://res.cloudinary.com/jeffersoncloud/image/upload/v1701628837/photos/e9fqfyuthrjjo9ojcw6p.jpg";
 
   return (
     <>

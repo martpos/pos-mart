@@ -1,15 +1,20 @@
 "use client";
+import { not_picture_url } from "@/components/header-page/user-nav";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useAccount } from "@/hooks";
 import { Box, ChevronLeft, File, Folder, Package2, User } from "lucide-react";
 import { useTheme } from "next-themes";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
 interface HeaderProps {
   title?: string;
   action?: React.ReactNode;
   back?: string;
   logo?: boolean;
+  user?: boolean;
   icon?:
     | "cash_register"
     | "inventory"
@@ -22,8 +27,41 @@ interface HeaderProps {
 }
 
 export function Header(props: HeaderProps) {
-  const { title = "Header", action = <></>, back = "", icon, logo } = props;
-  const { theme } = useTheme();
+  const {
+    title = "Header",
+    action = <></>,
+    back = "",
+    icon,
+    logo,
+    user,
+  } = props;
+  const { theme, systemTheme } = useTheme();
+  const [mart, setLogo] = useState("/mart-light.png");
+  const { account } = useAccount();
+
+  useEffect(() => {
+    function setLogoBasedOnTheme() {
+      switch (true) {
+        case theme === "dark":
+          setLogo("/mart-light.png");
+          break;
+        case theme === "light":
+          setLogo("/mart-dark.png");
+          break;
+        case systemTheme === "light":
+          setLogo("/mart-dark.png");
+          break;
+        case systemTheme === "dark":
+          setLogo("/mart-light.png");
+          break;
+        default:
+          setLogo("/default-logo.png");
+          break;
+      }
+    }
+
+    setLogoBasedOnTheme();
+  }, [theme, systemTheme]);
   return (
     <header className="h-12 px-3 gap-2 flex items-center justify-between overflow-hidden">
       <h1 className="text-3xl w-full flex capitalize items-center gap-1 font-extrabold tracking-tighter">
@@ -64,14 +102,39 @@ export function Header(props: HeaderProps) {
         )}
         {logo && (
           <Image
-            className="h-[30px] w-[30px]"
-            src={"/favicon-mart.png"}
+            src={mart}
             alt="photo"
-            width={35}
-            height={35}
+            width={30}
+            height={30}
             quality={100}
             priority
           />
+        )}
+        {user && (
+          <div>
+            <div className="absolute">
+              <div className="relative left-6 z-10">
+                <Image
+                  className="w-3 h-3"
+                  src={"/favicon-mart.png"}
+                  alt="photo"
+                  width={30}
+                  height={30}
+                  quality={100}
+                  priority
+                />
+              </div>
+            </div>
+            <Avatar className="h-9 w-9 drop-shadow-2xl outline-neutral-500">
+              <AvatarImage
+                src={
+                  !account?.image?.url ? not_picture_url : account?.image?.url
+                }
+                alt="@martpos"
+              />
+              <AvatarFallback></AvatarFallback>
+            </Avatar>
+          </div>
         )}
 
         <span className="whitespace-nowrap w-full max-w-[500px] overflow-hidden text-ellipsis">
