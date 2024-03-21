@@ -44,7 +44,7 @@ export function BarSearch({
             onChangeValue("");
           }}
           size="default"
-          variant="default"
+          variant="secondary"
         >
           Clear
         </Button>

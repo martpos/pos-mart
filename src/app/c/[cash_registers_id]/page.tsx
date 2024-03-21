@@ -671,7 +671,7 @@ export default function Page() {
         <Separator orientation="vertical" className="h-screen max-sm:hidden" />
         <ScrollArea className="h-screen w-full max-sm:h-[400px]">
           <section className="w-full">
-            <div className="sticky top-0 flex items-baseline h-12 w-full bg-white z-10">
+            <div className="sticky top-0 flex items-baseline h-12 w-full bg-white dark:bg-[#09090b] z-10">
               <BarSearch placeholder="Search products" />
             </div>
             <div className="px-2 py-3 flex justify-center flex-wrap gap-1">
