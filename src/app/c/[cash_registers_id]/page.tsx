@@ -8,18 +8,13 @@ import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { TableCell, TableRow } from "@/components/ui/table";
-import { useACashRegisterStatus, useCashRegister } from "@/context-mart";
 import { getProductsFromInventories } from "@/endpoint/pos/product";
 import { TypeProduct } from "@/types/product";
 import {
-  Barcode,
   BriefcaseBusiness,
-  Circle,
   CreditCard,
-  File,
   FileCheck,
   FileWarning,
-  HandCoins,
   Layers,
   Minus,
   Plus,
@@ -31,7 +26,6 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { productSold, salesEntity } from "./type";
 import { Validator } from "@/components/Validator";
 import Link from "next/link";
 import { Loader } from "@/components/Loader";
@@ -46,79 +40,32 @@ import {
 } from "@/components/ui/dialog";
 import {
   Drawer,
-  DrawerClose,
   DrawerContent,
   DrawerDescription,
-  DrawerFooter,
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
-import { useProduct } from "@/hooks";
-import { Switch } from "@/components/ui/switch";
 import { Checkbox } from "@/components/ui/checkbox";
-import { useSession } from "next-auth/react";
-import { useLocalStorage } from "../hooks/use-localStorage";
+import { useSales } from "../salesContext";
 
 export default function Page() {
   const [products, setProducts] = useState<TypeProduct[]>();
-  const { cashRegister } = useCashRegister();
-  const { cashRegisterStatus } = useACashRegisterStatus();
-  const [changes, setChanges] = useState(false);
-  const [productsSales, setProductsSales] = useLocalStorage<productSold[]>(
-    "productsSales",
-    []
-  );
-  const [addedsProducts, setAddedsProducts] = useLocalStorage<TypeProduct[]>(
-    "addedsProducts",
-    []
-  );
-  const { data: session }: any = useSession();
-  const saleDefault: salesEntity = {
-    cash_register_id: cashRegister?.box?.id!,
-    cash_register_status_ref: cashRegisterStatus?.ref!,
-    total_articles: 0,
-    change: 0,
-    money_received: 0,
-    payment_method: "Cash",
-    sale_status: true,
-    total_amount: 0,
-    customer_id: null,
-    employee_id: null,
-  };
-
-  // const [sale, setSale] = useState<salesEntity>(saleDefault);
-
-  const [sale, setSale] = useLocalStorage<salesEntity>("sale", saleDefault);
-
-  useEffect(() => {
-    let total_amount = 0;
-    let total_articles = 0;
-
-    const updatedProductsSales = productsSales
-      .map((element) => {
-        const updatedElement = { ...element };
-        total_amount += updatedElement.price * updatedElement.amount;
-        total_articles += updatedElement.amount;
-        return updatedElement;
-      })
-      .filter((product) => product.amount !== 0);
-
-    setProductsSales(updatedProductsSales);
-    setSale({
-      ...sale,
-      total_articles,
-      total_amount,
-      customer_id: null,
-      employee_id: null,
-      auth: {
-        id: session?.user?.id,
-      },
-      change: sale.money_received - sale.total_amount,
-      cash_register_id: cashRegister?.box?.id!,
-      cash_register_status_ref: cashRegisterStatus?.ref!,
-    });
-  }, [changes, session, cashRegister, cashRegisterStatus]);
+  const {
+    cashRegister,
+    cashRegisterStatus,
+    ProductsAvailable,
+    setProductsSale,
+    setPaymentMethod,
+    setMoneyReceivedAndChange,
+    MinusProductAmount,
+    PlusProductAmount,
+    RemoveProductToSell,
+    CancelSale,
+    AddAProductToSale,
+    sale,
+    productsToSell,
+  } = useSales();
 
   const ids = cashRegister?.box?.assigned_inventories
     ?.map((item) => item?.inventory_id)
@@ -232,7 +179,7 @@ export default function Page() {
           </div>
           <ScrollArea className="h-screen w-full">
             <div className="flex flex-col gap-2 py-2 items-center">
-              {productsSales?.length === 0 && (
+              {productsToSell?.length === 0 && (
                 <div className="h-[400px] w-full flex flex-col pt-10 justify-center items-center">
                   <Layers strokeWidth={1.5} className="opacity-50" />
                   <p className="text-sm w-[80%] opacity-50 px-16 text-center">
@@ -240,22 +187,13 @@ export default function Page() {
                   </p>
                 </div>
               )}
-              {productsSales
+              {productsToSell
                 ?.map(({ name, amount, price, product_id }, i) => {
-                  let no_item = false;
-
-                  const existing = addedsProducts?.find(
-                    (product) => product.uuid === product_id
-                  );
-
-                  if (existing?.quantity! <= amount) {
-                    no_item = true;
-                  }
-
+                  const no_item = ProductsAvailable(product_id, amount);
                   return (
                     <TableRow
                       className={`cursor-pointer outline outline-1 outline-transparent transition-colors hover:outline-green-500/30 ${
-                        no_item &&
+                        !no_item &&
                         "outline-yellow-500/30 hover:outline-yellow-500/30"
                       } w-[95%] bg-muted/50 flex justify-between rounded-md`}
                       key={i}
@@ -264,11 +202,12 @@ export default function Page() {
                         <Badge
                           variant="secondary"
                           className={`w-10 h-10 flex items-center justify-center rounded-md p-0 bg-green-500/10 hover:bg-green-500/10 ${
-                            no_item && "bg-yellow-500/10 hover:bg-yellow-500/10"
+                            !no_item &&
+                            "bg-yellow-500/10 hover:bg-yellow-500/10"
                           }`}
                         >
                           <Validator
-                            isValid={!no_item}
+                            isValid={no_item}
                             error={
                               <FileWarning
                                 strokeWidth={1}
@@ -294,15 +233,7 @@ export default function Page() {
                       <TableCell className="flex items-center gap-1">
                         <Button
                           onClick={() => {
-                            const existing = productsSales.findIndex(
-                              (product) => product.product_id === product_id
-                            );
-
-                            if (existing !== -1) {
-                              setChanges(!changes);
-                              productsSales[existing].amount -= 1;
-                              return;
-                            }
+                            MinusProductAmount(product_id);
                           }}
                           variant="secondary"
                           className="flex gap-1"
@@ -316,15 +247,7 @@ export default function Page() {
                         <span className="w-[30px] text-center">{amount}</span>
                         <Button
                           onClick={() => {
-                            const existing = productsSales.findIndex(
-                              (product) => product.product_id === product_id
-                            );
-
-                            if (existing !== -1) {
-                              setChanges(!changes);
-                              productsSales[existing].amount += 1;
-                              return;
-                            }
+                            PlusProductAmount(product_id);
                           }}
                           variant="secondary"
                           className="flex gap-1"
@@ -339,11 +262,7 @@ export default function Page() {
                       <TableCell className="flex items-center gap-1">
                         <Button
                           onClick={() => {
-                            const existing = productsSales.findIndex(
-                              (product) => product.product_id === product_id
-                            );
-                            setChanges(!changes);
-                            productsSales.splice(existing, 1);
+                            RemoveProductToSell(product_id);
                           }}
                           variant="secondary"
                           className="flex gap-1"
@@ -363,12 +282,7 @@ export default function Page() {
           </ScrollArea>
           <div className="sticky border-t bottom-0 w-full flex justify-between items-center h-[60px] py-2 bg-muted">
             <div className="flex gap-1 justify-between items-center px-3 w-full">
-              <Dialog
-                onOpenChange={() => {
-                  setSale({ ...sale, products: productsSales });
-                  setChanges(!changes);
-                }}
-              >
+              <Dialog onOpenChange={setProductsSale}>
                 <DialogTrigger className="sm:visible max-sm:hidden" asChild>
                   <Button className="bg-green-500 w-full hover:bg-green-500/90">
                     To Sell ${sale.total_amount.toLocaleString()}
@@ -388,7 +302,7 @@ export default function Page() {
                       <div className="flex gap-2">
                         <Badge
                           onClick={() => {
-                            setSale({ ...sale, payment_method: "Cash" });
+                            setPaymentMethod("Cash");
                           }}
                           variant="secondary"
                           className={`h-10 cursor-pointer gap-2 flex items-center justify-center rounded-md p-0 px-3 ${
@@ -409,12 +323,7 @@ export default function Page() {
                         </Badge>
                         <Badge
                           onClick={() => {
-                            setSale({
-                              ...sale,
-                              payment_method: "CreditCard",
-                              change: 0,
-                              money_received: 0,
-                            });
+                            setPaymentMethod("CreditCard");
                           }}
                           variant="secondary"
                           className={`h-10 cursor-pointer gap-2 flex items-center justify-center rounded-md p-0 px-3 ${
@@ -435,7 +344,7 @@ export default function Page() {
                         </Badge>
                         <Badge
                           onClick={() => {
-                            setSale({ ...sale, payment_method: "Other" });
+                            setPaymentMethod("Other");
                           }}
                           variant="secondary"
                           className={`h-10 cursor-pointer gap-2 flex items-center justify-center rounded-md p-0 px-3 ${
@@ -478,16 +387,9 @@ export default function Page() {
                               min={0}
                               defaultValue={sale.money_received}
                               onChange={(e) => {
-                                setSale({
-                                  ...sale,
-                                  money_received: !e.target.value
-                                    ? 0
-                                    : Number(e.target.value),
-                                  change: !e.target.value
-                                    ? 0
-                                    : Number(e.target.value) -
-                                      sale.total_amount,
-                                });
+                                setMoneyReceivedAndChange(
+                                  Number(e.target.value)
+                                );
                               }}
                               type="text"
                               className="bg-muted border-none"
@@ -534,7 +436,7 @@ export default function Page() {
                   </DialogHeader>
                 </DialogContent>
               </Dialog>
-              <Drawer>
+              <Drawer onOpenChange={setProductsSale}>
                 <DrawerTrigger className="sm:hidden max-sm:visible" asChild>
                   <Button className="bg-green-500 w-full hover:bg-green-500/90">
                     To Sell ${sale.total_amount.toLocaleString()}
@@ -550,11 +452,13 @@ export default function Page() {
                   </DrawerHeader>
                   <div className="p-3">
                     <div className="">
-                      <span className="text-base">Payment method</span>
+                      <span className="text-base w-full flex justify-start">
+                        Payment method
+                      </span>
                       <div className="flex gap-2">
                         <Badge
                           onClick={() => {
-                            setSale({ ...sale, payment_method: "Cash" });
+                            setPaymentMethod("Cash");
                           }}
                           variant="secondary"
                           className={`h-10 cursor-pointer gap-2 flex items-center justify-center rounded-md p-0 px-3 ${
@@ -575,12 +479,7 @@ export default function Page() {
                         </Badge>
                         <Badge
                           onClick={() => {
-                            setSale({
-                              ...sale,
-                              payment_method: "CreditCard",
-                              change: 0,
-                              money_received: 0,
-                            });
+                            setPaymentMethod("CreditCard");
                           }}
                           variant="secondary"
                           className={`h-10 cursor-pointer gap-2 flex items-center justify-center rounded-md p-0 px-3 ${
@@ -601,7 +500,7 @@ export default function Page() {
                         </Badge>
                         <Badge
                           onClick={() => {
-                            setSale({ ...sale, payment_method: "Other" });
+                            setPaymentMethod("Other");
                           }}
                           variant="secondary"
                           className={`h-10 cursor-pointer gap-2 flex items-center justify-center rounded-md p-0 px-3 ${
@@ -625,7 +524,9 @@ export default function Page() {
                     {sale.payment_method !== "CreditCard" && (
                       <>
                         <div className="pt-3">
-                          <span>Money received</span>
+                          <span className="text-base w-full flex justify-start">
+                            Money received
+                          </span>
                           <div className="w-full h-fit flex items-center">
                             <Input
                               autoFocus={false}
@@ -642,16 +543,9 @@ export default function Page() {
                               min={0}
                               defaultValue={sale.money_received}
                               onChange={(e) => {
-                                setSale({
-                                  ...sale,
-                                  money_received: !e.target.value
-                                    ? 0
-                                    : Number(e.target.value),
-                                  change: !e.target.value
-                                    ? 0
-                                    : Number(e.target.value) -
-                                      sale.total_amount,
-                                });
+                                setMoneyReceivedAndChange(
+                                  Number(e.target.value)
+                                );
                               }}
                               type="text"
                               className="bg-muted border-none"
@@ -666,7 +560,7 @@ export default function Page() {
                       <Checkbox disabled checked />
                     </div>
                     <Separator />
-                    <div className="flex flex-col gap-3 pt-3">
+                    <div className="flex flex-col justify-between gap-3 pt-3">
                       <div className="flex justify-between items-center bg-muted h-[40px] px-3 rounded-md">
                         <div className="flex gap-1">
                           <span>Total</span>
@@ -682,11 +576,11 @@ export default function Page() {
                         </div>
                       </div>
                       <div className="flex justify-between gap-2">
-                        <DrawerClose asChild>
+                        <DialogClose asChild>
                           <Button size="default" variant="secondary">
                             Closed
                           </Button>
-                        </DrawerClose>
+                        </DialogClose>
                         <Button
                           size="default"
                           className="bg-green-500 hover:bg-green-500/90"
@@ -699,19 +593,7 @@ export default function Page() {
                 </DrawerContent>
               </Drawer>
               <Button
-                onClick={() => {
-                  setSale({
-                    ...sale,
-                    total_amount: 0,
-                    money_received: 0,
-                    change: 0,
-                    payment_method: "Cash",
-                    total_articles: 0,
-                    products: [],
-                  });
-                  setProductsSales([]);
-                  setAddedsProducts([]);
-                }}
+                onClick={CancelSale}
                 className="bg-red-500 hover:bg-red-500/90"
               >
                 Cancel
@@ -730,20 +612,11 @@ export default function Page() {
                 return (
                   <TableRow
                     onClick={() => {
-                      const existing = productsSales.findIndex(
-                        (product) => product.product_id === item.uuid
-                      );
-
-                      if (existing !== -1) {
-                        setChanges(!changes);
-                        productsSales[existing].amount += 1;
-                        return;
-                      }
-
-                      setChanges(!changes);
-                      setAddedsProducts([...addedsProducts, { ...item }]);
-                      setProductsSales([
-                        ...productsSales,
+                      AddAProductToSale(
+                        item.uuid,
+                        {
+                          ...item,
+                        },
                         {
                           name: item.name,
                           amount: 1,
@@ -753,8 +626,8 @@ export default function Page() {
                           folder_id: item.folder_id,
                           inventory_id: item.inventory_id,
                           product_id: item.uuid,
-                        },
-                      ]);
+                        }
+                      );
                     }}
                     className="cursor-pointer outline outline-1 outline-transparent transition-colors hover:outline-neutral-500/30 lg:w-[49%] w-[95%] bg-muted/50 flex rounded-md"
                     key={i}

@@ -4,7 +4,7 @@ interface OpeningDetails {
   date: string | null;
 }
 
-interface TypeCashRegisterStatus {
+export interface TypeCashRegisterStatus {
   details: {
     open: OpeningDetails;
     close: OpeningDetails;
