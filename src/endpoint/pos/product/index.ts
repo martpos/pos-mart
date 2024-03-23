@@ -128,7 +128,7 @@ export const getProductsFromInventories = async (data: {
     inventory_id: string | undefined;
   }[];
 }) => {
-  return await pos.post("/product/getProductsFromInventories", data);
+  return (await pos.post("/product/getProductsFromInventories", data)).data;
 };
 export const updateProduct = async (data: ProductEdit) => {
   return await pos.put("/product/updateProduct", data);
