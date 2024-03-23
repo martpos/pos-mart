@@ -1,24 +1,21 @@
 "use client";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useLocalStorage } from "./use-localStorage";
-
-interface tlType {
-  path: string;
-}
-
 export const useLanguage = () => {
-  const {
-    t: translation,
-    i18n: { changeLanguage },
-  } = useTranslation("global");
-  const [lang, setLang] = useLocalStorage<string>("lang", "en", {
-    json: false,
-  });
+  const { t: translation } = useTranslation("global");
+  const [lang, setLang] = useState<string | undefined>(undefined);
 
-  const setLanguage = (l: "en" | "es") => {
-    changeLanguage(l);
-    setLang(l);
-  };
+  useEffect(() => {
+    let value;
+    value = localStorage.getItem("lang") || "en";
+    setLang(value);
+  }, []);
+
+  const setLanguage = (l: "en" | "es") => {};
+
+  interface tlType {
+    path: string;
+  }
 
   const tl = ({ path = "path" }: tlType) => {
     const t = (key: string) => {

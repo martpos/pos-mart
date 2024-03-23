@@ -39,7 +39,7 @@ export const not_picture_url =
 export function UserNav() {
   const { account } = useAccount();
   const { data: session }: any = useSession();
-  const { changeLanguage, lang } = useLanguage();
+  const { lang, setLanguage } = useLanguage();
   const { setTheme } = useTheme();
 
   return (
@@ -134,7 +134,7 @@ export function UserNav() {
                 <DropdownMenuSubContent>
                   <DropdownMenuItem
                     onClick={() => {
-                      changeLanguage("es");
+                      setLanguage("es");
                     }}
                   >
                     <IconLucide.Check
@@ -146,7 +146,7 @@ export function UserNav() {
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     onClick={() => {
-                      changeLanguage("en");
+                      setLanguage("en");
                     }}
                   >
                     <IconLucide.Check
