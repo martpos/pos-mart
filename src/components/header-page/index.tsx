@@ -13,7 +13,7 @@ export function HeaderPage() {
   const { push } = useRouter();
   const { theme, systemTheme, setTheme } = useTheme();
   const [logo, setLogo] = useState("/mart-light.png");
-  const { changeLanguage, tl } = useLanguage();
+  const { tl } = useLanguage();
   const {
     i18n: { language },
   } = useTranslation();

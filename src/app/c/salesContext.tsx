@@ -20,6 +20,8 @@ interface values {
   changes: boolean;
   cashRegister: ACashRegisters;
   cashRegisterStatus: TypeCashRegisterStatus;
+  filterProductsToSellResults: productSold[];
+  filterProductsToSellQuery: string;
   refresh: () => void;
   ProductsAvailable: (product_id: string, amount: number) => boolean;
   MinusProductAmount: (product_id: string) => void;
@@ -34,6 +36,7 @@ interface values {
   setProductsSale: () => void;
   setPaymentMethod: (payment_method: "Cash" | "CreditCard" | "Other") => void;
   setMoneyReceivedAndChange: (money: number) => void;
+  FilterProductsToSell: (query: string) => productSold[];
 }
 
 const SalesProvider = ({ children }: children) => {
@@ -41,6 +44,8 @@ const SalesProvider = ({ children }: children) => {
   const { cashRegisterStatus } = useACashRegisterStatus();
   const { data: session }: any = useSession();
   const [changes, setChanges] = useState(false);
+  const [filterProductsToSellResults, setFilterProductsToSellResults] =
+    useLocalStorage<productSold[]>("filterProductsToSellResults", []);
   const [productsToSell, setProductsToSell] = useLocalStorage<productSold[]>(
     "ProductsToSell",
     []
@@ -61,6 +66,8 @@ const SalesProvider = ({ children }: children) => {
     customer_id: null,
     employee_id: null,
   });
+  const [filterProductsToSellQuery, setFilterProductsToSellQuery] =
+    useLocalStorage("filterProductsToSellQuery", "", { json: false });
 
   function refresh() {
     setChanges(!changes);
@@ -159,6 +166,30 @@ const SalesProvider = ({ children }: children) => {
     });
   }
 
+  function FilterProductsToSell(query: string = "") {
+    setFilterProductsToSellQuery(query);
+    if (query === "") {
+      setFilterProductsToSellResults([]);
+      return;
+    }
+
+    const results = productsToSell.filter((product) => {
+      return (
+        product.name.toLowerCase().includes(query.toLowerCase()) ||
+        product.price.toString().toLowerCase().includes(query.toLowerCase()) ||
+        product.code.toString().includes(query.toLowerCase())
+      );
+    });
+
+    setFilterProductsToSellResults(results);
+  }
+
+  useEffect(() => {
+    if (filterProductsToSellQuery !== "") {
+      FilterProductsToSell(filterProductsToSellQuery);
+    }
+  }, [productsToSell]);
+
   useEffect(() => {
     let total_amount = 0;
     let total_articles = 0;
@@ -199,6 +230,8 @@ const SalesProvider = ({ children }: children) => {
         changes,
         cashRegister,
         cashRegisterStatus,
+        filterProductsToSellResults,
+        filterProductsToSellQuery,
         //fns
         refresh,
         ProductsAvailable,
@@ -210,6 +243,7 @@ const SalesProvider = ({ children }: children) => {
         setProductsSale,
         setPaymentMethod,
         setMoneyReceivedAndChange,
+        FilterProductsToSell,
       }}
     >
       {children}
