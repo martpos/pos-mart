@@ -16,10 +16,10 @@ export function useLocalStorage<T>(
   const getInitialValue = (): T => {
     if (typeof window !== "undefined") {
       const item = localStorage.getItem(key);
-      if (config.json) {
-        return item ? JSON.parse(item) : initial;
+      if (config.json && item) {
+        return JSON.parse(item);
       } else {
-        return initial;
+        return item ? (item as unknown as T) : initial;
       }
     }
     return initial;
@@ -28,8 +28,12 @@ export function useLocalStorage<T>(
   const [state, setState] = useState<T>(getInitialValue);
 
   useEffect(() => {
-    localStorage.setItem(key, JSON.stringify(state));
-  }, [state, key]);
+    if (config.json) {
+      localStorage.setItem(key, JSON.stringify(state));
+    } else {
+      localStorage.setItem(key, state as string);
+    }
+  }, [state, key, config.json]);
 
   return [state, setState];
 }

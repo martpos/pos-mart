@@ -4,8 +4,24 @@ import { productSold } from "../[cash_registers_id]/type";
 import { useSales } from "../salesContext";
 import { TableCell, TableRow } from "@/components/ui/table";
 import { Validator } from "@/components/Validator";
-import { FileCheck, FileWarning, Minus, Plus, Trash } from "lucide-react";
+import {
+  FileCheck,
+  FileWarning,
+  Minus,
+  MoreHorizontal,
+  Pen,
+  Plus,
+  Trash,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 interface Props {
   products: productSold[];
@@ -79,16 +95,31 @@ export function ProductToSell({ products }: Props) {
             </Button>
           </TableCell>
           <TableCell className="flex items-center gap-1">
-            <Button
-              onClick={() => {
-                RemoveProductToSell(product_id);
-              }}
-              variant="secondary"
-              className="flex gap-1"
-              size="xs"
-            >
-              <Trash strokeWidth={1.5} className="w-4 h-4 opacity-50" />
-            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="secondary" className="flex gap-1" size="xs">
+                  <MoreHorizontal
+                    strokeWidth={1.5}
+                    className="w-4 h-4 opacity-50"
+                  />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem disabled className="flex gap-1 items-center">
+                  <Pen strokeWidth={1.5} className="w-4 h-4" />
+                  <span>Edit</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => {
+                    RemoveProductToSell(product_id);
+                  }}
+                  className="flex gap-1 items-center"
+                >
+                  <Trash strokeWidth={1.5} className="w-4 h-4" />
+                  <span>Remove</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </TableCell>
         </TableRow>
       );

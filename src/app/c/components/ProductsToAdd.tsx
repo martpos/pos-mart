@@ -28,10 +28,10 @@ export function ProductsToAdd({ products }: Props) {
         onClick={() => {
           AddAProductToSale(item.uuid, { ...item }, product);
         }}
-        className="cursor-pointer outline outline-1 outline-transparent transition-colors hover:outline-neutral-500/30 lg:w-[49%] w-[95%] bg-muted/50 flex rounded-md"
+        className="cursor-pointer  lg:w-[50%] w-[98%] flex rounded-md"
         key={i}
       >
-        <TableCell className="flex items-center gap-1">
+        <TableCell className="flex p-2 items-center gap-1">
           <Badge
             variant="secondary"
             className={`w-16 h-16 flex items-center justify-center rounded-md p-0 bg-neutral-500/10 hover:bg-neutral-500/10`}

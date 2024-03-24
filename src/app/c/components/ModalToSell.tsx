@@ -2,26 +2,30 @@
 
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Checkbox } from "@radix-ui/react-checkbox";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@radix-ui/react-separator";
 import { CreditCard, Wallet, X } from "lucide-react";
 import { useSales } from "../salesContext";
 import { Button } from "@/components/ui/button";
 import { ReactNode } from "react";
+import { DialogClose } from "@/components/ui/dialog";
 
 interface Props {
   children: ReactNode;
   className?: string;
 }
 
-//children
-
 export function ModalToSell({ children, className }: Props) {
-  const { sale, setPaymentMethod, setMoneyReceivedAndChange } = useSales();
+  const {
+    sale,
+    setPaymentMethod,
+    setMoneyReceivedAndChange,
+    ChargeProductsToSell,
+  } = useSales();
 
   return (
     <div className={className}>
-      <span className="text-base w-full flex justify-start">
+      <span className="text-sm pt-3 opacity-50 w-full flex justify-start">
         Payment method
       </span>
       <div className="flex gap-2">
@@ -92,7 +96,7 @@ export function ModalToSell({ children, className }: Props) {
       {sale.payment_method !== "CreditCard" && (
         <>
           <div className="pt-3">
-            <span className="text-base w-full flex justify-start">
+            <span className="text-sm opacity-50 w-full flex justify-start">
               Money received
             </span>
             <div className="w-full h-fit flex items-center">
@@ -111,17 +115,17 @@ export function ModalToSell({ children, className }: Props) {
                   setMoneyReceivedAndChange(Number(e.target.value));
                 }}
                 type="text"
-                className="bg-muted border-none"
+                className="select-none"
                 placeholder="Amount"
               />
             </div>
           </div>
         </>
       )}
-      <div className="py-3 flex items-center gap-2 w-full">
+      {/* <div className="pt-3 flex items-center gap-2 w-full">
         <span>Invoice paid</span>
         <Checkbox disabled checked />
-      </div>
+      </div> */}
       <Separator />
       <div className="flex flex-col justify-between gap-3 pt-3">
         <div className="flex justify-between items-center bg-muted h-[40px] px-3 rounded-md">
@@ -138,9 +142,15 @@ export function ModalToSell({ children, className }: Props) {
         </div>
         <div className="flex justify-between gap-2">
           {children}
-          <Button size="default" className="bg-green-500 hover:bg-green-500/90">
-            Sell
-          </Button>
+          <DialogClose asChild>
+            <Button
+              onClick={ChargeProductsToSell}
+              size="default"
+              className="bg-green-500 hover:bg-green-500/90"
+            >
+              Charge
+            </Button>
+          </DialogClose>
         </div>
       </div>
     </div>

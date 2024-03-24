@@ -12,11 +12,9 @@ export const metadata: Metadata = {
 
 export default function layout({ children }: children) {
   return (
-    <LayoutPage>
-      <Suspense fallback={<Loader />}>
-        <PanelInventories />
-        {children}
-      </Suspense>
-    </LayoutPage>
+    <Suspense fallback={<Loader />}>
+      <PanelInventories />
+      <LayoutPage>{children}</LayoutPage>
+    </Suspense>
   );
 }

@@ -17,7 +17,7 @@ export function DialogToSell() {
   return (
     <Dialog onOpenChange={setProductsSale}>
       <DialogTrigger className="sm:visible max-sm:hidden" asChild>
-        <Button className="bg-green-500 w-full hover:bg-green-500/90">
+        <Button size="default" className="w-full">
           To Sell ${sale.total_amount.toLocaleString()}
         </Button>
       </DialogTrigger>
@@ -28,14 +28,14 @@ export function DialogToSell() {
             Everything ready? establish the payment method, money received and
             the status of the invoice
           </DialogDescription>
-          <ModalToSell>
-            <DialogClose asChild>
-              <Button size="default" variant="secondary">
-                Closed
-              </Button>
-            </DialogClose>
-          </ModalToSell>
         </DialogHeader>
+        <ModalToSell>
+          <DialogClose asChild>
+            <Button size="default" variant="secondary">
+              Closed
+            </Button>
+          </DialogClose>
+        </ModalToSell>
       </DialogContent>
     </Dialog>
   );

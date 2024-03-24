@@ -37,6 +37,7 @@ interface values {
   setPaymentMethod: (payment_method: "Cash" | "CreditCard" | "Other") => void;
   setMoneyReceivedAndChange: (money: number) => void;
   FilterProductsToSell: (query: string) => productSold[];
+  ChargeProductsToSell: () => void;
 }
 
 const SalesProvider = ({ children }: children) => {
@@ -68,6 +69,10 @@ const SalesProvider = ({ children }: children) => {
   });
   const [filterProductsToSellQuery, setFilterProductsToSellQuery] =
     useLocalStorage("filterProductsToSellQuery", "", { json: false });
+  const [salesDone, setSalesDone] = useLocalStorage<salesEntity[]>(
+    "salesDone",
+    []
+  );
 
   function refresh() {
     setChanges(!changes);
@@ -138,6 +143,8 @@ const SalesProvider = ({ children }: children) => {
     });
     setProductsToSell([]);
     setAddedProducts([]);
+    setFilterProductsToSellResults([]);
+    setFilterProductsToSellQuery("");
   }
 
   function setProductsSale() {
@@ -182,6 +189,11 @@ const SalesProvider = ({ children }: children) => {
     });
 
     setFilterProductsToSellResults(results);
+  }
+
+  function ChargeProductsToSell() {
+    setSalesDone([...salesDone, sale]);
+    CancelSale();
   }
 
   useEffect(() => {
@@ -244,6 +256,7 @@ const SalesProvider = ({ children }: children) => {
         setPaymentMethod,
         setMoneyReceivedAndChange,
         FilterProductsToSell,
+        ChargeProductsToSell,
       }}
     >
       {children}

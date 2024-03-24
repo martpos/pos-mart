@@ -21,6 +21,9 @@ import { toast } from "sonner";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { ButtonLoader } from "@/components/ButtonLoader";
+import { HeaderRefa } from "@/Patterns/Header/HeaderRefa";
+import Link from "next/link";
+import { Validator } from "@/components/Validator";
 
 export function PanelInventories() {
   const pn = usePathname();
@@ -31,8 +34,29 @@ export function PanelInventories() {
 
   return (
     (pn === "/inventories" || pn === "/inventories/search") && (
-      <div className="pt-3">
-        <Header
+      <div>
+        <HeaderRefa
+          title="Inventories"
+          description="Inventories will help you have better control of your products"
+          buttons={
+            <>
+              <Button>Create Inventory</Button>
+              <Validator
+                isValid={pn === "/inventories/search"}
+                error={
+                  <Button variant="outline" asChild>
+                    <Link href="/inventories/search">Search</Link>
+                  </Button>
+                }
+              >
+                <Button variant="outline" asChild>
+                  <Link href="/inventories">All Inventories</Link>
+                </Button>
+              </Validator>
+            </>
+          }
+        />
+        {/* <Header
           title="Inventories"
           action={
             <Sheet>
@@ -106,26 +130,7 @@ export function PanelInventories() {
             </Sheet>
           }
           back="/"
-        />
-        <Navigation
-          buttons={[
-            {
-              text: "Inventories",
-              href: "/inventories",
-              queryKey: {
-                ip: dataInventories?.page ?? "1",
-              },
-            },
-            {
-              text: "Search",
-              href: `/inventories/search`,
-              queryKey: {
-                ip: dataInventories?.page ?? "1",
-              },
-            },
-          ]}
-          point={{ show: true, animation: false }}
-        />
+        /> */}
       </div>
     )
   );

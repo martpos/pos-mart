@@ -17,7 +17,7 @@ export function DrawerToSell() {
   return (
     <Drawer onOpenChange={setProductsSale}>
       <DrawerTrigger className="sm:hidden max-sm:visible" asChild>
-        <Button className="bg-green-500 w-full hover:bg-green-500/90">
+        <Button size="default" className="w-full">
           To Sell ${sale.total_amount.toLocaleString()}
         </Button>
       </DrawerTrigger>

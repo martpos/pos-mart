@@ -102,10 +102,10 @@ export function Header(props: HeaderProps) {
         )}
         {logo && (
           <Image
-            src={mart}
+            src={"/favicon-mart.svg"}
             alt="photo"
-            width={30}
-            height={30}
+            width={35}
+            height={35}
             quality={100}
             priority
           />
@@ -113,19 +113,19 @@ export function Header(props: HeaderProps) {
         {user && (
           <div>
             <div className="absolute">
-              <div className="relative left-6 z-10">
+              <div className="relative left-7 z-10">
                 <Image
                   className="w-3 h-3"
-                  src={"/favicon-mart.png"}
+                  src={"/favicon-mart.svg"}
                   alt="photo"
-                  width={30}
-                  height={30}
+                  width={35}
+                  height={35}
                   quality={100}
                   priority
                 />
               </div>
             </div>
-            <Avatar className="h-9 w-9 drop-shadow-2xl outline-neutral-500">
+            <Avatar className="h-10 w-10 drop-shadow-2xl border">
               <AvatarImage
                 src={
                   !account?.image?.url ? not_picture_url : account?.image?.url

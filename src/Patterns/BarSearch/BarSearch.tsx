@@ -18,8 +18,8 @@ export function BarSearch({
   return (
     <section className="px-3 gap-1 h-14 flex justify-between items-center w-full">
       <Badge
-        variant="outline"
-        className="flex font-normal bg-input p-0 items-center justify-between w-full h-10 rounded-md"
+        variant="secondary"
+        className="flex font-normal bg-muted/70 p-0 items-center justify-between w-full h-10 rounded-md"
       >
         <div className="flex items-center w-full">
           <span className="w-10 h-10 flex items-center justify-center">
@@ -31,7 +31,7 @@ export function BarSearch({
               setSearchValue(e.target.value);
             }}
             value={searchValue}
-            className="bg-input text-sm w-full focus:outline-none placeholder:text-neutral-500"
+            className="bg-muted/70 text-sm w-full focus:outline-none placeholder:text-neutral-500"
             placeholder={placeholder}
             type="text"
           />
@@ -44,7 +44,7 @@ export function BarSearch({
             onChangeValue("");
           }}
           size="default"
-          variant="secondary"
+          variant="outline"
         >
           Clear
         </Button>
