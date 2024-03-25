@@ -15,7 +15,12 @@ import {
 } from "@/components/ui/sheet";
 import { useAccount } from "@/hooks";
 import { useForm } from "react-hook-form";
-import { useCudsInventory, useInventories } from "@/context-mart";
+import {
+  useCudsInventory,
+  useFolders,
+  useInventories,
+  useProducts,
+} from "@/context-mart";
 import { PlanFree } from "@/subscriptionPlans";
 import { toast } from "sonner";
 import { Label } from "@/components/ui/label";
@@ -31,6 +36,8 @@ export function PanelInventories() {
   const { CreateInventory, creatingInventory } = useCudsInventory();
   const { register, handleSubmit, reset } = useForm();
   const { account } = useAccount();
+  const { dataFolders } = useFolders();
+  const { dataProducts } = useProducts();
 
   return (
     (pn === "/inventories" || pn === "/inventories/search") && (
@@ -39,21 +46,23 @@ export function PanelInventories() {
           title="Inventories"
           description="Inventories will help you have better control of your products"
           buttons={
-            <>
-              <Button>Create Inventory</Button>
-              <Validator
-                isValid={pn === "/inventories/search"}
-                error={
-                  <Button variant="outline" asChild>
-                    <Link href="/inventories/search">Search</Link>
-                  </Button>
-                }
-              >
-                <Button variant="outline" asChild>
-                  <Link href="/inventories">All Inventories</Link>
-                </Button>
-              </Validator>
-            </>
+            <div className="flex gap-2">
+              <Button asChild>
+                <Link href="/inventories">
+                  All {dataInventories?.totalDocs ?? ""}
+                </Link>
+              </Button>
+              <Button variant="outline" asChild>
+                <Link href="/inventories">
+                  Folders {dataFolders?.totalDocs ?? ""}
+                </Link>
+              </Button>
+              <Button variant="outline" asChild>
+                <Link href="/inventories">
+                  Products {dataProducts?.totalDocs ?? ""}
+                </Link>
+              </Button>
+            </div>
           }
         />
         {/* <Header

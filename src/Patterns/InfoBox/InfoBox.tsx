@@ -36,7 +36,7 @@ export function InfoBox(props: InfoBoxProps) {
     searchX,
   } = props;
   return (
-    <section className="p-3 h-80 flex justify-center items-center">
+    <section className="p-5 pt-8 h-80 flex justify-center items-center">
       <div className="w-full flex justify-center items-center h-full rounded-md border-2 border-dashed border-spacing-4 px-20">
         <div className="flex flex-col gap-2 items-center justify-center">
           {info && <Info strokeWidth={1.5} className="w-5 h-5 opacity-50" />}

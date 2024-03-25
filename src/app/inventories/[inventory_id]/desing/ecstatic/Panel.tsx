@@ -35,14 +35,17 @@ import {
   useInventories,
   useInventory,
   useInventoryFolders,
+  useInventoryProducts,
 } from "@/context-mart";
 import { useAccount, useFolder, useGetFoldersInventory } from "@/hooks";
 import { PlanFree } from "@/subscriptionPlans";
-import { Plus } from "lucide-react";
+import { Folder, Plus, Search } from "lucide-react";
 import { useParams, usePathname } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { Validator } from "@/components/Validator";
+import { Loader } from "@/components/Loader";
+import { HeaderRefa } from "@/Patterns/Header/HeaderRefa";
 
 export function PanelInventory() {
   const { account } = useAccount();
@@ -54,6 +57,7 @@ export function PanelInventory() {
   const { register, handleSubmit, reset } = useForm();
   const { dataInventories } = useInventories();
   const pn = usePathname();
+  const { dataInventoryProducts } = useInventoryProducts();
 
   return (
     <Validator isValid={dataInventory?.status === 204}>
@@ -65,38 +69,69 @@ export function PanelInventory() {
           pn === `/inventories/${inventory_id}/config`
         }
       >
-        <Validator
-          isValid={dataInventory !== undefined}
-          error={
-            <>
-              <HeaderSkeleton />
-              <NavigationSkeleton />
-            </>
-          }
-        >
-          <div>
-            <div className="px-3 pt-3">
-              <Breadcrumb>
-                <BreadcrumbList>
-                  <BreadcrumbItem>
-                    <BreadcrumbLink asChild>
-                      <Link
-                        href={`/inventories?ip=${dataInventories?.page ?? 1}`}
-                      >
-                        Inventories
+        <Validator isValid={dataInventory !== undefined} error={<Loader />}>
+          <div className="flex flex-col gap-3">
+            <HeaderRefa
+              title={inventory?.name}
+              description={inventory?.description || "No description"}
+              buttons={
+                <>
+                  <Button
+                    variant={
+                      pn === `/inventories/${inventory?.uuid}`
+                        ? "default"
+                        : "outline"
+                    }
+                    asChild
+                  >
+                    <Link href={`/inventories/${inventory?.uuid}`}>
+                      Folders {dataInventoryFolders?.totalDocs ?? ""}
+                    </Link>
+                  </Button>
+                  <Button
+                    variant={
+                      pn === `/inventories/${inventory?.uuid}/`
+                        ? "default"
+                        : "outline"
+                    }
+                    asChild
+                  >
+                    <Link href={`/inventories/${inventory?.uuid}`}>
+                      Products {dataInventoryProducts?.totalDocs ?? ""}
+                    </Link>
+                  </Button>
+                  <div className="flex justify-between gap-2">
+                    <Button
+                      className="max-sm:w-full"
+                      variant={
+                        pn === `/inventories/${inventory?.uuid}/info`
+                          ? "default"
+                          : "outline"
+                      }
+                      asChild
+                    >
+                      <Link href={`/inventories/${inventory?.uuid}/info`}>
+                        Info
                       </Link>
-                    </BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator className="scale-75" />
-                  <BreadcrumbItem>
-                    <BreadcrumbPage className="max-w-[200px] whitespace-nowrap overflow-hidden text-ellipsis">
-                      Inventory {inventory?.name}
-                    </BreadcrumbPage>
-                  </BreadcrumbItem>
-                </BreadcrumbList>
-              </Breadcrumb>
-            </div>
-            <Header
+                    </Button>
+                    <Button
+                      className="max-sm:w-full"
+                      variant={
+                        pn === `/inventories/${inventory?.uuid}/config`
+                          ? "default"
+                          : "outline"
+                      }
+                      asChild
+                    >
+                      <Link href={`/inventories/${inventory?.uuid}/config`}>
+                        Config
+                      </Link>
+                    </Button>
+                  </div>
+                </>
+              }
+            />
+            {/* <Header
               title={inventory?.name}
               action={
                 <Sheet>
@@ -178,44 +213,7 @@ export function PanelInventory() {
               }
               icon="inventory"
               back="/inventories"
-            />
-            <Navigation
-              buttons={[
-                {
-                  text: "Folders",
-                  href: `/inventories/${inventory?.uuid}`,
-                  queryKey: {
-                    ip: dataInventories?.page ?? "1",
-                    fp: dataInventoryFolders?.page ?? "1",
-                  },
-                },
-                {
-                  text: "Search",
-                  href: `/inventories/${inventory?.uuid}/search`,
-                  queryKey: {
-                    ip: dataInventories?.page ?? "1",
-                    fp: dataInventoryFolders?.page ?? "1",
-                  },
-                },
-                {
-                  text: "Info",
-                  href: `/inventories/${inventory?.uuid}/info`,
-                  queryKey: {
-                    ip: dataInventories?.page ?? "1",
-                    fp: dataInventoryFolders?.page ?? "1",
-                  },
-                },
-                {
-                  text: "Config",
-                  href: `/inventories/${inventory?.uuid}/config`,
-                  queryKey: {
-                    ip: dataInventories?.page ?? "1",
-                    fp: dataInventoryFolders?.page ?? "1",
-                  },
-                },
-              ]}
-              point={{ show: true, animation: false }}
-            />
+            /> */}
           </div>
         </Validator>
       </Validator>
