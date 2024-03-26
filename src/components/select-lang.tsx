@@ -2,13 +2,20 @@
 
 import { useRouter } from "next/navigation";
 
-export function SelectLang({ lang }: { lang: string }) {
+interface Props {
+  lang: string;
+  path?: string;
+}
+
+export function SelectLang({ lang, path }: Props) {
   const router = useRouter();
+
   return (
     <select
       value={lang}
       onChange={(e) => {
-        router.replace(`/${e.target.value}`);
+        const value = e.target.value;
+        router.replace(`/${value}/${path || ""}`);
       }}
     >
       <option value="en">English</option>

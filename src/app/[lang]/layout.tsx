@@ -1,6 +1,9 @@
+import Logo from "../../../public/favicon.svg";
+import { ThemeProvider } from "@/components";
 import { GeistSans } from "geist/font/sans";
 import { defaultLocale } from "@/middleware";
 import { Metadata } from "next";
+import "@/app/globals.css";
 
 interface Props {
   children: React.ReactNode;
@@ -15,7 +18,7 @@ export const metadata: Metadata = {
     {
       rel: "icon",
       type: "image/x-icon",
-      url: "/favicon.ico",
+      url: Logo,
     },
   ],
   keywords: [
@@ -46,7 +49,16 @@ export const metadata: Metadata = {
 export default function RootLang({ children, params }: Props) {
   return (
     <html lang={params.lang ?? defaultLocale}>
-      <body className={GeistSans.className}>{children}</body>
+      <body className={GeistSans.className}>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem
+          disableTransitionOnChange
+        >
+          {children}
+        </ThemeProvider>
+      </body>
     </html>
   );
 }

@@ -1,5 +1,5 @@
 import { getDictionary } from "@/utilities/dictionaries";
-import { SelectLang } from "@/components/SelectLang";
+import { SelectLang } from "@/components/select-lang";
 interface Props {
   params: { lang: string };
 }
