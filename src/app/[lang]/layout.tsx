@@ -1,9 +1,8 @@
-import Logo from "../../../public/favicon.svg";
-import { ThemeProvider } from "@/components";
+import { Metadata } from "next";
+import { Providers } from "@/components";
 import { GeistSans } from "geist/font/sans";
 import { defaultLocale } from "@/middleware";
-import { Metadata } from "next";
-import "@/app/globals.css";
+import "./globals.css";
 
 interface Props {
   children: React.ReactNode;
@@ -11,14 +10,13 @@ interface Props {
 }
 
 export const metadata: Metadata = {
-  title: "Mart POS",
   description:
     "Optimize your business with our POS system: fast, simple and easy to use. Increase your efficiency and improve the customer experience with our intuitive solution.",
   icons: [
     {
       rel: "icon",
       type: "image/x-icon",
-      url: Logo,
+      url: "/favicon.svg",
     },
   ],
   keywords: [
@@ -46,18 +44,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLang({ children, params }: Props) {
+export default function RootLang({ children, params }: Readonly<Props>) {
   return (
     <html lang={params.lang ?? defaultLocale}>
+      <head>
+        <title translate="no">Mart POS</title>
+      </head>
       <body className={GeistSans.className}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
+        <Providers>
           {children}
-        </ThemeProvider>
+          {/* <ValidatorSession lang={params.lang} /> */}
+          {/* <LayoutPage lang={params.lang}>{children}</LayoutPage> */}
+        </Providers>
       </body>
     </html>
   );
