@@ -1,27 +1,42 @@
 import { NextResponse, NextRequest } from "next/server";
-import { match } from "@formatjs/intl-localematcher";
-import Negotiator from "negotiator";
 import { withAuth } from "next-auth/middleware";
 
-let locales = ["en", "es"];
-export let defaultLocale = "en";
+let locales = ["es", "en"];
+export let defaultLocale = "es";
 
-function getLocale() {
-  let headers = { "accept-language": "en-US,en;q=0.5" };
-  let languages = new Negotiator({ headers }).languages();
-
-  return match(languages, locales, defaultLocale);
+function getLocale(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  const u = pathname.split("")[1] || "e";
+  const d = pathname.split("")[2] || "n";
+  return `${u}${d}`;
 }
 
 function intlMiddleware(request: NextRequest) {
+  const token = request.cookies.get("next-auth.session-token");
+  const locale = getLocale(request);
   const { pathname } = request.nextUrl;
+
+  if (
+    request.nextUrl.pathname !== `/${locale}/auth/login` &&
+    request.nextUrl.pathname !== `/${locale}/auth/register`
+  ) {
+    if (token?.value === undefined) {
+      request.nextUrl.pathname = `/${locale}/auth/login`;
+      return NextResponse.redirect(request.nextUrl);
+    }
+  } else {
+    if (token?.value !== undefined) {
+      request.nextUrl.pathname = `/${locale}`;
+      return NextResponse.redirect(request.nextUrl);
+    }
+  }
+
   const pathnameHasLocale = locales.some(
     (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
   );
 
   if (pathnameHasLocale) return;
 
-  const locale = getLocale();
   request.nextUrl.pathname = `/${locale}`;
   return NextResponse.redirect(request.nextUrl);
 }
@@ -32,10 +47,9 @@ const authMiddleware = withAuth(
   },
   {
     callbacks: {
-      authorized: ({ token }) => token != null,
-    },
-    pages: {
-      signIn: "/en/auth/login",
+      authorized: ({ token }) => {
+        return token != null;
+      },
     },
   }
 );

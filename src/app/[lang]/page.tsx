@@ -9,7 +9,7 @@ export default async function Page({ params: { lang } }: Props) {
   return (
     <div>
       <button>{dict.products.cart}</button>
-      <SelectLang lang={lang} />
+      <SelectLang />
     </div>
   );
 }

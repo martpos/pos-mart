@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { Providers } from "@/components";
+import { LayoutPage, Providers } from "@/components";
 import { GeistSans } from "geist/font/sans";
 import { defaultLocale } from "@/middleware";
 import "./globals.css";
@@ -52,9 +52,7 @@ export default function RootLang({ children, params }: Readonly<Props>) {
       </head>
       <body className={GeistSans.className}>
         <Providers>
-          {children}
-          {/* <ValidatorSession lang={params.lang} /> */}
-          {/* <LayoutPage lang={params.lang}>{children}</LayoutPage> */}
+          <LayoutPage lang={params.lang}>{children}</LayoutPage>
         </Providers>
       </body>
     </html>
