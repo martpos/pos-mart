@@ -1,4 +1,6 @@
 import { Metadata } from "next";
+import { NotFoundPage } from "@/components";
+import "./[lang]/globals.css";
 
 export const metadata: Metadata = {
   title: "Page not found - Mart POS",
@@ -39,8 +41,8 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <html>
-      <body className="text-center">
-        <h1 className="mt-10 font-semibold">Something went wrong!</h1>
+      <body>
+        <NotFoundPage />
       </body>
     </html>
   );

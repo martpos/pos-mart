@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
 import { NextResponse } from "next/server";
-import auth from "@/schemas/auth-account";
+import auth from "@/schemas/auth-account.schemas";
 import { connectDB } from "@/lib/mongodb";
 import { v4 as v4id } from "uuid";
 

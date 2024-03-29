@@ -6,9 +6,13 @@ export let defaultLocale = "es";
 
 function getLocale(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const u = pathname.split("")[1] || "e";
-  const d = pathname.split("")[2] || "n";
-  return `${u}${d}`;
+
+  const u = pathname.length >= 2 ? pathname[1] : "e";
+  const d = pathname.length >= 3 ? pathname[2] : "n";
+  const split = u + d;
+
+  const locale = locales.includes(split) ? split : defaultLocale;
+  return locale;
 }
 
 function intlMiddleware(request: NextRequest) {

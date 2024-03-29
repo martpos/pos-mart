@@ -1,5 +1,5 @@
 import { getDictionary } from "@/utilities/dictionaries";
-import { SelectLang } from "@/components/select-lang";
+import { SelectLang, SelectTheme } from "@/components/selects";
 interface Props {
   params: { lang: string };
 }
@@ -10,6 +10,7 @@ export default async function Page({ params: { lang } }: Props) {
     <div>
       <button>{dict.products.cart}</button>
       <SelectLang />
+      <SelectTheme />
     </div>
   );
 }

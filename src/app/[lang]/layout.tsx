@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { LayoutPage, Providers } from "@/components";
 import { GeistSans } from "geist/font/sans";
 import { defaultLocale } from "@/middleware";
+import { getDictionary } from "@/utilities/dictionaries";
 import "./globals.css";
 
 interface Props {
@@ -44,7 +45,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLang({ children, params }: Readonly<Props>) {
+export default async function RootLang({ children, params }: Readonly<Props>) {
+  const dict = await getDictionary(params.lang);
+
   return (
     <html lang={params.lang ?? defaultLocale}>
       <head>
@@ -52,7 +55,9 @@ export default function RootLang({ children, params }: Readonly<Props>) {
       </head>
       <body className={GeistSans.className}>
         <Providers>
-          <LayoutPage lang={params.lang}>{children}</LayoutPage>
+          <LayoutPage dict={dict} lang={params.lang}>
+            {children}
+          </LayoutPage>
         </Providers>
       </body>
     </html>
