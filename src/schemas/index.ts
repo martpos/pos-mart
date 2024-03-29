@@ -1,1 +1,1 @@
-export * from './auth-account';
+export * from "./auth-account.schemas";
