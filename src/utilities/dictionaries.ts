@@ -1,10 +1,5 @@
+import { Dictionary } from "@/models";
 import "server-only";
-
-interface Dictionary {
-  products: {
-    cart: string;
-  };
-}
 
 const dictionaries: Record<string, () => Promise<Dictionary>> = {
   en: () => import("@/dictionaries/en.json").then((module) => module.default),

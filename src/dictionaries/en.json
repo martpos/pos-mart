@@ -1,5 +1,15 @@
 {
   "products": {
     "cart": "Add to Cart"
+  },
+  "layout_page": {
+    "check_in": "Check in",
+    "dashboard": "Dashboard",
+    "cash_registers": "Cash Register",
+    "inventories": "Inventories",
+    "customers": "Customers",
+    "employees": "Employees",
+    "account": "Account",
+    "settings": "Settings"
   }
 }

@@ -1,5 +1,15 @@
 {
   "products": {
     "cart": "Agregar al carrito"
+  },
+  "layout_page": {
+    "check_in": "Facturar",
+    "dashboard": "Panel",
+    "cash_registers": "Cajas Registradoras",
+    "inventories": "Inventarios",
+    "customers": "Clientes",
+    "employees": "Empleados",
+    "account": "Cuenta",
+    "settings": "Ajustes"
   }
 }
