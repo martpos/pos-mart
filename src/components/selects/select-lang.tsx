@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
-import { ChangeEvent, useTransition } from "react";
+import { useTransition } from "react";
 import {
   Select,
   SelectContent,
@@ -43,18 +43,5 @@ export function SelectLang() {
         </SelectGroup>
       </SelectContent>
     </Select>
-
-    // <label className="border-2 rounded">
-    //   <p className="sr-only">change language</p>
-    //   <select
-    //     className="bg-transparent py-2"
-    //     onChange={onSelectChange}
-    //     disabled={isPending}
-    //     defaultValue={lang}
-    //   >
-    //     <option value="en">English</option>
-    //     <option value="es">Español</option>
-    //   </select>
-    // </label>
   );
 }

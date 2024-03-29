@@ -1,8 +1,9 @@
 "use client";
 
 import { SessionProvider } from "next-auth/react";
-import { ThemeProvider } from "next-themes";
+import { ThemeProvider } from ".";
 import { Toaster } from "sonner";
+import { AccountProvider } from "@/contexts";
 
 export function Providers({ children }: { children?: React.ReactNode }) {
   return (
@@ -13,7 +14,7 @@ export function Providers({ children }: { children?: React.ReactNode }) {
       disableTransitionOnChange
     >
       <SessionProvider>
-        {children}
+        <AccountProvider>{children}</AccountProvider>
         <Toaster position="top-center" />
       </SessionProvider>
     </ThemeProvider>
