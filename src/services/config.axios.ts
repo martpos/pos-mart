@@ -1,7 +1,10 @@
 import axios from "axios";
 
+const accountBaseUrlLocal = "http://localhost:3014/";
+const accountBaseUrl = "https://api-mart-profile.onrender.com/";
+
 export const account = axios.create({
-  baseURL: "https://api-mart-profile.onrender.com/api/account/v2",
+  baseURL: `${accountBaseUrl}api/account/v2`,
 });
 
 export const system_pos = axios.create({
