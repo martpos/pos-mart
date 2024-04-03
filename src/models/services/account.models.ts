@@ -1,4 +1,4 @@
-export interface getAccount {
+export interface GetAccountService {
   name: string;
   auth: {
     id: string;
@@ -34,4 +34,24 @@ export interface Auth {
 export interface Image {
   url: string;
   id: string;
+}
+
+export interface EditAccountService extends editAccount {
+  auth: Auth;
+}
+
+export interface editAccount {
+  name?: string;
+  last_name?: string;
+  username?: string;
+  person?: string;
+  country?: string;
+  email?: string;
+}
+
+export interface Auth {
+  auth?: {
+    id?: string;
+    account?: string;
+  };
 }
