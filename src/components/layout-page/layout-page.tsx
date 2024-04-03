@@ -1,6 +1,15 @@
 import { Dictionary } from "@/models";
-import { CardUpgrade, DropdownUser, LogoMart, SheetNavigation } from "..";
+import {
+  Button,
+  CardUpgrade,
+  DropdownUser,
+  Input,
+  LogoMart,
+  SheetNavigation,
+} from "..";
 import { NavigationButtons, ValidatePath } from ".";
+import Link from "next/link";
+import { Bell } from "lucide-react";
 
 interface Props {
   children?: React.ReactNode;
@@ -12,9 +21,9 @@ export function LayoutPage({ children, lang, dict }: Props) {
   return (
     <ValidatePath invalid={children} lang={lang}>
       <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
-        <div className="hidden border-r bg-muted/10 md:block">
-          <div className="flex h-full max-h-screen flex-col gap-2">
-            <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
+        <div className="hidden border-r md:block ">
+          <div className="flex h-full max-h-screen flex-col gap-2 sticky top-0 z-50">
+            <div className="flex h-14 items-center px-4 lg:h-[60px] lg:px-6">
               <div className="flex items-center gap-2 font-semibold">
                 <LogoMart height={24} width={24} />
                 <span className="w-[100px] md:w-[150px] text-2xl font-black whitespace-nowrap overflow-hidden text-ellipsis">
@@ -27,18 +36,26 @@ export function LayoutPage({ children, lang, dict }: Props) {
                 <NavigationButtons dict={dict} />
               </nav>
             </div>
-            <div className="mt-auto p-4">
-              <CardUpgrade />
+            <div className="px-3 py-3">
+              <Button className="w-full">Upgrade to Pro</Button>
             </div>
           </div>
         </div>
         <div className="flex flex-col">
-          <header className="flex h-14 justify-between items-center gap-4 border-b bg-muted/10 px-4 lg:h-[60px] lg:px-6">
+          <header className="flex h-14 bg-background z-50 sticky top-0 justify-between items-center gap-4 border-b px-4 lg:h-[60px] lg:px-6">
             <SheetNavigation dict={dict} />
             <div className="max-md:hidden" />
-            <DropdownUser />
+            <div className="flex items-center gap-5">
+              <div className="flex items-center gap-3">
+                <Button variant="outline">Feedback</Button>
+                <Button size="icon" variant="outline">
+                  <Bell className="w-4 h-5 stroke-[1.5px]" />
+                </Button>
+              </div>
+              <DropdownUser />
+            </div>
           </header>
-          <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
+          <main className="flex  bg-muted/50 dark:bg-muted/10 flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
             {children}
           </main>
         </div>

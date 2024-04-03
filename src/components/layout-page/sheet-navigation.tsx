@@ -1,27 +1,40 @@
+"use client";
+
 import { Menu } from "lucide-react";
 import {
   Button,
+  Link,
   LogoMart,
-  NavigationButtons,
-  NavigationButtonsSheet,
+  Separator,
   Sheet,
   SheetClose,
   SheetContent,
   SheetTrigger,
 } from "..";
-import { Dictionary } from "@/utilities/dictionaries";
+import { Dictionary, Links } from "@/models";
+import { useState } from "react";
 
 export function SheetNavigation({ dict }: { dict: Dictionary }) {
+  const { buttonsSection1, buttonsSection2 } = Links(dict);
+  const [sheet, setSheet] = useState(false);
+
   return (
-    <Sheet>
+    <Sheet defaultOpen={sheet}>
       <SheetTrigger asChild>
-        <Button variant="outline" size="icon" className="shrink-0 md:hidden">
+        <Button
+          onClick={() => {
+            setSheet(true);
+          }}
+          variant="outline"
+          size="icon"
+          className="shrink-0 md:hidden"
+        >
           <Menu className="h-5 w-5" />
           <span className="sr-only">Toggle navigation menu</span>
         </Button>
       </SheetTrigger>
       <SheetContent
-        className="rounded-tr-lg rounded-br-lg flex flex-col gap-3"
+        className="rounded-tr-lg rounded-br-lg flex flex-col justify-between gap-3"
         side="left"
       >
         <div className="flex max-h-screen flex-col gap-2">
@@ -38,7 +51,34 @@ export function SheetNavigation({ dict }: { dict: Dictionary }) {
           </div>
           <div className="flex-1">
             <nav className="grid items-start text-sm font-medium">
-              <NavigationButtonsSheet dict={dict} />
+              <>
+                {buttonsSection1.map(({ text, path, icon }) => {
+                  return (
+                    <Link
+                      onClick={() => {
+                        setTimeout(() => {
+                          setSheet(!sheet);
+                        }, 300);
+                      }}
+                      key={path}
+                      icon={icon}
+                      path={path}
+                    >
+                      {text}
+                    </Link>
+                  );
+                })}
+                <div className="py-3 px-2">
+                  <Separator />
+                </div>
+                {buttonsSection2.map(({ text, path, icon }) => {
+                  return (
+                    <Link key={text} icon={icon} path={path}>
+                      {text}
+                    </Link>
+                  );
+                })}
+              </>
             </nav>
           </div>
         </div>
