@@ -11,6 +11,7 @@ export interface Layoutpage {
   customers: string;
   employees: string;
   account: string;
+  business: string;
   settings: string;
 }
 

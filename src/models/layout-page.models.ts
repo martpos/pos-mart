@@ -9,7 +9,7 @@ export interface links {
 
 export function Links(dict: Dictionary) {
   const { layout_page } = dict;
-  const buttons: links[] = [
+  const buttonsSection1: links[] = [
     {
       text: layout_page.check_in,
       icon: "Home",
@@ -41,15 +41,27 @@ export function Links(dict: Dictionary) {
       path: "#",
     },
     {
-      text: layout_page.account,
-      icon: "User2",
-      path: "/account",
+      text: layout_page.business,
+      icon: "Building2",
+      path: "#",
+    },
+  ];
+  const buttonsSection2: links[] = [
+    {
+      text: "Subscription",
+      icon: "CreditCard",
+      path: "#",
     },
     {
-      text: layout_page.settings,
+      text: "Pricing",
+      icon: "CircleDollarSign",
+      path: "#",
+    },
+    {
+      text: "Settings",
       icon: "Settings",
       path: "#",
     },
   ];
-  return buttons;
+  return { buttonsSection1, buttonsSection2 };
 }
