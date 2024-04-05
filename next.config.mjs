@@ -7,6 +7,11 @@ const nextConfig = {
       },
     ],
   },
+  env: {
+    API_ACCOUNT: process.env.API_ACCOUNT,
+    API_SYSTEM_POS: process.env.API_SYSTEM_POS,
+    URL_MONGO_DB_ATLAS: process.env.URL_MONGO_DB_ATLAS,
+  },
 };
 
 export default nextConfig;
