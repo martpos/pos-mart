@@ -36,9 +36,7 @@ export interface Image {
   id: string;
 }
 
-export interface EditAccountService extends editAccount {
-  auth: Auth;
-}
+export interface EditAccountService extends editAccount {}
 
 export interface editAccount {
   name?: string;

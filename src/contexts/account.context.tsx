@@ -28,28 +28,16 @@ const AccountContext = createContext({});
 export const AccountProvider = ({ children }: cn) => {
   const { data: session }: any = useSession();
   const [account, setAccount] = useState<account>();
-  const [photo, setPhoto] = useState<{ photo: File | null }>({ photo: null });
+  const [file, setFile] = useState<{ photo: FileList | null }>({ photo: null });
   const inputFileRef = createRef<HTMLInputElement>();
 
   const getAccount = async () => {
-    const data = await getAccountService({
-      name: session?.user?.name,
-      auth: {
-        id: session?.user?.id,
-        account: session?.user?.account ?? "google",
-      },
-    });
+    const data = await getAccountService();
     setAccount(data.account);
   };
 
   const editAccount = async (data: editAccount) => {
-    const res = await editAccountService({
-      ...data,
-      auth: {
-        id: session?.user?.id,
-        account: session?.user?.account ?? "google",
-      },
-    });
+    const res = await editAccountService(data);
     if (res.status === 200) {
       getAccount();
       toast.success(res.message);
@@ -63,20 +51,22 @@ export const AccountProvider = ({ children }: cn) => {
   };
 
   const uploadImage = async () => {
-    toast.promise(uploadImageAccountService(photo, session?.user?.id), {
+    toast.promise(uploadImageAccountService(file.photo), {
       loading: "Loading image",
       success(res) {
-        setPhoto({ photo: null });
+        setFile({ photo: null });
         getAccount();
-        return res?.data?.message;
+        return res?.message;
       },
-      error: "Error loading image",
+      error: (err) => {
+        return err.message;
+      },
     });
   };
 
   const selectImage = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const selectedFile = event.target.files && event.target.files[0];
-    setPhoto({ photo: selectedFile });
+    const selectedFile = event.target.files && event.target.files;
+    setFile({ photo: selectedFile });
   };
 
   const uploadImageAccount = () => {
@@ -86,16 +76,17 @@ export const AccountProvider = ({ children }: cn) => {
   };
 
   useEffect(() => {
+    if (session === null) return;
     if (session !== undefined) {
       getAccount();
     }
   }, [session]);
 
   useEffect(() => {
-    if (photo.photo !== null) {
+    if (file.photo !== null) {
       uploadImage();
     }
-  }, [photo]);
+  }, [file]);
 
   return (
     <AccountContext.Provider

@@ -1,2 +1,1 @@
-export * from './account.services';
-export * from './config.axios';
+export * from './account';
