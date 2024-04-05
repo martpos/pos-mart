@@ -10,7 +10,6 @@ export interface Layoutpage {
   inventories: string;
   customers: string;
   employees: string;
-  account: string;
   business: string;
   settings: string;
 }

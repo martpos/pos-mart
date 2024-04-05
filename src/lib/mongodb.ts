@@ -1,13 +1,12 @@
 import { connect } from "mongoose";
 
-const { URL_MONGO_DB_ATLAS, URL_MONGO_DB_LOCAL } = process.env;
-if (!URL_MONGO_DB_ATLAS) throw new Error("DB is not available");
+const { URL_MONGO_DB_ATLAS } = process.env;
+const URL = URL_MONGO_DB_ATLAS ?? "mongodb://localhost:27017/mart-mvp";
 
 export const connectDB = async () => {
   try {
-    const { connection } = await connect(URL_MONGO_DB_ATLAS);
+    const { connection } = await connect(URL);
     if (connection.readyState === 1) {
-      console.log("MongoDB connection");
       return Promise.resolve(true);
     }
   } catch (error) {
