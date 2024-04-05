@@ -34,10 +34,12 @@ export function FullName() {
     {
       label: "Name",
       key: "name",
+      placeholder: "Jefferson",
     },
     {
       label: "Last Name",
       key: "last_name",
+      placeholder: "Lopez",
     },
   ];
 
@@ -65,11 +67,12 @@ export function FullName() {
           className="flex flex-col gap-3"
         >
           <div className="flex max-sm:flex-col justify-between w-full gap-3">
-            {Inputs.map(({ label, key }) => {
+            {Inputs.map(({ label, key, placeholder }) => {
               return (
                 <div className="flex flex-col w-full gap-1" key={label}>
                   <Label>{label}</Label>
                   <Input
+                    placeholder={placeholder}
                     disabled={!account}
                     {...register(key, {
                       maxLength: {

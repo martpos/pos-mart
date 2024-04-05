@@ -22,7 +22,6 @@ import {
 
 export function ImageAccount() {
   const { account, uploadImageAccount } = useAccount();
-  const [spanImage, setSpanImage] = useState(false);
 
   return (
     <Card className="shadow-none">
@@ -31,13 +30,7 @@ export function ImageAccount() {
           <Dialog>
             <DialogTrigger>
               <Avatar className={`h-32 w-32 max-sm:h-48 max-sm:w-48`}>
-                <AvatarImage
-                  onClick={() => {
-                    setSpanImage(!spanImage);
-                  }}
-                  src={account?.image?.url!}
-                  alt="@martpos"
-                />
+                <AvatarImage src={account?.image?.url!} alt="@martpos" />
                 <AvatarFallback></AvatarFallback>
               </Avatar>
             </DialogTrigger>
@@ -49,9 +42,7 @@ export function ImageAccount() {
               </DialogHeader>
               <Avatar className={`h-full w-full rounded-lg`}>
                 <AvatarImage
-                  onClick={() => {
-                    setSpanImage(!spanImage);
-                  }}
+                  onDoubleClick={uploadImageAccount}
                   src={account?.image?.url!}
                   alt="@martpos"
                 />
@@ -59,7 +50,7 @@ export function ImageAccount() {
               </Avatar>
             </DialogContent>
           </Dialog>
-          <div className="flex flex-col justify-start max-sm:items-center gap-2">
+          <div className="flex flex-col max-sm:w-full justify-start max-sm:items-center gap-2">
             {account ? (
               <span className="text-2xl max-sm:text-center font-bold">
                 {account?.name + " " + account?.last_name}

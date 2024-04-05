@@ -40,6 +40,7 @@ export function Username() {
               mart.c/{lang}/
             </span>
             <Input
+              placeholder="user_123"
               onChange={({ target: { value } }) => {
                 setUsername(value);
               }}
@@ -50,7 +51,7 @@ export function Username() {
           <ButtonLoaderAsync
             runFn={username ? true : false}
             fn={async () => {
-              await editAccount({ username });
+              await editAccount({ username: username?.trim() });
               setUsername(undefined);
             }}
           >

@@ -37,17 +37,22 @@ export const AccountProvider = ({ children }: cn) => {
   };
 
   const editAccount = async (data: editAccount) => {
-    const res = await editAccountService(data);
-    if (res.status === 200) {
-      getAccount();
-      toast.success(res.message);
-    }
-    if (res.status === 409) {
-      return {
-        status: 409,
-        message: res.message,
-      };
-    }
+    toast.promise(editAccountService(data), {
+      loading: "Making the changes",
+      success(data) {
+        if (data.status === 200) {
+          getAccount();
+          return data.message;
+        }
+        if (data.status === 409) {
+          return data.message;
+        }
+      },
+      error(err) {
+        console.log(err);
+        return "";
+      },
+    });
   };
 
   const uploadImage = async () => {
