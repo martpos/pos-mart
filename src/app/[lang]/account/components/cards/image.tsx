@@ -9,9 +9,8 @@ import {
   CardContent,
   Skeleton,
 } from "@/components";
-import { useAccount } from "@/contexts";
+import { useAccount, useDictionary } from "@/contexts";
 import { Upload } from "lucide-react";
-import { useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -22,9 +21,12 @@ import {
 
 export function ImageAccount() {
   const { account, uploadImageAccount } = useAccount();
+  const { dict } = useDictionary();
+  const { choose_avatar, description, upload_photo } =
+    dict.page.account.cards.image;
 
   return (
-    <Card className="shadow-none">
+    <Card className="shadow-none ">
       <CardContent>
         <div className="flex items-center pt-5 sm:items-start max-sm:flex-col max-sm:gap-2 gap-5">
           <Dialog>
@@ -59,9 +61,9 @@ export function ImageAccount() {
               <Skeleton className="h-8 w-full" />
             )}
             <p className="text-sm text-muted-foreground max-w-[300px] max-sm:text-center">
-              Remember that you can also choose one of our avatars!{" "}
+              {description}{" "}
               <span className="text-blue-500 hover:underline underline-offset-4 cursor-pointer">
-                choose an avatar
+                {choose_avatar}
               </span>
             </p>
             <Button
@@ -70,7 +72,7 @@ export function ImageAccount() {
               className="flex w-fit gap-1 items-center"
             >
               <Upload className="w-4 h-4 stroke-[1.5px]" />
-              Upload photo
+              {upload_photo}
             </Button>
           </div>
         </div>

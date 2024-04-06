@@ -1,26 +1,23 @@
-import { Card, CardContent } from "@/components";
 import {
   FullName,
   Country,
   Username,
   ImageAccount,
-  Genre,
+  Gender,
   Email,
   Privacy,
-} from "./content";
+} from "./cards";
 
 export function CardAccount() {
   return (
-    <Card className="shadow-none w-full bg-transparent border-none">
-      <CardContent className="px-0 py-0 flex flex-col gap-5">
-        <ImageAccount />
-        <FullName />
-        <Email />
-        <Genre />
-        <Username />
-        <Country />
-        <Privacy />
-      </CardContent>
-    </Card>
+    <section className="px-0 py-0 w-full flex flex-col gap-5">
+      <ImageAccount />
+      <FullName />
+      <Email />
+      <Gender />
+      <Username />
+      <Country />
+      <Privacy />
+    </section>
   );
 }

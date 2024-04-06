@@ -15,18 +15,20 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components";
-import { useAccount } from "@/contexts";
+import { useAccount, useDictionary } from "@/contexts";
 
-export function Genre() {
+export function Gender() {
   const { account, editAccount } = useAccount();
+  const { dict } = useDictionary();
+  const { title, description, select } = dict.page.account.cards.gender;
 
   const GenreData = [
     {
-      label: "Genre",
+      label: select.label,
       genres: [
-        { value: "male", label: "Male" },
-        { value: "female", label: "Female" },
-        { value: "none", label: "None" },
+        { value: "male", label: select.genders.male.label },
+        { value: "female", label: select.genders.female.label },
+        { value: "none", label: select.genders.none.label },
       ],
     },
   ];
@@ -34,11 +36,8 @@ export function Genre() {
   return (
     <Card className="shadow-none">
       <CardHeader>
-        <CardTitle>Gender</CardTitle>
-        <CardDescription>
-          Your gender may be used for personalization purposes on Mart services,
-          including how we call you
-        </CardDescription>
+        <CardTitle>{title}</CardTitle>
+        <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="flex max-sm:flex-col items-center justify-between w-full gap-3">

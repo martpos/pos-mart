@@ -15,15 +15,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components";
-import { useAccount } from "@/contexts";
-import { useState } from "react";
+import { useAccount, useDictionary } from "@/contexts";
 
 export function Country() {
   const { account, editAccount } = useAccount();
+  const { dict } = useDictionary();
+
+  const { title, description, select } = dict.page.account.cards.country;
 
   const countriesData = [
     {
-      region: "South America",
+      region: select.regions.south_america,
       countries: [
         { value: "ar", label: "Argentina" },
         { value: "bo", label: "Bolivia" },
@@ -41,7 +43,7 @@ export function Country() {
       ],
     },
     {
-      region: "Central America",
+      region: select.regions.central_america,
       countries: [
         { value: "bz", label: "Belize" },
         { value: "cr", label: "Costa Rica" },
@@ -53,7 +55,7 @@ export function Country() {
       ],
     },
     {
-      region: "North America",
+      region: select.regions.north_america,
       countries: [
         { value: "ca", label: "Canada" },
         { value: "mx", label: "Mexico" },
@@ -61,7 +63,7 @@ export function Country() {
       ],
     },
     {
-      region: "Caribbean",
+      region: select.regions.caribbean,
       countries: [
         { value: "cu", label: "Cuba" },
         { value: "do", label: "Dominican Republic" },
@@ -75,15 +77,13 @@ export function Country() {
   return (
     <Card className="shadow-none">
       <CardHeader>
-        <CardTitle>Where I am?</CardTitle>
-        <CardDescription>
-          This section will help us improve your mart experience.
-        </CardDescription>
+        <CardTitle>{title}</CardTitle>
+        <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="flex max-sm:flex-col items-center justify-between w-full gap-3">
           <div className="flex flex-col w-full gap-1">
-            <Label>Country</Label>
+            <Label>{select.label}</Label>
             <div className="flex gap-3 max-sm:flex-col sm:items-center">
               <Select
                 onValueChange={(e) => {

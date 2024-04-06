@@ -1,11 +1,18 @@
-import { TypographyH3 } from "@/components";
+import { H2, P } from "@/components";
 import { CardAccount, Complete } from "./components";
+import { getDictionary } from "@/utilities";
 
-export default function AccountPage() {
+interface Props {
+  params: { lang: string };
+}
+
+export default async function AccountPage({ params: { lang } }: Props) {
+  const dict = await getDictionary(lang);
   return (
     <div className="flex flex-col gap-3">
-      <div>
-        <TypographyH3 className="sticky top-20">Account</TypographyH3>
+      <div className="border-b pb-3">
+        <H2>{dict.page.account.title}</H2>
+        <P className="max-w-[500px]">{dict.page.account.description}</P>
       </div>
       <div className="flex max-lg:flex-col-reverse justify-between gap-5">
         <CardAccount />

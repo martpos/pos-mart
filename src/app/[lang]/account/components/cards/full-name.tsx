@@ -11,7 +11,8 @@ import {
   Label,
   ButtonLoader,
 } from "@/components";
-import { useAccount } from "@/contexts";
+import { useAccount, useDictionary } from "@/contexts";
+import { Dictionary } from "@/models";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -24,33 +25,36 @@ export function FullName() {
     register,
   } = useForm();
   const [loading, setLoading] = useState(false);
+  const { dict } = useDictionary();
+
+  const { title, description, fields, save } =
+    dict.page.account.cards.basic_info;
+
+  const Inputs = [
+    {
+      label: fields.name.label,
+      placeholder: fields.name.placeholder,
+      key: "name",
+      required: true,
+    },
+    {
+      label: fields.last_name.label,
+      placeholder: fields.last_name.placeholder,
+      key: "last_name",
+      required: false,
+    },
+  ];
 
   useEffect(() => {
     setValue("name", account?.name);
     setValue("last_name", account?.last_name);
   }, [account]);
 
-  const Inputs = [
-    {
-      label: "Name",
-      key: "name",
-      placeholder: "Jefferson",
-    },
-    {
-      label: "Last Name",
-      key: "last_name",
-      placeholder: "Lopez",
-    },
-  ];
-
   return (
     <Card className="shadow-none">
       <CardHeader>
-        <CardTitle>Basic info</CardTitle>
-        <CardDescription>
-          Please enter your full name, or a display name you are comfortable
-          with.
-        </CardDescription>
+        <CardTitle>{title}</CardTitle>
+        <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent>
         <form
@@ -67,7 +71,7 @@ export function FullName() {
           className="flex flex-col gap-3"
         >
           <div className="flex max-sm:flex-col justify-between w-full gap-3">
-            {Inputs.map(({ label, key, placeholder }) => {
+            {Inputs.map(({ label, key, placeholder, required }) => {
               return (
                 <div className="flex flex-col w-full gap-1" key={label}>
                   <Label>{label}</Label>
@@ -80,7 +84,7 @@ export function FullName() {
                         message: "The maximum number of characters is 55",
                       },
                       required: {
-                        value: true,
+                        value: required,
                         message: `${label} is required`,
                       },
                     })}
@@ -93,7 +97,7 @@ export function FullName() {
             })}
           </div>
           <ButtonLoader type="submit" loading={loading}>
-            Save
+            {save}
           </ButtonLoader>
         </form>
       </CardContent>

@@ -31,7 +31,6 @@ export function ButtonLoaderAsync({
   type,
   loading,
 }: PropsAsync) {
-  const [load, setLoading] = useState(loading);
   return (
     <Button
       type={type}
@@ -40,13 +39,11 @@ export function ButtonLoaderAsync({
       className="w-fit max-sm:w-full flex gap-1"
       onClick={async () => {
         if (runFn) {
-          setLoading(true);
           await fn();
-          setLoading(false);
         }
       }}
     >
-      {load && <Loader className="w-4 h-4 stroke-[1.5px] animate-spin" />}
+      {loading && <Loader className="w-4 h-4 stroke-[1.5px] animate-spin" />}
       {children}
     </Button>
   );

@@ -15,17 +15,20 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components";
-import { useAccount } from "@/contexts";
+import { useAccount, useDictionary } from "@/contexts";
 
 export function Privacy() {
   const { account } = useAccount();
+  const { dict } = useDictionary();
+
+  const { title, description, select } = dict.page.account.cards.privacy;
 
   const PrivacyData = [
     {
       label: "Status",
       status: [
-        { value: "private", label: "Private" },
-        { value: "public", label: "Public" },
+        { value: "private", label: select.status.private },
+        { value: "public", label: select.status.public },
       ],
     },
   ];
@@ -33,16 +36,13 @@ export function Privacy() {
   return (
     <Card className="shadow-none">
       <CardHeader>
-        <CardTitle>Privacy</CardTitle>
-        <CardDescription>
-          If your account is private, other people will not be able to see your
-          profile or any of your data.
-        </CardDescription>
+        <CardTitle>{title}</CardTitle>
+        <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="flex max-sm:flex-col items-center justify-between w-full gap-3">
           <div className="flex flex-col w-full gap-1">
-            <Label>Genders</Label>
+            <Label>{select.label}</Label>
             <div className="flex gap-3 max-sm:flex-col sm:items-center">
               <Select value={account?.private ? "private" : "public"}>
                 <SelectTrigger className="w-full focus:outline-none">

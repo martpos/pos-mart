@@ -26,7 +26,10 @@ export function LayoutPage({ children, lang, dict }: Props) {
             <div className="flex h-14 items-center px-4 lg:h-[60px] lg:px-6">
               <div className="flex items-center gap-2 font-semibold">
                 <LogoMart height={24} width={24} />
-                <span className="w-[100px] md:w-[150px] text-2xl font-black whitespace-nowrap overflow-hidden text-ellipsis">
+                <span
+                  translate="no"
+                  className="w-[100px] md:w-[150px] text-2xl font-black whitespace-nowrap overflow-hidden text-ellipsis"
+                >
                   POS
                 </span>
               </div>
