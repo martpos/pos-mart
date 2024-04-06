@@ -4,6 +4,7 @@ import { GeistSans } from "geist/font/sans";
 import { defaultLocale } from "@/middleware";
 import { getDictionary } from "@/utilities/dictionaries";
 import "./globals.css";
+import { DictionaryProvider } from "@/contexts";
 
 interface Props {
   children: React.ReactNode;
@@ -54,11 +55,13 @@ export default async function RootLang({ children, params }: Readonly<Props>) {
         <title translate="no">Mart POS</title>
       </head>
       <body className={GeistSans.className}>
-        <Providers>
-          <LayoutPage dict={dict} lang={params.lang}>
-            {children}
-          </LayoutPage>
-        </Providers>
+        <DictionaryProvider dict={dict}>
+          <Providers>
+            <LayoutPage dict={dict} lang={params.lang}>
+              {children}
+            </LayoutPage>
+          </Providers>
+        </DictionaryProvider>
       </body>
     </html>
   );
