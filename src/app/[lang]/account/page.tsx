@@ -9,8 +9,8 @@ interface Props {
 export default async function AccountPage({ params: { lang } }: Props) {
   const dict = await getDictionary(lang);
   return (
-    <div className="flex flex-col gap-3">
-      <div className="border-b pb-3">
+    <div className="flex flex-col gap-8">
+      <div>
         <H2>{dict.page.account.title}</H2>
         <P className="max-w-[500px]">{dict.page.account.description}</P>
       </div>
