@@ -4,7 +4,7 @@ import { GeistSans } from "geist/font/sans";
 import { defaultLocale } from "@/middleware";
 import { getDictionary } from "@/utilities/dictionaries";
 import "./globals.css";
-import { DictionaryProvider } from "@/contexts";
+import { DictionaryProvider, InventoriesProvider } from "@/contexts";
 
 interface Props {
   children: React.ReactNode;
@@ -58,7 +58,7 @@ export default async function RootLang({ children, params }: Readonly<Props>) {
         <DictionaryProvider dict={dict}>
           <Providers>
             <LayoutPage dict={dict} lang={params.lang}>
-              {children}
+              <InventoriesProvider>{children}</InventoriesProvider>
             </LayoutPage>
           </Providers>
         </DictionaryProvider>

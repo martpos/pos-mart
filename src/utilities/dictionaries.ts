@@ -1,5 +1,4 @@
 import { Dictionary } from "@/models";
-import "server-only";
 
 const dictionaries: Record<string, () => Promise<Dictionary>> = {
   en: () => import("@/dictionaries/en.json").then((module) => module.default),

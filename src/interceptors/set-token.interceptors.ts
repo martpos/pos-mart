@@ -3,7 +3,7 @@ import { InternalAxiosRequestConfig } from "axios";
 
 interface Request extends InternalAxiosRequestConfig<any> {}
 
-export async function accountInterceptor(request: Request) {
+export async function setTokenInterceptor(request: Request) {
   return await config(request).catch(error);
 }
 

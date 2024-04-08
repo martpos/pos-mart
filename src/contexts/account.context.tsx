@@ -33,7 +33,7 @@ export const AccountProvider = ({ children }: cn) => {
 
   const getAccount = async () => {
     const data = await getAccountService();
-    setAccount(data.account);
+    setAccount(data);
   };
 
   const editAccount = async (data: editAccount) => {

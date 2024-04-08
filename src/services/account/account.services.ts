@@ -1,12 +1,12 @@
 import { accountInstance as account } from "./account.instance";
-import { accountInterceptor } from "@/interceptors";
-import { EditAccountService } from "@/models";
+import { account as ReturnAccount, EditAccountService } from "@/models";
+import { setTokenInterceptor } from "@/interceptors";
 
-account.interceptors.request.use(accountInterceptor);
+account.interceptors.request.use(setTokenInterceptor);
 
-export const getAccountService = async () => {
+export const getAccountService = async (): Promise<ReturnAccount> => {
   const res = await account.post("/getAccount");
-  return res.data;
+  return res.data.account;
 };
 
 export const editAccountService = async (data: EditAccountService) => {

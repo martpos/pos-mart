@@ -1,1 +1,1 @@
-export * from './account.interceptors';
+export * from "./set-token.interceptors";

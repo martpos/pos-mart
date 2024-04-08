@@ -1,23 +1,32 @@
-import { Button } from "@/components";
-import { Package2 } from "lucide-react";
+import Link from "next/link";
+import { Button, H2, P } from "@/components";
+import { InventoryMap } from "./components/inventory-map";
 
 export default function InventoryPage() {
   return (
     <>
-      <div className="flex flex-1 items-center justify-center rounded-lg">
-        <div className="flex flex-col items-center gap-3">
-          <Package2 className="h-8 w-8 stroke-1" />
-          <div className="grid gap-2">
-            <h2 className="font-bold text-center text-2xl">
-              Create a new inventory
-            </h2>
-            <p className="text-gray-500 text-center dark:text-gray-400">
-              Start by creating a new inventory to organize your products.
-            </p>
-          </div>
-          <Button>Create</Button>
+      <header className="flex max-lg:flex-col sm:justify-between w-full gap-5">
+        <div className="max-w-[700px]">
+          <H2>Inventories</H2>
+          <P>
+            Save your products by creating an inventory or in one that you
+            already have created, have better control and order of your
+            products,{" "}
+            <Link
+              href={""}
+              className="text-blue-500 hover:underline underline-offset-4 transition-colors"
+            >
+              Learn More.
+            </Link>
+          </P>
         </div>
-      </div>
+        <div className="max-sm:w-full max-sm:flex-col flex gap-3">
+          <Button className="max-[500px]:w-full">Create Inventory</Button>
+          <Button className="max-[500px]:w-full">Assing Inventory</Button>
+        </div>
+      </header>
+      <InventoryMap />
+      {/* <NoInventories /> */}
     </>
   );
 }
