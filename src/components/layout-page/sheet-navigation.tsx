@@ -7,7 +7,6 @@ import {
   LogoMart,
   Separator,
   Sheet,
-  SheetClose,
   SheetContent,
   SheetTrigger,
 } from "..";

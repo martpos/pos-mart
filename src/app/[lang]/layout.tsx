@@ -52,7 +52,7 @@ export default async function RootLang({ children, params }: Readonly<Props>) {
   return (
     <html lang={params.lang ?? defaultLocale}>
       <head>
-        <title translate="no">Mart POS</title>
+        <title translate="no">POS - Mart</title>
       </head>
       <body className={GeistSans.className}>
         <DictionaryProvider dict={dict}>

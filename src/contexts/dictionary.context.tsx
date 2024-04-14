@@ -11,7 +11,7 @@ interface Props extends cn, values {}
 
 const DictionaryContext = createContext({});
 
-export const DictionaryProvider = async ({ children, dict }: Props) => (
+export const DictionaryProvider = ({ children, dict }: Props) => (
   <DictionaryContext.Provider value={{ dict }}>
     {children}
   </DictionaryContext.Provider>

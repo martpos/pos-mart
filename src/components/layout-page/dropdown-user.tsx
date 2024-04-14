@@ -54,7 +54,7 @@ export function DropdownUser() {
     <DropdownMenu>
       <DropdownMenuTrigger className="focus:outline-none" asChild>
         <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-          <Avatar className="h-10 w-10 drop-shadow-2xl outline-neutral-500">
+          <Avatar className="h-9 w-9 drop-shadow-2xl outline-neutral-500">
             <AvatarImage
               src={!account?.image?.url ? not_picture_url : account?.image?.url}
               alt="@martpos"
@@ -97,14 +97,6 @@ export function DropdownUser() {
                 >
                   <Sun strokeWidth={1.5} className="mr-2 h-4 w-4" />
                   <span>Ligth</span>
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => {
-                    setTheme("system");
-                  }}
-                >
-                  <Laptop strokeWidth={1.5} className="mr-2 h-4 w-4" />
-                  <span>System</span>
                 </DropdownMenuItem>
               </DropdownMenuSubContent>
             </DropdownMenuPortal>
