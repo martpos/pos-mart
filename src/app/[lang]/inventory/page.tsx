@@ -3,7 +3,6 @@
 import Link from "next/link";
 import {
   Button,
-  Counter,
   Dialog,
   DialogClose,
   DialogContent,
@@ -12,7 +11,6 @@ import {
   DialogTitle,
   DialogTrigger,
   H3,
-  Header,
   Input,
   Label,
   Progress,
@@ -22,7 +20,7 @@ import { InventoryMap } from "./components/inventory-map";
 import { calculatePercentage } from "@/utilities";
 import { useState } from "react";
 import { useInventories } from "@/contexts";
-import { HeadingWrapper } from "mart-next";
+import { Counter, HeadingWrapper } from "mart-next";
 
 interface Props {
   name: string;
@@ -72,23 +70,7 @@ export default function InventoryPage() {
             </>
           }
         />
-        <Header
-          title="Warehouse"
-          description={
-            <>
-              Within the warehouse you can store your inventory, in which you
-              will have your products. Within your inventory you will be able to
-              have better control of your products, giving them order and easy
-              access.{" "}
-              <Link
-                href={""}
-                className="text-blue-500 hover:underline underline-offset-4 transition-colors"
-              >
-                Learn More.
-              </Link>
-            </>
-          }
-        />
+
         <Separator />
         <div className="flex gap-10 flex-col w-full py-10">
           <div className="flex max-md:flex-col gap-5">

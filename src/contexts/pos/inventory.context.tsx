@@ -34,7 +34,7 @@ const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
 
   const getInventories = async (page?: number): Promise<docsInventory> => {
     const docsInventories = await getInventoriesService([
-      { name: "page", value: page ?? 10 },
+      { name: "page", value: page ?? 1 },
     ]);
     setInventories(docsInventories);
     return docsInventories!;
