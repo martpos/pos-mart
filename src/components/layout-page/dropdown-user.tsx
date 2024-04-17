@@ -53,8 +53,8 @@ export function DropdownUser() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="focus:outline-none" asChild>
-        <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-          <Avatar className="h-9 w-9 drop-shadow-2xl outline-neutral-500">
+        <Button variant="ghost" className="h-10 ml-3  w-10 rounded-full">
+          <Avatar className="h-10 w-10 drop-shadow-2xl outline-neutral-500">
             <AvatarImage
               src={!account?.image?.url ? not_picture_url : account?.image?.url}
               alt="@martpos"

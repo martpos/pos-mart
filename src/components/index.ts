@@ -7,5 +7,6 @@ export * from './side-bar';
 export * from './texts';
 export * from './ui';
 export * from './button-loader';
+export * from './loading-component';
 export * from './logo-mart';
 export * from './not-fount';

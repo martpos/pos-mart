@@ -11,6 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  H3,
   Header,
   Input,
   Label,
@@ -20,6 +21,8 @@ import {
 import { InventoryMap } from "./components/inventory-map";
 import { calculatePercentage } from "@/utilities";
 import { useState } from "react";
+import { useInventories } from "@/contexts";
+import { HeadingWrapper } from "mart-next";
 
 interface Props {
   name: string;
@@ -30,9 +33,9 @@ interface Props {
 
 export function DataCard({ name, description, progress, value }: Props) {
   return (
-    <div className="border w-full p-3 rounded-md bg-background">
+    <div className="border w-full min-w-[150px] p-3 rounded-md bg-background">
       <span className="text-base text-muted-foreground">{name}</span>
-      <p className="text-3xl h-8 max-md:text-2xl font-black tracking-tighter">
+      <p className="text-3xl h-8 font-bold tracking-tighter">
         <Counter value={value} />
       </p>
       <span className="text-xs text-muted-foreground">{description}</span>
@@ -48,9 +51,27 @@ export function DataCard({ name, description, progress, value }: Props) {
 
 export default function InventoryPage() {
   const [first, setfirst] = useState(2000);
+  const { inventories } = useInventories();
   return (
     <div className="flex w-full justify-center">
       <div className="w-full flex-col flex max-w-[1250px]">
+        <HeadingWrapper
+          title="Warehouse"
+          description={
+            <>
+              Within the warehouse you can store your inventory, in which you
+              will have your products. Within your inventory you will be able to
+              have better control of your products, giving them order and easy
+              access.{" "}
+              <Link
+                href={""}
+                className="text-blue-500 hover:underline underline-offset-4 transition-colors"
+              >
+                Learn More.
+              </Link>
+            </>
+          }
+        />
         <Header
           title="Warehouse"
           description={
@@ -69,75 +90,75 @@ export default function InventoryPage() {
           }
         />
         <Separator />
-        <div className="flex gap-10 flex-col w-full py-5">
+        <div className="flex gap-10 flex-col w-full py-10">
           <div className="flex max-md:flex-col gap-5">
-            <div className="inset-0 h-full w-full bg-[linear-gradient(to_right,#80808020_1px,transparent_1px),linear-gradient(to_bottom,#80808020_1px,transparent_1px)] bg-[size:40px_40px] hover:bg-[size:42px_42px] transition-all bg-center">
-              <div className=" max-md:py-10 h-full flex items-center justify-center gap-2 flex-col w-full p-3">
-                <span className="text-2xl font-medium first-letter:font-bold first-letter:text-3xl w-full text-center">
-                  + New Inventory
-                </span>
-                <p className="text-muted-foreground px-3">
-                  Create an inventory to store your products
-                </p>
-                <Dialog>
-                  <DialogTrigger asChild>
-                    <Button
-                      onClick={() => {
-                        setfirst(first + 1);
-                      }}
-                    >
-                      Create Inventory
-                    </Button>
-                  </DialogTrigger>
-                  <DialogContent>
-                    <DialogHeader>
-                      <DialogTitle>New Inventory</DialogTitle>
-                      <DialogDescription>
-                        A new inventory can help you store new products, have
-                        better order and expand your possibilities
-                      </DialogDescription>
-                    </DialogHeader>
-                    <form className="flex flex-col gap-10">
-                      <div className="flex flex-col gap-3">
-                        <div>
-                          <Label>Name</Label>
-                          <Input placeholder="Enter a precise and descriptive name" />
-                        </div>
-                        <div>
-                          <Label>Description</Label>
-                          <Input placeholder="Describe your inventory" />
-                        </div>
+            <div className="border bg-background rounded-lg h-full gap-1 flex flex-col justify-start md:justify-center md:items-center w-full p-5">
+              <H3>New Inventory</H3>
+              <p className="text-sm md:text-center max-w-[400px] text-muted-foreground">
+                Create a new inventory, to add more products, or add your
+                products to an already created inventory
+              </p>
+              <Dialog>
+                <DialogTrigger asChild>
+                  <Button
+                    className="w-fit"
+                    onClick={() => {
+                      setfirst(first + 1);
+                    }}
+                  >
+                    Create New Inventory
+                  </Button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle>New Inventory</DialogTitle>
+                    <DialogDescription>
+                      A new inventory can help you store new products, have
+                      better order and expand your possibilities
+                    </DialogDescription>
+                  </DialogHeader>
+                  <form className="flex flex-col gap-10">
+                    <div className="flex flex-col gap-3">
+                      <div>
+                        <Label>Name</Label>
+                        <Input placeholder="Enter a precise and descriptive name" />
                       </div>
-                      <div className="flex gap-3 w-full justify-between">
-                        <DialogClose asChild>
-                          <Button
-                            className="w-full"
-                            type="button"
-                            variant="outline"
-                          >
-                            Cancel
-                          </Button>
-                        </DialogClose>
+                      <div>
+                        <Label>Description</Label>
+                        <Input placeholder="Describe your inventory" />
+                      </div>
+                    </div>
+                    <div className="flex gap-3 w-full justify-between">
+                      <DialogClose asChild>
                         <Button
-                          className="w-full cursor-not-allowed"
+                          className="w-full"
                           type="button"
+                          variant="outline"
                         >
-                          Create
+                          Cancel
                         </Button>
-                      </div>
-                    </form>
-                  </DialogContent>
-                </Dialog>
-              </div>
+                      </DialogClose>
+                      <Button
+                        className="w-full cursor-not-allowed"
+                        type="button"
+                      >
+                        Create
+                      </Button>
+                    </div>
+                  </form>
+                </DialogContent>
+              </Dialog>
             </div>
-
-            <div className="flex md:flex-col w-full gap-5">
+            <div className="flex flex-col w-full gap-5">
               <div className="flex w-full gap-5">
                 <DataCard
                   name="Inventories"
-                  value={3000}
-                  description={"3000 of 5000"}
-                  progress={calculatePercentage(3000, 5000)}
+                  value={inventories?.totalDocs ?? 0}
+                  description={`${inventories?.totalDocs ?? 0} of 5000`}
+                  progress={calculatePercentage(
+                    inventories?.totalDocs ?? 0,
+                    5000
+                  )}
                 />
                 <DataCard
                   name="Folders"
@@ -146,7 +167,7 @@ export default function InventoryPage() {
                   progress={calculatePercentage(first, 3000)}
                 />
               </div>
-              <div className="w-[100%] max-md:w-[50%]">
+              <div className="w-full">
                 <DataCard
                   name="Products"
                   value={14413}
@@ -162,8 +183,3 @@ export default function InventoryPage() {
     </div>
   );
 }
-
-// inventarios
-// total folders
-// total products
-// publicos

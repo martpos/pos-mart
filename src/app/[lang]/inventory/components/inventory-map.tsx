@@ -2,12 +2,24 @@
 
 import { useInventories } from "@/contexts";
 import { InventoryCard, InventoryGrid } from "./inventory";
-import { Button, H2 } from "@/components";
-import { ArrowDown, ArrowUpFromLine, FileUp, Search } from "lucide-react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components";
+import { Button, H2, LoadingComponent } from "@/components";
+import { ArrowDown, Loader2, Search } from "lucide-react";
+import { Tabs, TabsList, TabsTrigger } from "@/components";
+import { LoadingText } from "@/utilities";
 
 export function InventoryMap() {
-  const { inventories } = useInventories();
+  const {
+    inventories,
+    showMoreInventories,
+    loadingMoreInventories,
+    showMoreInventoriesDisable,
+  } = useInventories();
+
+  const loadingInventories =
+    loadingMoreInventories ||
+    inventories === undefined ||
+    showMoreInventoriesDisable;
+
   return (
     <div className="w-full flex flex-col gap-3">
       <H2>Your Inventories</H2>
@@ -56,28 +68,46 @@ export function InventoryMap() {
           <Button variant="outline">Export</Button>
         </div>
       </div>
-      <div className="w-full flex flex-col border rounded-lg overflow-hidden">
-        {inventories?.docs?.map((doc, i, arr) => {
-          return (
-            <InventoryGrid
-              key={doc.uuid}
-              className={i !== arr.length - 1 ? "border-b" : ""}
-              {...doc}
-            />
-          );
-        })}
-        {inventories?.docs?.map((doc, i, arr) => {
-          return (
-            <InventoryCard
-              className={i !== arr.length - 1 ? "border-b" : ""}
-              key={doc.uuid}
-              {...doc}
-            />
-          );
-        })}
-      </div>
+      <LoadingComponent isLoading={inventories === undefined}>
+        <div className="w-full flex flex-col border rounded-lg overflow-hidden">
+          {inventories?.docs?.map((doc, i, arr) => {
+            return (
+              <InventoryGrid
+                key={doc.uuid}
+                className={i !== arr.length - 1 ? "border-b" : ""}
+                {...doc}
+              />
+            );
+          })}
+          {inventories?.docs?.map((doc, i, arr) => {
+            return (
+              <InventoryCard
+                className={i !== arr.length - 1 ? "border-b" : ""}
+                key={doc.uuid}
+                {...doc}
+              />
+            );
+          })}
+        </div>
+      </LoadingComponent>
       <div className="w-full">
-        <Button className="w-full">Show more</Button>
+        <Button
+          variant="ghost"
+          disabled={loadingInventories}
+          onClick={async () => {
+            if (inventories !== undefined) {
+              await showMoreInventories();
+            }
+          }}
+          className="w-full flex gap-1 items-center"
+        >
+          <LoadingComponent
+            loading={<Loader2 className="icon animate-spin" />}
+            isLoading={loadingInventories}
+          />
+
+          {LoadingText(loadingInventories, "Show More", "Loading Inventories")}
+        </Button>
       </div>
     </div>
   );

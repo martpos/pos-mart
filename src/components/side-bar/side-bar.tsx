@@ -1,20 +1,28 @@
+"use client";
+
 import Link from "next/link";
 import { ScrollArea, ScrollBar } from "@/components";
+import { useParams, usePathname } from "next/navigation";
 
 interface Props {
-  buttons: { name: string }[];
+  buttons: { name: string; href?: string }[];
+  className?: string;
 }
 
-export function SideBar({ buttons }: Props) {
+export function SideBar({ buttons, className }: Props) {
+  const { lang } = useParams();
+  const path = usePathname();
+
   return (
-    <ScrollArea>
-      <nav className="flex items-start w-full">
-        {buttons.map(({ name }) => {
+    <ScrollArea className="w-full flex items-start">
+      <nav className={`flex items-start w-full ${className}`}>
+        {buttons.map(({ name, href }) => {
+          const router = `/${lang}/${href ?? ""}`;
           return (
             <Link
               key={name}
-              href=""
-              className="px-3 md:w-full text-start focus:outline-none focus:text-current hover:text-current cursor-pointer text-muted-foreground text-sm transition-all"
+              href={router}
+              className={`whitespace-nowrap px-3 text-start focus:outline-none active:border-none hover:text-current cursor-pointer text-muted-foreground text-sm transition-colors ${router === path ? "text-current" : ""}`}
             >
               {name}
             </Link>

@@ -1,5 +1,5 @@
 export interface docsInventory {
-  docs?: inventory[];
+  docs?: inventory[] | undefined;
   totalDocs?: number;
   limit?: number;
   totalPages?: number;

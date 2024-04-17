@@ -15,9 +15,9 @@ export function H1({ className, children, ...props }: Props) {
 
 export function H2({ className, children, ...props }: Props) {
   return (
-    <h3 {...props} className={`text-3xl font-bold tracking-tight ${className}`}>
+    <h2 {...props} className={`text-3xl font-bold tracking-tight ${className}`}>
       {children}
-    </h3>
+    </h2>
   );
 }
 

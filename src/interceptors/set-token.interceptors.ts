@@ -1,5 +1,6 @@
-import { getCookie } from "@/utilities/cookies";
+// import { getCookie } from "@/utilities/cookies";
 import { InternalAxiosRequestConfig } from "axios";
+import { getCookie } from "mart-next";
 
 interface Request extends InternalAxiosRequestConfig<any> {}
 

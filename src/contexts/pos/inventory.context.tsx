@@ -4,7 +4,6 @@
 import { docsInventory } from "@/models";
 import { getInventoriesService } from "@/services/pos/inventory/inventory.service";
 import { useSession } from "next-auth/react";
-import { useSearchParams } from "next/navigation";
 import {
   ReactNode,
   Suspense,
@@ -16,23 +15,54 @@ import {
 
 interface ValuesContext {
   inventories: docsInventory | undefined;
+  showMoreInventories: () => void;
+  loadingMoreInventories: boolean;
+  showMoreInventoriesDisable: boolean;
 }
 
 const Context = createContext<ValuesContext | null>(null);
-const defaultInventories: docsInventory = { docs: [], page: 1, totalDocs: 0 };
 
 const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
   const { data: session } = useSession();
-  const page = useSearchParams().get("inv_pg");
   const [inventories, setInventories] = useState<docsInventory | undefined>(
-    defaultInventories
+    undefined
+  );
+  const [loadingMoreInventories, setLoadingMoreInventories] = useState(false);
+  const [showMoreInventoriesDisable, setShowMoreInventoriesDisable] = useState(
+    inventories?.page! >= inventories?.totalPages!
   );
 
-  const getInventories = async () => {
+  const getInventories = async (page?: number): Promise<docsInventory> => {
     const docsInventories = await getInventoriesService([
-      { name: "page", value: page ?? 1 },
+      { name: "page", value: page ?? 10 },
     ]);
     setInventories(docsInventories);
+    return docsInventories!;
+  };
+
+  const showMoreInventories = async () => {
+    setLoadingMoreInventories(true);
+
+    let nextPage = (inventories?.page ?? 0) + 1;
+    if (nextPage > (inventories?.totalPages ?? 0)) {
+      nextPage = inventories?.totalPages ?? 1;
+    }
+
+    const isMorePages = inventories?.page! + 1 >= inventories?.totalPages!;
+
+    const docsInventories = await getInventoriesService([
+      { name: "page", value: nextPage },
+    ]);
+    const docs = docsInventories?.docs;
+    const mergedDocs = inventories ? [...inventories?.docs!, ...docs!] : docs;
+
+    if (!isMorePages) {
+      setInventories({ ...inventories, docs: mergedDocs, page: nextPage });
+      setLoadingMoreInventories(false);
+      return;
+    }
+    setShowMoreInventoriesDisable(true);
+    setLoadingMoreInventories(false);
   };
 
   useEffect(() => {
@@ -44,7 +74,16 @@ const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
 
   return (
     <Suspense fallback={<div>loading inventories...</div>}>
-      <Context.Provider value={{ inventories }}>{children}</Context.Provider>
+      <Context.Provider
+        value={{
+          inventories,
+          showMoreInventories,
+          loadingMoreInventories,
+          showMoreInventoriesDisable,
+        }}
+      >
+        {children}
+      </Context.Provider>
     </Suspense>
   );
 };
