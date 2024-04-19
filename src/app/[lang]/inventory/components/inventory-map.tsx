@@ -6,7 +6,6 @@ import { Button, H2, LoadingComponent } from "@/components";
 import { ArrowDown, Loader2, Search } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger } from "@/components";
 import { LoadingText } from "@/utilities";
-import { useEffect, useRef } from "react";
 
 export function InventoryMap() {
   const { inventories, ShowMoreInventories, loadingMoreInventories } =
