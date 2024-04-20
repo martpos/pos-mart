@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Button,
   Dialog,
@@ -10,13 +12,19 @@ import {
   Input,
   Label,
 } from "@/components";
+import { useInventories } from "@/contexts";
+import { TextColor } from "mart-next";
 import { PackagePlus } from "lucide-react";
+import { useForm } from "react-hook-form";
 
 export function ModalCreateInventory() {
+  const { register, handleSubmit, reset } = useForm();
+  const { createInventory } = useInventories();
+
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button className="w-fit">Create New Inventory</Button>
+        <Button className="w-fit">Create Inventory</Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
@@ -26,15 +34,35 @@ export function ModalCreateInventory() {
             and expand your possibilities
           </DialogDescription>
         </DialogHeader>
-        <form className="flex flex-col gap-10">
+        <form
+          onSubmit={handleSubmit(async (data) => {
+            await createInventory({
+              name: data.name,
+              description: data.description,
+            });
+            reset();
+          })}
+          className="flex flex-col gap-10"
+        >
           <div className="flex flex-col gap-3">
             <div>
-              <Label>Name</Label>
-              <Input placeholder="Enter a precise and descriptive name" />
+              <Label>Name {TextColor("*", "red")}</Label>
+              <Input
+                {...register("name", {
+                  maxLength: 55,
+                  required: true,
+                })}
+                placeholder="Enter a precise and descriptive name"
+              />
             </div>
             <div>
               <Label>Description</Label>
-              <Input placeholder="Describe your inventory" />
+              <Input
+                {...register("description", {
+                  maxLength: 120,
+                })}
+                placeholder="Describe your inventory"
+              />
             </div>
           </div>
           <div className="flex gap-3 w-full justify-between">
@@ -43,13 +71,12 @@ export function ModalCreateInventory() {
                 Cancel
               </Button>
             </DialogClose>
-            <Button
-              className="w-full flex items-center gap-1 cursor-not-allowed"
-              type="button"
-            >
-              <PackagePlus className="icon" />
-              <span>Create</span>
-            </Button>
+            <DialogClose asChild>
+              <Button className="w-full flex items-center gap-1" type="submit">
+                <PackagePlus className="icon" />
+                <span>Create</span>
+              </Button>
+            </DialogClose>
           </div>
         </form>
       </DialogContent>

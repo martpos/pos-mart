@@ -1,9 +1,11 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
-import { docsInventory } from "@/models";
-import { getInventoriesService } from "@/services/pos/inventory/inventory.service";
-import { useSession } from "next-auth/react";
+import { createInventoryProps, docsInventory } from "@/models";
+import {
+  createInventoryService,
+  getInventoriesService,
+} from "@/services/pos/inventory/inventory.service";
 import {
   ReactNode,
   Suspense,
@@ -17,8 +19,9 @@ import { useCounter } from "usehooks-ts";
 
 interface ValuesContext {
   inventories: docsInventory | undefined;
-  ShowMoreInventories: () => void;
   loadingMoreInventories: boolean;
+  ShowMoreInventories: () => void;
+  createInventory: (data: createInventoryProps) => Promise<void>;
 }
 
 const Context = createContext<ValuesContext | null>(null);
@@ -32,12 +35,18 @@ const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
     (inventories?.page ?? 1) + 1
   );
 
-  const getInventories = async (page?: number): Promise<docsInventory> => {
+  const getInventories = async (): Promise<docsInventory> => {
     const docsInventories = await getInventoriesService([
-      { name: "page", value: page ?? 1 },
+      { name: "page", value: 1 },
     ]);
     setInventories(docsInventories);
     return docsInventories!;
+  };
+
+  const getCountInventories = async () => {
+    const docsInventories = await getInventoriesService();
+    const totalDocs = docsInventories?.totalDocs;
+    setInventories({ ...inventories, totalDocs });
   };
 
   const ShowMoreInventories = async () => {
@@ -70,6 +79,25 @@ const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
     setLoadingMoreInventories(false);
   };
 
+  const createInventory = async (data: createInventoryProps) => {
+    if (inventories === undefined) {
+      toast.info("Loading inventories please wait...");
+      return;
+    }
+    toast.promise(createInventoryService(data), {
+      loading: "Creating Inventory",
+      success({ message }) {
+        getCountInventories();
+        return message;
+      },
+      error: "Error creating Inventory",
+      action: {
+        label: "View Inventory",
+        onClick() {},
+      },
+    });
+  };
+
   useEffect(() => {
     getInventories();
   }, []);
@@ -81,6 +109,7 @@ const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
           inventories,
           ShowMoreInventories,
           loadingMoreInventories,
+          createInventory,
         }}
       >
         {children}

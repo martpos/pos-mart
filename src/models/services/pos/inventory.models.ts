@@ -22,3 +22,14 @@ export interface inventory {
   updatedAt: string;
   __v: number;
 }
+
+export interface createInventoryProps {
+  name: string;
+  description?: string;
+}
+
+export interface resInventoryCud {
+  status: number;
+  message: string;
+  inventory: inventory;
+}

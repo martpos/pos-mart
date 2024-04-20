@@ -1,6 +1,6 @@
 import { inventoryInstance as inventory } from "./inventory.instance";
 import { setTokenInterceptor } from "@/interceptors";
-import { docsInventory } from "@/models";
+import { docsInventory, createInventoryProps, resInventoryCud } from "@/models";
 import { query, queryString } from "@/utilities";
 
 inventory.interceptors.request.use(setTokenInterceptor);
@@ -13,6 +13,9 @@ export const getInventoriesService = async (
   return res.data.inventory;
 };
 
-export const createInventory = async () => {
-  return await inventory.post("/inventory", { name: "inventory" });
+export const createInventoryService = async (
+  create: createInventoryProps
+): Promise<resInventoryCud> => {
+  const res = await inventory.post("/inventory", create);
+  return res.data;
 };
