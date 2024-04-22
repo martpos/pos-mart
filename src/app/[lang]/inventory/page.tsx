@@ -10,6 +10,7 @@ export default function InventoryPage() {
     <div className="flex w-full justify-center">
       <div className="w-full flex-col flex max-w-[1250px]">
         <HeadingWrapper
+          // className="py-10"
           title="Warehouse"
           description={
             <>

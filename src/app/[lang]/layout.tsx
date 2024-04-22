@@ -55,7 +55,7 @@ export default async function RootLang({ children, params }: Readonly<Props>) {
         <title translate="no">POS - Mart</title>
       </head>
       <body className={GeistSans.className}>
-        <DictionaryProvider dict={dict}>
+        <DictionaryProvider lang={params.lang} dict={dict}>
           <Providers>
             <LayoutPage dict={dict} lang={params.lang}>
               <InventoriesProvider>{children}</InventoriesProvider>

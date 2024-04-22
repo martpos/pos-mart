@@ -1,4 +1,9 @@
-export interface docsInventory {
+export interface responseStatus {
+  code?: number;
+  message?: string;
+}
+
+export interface docsInventory extends responseStatus {
   docs?: inventory[] | undefined;
   totalDocs?: number;
   limit?: number;
@@ -28,8 +33,6 @@ export interface createInventoryProps {
   description?: string;
 }
 
-export interface resInventoryCud {
-  status: number;
-  message: string;
+export interface resInventoryCud extends responseStatus {
   inventory: inventory;
 }
