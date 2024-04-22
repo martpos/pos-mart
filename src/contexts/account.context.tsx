@@ -27,7 +27,7 @@ const AccountContext = createContext({});
 
 export const AccountProvider = ({ children }: cn) => {
   const { data: session }: any = useSession();
-  const [account, setAccount] = useState<account>();
+  const [account, setAccount] = useState<account | null>(null);
   const [file, setFile] = useState<{ photo: FileList | null }>({ photo: null });
   const inputFileRef = createRef<HTMLInputElement>();
 
@@ -81,10 +81,9 @@ export const AccountProvider = ({ children }: cn) => {
   };
 
   useEffect(() => {
+    if (session === undefined) return;
     if (session === null) return;
-    if (session !== undefined) {
-      getAccount();
-    }
+    getAccount();
   }, [session]);
 
   useEffect(() => {

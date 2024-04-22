@@ -4,14 +4,22 @@ import { setTokenInterceptor } from "@/interceptors";
 
 account.interceptors.request.use(setTokenInterceptor);
 
-export const getAccountService = async (): Promise<ReturnAccount> => {
-  const res = await account.post("/getAccount");
-  return res.data.account;
+export const getAccountService = async (): Promise<ReturnAccount | null> => {
+  try {
+    const res = await account.post("/getAccount");
+    return res.data.account;
+  } catch (error) {
+    return null;
+  }
 };
 
 export const editAccountService = async (data: EditAccountService) => {
-  const res = await account.put("/updateAccount", data);
-  return res.data;
+  try {
+    const res = await account.put("/updateAccount", data);
+    return res.data;
+  } catch (error) {
+    console.log(error);
+  }
 };
 
 export const uploadImageAccountService = async (photo: FileList | null) => {
