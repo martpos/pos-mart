@@ -22,7 +22,7 @@ export function SideBar({ buttons, className }: Props) {
             <Link
               key={name}
               href={router}
-              className={`whitespace-nowrap px-3 text-start focus:outline-none active:border-none hover:text-current cursor-pointer text-muted-foreground text-sm transition-colors ${router === path ? "text-current" : ""}`}
+              className={`whitespace-nowrap px-3 text-start focus:outline-none active:border-none hover:text-current cursor-pointer text-sm transition-colors ${router === path ? "text-current" : "text-muted-foreground"}`}
             >
               {name}
             </Link>
