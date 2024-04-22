@@ -6,6 +6,7 @@ import {
   createInventoryService,
   getInventoriesService,
 } from "@/services/pos/inventory/inventory.service";
+import { usePathname } from "next/navigation";
 import {
   ReactNode,
   Suspense,
@@ -16,6 +17,7 @@ import {
 } from "react";
 import { toast } from "sonner";
 import { useCounter } from "usehooks-ts";
+import { useDictionary } from "../dictionary.context";
 
 interface ValuesContext {
   inventories: docsInventory | undefined;
@@ -30,17 +32,17 @@ const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
   const [inventories, setInventories] = useState<docsInventory | undefined>(
     undefined
   );
+  const [isCreatingInventory, setIsCreatingInventory] = useState(false);
   const [loadingMoreInventories, setLoadingMoreInventories] = useState(false);
   const { increment: nextPage, count: page } = useCounter(
     (inventories?.page ?? 1) + 1
   );
+  const path = usePathname();
+  const { lang } = useDictionary();
 
-  const getInventories = async (): Promise<docsInventory> => {
-    const docsInventories = await getInventoriesService([
-      { name: "page", value: 1 },
-    ]);
+  const getInventories = async () => {
+    const docsInventories = await getInventoriesService();
     setInventories(docsInventories);
-    return docsInventories!;
   };
 
   const getCountInventories = async () => {
@@ -59,7 +61,9 @@ const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
       });
       return;
     }
-    if (page >= inventories?.totalPages! + 1) {
+    setLoadingMoreInventories(true);
+    if (page === inventories?.totalPages! + 1) {
+      setLoadingMoreInventories(false);
       toast.warning("There is no more inventory to show", {
         cancel: {
           label: "Close",
@@ -69,9 +73,9 @@ const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
       return;
     }
     nextPage();
-    setLoadingMoreInventories(true);
     const docsInventories = await getInventoriesService([
       { name: "page", value: page },
+      { name: "limit", value: 20 },
     ]);
     const docs = docsInventories?.docs;
     const mergedDocs = inventories ? [...inventories?.docs!, ...docs!] : docs;
@@ -80,26 +84,31 @@ const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
   };
 
   const createInventory = async (data: createInventoryProps) => {
-    if (inventories === undefined) {
-      toast.info("Loading inventories please wait...");
+    if (inventories === undefined) return;
+    setIsCreatingInventory(true);
+    if (isCreatingInventory) {
+      toast.loading("Creating inventory", {
+        duration: 500,
+      });
+    }
+    const { code, message } = await createInventoryService(data);
+    if (code === 400) {
+      toast.error(message);
+      setIsCreatingInventory(false);
       return;
     }
-    toast.promise(createInventoryService(data), {
-      loading: "Creating Inventory",
-      success({ message }) {
-        getCountInventories();
-        return message;
-      },
-      error: "Error creating Inventory",
-      action: {
-        label: "View Inventory",
-        onClick() {},
-      },
-    });
+    if (code === 201) {
+      toast.success(message);
+      getCountInventories();
+      setIsCreatingInventory(false);
+      return;
+    }
   };
 
   useEffect(() => {
-    getInventories();
+    if (path !== `/${lang}/auth/login` && path !== `/${lang}/auth/register`) {
+      getInventories();
+    }
   }, []);
 
   return (
