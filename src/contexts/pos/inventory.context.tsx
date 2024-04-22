@@ -22,7 +22,9 @@ import { useDictionary } from "../dictionary.context";
 interface ValuesContext {
   inventories: docsInventory | undefined;
   loadingMoreInventories: boolean;
+  isRefrehsInventories: boolean;
   ShowMoreInventories: () => void;
+  refreshsInventories: () => void;
   createInventory: (data: createInventoryProps) => Promise<void>;
 }
 
@@ -34,15 +36,26 @@ const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
   );
   const [isCreatingInventory, setIsCreatingInventory] = useState(false);
   const [loadingMoreInventories, setLoadingMoreInventories] = useState(false);
-  const { increment: nextPage, count: page } = useCounter(
-    (inventories?.page ?? 1) + 1
-  );
+  const {
+    increment: nextPage,
+    count: page,
+    reset: resetPage,
+  } = useCounter((inventories?.page ?? 1) + 1);
+  const [isRefrehsInventories, setIsRefrehsInventories] = useState(false);
   const path = usePathname();
   const { lang } = useDictionary();
 
   const getInventories = async () => {
+    setInventories(undefined)
     const docsInventories = await getInventoriesService();
     setInventories(docsInventories);
+    resetPage();
+  };
+
+  const refreshsInventories = async () => {
+    setIsRefrehsInventories(true);
+    await getInventories();
+    setIsRefrehsInventories(false);
   };
 
   const getCountInventories = async () => {
@@ -62,7 +75,13 @@ const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
       return;
     }
     setLoadingMoreInventories(true);
-    if (page === inventories?.totalPages! + 1) {
+    nextPage();
+
+    const docsInventories = await getInventoriesService([
+      { name: "page", value: page },
+      { name: "limit", value: 20 },
+    ]);
+    if (page === docsInventories?.totalPages! + 1) {
       setLoadingMoreInventories(false);
       toast.warning("There is no more inventory to show", {
         cancel: {
@@ -72,11 +91,6 @@ const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
       });
       return;
     }
-    nextPage();
-    const docsInventories = await getInventoriesService([
-      { name: "page", value: page },
-      { name: "limit", value: 20 },
-    ]);
     const docs = docsInventories?.docs;
     const mergedDocs = inventories ? [...inventories?.docs!, ...docs!] : docs;
     setInventories({ ...inventories, docs: mergedDocs });
@@ -118,7 +132,9 @@ const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
           inventories,
           ShowMoreInventories,
           loadingMoreInventories,
+          isRefrehsInventories,
           createInventory,
+          refreshsInventories,
         }}
       >
         {children}

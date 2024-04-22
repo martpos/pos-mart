@@ -12,6 +12,7 @@ interface Props {
 }
 
 export const metadata: Metadata = {
+  title: "POS - Mart",
   description:
     "Optimize your business with our POS system: fast, simple and easy to use. Increase your efficiency and improve the customer experience with our intuitive solution.",
   icons: [
@@ -51,9 +52,6 @@ export default async function RootLang({ children, params }: Readonly<Props>) {
 
   return (
     <html lang={params.lang ?? defaultLocale}>
-      <head>
-        <title translate="no">POS - Mart</title>
-      </head>
       <body className={GeistSans.className}>
         <DictionaryProvider lang={params.lang} dict={dict}>
           <Providers>

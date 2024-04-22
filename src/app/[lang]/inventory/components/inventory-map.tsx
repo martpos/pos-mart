@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
 import { useInventories } from "@/contexts";
@@ -6,10 +7,19 @@ import { Button, LoadingComponent } from "@/components";
 import { Loader2 } from "lucide-react";
 import { LoadingText } from "@/utilities";
 import { HeaderInventories } from "./header-inventories";
+import { useIntersectionObserver } from "usehooks-ts";
+import { useEffect } from "react";
 
 export function InventoryMap() {
   const { inventories, ShowMoreInventories, loadingMoreInventories } =
     useInventories();
+  const { ref, entry } = useIntersectionObserver();
+
+  useEffect(() => {
+    if (entry?.isIntersecting) {
+      ShowMoreInventories();
+    }
+  }, [entry]);
 
   const loadingInventories =
     loadingMoreInventories || inventories === undefined;
@@ -20,11 +30,8 @@ export function InventoryMap() {
       <LoadingComponent
         isLoading={inventories === undefined}
         loading={
-          <div className="w-full h-48 border rounded-lg flex flex-col gap-1 justify-center items-center">
-            <Loader2 className="icon animate-spin" />
-            <span className="text-sm text-neutral-500">
-              Loading Inventories
-            </span>
+          <div className="w-full h-screen flex justify-center items-center">
+            <Loader2 className="stroke-1 animate-spin" />
           </div>
         }
       >
@@ -50,8 +57,9 @@ export function InventoryMap() {
             );
           })}
         </div>
-        <div className="w-full">
+        <div className="w-full py-5">
           <Button
+            ref={ref}
             variant="ghost"
             disabled={loadingInventories}
             onClick={() => {
@@ -65,11 +73,7 @@ export function InventoryMap() {
               loading={<Loader2 className="icon animate-spin" />}
               isLoading={loadingInventories}
             />
-            {LoadingText(
-              loadingInventories,
-              "Show More",
-              "Loading Inventories"
-            )}
+            {LoadingText(loadingInventories, "Show More", "")}
           </Button>
         </div>
       </LoadingComponent>
