@@ -9,7 +9,6 @@ import {
 import { usePathname } from "next/navigation";
 import {
   ReactNode,
-  Suspense,
   createContext,
   useContext,
   useEffect,
@@ -23,6 +22,8 @@ interface ValuesContext {
   inventories: docsInventory | undefined;
   loadingMoreInventories: boolean;
   isRefrehsInventories: boolean;
+  thereIsMoreInventoryToLoad: boolean;
+  thereInventoriesCreated: boolean;
   ShowMoreInventories: () => void;
   refreshsInventories: () => void;
   createInventory: (data: createInventoryProps) => Promise<void>;
@@ -31,22 +32,19 @@ interface ValuesContext {
 const Context = createContext<ValuesContext | null>(null);
 
 const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
-  const [inventories, setInventories] = useState<docsInventory | undefined>(
-    undefined
-  );
+  const [inventories, setInventories] = useState<docsInventory | undefined>();
   const [isCreatingInventory, setIsCreatingInventory] = useState(false);
   const [loadingMoreInventories, setLoadingMoreInventories] = useState(false);
-  const {
-    increment: nextPage,
-    count: page,
-    reset: resetPage,
-  } = useCounter((inventories?.page ?? 1) + 1);
   const [isRefrehsInventories, setIsRefrehsInventories] = useState(false);
+  const [thereInventoriesCreated, setThereInventoriesCreated] = useState(false);
+  const [thereIsMoreInventoryToLoad, setThereIsMoreInventoryToLoad] =
+    useState(true);
   const path = usePathname();
   const { lang } = useDictionary();
+  const { increment: nextPage, count: page, reset: resetPage } = useCounter(2);
 
   const getInventories = async () => {
-    setInventories(undefined)
+    setInventories(undefined);
     const docsInventories = await getInventoriesService();
     setInventories(docsInventories);
     resetPage();
@@ -120,26 +118,35 @@ const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
   };
 
   useEffect(() => {
+    if (inventories !== undefined) {
+      setThereInventoriesCreated(inventories?.totalDocs === 0);
+      if (inventories?.docs?.length === inventories?.totalDocs) {
+        setThereIsMoreInventoryToLoad(false);
+      }
+    }
+  }, [inventories]);
+
+  useEffect(() => {
     if (path !== `/${lang}/auth/login` && path !== `/${lang}/auth/register`) {
       getInventories();
     }
   }, []);
 
   return (
-    <Suspense fallback={<div>loading inventories...</div>}>
-      <Context.Provider
-        value={{
-          inventories,
-          ShowMoreInventories,
-          loadingMoreInventories,
-          isRefrehsInventories,
-          createInventory,
-          refreshsInventories,
-        }}
-      >
-        {children}
-      </Context.Provider>
-    </Suspense>
+    <Context.Provider
+      value={{
+        inventories,
+        ShowMoreInventories,
+        loadingMoreInventories,
+        isRefrehsInventories,
+        createInventory,
+        refreshsInventories,
+        thereIsMoreInventoryToLoad,
+        thereInventoriesCreated,
+      }}
+    >
+      {children}
+    </Context.Provider>
   );
 };
 

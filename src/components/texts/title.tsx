@@ -1,4 +1,10 @@
-import { HTMLProps } from "react";
+import {
+  DetailedHTMLProps,
+  HTMLAttributes,
+  HTMLProps,
+  LegacyRef,
+  MouseEventHandler,
+} from "react";
 
 interface Props extends HTMLProps<HTMLHeadingElement> {}
 
@@ -13,9 +19,23 @@ export function H1({ className, children, ...props }: Props) {
   );
 }
 
-export function H2({ className, children, ...props }: Props) {
+interface h2Props
+  extends DetailedHTMLProps<
+    HTMLAttributes<HTMLHeadingElement>,
+    HTMLHeadingElement
+  > {
+  ref?: LegacyRef<HTMLHeadingElement> | undefined;
+  onClick?: MouseEventHandler<HTMLHeadingElement> | undefined;
+}
+
+export function H2({ className, children, onClick, ref, ...props }: h2Props) {
   return (
-    <h2 {...props} className={`text-3xl font-bold tracking-tight ${className}`}>
+    <h2
+      className={`text-3xl font-bold tracking-tight ${className}`}
+      onClick={onClick}
+      ref={ref}
+      {...props}
+    >
       {children}
     </h2>
   );

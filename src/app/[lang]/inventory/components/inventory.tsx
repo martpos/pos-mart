@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Files, Folders, Package } from "lucide-react";
+import { LegacyRef } from "react";
 
 interface Props {
   name: string;
@@ -9,11 +10,13 @@ interface Props {
   updatedAt: string;
   className?: string;
   index: number;
+  ref?: LegacyRef<HTMLElement> | undefined;
 }
 
-export function InventoryGrid({ name, uuid, className, index }: Props) {
+export function InventoryGrid({ name, uuid, className, index, ref }: Props) {
   return (
     <article
+      ref={ref}
       className={`min-sm:visible flex bg-background sm:hidden flex-col gap-3 py-5 ${className}`}
     >
       <div className="flex flex-col px-5 gap-3">
@@ -51,9 +54,10 @@ export function InventoryGrid({ name, uuid, className, index }: Props) {
   );
 }
 
-export function InventoryCard({ name, uuid, className, index }: Props) {
+export function InventoryCard({ name, uuid, className, index, ref }: Props) {
   return (
     <article
+      ref={ref}
       className={`max-sm:hidden flex bg-background justify-between gap-3 p-3 ${className}`}
     >
       <div className="flex items-start gap-3">

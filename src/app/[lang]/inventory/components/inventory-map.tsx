@@ -3,29 +3,28 @@
 
 import { useInventories } from "@/contexts";
 import { InventoryCard, InventoryGrid } from "./inventory";
-import { Button, LoadingComponent } from "@/components";
+import { Render } from "@/components";
 import { Loader2 } from "lucide-react";
-import { LoadingText } from "@/utilities";
 import { HeaderInventories } from "./header-inventories";
 import { useIntersectionObserver } from "usehooks-ts";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { NoInventoriesCreated } from "./no-inventories";
 
 export function InventoryMap() {
-  const { inventories, ShowMoreInventories, loadingMoreInventories } =
-    useInventories();
-  const { ref, entry } = useIntersectionObserver();
-  const [thereInventoriesCreated, setThereInventoriesCreated] = useState(false);
+  const {
+    inventories,
+    ShowMoreInventories,
+    loadingMoreInventories,
+    thereInventoriesCreated,
+    thereIsMoreInventoryToLoad,
+  } = useInventories();
+  const showMoreInventoriesObserver = useIntersectionObserver();
 
   useEffect(() => {
-    if (entry?.isIntersecting) {
+    if (showMoreInventoriesObserver.entry?.isIntersecting) {
       ShowMoreInventories();
     }
-  }, [entry]);
-
-  useEffect(() => {
-    setThereInventoriesCreated(inventories?.totalDocs === 0);
-  }, [inventories]);
+  }, [showMoreInventoriesObserver.entry]);
 
   const loadingInventories =
     loadingMoreInventories || inventories === undefined;
@@ -33,10 +32,13 @@ export function InventoryMap() {
   return (
     <div className="w-full flex flex-col gap-3">
       <HeaderInventories />
-      {!thereInventoriesCreated ? (
-        <LoadingComponent
-          isLoading={inventories === undefined}
-          loading={
+      <Render
+        condition={!thereInventoriesCreated}
+        failed={<NoInventoriesCreated />}
+      >
+        <Render
+          condition={inventories !== undefined}
+          failed={
             <div className="w-full h-screen flex justify-center items-center">
               <Loader2 className="stroke-1 animate-spin" />
             </div>
@@ -64,29 +66,20 @@ export function InventoryMap() {
               );
             })}
           </div>
-          <div className="w-full py-5">
-            <Button
-              ref={ref}
-              variant="ghost"
-              disabled={loadingInventories}
-              onClick={() => {
-                if (inventories !== undefined) {
-                  ShowMoreInventories();
-                }
-              }}
-              className="w-full flex gap-1 items-center"
+          <Render condition={thereIsMoreInventoryToLoad}>
+            <div
+              ref={showMoreInventoriesObserver.ref}
+              className="w-full h-9 py-5"
             >
-              <LoadingComponent
-                loading={<Loader2 className="icon animate-spin" />}
-                isLoading={loadingInventories}
-              />
-              {LoadingText(loadingInventories, "Show More", "")}
-            </Button>
-          </div>
-        </LoadingComponent>
-      ) : (
-        <NoInventoriesCreated />
-      )}
+              <Render condition={loadingInventories}>
+                <div className="flex flex-col items-center justify-center">
+                  <Loader2 className="icon animate-spin" />
+                </div>
+              </Render>
+            </div>
+          </Render>
+        </Render>
+      </Render>
     </div>
   );
 }

@@ -85,3 +85,10 @@
   height: 1rem;
   stroke-width: 1.5px;
 }
+
+h2 {
+  font-size: 1.875rem /* 30px */;
+  line-height: 2.25rem /* 36px */;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}

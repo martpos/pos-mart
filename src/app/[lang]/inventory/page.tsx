@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Separator } from "@/components";
 import { InventoryMap } from "./components/inventory-map";
 import { HeadingWrapper } from "mart-next";
-import { CardNewInventory } from "./components";
+import { CardNewInventory, ModalCreateInventory } from "./components";
 import { CardsData } from "./components/cards-data";
 
 export default function InventoryPage() {
@@ -10,7 +10,6 @@ export default function InventoryPage() {
     <div className="flex w-full justify-center">
       <div className="w-full flex-col flex max-w-[1250px]">
         <HeadingWrapper
-          // className="py-10"
           title="Warehouse"
           description={
             <>
@@ -26,11 +25,11 @@ export default function InventoryPage() {
               </Link>
             </>
           }
+          buttons={<ModalCreateInventory />}
         />
         <Separator />
         <div className="flex gap-5 flex-col w-full py-5">
           <div className="flex max-md:flex-col gap-5">
-            <CardNewInventory />
             <CardsData />
           </div>
           <InventoryMap />

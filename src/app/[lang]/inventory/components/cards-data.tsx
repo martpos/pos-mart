@@ -7,13 +7,13 @@ import { calculatePercentage } from "@/utilities";
 export function CardsData() {
   const { inventories } = useInventories();
   return (
-    <div className="flex flex-col w-full gap-5">
+    <div className="flex max-md:flex-col w-full gap-5">
       <div className="flex w-full gap-5">
         <DataCard
           name="Inventories"
           value={inventories?.totalDocs ?? 0}
-          description={`${inventories?.totalDocs ?? 0} of 5000`}
-          progress={calculatePercentage(inventories?.totalDocs ?? 0, 5000)}
+          description={`${inventories?.totalDocs ?? 0} of 10`}
+          progress={calculatePercentage(inventories?.totalDocs ?? 0, 10)}
         />
         <DataCard
           name="Folders"
@@ -22,7 +22,7 @@ export function CardsData() {
           progress={calculatePercentage(2000, 3000)}
         />
       </div>
-      <div className="w-full">
+      <div className="w-full md:w-[50%]">
         <DataCard
           name="Products"
           value={14413}
