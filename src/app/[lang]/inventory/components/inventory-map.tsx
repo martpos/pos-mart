@@ -30,7 +30,7 @@ export function InventoryMap() {
     loadingMoreInventories || inventories === undefined;
 
   return (
-    <div className="w-full flex flex-col gap-3">
+    <div className="w-full flex flex-col pb-10">
       <HeaderInventories />
       <Render
         condition={!thereInventoriesCreated}
@@ -39,7 +39,7 @@ export function InventoryMap() {
         <Render
           condition={inventories !== undefined}
           failed={
-            <div className="w-full h-screen flex justify-center items-center">
+            <div className="w-full h-[300px] flex justify-center items-center">
               <Loader2 className="stroke-1 animate-spin" />
             </div>
           }

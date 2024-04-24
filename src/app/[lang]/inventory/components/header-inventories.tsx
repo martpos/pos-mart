@@ -1,52 +1,24 @@
 "use client";
 
-import { Button, H2, Render, Tabs, TabsList, TabsTrigger } from "@/components";
-import { Counter, useClientRect } from "mart-next";
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { Button, H1, H2, Tabs, TabsList, TabsTrigger } from "@/components";
+import { Counter } from "mart-next";
 import { RefreshCcw, Search } from "lucide-react";
 import { ModalCreateInventory } from "./modal-create-inventory";
 import { useInventories } from "@/contexts";
 import { useDocumentTitle } from "usehooks-ts";
 
 export function HeaderInventories() {
-  const containerHeaderRef = useRef<HTMLDivElement | null>(null);
-  const titleHeaderRef = useRef<HTMLDivElement | null>(null);
-  const rectHeaderInventories = useClientRect(containerHeaderRef);
-  const isTop64 = rectHeaderInventories?.top! === 64;
   const { inventories, refreshsInventories, isRefrehsInventories } =
     useInventories();
-  const [documentTitle, setDocumentTitle] = useState("Warehouse | POS - Mart");
-  useDocumentTitle(documentTitle);
-
-  useEffect(() => {
-    if (isTop64) {
-      setDocumentTitle("Inventories | POS - Mart");
-    } else {
-      setDocumentTitle("Warehouse | POS - Mart");
-    }
-  }, [isTop64]);
+  useDocumentTitle("Inventories | POS - Mart");
 
   return (
     <div
-      ref={containerHeaderRef}
-      className={`flex flex-col z-10 py-2 gap-3 bg-background w-full sticky top-16 ${isTop64 ? "border-b" : ""} `}
+      className={`flex flex-col z-10 py-3 gap-3 bg-background w-full sticky top-16`}
     >
-      <div className="flex gap-1 items-center">
-        <h2
-          className="cursor-pointer"
-          onClick={() => {
-            if (!isTop64) {
-              titleHeaderRef.current?.scrollIntoView({ behavior: "smooth" });
-            }
-          }}
-          ref={titleHeaderRef}
-        >
-          Inventories
-        </h2>
-        <span
-          className={`text-base transition-all ${isTop64 ? "" : "opacity-0"}`}
-        >
+      <div className={`flex gap-1 items-center`}>
+        <H2>Inventories</H2>
+        <span className={`text-base transition-all`}>
           <Counter value={inventories?.docs?.length ?? 0} />/
           {inventories?.totalDocs ?? 0}
         </span>
@@ -94,11 +66,7 @@ export function HeaderInventories() {
               </TabsTrigger>
             </TabsList>
           </Tabs>
-          <Render condition={isTop64}>
-            <motion.div animate={{ opacity: 1 }} initial={{ opacity: 0 }}>
-              <ModalCreateInventory />
-            </motion.div>
-          </Render>
+          <ModalCreateInventory />
         </div>
       </div>
     </div>

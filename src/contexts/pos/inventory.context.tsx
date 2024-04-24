@@ -54,6 +54,7 @@ const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
     setIsRefrehsInventories(true);
     await getInventories();
     setIsRefrehsInventories(false);
+    resetPage();
   };
 
   const getCountInventories = async () => {

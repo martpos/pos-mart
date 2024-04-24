@@ -46,7 +46,7 @@ export function InventoryGrid({ name, uuid, className, index, ref }: Props) {
             </div>
           </div>
           <Button variant="outline" asChild>
-            <Link href={``}>Enter</Link>
+            <Link href={`/inventory/${uuid}`}>Enter</Link>
           </Button>
         </nav>
       </div>
@@ -86,7 +86,7 @@ export function InventoryCard({ name, uuid, className, index, ref }: Props) {
       </div>
       <div className="flex items-start gap-3">
         <Button variant="outline" asChild>
-          <Link href={`/inventories/${uuid}`}>Enter</Link>
+          <Link href={`/inventory/${uuid}`}>Enter</Link>
         </Button>
       </div>
     </article>
