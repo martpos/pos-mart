@@ -65,9 +65,8 @@ export function FoldersMap({ onClick, layout = "rows" }: Props) {
               className="flex group flex-col items-center cursor-pointer w-[100px] transition-all"
               key={uuid}
             >
-              <FolderOpen className="w-[100px] hidden group-hover:block h-[100px] stroke-[0.5px] fill-yellow-500/50 text-yellow-500" />
-              <Folder className="w-[100px] visible group-hover:hidden h-[100px] stroke-[0.5px] fill-yellow-500/50 text-yellow-500" />
-              <span className="text-center">{name}</span>
+              <Folder className="w-[70px]  h-[70px] stroke-[0.5px] fill-yellow-500/50 text-yellow-500" />
+              <span className="text-center text-sm">{name}</span>
             </div>
           );
         })}
