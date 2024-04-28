@@ -36,3 +36,6 @@ export interface createInventoryProps {
 export interface resInventoryCud extends responseStatus {
   inventory: inventory;
 }
+export interface getAInventoryReturn extends responseStatus {
+  inventory: inventory;
+}

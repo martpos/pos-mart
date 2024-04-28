@@ -1,7 +1,12 @@
 import { inventoryInstance as inventory } from "./inventory.instance";
 import { handleAuthErrors } from "@/interceptors/handle-auth-errors";
 import { setTokenInterceptor } from "@/interceptors";
-import { docsInventory, createInventoryProps, resInventoryCud } from "@/models";
+import {
+  docsInventory,
+  createInventoryProps,
+  resInventoryCud,
+  getAInventoryReturn,
+} from "@/models";
 import { query, queryString } from "@/utilities";
 
 inventory.interceptors.request.use(setTokenInterceptor);
@@ -29,6 +34,17 @@ export const createInventoryService = async (
 ): Promise<resInventoryCud> => {
   try {
     const res = await inventory.post("/inventory", create);
+    return res.data;
+  } catch (error: any) {
+    return error.response.data;
+  }
+};
+
+export const getAInventoryService = async (
+  id: string
+): Promise<getAInventoryReturn> => {
+  try {
+    const res = await inventory.get(`/inventory/${id}`);
     return res.data;
   } catch (error: any) {
     return error.response.data;

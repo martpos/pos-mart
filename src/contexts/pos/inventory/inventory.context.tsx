@@ -16,7 +16,7 @@ import {
 } from "react";
 import { toast } from "sonner";
 import { useCounter } from "usehooks-ts";
-import { useDictionary } from "../dictionary.context";
+import { useDictionary } from "../../dictionary.context";
 
 interface ValuesContext {
   inventories: docsInventory | undefined;
@@ -112,7 +112,8 @@ const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
     }
     if (code === 201) {
       toast.success(message);
-      getCountInventories();
+      getInventories();
+      resetPage();
       setIsCreatingInventory(false);
       return;
     }

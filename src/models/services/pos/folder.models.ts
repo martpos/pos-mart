@@ -1,0 +1,49 @@
+export interface CreateFolder {
+  name: string;
+  description: string;
+  inventory_id: string;
+}
+
+export interface responseStatus {
+  code?: number;
+  message?: string;
+}
+
+export interface docsFolder {
+  docs?: folder[];
+  totalDocs?: number;
+  limit?: number;
+  totalPages?: number;
+  page?: number;
+  pagingCounter?: number;
+  hasPrevPage?: boolean;
+  hasNextPage?: boolean;
+  prevPage?: any;
+  nextPage?: any;
+  recent: folder[];
+}
+
+export interface folder {
+  _id: string;
+  uuid: string;
+  name: string;
+  description: string;
+  creation_date: string;
+  create_by: string;
+  inventory_id: string;
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
+}
+
+export interface resFolderCud extends responseStatus {
+  folder: folder;
+}
+
+export interface returnFolders extends responseStatus {
+  folders: docsFolder;
+}
+
+export interface returnFolder extends responseStatus {
+  folder: folder;
+}

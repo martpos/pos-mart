@@ -1,0 +1,49 @@
+import { folderInstance as folder } from "./folder.instance";
+import { setTokenInterceptor } from "@/interceptors";
+import {
+  CreateFolder,
+  resFolderCud,
+  returnFolders,
+  returnFolder,
+} from "@/models";
+import { query, queryString } from "@/utilities";
+
+folder.interceptors.request.use(setTokenInterceptor);
+
+export const getInventoryFoldersService = async (
+  inventory_id: string,
+  querys?: query[] | undefined
+): Promise<returnFolders | undefined> => {
+  try {
+    const defaultQuery: query[] = [
+      { name: "page", value: 1 },
+      { name: "limit", value: 20 },
+    ];
+    const query = queryString(querys ?? defaultQuery);
+    const url = `/inventoryFolders/${inventory_id}?${query}`;
+    const res = await folder.get(url);
+    return res.data;
+  } catch (error: any) {
+    return error.response.data;
+  }
+};
+
+export const getAFolder = async (folder_id: string): Promise<returnFolder> => {
+  try {
+    const res = await folder.get(`/folder/${folder_id}`);
+    return res.data;
+  } catch (error: any) {
+    return error.response.data;
+  }
+};
+
+export const createFolderService = async (
+  data: CreateFolder
+): Promise<resFolderCud> => {
+  try {
+    const res = await folder.post("/folder", data);
+    return res.data;
+  } catch (error: any) {
+    return error.responses.data;
+  }
+};

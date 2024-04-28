@@ -1,1 +1,2 @@
-export * from './inventory.models';
+export * from "./inventory.models";
+export * from "./folder.models";

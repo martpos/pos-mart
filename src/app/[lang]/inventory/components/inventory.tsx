@@ -1,8 +1,10 @@
 "use client";
+
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Files, Folders, Package } from "lucide-react";
 import { LegacyRef } from "react";
+import { useDictionary } from "@/contexts";
 
 interface Props {
   name: string;
@@ -14,6 +16,7 @@ interface Props {
 }
 
 export function InventoryGrid({ name, uuid, className, index, ref }: Props) {
+  const { lang } = useDictionary();
   return (
     <article
       ref={ref}
@@ -46,7 +49,7 @@ export function InventoryGrid({ name, uuid, className, index, ref }: Props) {
             </div>
           </div>
           <Button variant="outline" asChild>
-            <Link href={`/inventory/${uuid}`}>Enter</Link>
+            <Link href={`/${lang}/inventory/${uuid}`}>Enter</Link>
           </Button>
         </nav>
       </div>
@@ -55,6 +58,8 @@ export function InventoryGrid({ name, uuid, className, index, ref }: Props) {
 }
 
 export function InventoryCard({ name, uuid, className, index, ref }: Props) {
+  const { lang } = useDictionary();
+
   return (
     <article
       ref={ref}
@@ -86,7 +91,7 @@ export function InventoryCard({ name, uuid, className, index, ref }: Props) {
       </div>
       <div className="flex items-start gap-3">
         <Button variant="outline" asChild>
-          <Link href={`/inventory/${uuid}`}>Enter</Link>
+          <Link href={`/${lang}/inventory/${uuid}`}>Enter</Link>
         </Button>
       </div>
     </article>
