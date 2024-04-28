@@ -22,7 +22,7 @@ export function HeaderFolder() {
           <FolderOpen className="stroke-1 fill-yellow-500/50 text-yellow-500" />
           <span>{folder?.name}</span>
         </H3>
-        <p className="text-sm h-[14px] text-neutral-500">
+        <p className="text-sm text-ellipsis overflow-hidden max-w-[300px] h-[14px] text-neutral-500">
           {folder?.description ?? "No description"}
         </p>
       </div>

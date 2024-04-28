@@ -66,7 +66,9 @@ export function FoldersMap({ onClick, layout = "rows" }: Props) {
               key={uuid}
             >
               <Folder className="w-[70px]  h-[70px] stroke-[0.5px] fill-yellow-500/50 text-yellow-500" />
-              <span className="text-center text-sm">{name}</span>
+              <span className="text-center max-w-[80px] break-words text-sm">
+                {name}
+              </span>
             </div>
           );
         })}

@@ -1,19 +1,29 @@
 "use client";
 
+import Link from "next/link";
 import { Button, Render } from "@/components";
 import { ArrowRight, Folder, Settings } from "lucide-react";
 import { ModalCreateFolder } from "./modal-create-folder";
-import { useFolder, useInventory, useInventoryFolders } from "@/contexts";
+import {
+  useDictionary,
+  useFolder,
+  useInventory,
+  useInventoryFolders,
+} from "@/contexts";
 import { motion } from "framer-motion";
 import { useDocumentTitle } from "usehooks-ts";
 import { useOpenFolder } from "../context/seleted-folder";
 import { ModalFolders } from "./modal-folders";
+import { useParams } from "next/navigation";
 
 export function AboutInventory() {
   const { recentFolders, dataFolders } = useInventoryFolders();
   const { inventory } = useInventory();
   const { openAFolder, openFolder, isOpen, closeAFolder } = useOpenFolder();
   const { folder } = useFolder();
+  const { lang } = useDictionary();
+  const { inventory_id }: { inventory_id: string } = useParams();
+
   useDocumentTitle(`${inventory?.name} - Inventory | POS - Mart`);
 
   return (
@@ -25,10 +35,13 @@ export function AboutInventory() {
             animate={{ y: 0, opacity: 1 }}
             className="flex flex-col gap-1"
           >
-            <span className="flex transition-colors cursor-pointer gap-1 items-center text-neutral-500 hover:text-current text-sm w-fit">
+            <Link
+              href={`/${lang}/inventory/${inventory_id}/settings`}
+              className="flex transition-colors cursor-pointer gap-1 items-center text-neutral-500 hover:text-current text-sm w-fit"
+            >
               <Settings className="icon" />
               Settings
-            </span>
+            </Link>
             <div className="flex flex-col w-full overflow-hidden  items-start">
               <h1 className="break-words w-full">{inventory?.name}</h1>
               <p className="text-sm break-words w-full text-neutral-500">
@@ -85,7 +98,9 @@ export function AboutInventory() {
                       <ArrowRight className="icon" />
                     </motion.span>
                   </Render>
-                  <span>{name}</span>
+                  <span className="w-[250px] overflow-hidden text-ellipsis">
+                    {name}
+                  </span>
                 </Button>
               );
             })}

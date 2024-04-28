@@ -30,8 +30,10 @@ export function SelectedFolder() {
           <article className="flex w-full flex-col gap-3 pb-5">
             <div className="z-10 sticky top-16 bg-background pt-5 pb-2 flex w-full flex-col gap-5">
               <BreadcrumbInventory />
-              <HeaderFolder />
-              <NavigationFolder />
+              <div className="flex flex-col gap-3">
+                <HeaderFolder />
+                <NavigationFolder />
+              </div>
             </div>
             <ProductsTableFolder />
           </article>

@@ -1,6 +1,7 @@
 "use client";
 
-import { Button, Render } from "@/components";
+import Link from "next/link";
+import { Render } from "@/components";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -29,10 +30,12 @@ import { ChevronDownIcon, FolderX, Folders, Settings } from "lucide-react";
 import { useWindowSize } from "usehooks-ts";
 import { FoldersMap } from "../folders-map";
 import { useRef } from "react";
+import { useParams } from "next/navigation";
 
 export function BreadcrumbInventory() {
   const refButtonClose = useRef<HTMLButtonElement | null>(null);
   const { inventory } = useInventory();
+  const { inventory_id }: { inventory_id: string } = useParams();
   const { lang } = useDictionary();
   const { width } = useWindowSize();
   const { dataFolders } = useInventoryFolders();
@@ -54,9 +57,14 @@ export function BreadcrumbInventory() {
                 <ChevronDownIcon className="icon" />
               </DropdownMenuTrigger>
               <DropdownMenuContent className="md:hidden" align="start">
-                <DropdownMenuItem className="flex items-center gap-1">
-                  <Settings className="icon" />
-                  Settings
+                <DropdownMenuItem asChild>
+                  <Link
+                    href={`/${lang}/inventory/${inventory_id}/settings`}
+                    className="flex items-center gap-1"
+                  >
+                    <Settings className="icon" />
+                    Settings
+                  </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild className="flex items-center gap-1">
                   <Drawer>
