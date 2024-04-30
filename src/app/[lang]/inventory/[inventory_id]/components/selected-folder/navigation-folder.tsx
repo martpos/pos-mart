@@ -11,7 +11,9 @@ import React from "react";
 export function NavigationFolder() {
   return (
     <nav className="flex gap-3">
-      <Button>New Product</Button>
+      <Button className="border" variant="secondary">
+        New Product
+      </Button>
       <TooltipProvider>
         <Tooltip>
           <TooltipTrigger asChild>

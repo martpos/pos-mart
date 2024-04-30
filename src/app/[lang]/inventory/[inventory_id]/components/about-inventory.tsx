@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Button, Render } from "@/components";
-import { ArrowRight, Folder, Settings } from "lucide-react";
+import { ArrowRight, Folder, Loader, Loader2, Settings } from "lucide-react";
 import { ModalCreateFolder } from "./modal-create-folder";
 import {
   useDictionary,
@@ -72,8 +72,8 @@ export function AboutInventory() {
             {recentFolders?.map(({ uuid, name }) => {
               return (
                 <Button
-                  disabled={folder === undefined}
                   onClick={() => {
+                    if (folder === undefined) return;
                     if (openFolder === uuid) {
                       if (isOpen) closeAFolder();
                       else openAFolder(uuid);
@@ -88,17 +88,22 @@ export function AboutInventory() {
                   <Render
                     condition={openFolder === uuid}
                     failed={
-                      <Folder className="icon fill-yellow-500/50 text-yellow-500" />
+                      <Folder className="icon fill-yellow-500/50 text-yellow-500 dark:text-yellow-300 dark:fill-yellow-500" />
                     }
                   >
-                    <motion.span
-                      initial={{ x: -10, opacity: 0, scale: 0 }}
-                      animate={{ x: 0, opacity: 1, scale: 1 }}
+                    <Render
+                      condition={folder !== undefined}
+                      failed={<Loader2 className="icon animate-spin" />}
                     >
-                      <ArrowRight className="icon" />
-                    </motion.span>
+                      <motion.span
+                        initial={{ x: -10, opacity: 0, scale: 0 }}
+                        animate={{ x: 0, opacity: 1, scale: 1 }}
+                      >
+                        <ArrowRight className="icon" />
+                      </motion.span>
+                    </Render>
                   </Render>
-                  <span className="w-[250px] overflow-hidden text-ellipsis">
+                  <span className="w-[250px] text-start overflow-hidden text-ellipsis">
                     {name}
                   </span>
                 </Button>

@@ -31,7 +31,9 @@ export function AllFolders() {
         </header>
         <nav className="flex gap-3">
           <ModalCreateFolder>
-            <Button className="border md:hidden">Create Folder</Button>
+            <Button className="border md:hidden" variant="secondary">
+              Create Folder
+            </Button>
           </ModalCreateFolder>
           <div className="flex h-9 w-full rounded-lg border border-input bg-transparent text-sm overflow-hidden transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50">
             <span className="w-10 flex items-center justify-center h-full">

@@ -53,7 +53,9 @@ export function BreadcrumbInventory() {
           <BreadcrumbPage>
             <DropdownMenu>
               <DropdownMenuTrigger className="flex items-center gap-1">
-                {inventory?.name}
+                <span className="max-w-[200px] whitespace-nowrap overflow-hidden text-ellipsis">
+                  {inventory?.name}
+                </span>
                 <ChevronDownIcon className="icon" />
               </DropdownMenuTrigger>
               <DropdownMenuContent className="md:hidden" align="start">
