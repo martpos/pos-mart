@@ -33,9 +33,22 @@ export interface createInventoryProps {
   description?: string;
 }
 
+export interface editInventoryProps extends createInventoryProps {}
+
 export interface resInventoryCud extends responseStatus {
   inventory: inventory;
 }
 export interface getAInventoryReturn extends responseStatus {
   inventory: inventory;
+}
+
+export interface resDeleteInventory {
+  code: number;
+  message: string;
+  data: Data;
+}
+
+interface Data {
+  folders: number;
+  inventory: string;
 }

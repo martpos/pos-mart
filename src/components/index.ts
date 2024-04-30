@@ -9,3 +9,4 @@ export * from "./data-card";
 export * from "./logo-mart";
 export * from "./not-fount";
 export * from "./render";
+export * from "./form";

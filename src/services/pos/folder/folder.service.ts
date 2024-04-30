@@ -47,3 +47,8 @@ export const createFolderService = async (
     return error.responses.data;
   }
 };
+
+export const deleteInventoryFolderService = async (inventory_id: string) => {
+  const res = await folder.delete(`/inventoryFolder/${inventory_id}`);
+  return res.data
+};

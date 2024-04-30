@@ -4,9 +4,10 @@
 import { createInventoryProps, docsInventory } from "@/models";
 import {
   createInventoryService,
+  deleteInventoryService,
   getInventoriesService,
 } from "@/services/pos/inventory/inventory.service";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   ReactNode,
   createContext,
@@ -24,9 +25,11 @@ interface ValuesContext {
   isRefrehsInventories: boolean;
   thereIsMoreInventoryToLoad: boolean;
   thereInventoriesCreated: boolean;
+  isDeletingInventory: boolean;
   ShowMoreInventories: () => void;
   refreshsInventories: () => void;
   createInventory: (data: createInventoryProps) => Promise<void>;
+  deleteInventory: (inventory_id: string, href?: string) => Promise<void>;
 }
 
 const Context = createContext<ValuesContext | null>(null);
@@ -39,6 +42,9 @@ const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
   const [thereInventoriesCreated, setThereInventoriesCreated] = useState(false);
   const [thereIsMoreInventoryToLoad, setThereIsMoreInventoryToLoad] =
     useState(true);
+  const [isDeletingInventory, setIsDeletingInventory] = useState(false);
+  const { push } = useRouter();
+
   const path = usePathname();
   const { lang } = useDictionary();
   const { increment: nextPage, count: page, reset: resetPage } = useCounter(2);
@@ -119,6 +125,20 @@ const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
     }
   };
 
+  const deleteInventory = async (inventory_id: string, href?: string) => {
+    setIsDeletingInventory(true);
+    const data = await deleteInventoryService(inventory_id);
+    toast.success(data.message, {
+      cancel: {
+        label: "Close",
+        onClick() {},
+      },
+    });
+    setIsDeletingInventory(false);
+    refreshsInventories();
+    href && push(`/${lang}` + href);
+  };
+
   useEffect(() => {
     if (inventories !== undefined) {
       setThereInventoriesCreated(inventories?.totalDocs === 0);
@@ -145,6 +165,8 @@ const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
         refreshsInventories,
         thereIsMoreInventoryToLoad,
         thereInventoriesCreated,
+        deleteInventory,
+        isDeletingInventory,
       }}
     >
       {children}

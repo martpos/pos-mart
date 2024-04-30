@@ -3,13 +3,24 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { cn, getAInventoryReturn, inventory } from "@/models";
-import { getAInventoryService } from "@/services/pos/inventory/inventory.service";
+import {
+  cn,
+  editInventoryProps,
+  getAInventoryReturn,
+  inventory,
+} from "@/models";
+import {
+  deleteInventoryService,
+  editInventoryService,
+  getAInventoryService,
+} from "@/services/pos/inventory/inventory.service";
+import { toast } from "sonner";
 
 interface ValuesGetAInventory {
   inventory: inventory | undefined;
   inventoryData: getAInventoryReturn | undefined;
   refreshInventory: () => void;
+  editInventory: (inventory: editInventoryProps) => Promise<void>;
 }
 
 const InventoryContext = createContext<ValuesGetAInventory | null>(null);
@@ -32,6 +43,14 @@ const InventoryProvider = ({ children }: cn) => {
     setInventoryData(data);
   };
 
+  const editInventory = async (inventory: editInventoryProps) => {
+    const data = await editInventoryService(inventory, inventory_id);
+    if (data.code === 200) {
+      toast.success(data.message);
+      refreshInventory();
+    }
+  };
+
   useEffect(() => {
     getInventory();
   }, [refresh, inventory_id]);
@@ -42,6 +61,7 @@ const InventoryProvider = ({ children }: cn) => {
         inventory,
         inventoryData,
         refreshInventory,
+        editInventory,
       }}
     >
       {children}

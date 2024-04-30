@@ -6,8 +6,11 @@ import {
   createInventoryProps,
   resInventoryCud,
   getAInventoryReturn,
+  editInventoryProps,
+  resDeleteInventory,
 } from "@/models";
 import { query, queryString } from "@/utilities";
+import { deleteInventoryFolderService } from "../folder/folder.service";
 
 inventory.interceptors.request.use(setTokenInterceptor);
 inventory.interceptors.response.use((response) => response, handleAuthErrors);
@@ -29,6 +32,17 @@ export const getInventoriesService = async (
   }
 };
 
+export const getAInventoryService = async (
+  id: string
+): Promise<getAInventoryReturn> => {
+  try {
+    const res = await inventory.get(`/inventory/${id}`);
+    return res.data;
+  } catch (error: any) {
+    return error.response.data;
+  }
+};
+
 export const createInventoryService = async (
   create: createInventoryProps
 ): Promise<resInventoryCud> => {
@@ -40,13 +54,31 @@ export const createInventoryService = async (
   }
 };
 
-export const getAInventoryService = async (
+export const editInventoryService = async (
+  data: editInventoryProps,
+  inventory_id: string
+): Promise<resInventoryCud> => {
+  const res = await inventory.put(`/inventory/${inventory_id}`, data);
+  return res.data;
+};
+
+export const deleteInventoryService = async (
   id: string
-): Promise<getAInventoryReturn> => {
-  try {
-    const res = await inventory.get(`/inventory/${id}`);
-    return res.data;
-  } catch (error: any) {
-    return error.response.data;
-  }
+): Promise<resDeleteInventory> => {
+  const res = await Promise.all([
+    (await inventory.delete(`/inventory/${id}`)).data,
+    deleteInventoryFolderService(id),
+  ]);
+  const inventory_name = res[0].inventory?.name;
+  const folders_count = res[1].folders?.deletedCount;
+  const products_count = 0;
+  const data = {
+    code: 200,
+    message: `${inventory_name} with ${folders_count} folders and ${products_count} products has been successfully deleted`,
+    data: {
+      folders: res[1].folders,
+      inventory: res[0].inventory,
+    },
+  };
+  return data;
 };

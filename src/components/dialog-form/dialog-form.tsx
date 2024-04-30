@@ -1,8 +1,8 @@
 "use client";
 
 import { TextColor } from "mart-next";
-import { useForm } from "react-hook-form";
-import { useRef } from "react";
+import { Message, ValidationRule, useForm } from "react-hook-form";
+import { useEffect, useRef } from "react";
 import { DialogFormProps } from "./types";
 import {
   Button,
@@ -16,6 +16,7 @@ import {
   Input,
   Label,
 } from "@/components";
+import clsx from "clsx";
 
 export function DialogForm(props: DialogFormProps) {
   const {
@@ -46,10 +47,8 @@ export function DialogForm(props: DialogFormProps) {
         <form
           onSubmit={handleSubmit(async (data) => {
             form?.handleSubmit(data);
-            if (closedButtonRef.current) {
-              closedButtonRef.current.click();
-            }
             reset();
+            if (closedButtonRef.current) closedButtonRef.current.click();
           })}
           className="flex flex-col gap-5"
         >
