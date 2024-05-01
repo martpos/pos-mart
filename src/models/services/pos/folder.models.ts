@@ -44,6 +44,17 @@ export interface returnFolders extends responseStatus {
   folders: docsFolder;
 }
 
+export interface resDeleteFolders extends responseStatus {
+  folders: docsFolder;
+}
+
 export interface returnFolder extends responseStatus {
   folder: folder;
+}
+
+export interface resDeleteInventoryFolder extends responseStatus {
+  folders: {
+    acknowledged: boolean;
+    deletedCount: number;
+  };
 }

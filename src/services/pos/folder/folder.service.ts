@@ -5,6 +5,8 @@ import {
   resFolderCud,
   returnFolders,
   returnFolder,
+  resDeleteInventory,
+  resDeleteInventoryFolder,
 } from "@/models";
 import { query, queryString } from "@/utilities";
 
@@ -48,7 +50,9 @@ export const createFolderService = async (
   }
 };
 
-export const deleteInventoryFolderService = async (inventory_id: string) => {
+export const deleteInventoryFolderService = async (
+  inventory_id: string
+): Promise<resDeleteInventoryFolder> => {
   const res = await folder.delete(`/inventoryFolder/${inventory_id}`);
-  return res.data
+  return res.data;
 };

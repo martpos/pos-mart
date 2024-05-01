@@ -42,13 +42,16 @@ export interface getAInventoryReturn extends responseStatus {
   inventory: inventory;
 }
 
-export interface resDeleteInventory {
-  code: number;
-  message: string;
-  data: Data;
+export interface resDeleteInventory extends responseStatus {
+  inventory: inventory;
 }
 
-interface Data {
-  folders: number;
-  inventory: string;
+export interface resDeleteInventoryContent extends responseStatus {
+  data: {
+    folders: {
+      acknowledged: boolean;
+      deletedCount: number;
+    };
+    inventory: inventory;
+  };
 }

@@ -8,6 +8,7 @@ import {
   getAInventoryReturn,
   editInventoryProps,
   resDeleteInventory,
+  resDeleteInventoryContent,
 } from "@/models";
 import { query, queryString } from "@/utilities";
 import { deleteInventoryFolderService } from "../folder/folder.service";
@@ -63,21 +64,30 @@ export const editInventoryService = async (
 };
 
 export const deleteInventoryService = async (
-  id: string
+  inventory_id: string
 ): Promise<resDeleteInventory> => {
+  const res = await inventory.delete(`/inventory/${inventory_id}`);
+  return res.data;
+};
+
+export const deleteInventoryContentService = async (
+  inventory_id: string
+): Promise<resDeleteInventoryContent> => {
   const res = await Promise.all([
-    (await inventory.delete(`/inventory/${id}`)).data,
-    deleteInventoryFolderService(id),
+    deleteInventoryService(inventory_id),
+    deleteInventoryFolderService(inventory_id),
   ]);
-  const inventory_name = res[0].inventory?.name;
-  const folders_count = res[1].folders?.deletedCount;
+  const inventory_name = res[0].inventory.name;
+  const folders_count = res[1].folders.deletedCount;
   const products_count = 0;
+  const message = `${inventory_name} with ${folders_count} folders and ${products_count} products has been successfully deleted`;
+
   const data = {
+    message,
     code: 200,
-    message: `${inventory_name} with ${folders_count} folders and ${products_count} products has been successfully deleted`,
     data: {
-      folders: res[1].folders,
       inventory: res[0].inventory,
+      folders: res[1].folders,
     },
   };
   return data;

@@ -6,13 +6,17 @@ import { useSession } from "next-auth/react";
 import { cn, docsFolder, folder, returnFolders } from "@/models";
 import { getInventoryFoldersService } from "@/services/pos/folder";
 import { useParams } from "next/navigation";
-import { createFolderService } from "@/services/pos/folder/folder.service";
+import {
+  createFolderService,
+  deleteInventoryFolderService,
+} from "@/services/pos/folder/folder.service";
 import { toast } from "sonner";
 
 interface ValuesInventoryFolders {
   folders: folder[] | undefined;
   recentFolders: folder[] | undefined;
   dataFolders: returnFolders | undefined;
+  deleteInventoryFolders: () => Promise<void>;
   createFolderInInventory: (
     name: string,
     description?: string
@@ -49,6 +53,14 @@ const InventoryFoldersProvider = ({ children }: cn) => {
     }
   };
 
+  const deleteInventoryFolders = async () => {
+    const data = await deleteInventoryFolderService(inventory_id);
+    if (data?.code === 200) {
+      toast.success(data.message);
+      refreshFolders();
+    }
+  };
+
   const createFolderInInventory = async (
     name: string,
     description?: string
@@ -82,6 +94,7 @@ const InventoryFoldersProvider = ({ children }: cn) => {
         dataFolders,
         recentFolders,
         createFolderInInventory,
+        deleteInventoryFolders,
       }}
     >
       {children}
