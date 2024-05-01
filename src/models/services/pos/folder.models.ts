@@ -4,7 +4,7 @@ export interface CreateFolder {
   inventory_id: string;
 }
 
-export interface responseStatus {
+interface responseStatus {
   code?: number;
   message?: string;
 }

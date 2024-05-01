@@ -1,2 +1,2 @@
 export { Form } from './form';
-export { PropsForm } from './types';
+export type { PropsForm } from './types';
