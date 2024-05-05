@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Button,
   Tooltip,
@@ -5,20 +7,32 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components";
-import { RefreshCcw, Search } from "lucide-react";
-import React from "react";
+import { useDictionary, useFolder, useInventory } from "@/contexts";
+import { useProductMethodsCUD } from "@/contexts/pos/product";
+import { useFolderProducts } from "@/contexts/pos/product/folder-products.context";
+import { RotateCw, Search } from "lucide-react";
+import Link from "next/link";
+import { useParams } from "next/navigation";
 
 export function NavigationFolder() {
+  const { createProduct } = useProductMethodsCUD();
+  const { inventory } = useInventory();
+  const { folder } = useFolder();
+  const { refreshFolderProducts } = useFolderProducts();
+  const { lang } = useDictionary();
+
   return (
     <nav className="flex gap-3">
-      <Button className="border" variant="secondary">
-        New Product
+      <Button asChild className="border" variant="secondary">
+        <Link href={`/${lang}/inventory/${inventory?.uuid}/createProduct`}>
+          New Product
+        </Link>
       </Button>
       <TooltipProvider>
         <Tooltip>
           <TooltipTrigger asChild>
             <Button variant="outline" className="w-fit px-[9px]">
-              <RefreshCcw className={`icon`} />
+              <RotateCw className={`icon`} />
             </Button>
           </TooltipTrigger>
           <TooltipContent>

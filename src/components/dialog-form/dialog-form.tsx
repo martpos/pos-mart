@@ -16,7 +16,6 @@ import {
   Input,
   Label,
 } from "@/components";
-import clsx from "clsx";
 
 export function DialogForm(props: DialogFormProps) {
   const {
@@ -27,6 +26,7 @@ export function DialogForm(props: DialogFormProps) {
       trigger: <Button>Open</Button>,
       buttons: { closed: "Close", success: "Submit" },
     },
+    children,
   } = props;
   const {
     register,
@@ -61,6 +61,8 @@ export function DialogForm(props: DialogFormProps) {
                   placeholder,
                   register: key,
                   required,
+                  type,
+                  value,
                 } = input;
 
                 return (
@@ -77,6 +79,7 @@ export function DialogForm(props: DialogFormProps) {
                         minLength: options?.minLength as any,
                         pattern: options?.pattern as any,
                       })}
+                      type={type}
                       placeholder={placeholder}
                       className={`${errors[key!] ? "border-red-500 focus-visible:ring-0" : ""}`}
                     />
@@ -87,6 +90,7 @@ export function DialogForm(props: DialogFormProps) {
                 );
               })}
           </div>
+          {children}
           <div className="flex gap-3 w-full justify-between">
             <DialogClose ref={closedButtonRef} asChild>
               <Button

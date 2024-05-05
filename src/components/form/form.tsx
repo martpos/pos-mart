@@ -1,19 +1,18 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
-import { TextColor } from "mart-next";
 import { useForm } from "react-hook-form";
 import { useEffect, useState } from "react";
-import { Button, Input, Label, Render } from "@/components";
+import { Button, Render } from "@/components";
 import { PropsForm } from "./types";
 import { Loader2 } from "lucide-react";
-import clsx from "clsx";
+import { clsx } from "clsx";
+import { InputForm } from "./input-form";
 
 export function Form({
   fnSubmit,
-
+  fnWatch,
   inputs,
-  effect,
   button_submit = {
     text: "Submit",
   },
@@ -22,56 +21,24 @@ export function Form({
   },
 }: PropsForm) {
   const {
-    register,
     handleSubmit,
     reset,
-    formState: { errors },
+    watch,
     setValue,
+    register,
+    formState: { errors },
   } = useForm();
   const [isSubmit, setIsSubmit] = useState(false);
-  const [fields, setFields] = useState(
-    inputs?.map(({ value, register }) => {
-      return {
-        value,
-        register,
-      };
-    })
-  );
+  const { taxes, base_price } = watch();
 
   useEffect(() => {
-    setFields(
-      inputs?.map(({ value, register }) => {
-        return {
-          value,
-          register,
-        };
-      })
-    );
-  }, [inputs]);
-
-  useEffect(() => {
-    function setDefaultsValues() {
-      if (fields) {
-        return fields.map(({ value, register }) => {
-          return setValue(register!, value);
-        });
-      }
-    }
-    setDefaultsValues();
-  }, [inputs, fields, effect]);
+    fnWatch && fnWatch(watch(), setValue);
+  }, [taxes, base_price]);
 
   return (
     <form
       onSubmit={handleSubmit(async (data) => {
         setIsSubmit(true);
-        setFields(
-          fields?.map(({ register }) => {
-            return {
-              register,
-              value: data[register!],
-            };
-          })
-        );
         if (fnSubmit) {
           await fnSubmit(data);
         }
@@ -94,40 +61,23 @@ export function Form({
                 required,
                 default_message,
                 type,
+                value,
               } = input;
 
               return (
-                <div key={label} className="flex flex-col gap-1 w-full">
-                  <Label>
-                    {label} {required && TextColor("*", "red")}
-                  </Label>
-                  <Input
-                    {...register(key!, {
-                      required: options?.required,
-                      max: options?.max,
-                      min: options?.min,
-                      maxLength: options?.maxLength as any,
-                      minLength: options?.minLength as any,
-                      pattern: options?.pattern as any,
-                    })}
-                    type={type}
-                    placeholder={placeholder}
-                    className={clsx({
-                      "border-red-500 focus-visible:ring-0": errors?.[key!],
-                    })}
-                  />
-
-                  <span
-                    className={clsx("text-xs h-[10px] w-full", {
-                      "text-red-500": errors?.[key!],
-                      "text-neutral-500": !errors?.[key!],
-                    })}
-                  >
-                    {errors?.[key!]
-                      ? (errors[key!]!.message as string)
-                      : default_message}
-                  </span>
-                </div>
+                <InputForm
+                  key={label}
+                  label={label}
+                  default_message={default_message}
+                  options={options}
+                  placeholder={placeholder}
+                  required={required}
+                  type={type}
+                  value={value}
+                  name={key}
+                  register={register}
+                  errors={errors}
+                />
               );
             })}
         </div>

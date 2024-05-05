@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Table,
   TableBody,
@@ -7,26 +9,59 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { useFolderProducts } from "@/contexts/pos/product/folder-products.context";
+import { FormatPrice } from "@/utilities";
 
 export function ProductsTableFolder() {
+  const { folderProducts } = useFolderProducts();
+
   return (
     <Table>
       <TableCaption>A list of your recent invoices.</TableCaption>
       <TableHeader>
         <TableRow>
-          <TableHead className="w-[100px]">Invoice</TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead>Method</TableHead>
-          <TableHead className="text-right">Amount</TableHead>
+          <TableHead className="w-[100px]">Name</TableHead>
+          <TableHead>Code</TableHead>
+          <TableHead>Quantity</TableHead>
+          <TableHead>Taxes</TableHead>
+          <TableHead>Initial Cost</TableHead>
+          <TableHead>Base Price</TableHead>
+          <TableHead>Final Price</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
-        <TableRow>
-          <TableCell className="font-medium">INV001</TableCell>
-          <TableCell>Paid</TableCell>
-          <TableCell>Credit Card</TableCell>
-          <TableCell className="text-right">$250.00</TableCell>
-        </TableRow>
+        {folderProducts?.map(
+          ({
+            uuid,
+            name,
+            code,
+            quantity_available,
+            taxes,
+            initial_cost,
+            base_price,
+            final_price,
+          }) => {
+            return (
+              <TableRow key={uuid}>
+                <TableCell className="font-medium">{name}</TableCell>
+                <TableCell className="font-medium">{code}</TableCell>
+                <TableCell className="font-medium">
+                  {quantity_available}
+                </TableCell>
+                <TableCell className="font-medium">{taxes}</TableCell>
+                <TableCell className="font-medium">
+                  {FormatPrice(initial_cost)}
+                </TableCell>
+                <TableCell className="font-medium">
+                  {FormatPrice(base_price)}
+                </TableCell>
+                <TableCell className="font-medium">
+                  {FormatPrice(final_price)}
+                </TableCell>
+              </TableRow>
+            );
+          }
+        )}
       </TableBody>
     </Table>
   );

@@ -29,7 +29,7 @@ import { Upload } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 
 export default function AccountPage() {
-  const { account, uploadImageAccount } = useAccount();
+  const { account, uploadImageAccount, editAccount } = useAccount();
   const { dict } = useDictionary();
   const { basic_info, contact, country, gender, image, privacy, username } =
     dict.page.account.cards;
@@ -110,7 +110,9 @@ export default function AccountPage() {
             <section className="flex max-w-[500px] flex-col gap-5 w-full">
               <H3 className="w-full border-b">{basic_info.title}</H3>
               <Form
-                effect={account}
+                fnSubmit={async (data) => {
+                  await editAccount(data);
+                }}
                 button_submit={{
                   text: "Save Changes",
                   variant: "secondary",
@@ -131,8 +133,8 @@ export default function AccountPage() {
                         message: "Your name is required",
                       },
                       maxLength: {
-                        value: 25,
-                        message: "The maximum number of characters is 25",
+                        value: 53,
+                        message: "The maximum number of characters is 53",
                       },
                     },
                   },
@@ -146,8 +148,8 @@ export default function AccountPage() {
                     required: false,
                     options: {
                       maxLength: {
-                        value: 25,
-                        message: "The maximum number of characters is 25",
+                        value: 53,
+                        message: "The maximum number of characters is 53",
                       },
                     },
                   },
@@ -200,7 +202,9 @@ export default function AccountPage() {
           <section className="flex max-w-[500px] flex-col gap-5 w-full">
             <H3 className="w-full border-b">{contact.title}</H3>
             <Form
-              effect={account}
+              fnSubmit={async (data) => {
+                await editAccount(data);
+              }}
               button_submit={{
                 text: "Save Changes",
                 variant: "secondary",
@@ -211,12 +215,15 @@ export default function AccountPage() {
                   label: contact.fields.email.label,
                   placeholder: contact.fields.email.placeholder,
                   register: "email",
-                  default_message:
-                    "Although it is not required, what are your last names?",
+                  default_message: "Enter your email address here",
                   value: account?.email,
                   required: false,
                   type: "email",
                   options: {
+                    maxLength: {
+                      value: 256,
+                      message: "The maximum number of characters is 256",
+                    },
                     pattern: {
                       value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
                       message: "Please enter a valid email address",
@@ -229,7 +236,9 @@ export default function AccountPage() {
           <section className="flex max-w-[500px] flex-col gap-5 w-full">
             <H3 className="w-full border-b">{username.title}</H3>
             <Form
-              effect={account}
+              fnSubmit={async (data) => {
+                await editAccount(data);
+              }}
               button_submit={{
                 text: "Save Changes",
                 variant: "secondary",
@@ -240,8 +249,7 @@ export default function AccountPage() {
                   label: "Alias",
                   placeholder: username.input.placeholder,
                   register: "alias",
-                  default_message:
-                    "Although it is not required, what are your last names?",
+                  default_message: "Enter your alias here",
                   value: account?.username,
                   required: false,
                   options: {
@@ -249,9 +257,13 @@ export default function AccountPage() {
                       value: true,
                       message: "Alias is required",
                     },
+                    minLength: {
+                      value: 4,
+                      message: "The minimum number of characters is 4",
+                    },
                     maxLength: {
-                      value: 122,
-                      message: "The maximum number of characters is 122",
+                      value: 64,
+                      message: "The maximum number of characters is 64",
                     },
                   },
                 },
@@ -266,7 +278,7 @@ export default function AccountPage() {
               <div className="flex gap-3 max-sm:flex-col sm:items-center">
                 <Select
                   onValueChange={(e) => {
-                    // editAccount({ person: e });
+                    editAccount({ person: e });
                   }}
                   value={account?.person}
                 >
@@ -288,7 +300,7 @@ export default function AccountPage() {
                 </Select>
               </div>
               <span className="text-xs text-neutral-500">
-                How do you identify
+                Select your gender here
               </span>
             </div>
           </section>
@@ -300,7 +312,7 @@ export default function AccountPage() {
               <div className="flex gap-3 max-sm:flex-col sm:items-center">
                 <Select
                   onValueChange={(e) => {
-                    // editAccount({ country: e });
+                    editAccount({ country: e });
                   }}
                   value={account?.country}
                 >
@@ -322,7 +334,7 @@ export default function AccountPage() {
                 </Select>
               </div>
               <span className="text-xs text-neutral-500">
-                From which country do you come from?
+                Select your country here
               </span>
             </div>
           </section>

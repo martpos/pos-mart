@@ -21,7 +21,7 @@ export function ModalFolders({ children }: cn) {
   const refButtonClose = useRef<HTMLButtonElement | null>(null);
   const { inventory } = useInventory();
   const { width } = useWindowSize();
-  const { dataFolders } = useInventoryFolders();
+  const { dataFolders, folders } = useInventoryFolders();
 
   return (
     <Render condition={width >= 768}>
@@ -44,6 +44,7 @@ export function ModalFolders({ children }: cn) {
           <Render condition={dataFolders?.folders.totalDocs !== 0}>
             <div className="w-full h-[400px] flex flex-col overflow-scroll">
               <FoldersMap
+                folders={folders}
                 onClick={() => {
                   if (refButtonClose.current) {
                     refButtonClose.current.click();

@@ -38,15 +38,15 @@ export function BreadcrumbInventory() {
   const { inventory_id }: { inventory_id: string } = useParams();
   const { lang } = useDictionary();
   const { width } = useWindowSize();
-  const { dataFolders } = useInventoryFolders();
+  const { dataFolders, folders } = useInventoryFolders();
 
   return (
     <Render condition={width <= 768}>
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink href={`/${lang}/inventory`}>
-              Inventories
+            <BreadcrumbLink asChild>
+              <Link href={`/${lang}/inventory`}>Inventories</Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
@@ -96,6 +96,7 @@ export function BreadcrumbInventory() {
                       <Render condition={dataFolders?.folders.totalDocs !== 0}>
                         <div className="w-full pb-5 px-5 h-[400px] flex flex-col overflow-scroll">
                           <FoldersMap
+                            folders={folders}
                             onClick={() => {
                               if (refButtonClose.current) {
                                 refButtonClose.current.click();

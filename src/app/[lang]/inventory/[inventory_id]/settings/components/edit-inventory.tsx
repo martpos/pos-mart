@@ -1,10 +1,11 @@
 "use client";
 
 import { Form, H3 } from "@/components";
-import { useInventory } from "@/contexts";
+import { useInventories, useInventory } from "@/contexts";
 
 export function EditInventory() {
   const { inventory, editInventory } = useInventory();
+  const { refreshsInventories } = useInventories();
 
   return (
     <section className="flex max-w-[500px] flex-col gap-5 w-full">
@@ -15,6 +16,7 @@ export function EditInventory() {
             name: data.name,
             description: data.description,
           });
+          refreshsInventories();
         }}
         inputs={[
           {

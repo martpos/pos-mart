@@ -14,11 +14,13 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { useOpenFolder } from "../../context/seleted-folder";
 
 export function DeleteInventory() {
   const { deleteInventory } = useInventories();
   const { inventory } = useInventory();
   const { deleteInventoryFolders } = useInventoryFolders();
+  const { closeAFolder } = useOpenFolder();
 
   const deleteInventoryAlertDialog = (
     <AlertDialog>
@@ -69,7 +71,12 @@ export function DeleteInventory() {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction onClick={deleteInventoryFolders}>
+          <AlertDialogAction
+            onClick={() => {
+              deleteInventoryFolders();
+              closeAFolder();
+            }}
+          >
             Delete content from this inventory
           </AlertDialogAction>
         </AlertDialogFooter>

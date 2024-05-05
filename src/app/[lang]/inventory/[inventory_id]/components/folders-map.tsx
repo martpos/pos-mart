@@ -1,17 +1,18 @@
 "use client";
 
 import { Button, Render } from "@/components";
-import { useFolder, useInventoryFolders } from "@/contexts";
-import { ArrowRight, Folder, FolderOpen } from "lucide-react";
+import { useFolder } from "@/contexts";
+import { ArrowRight, Folder } from "lucide-react";
 import { useOpenFolder } from "../context/seleted-folder";
+import { folder } from "@/models";
 
 interface Props {
   onClick?: () => void;
   layout?: "grid" | "rows";
+  folders: folder[] | undefined;
 }
 
-export function FoldersMap({ onClick, layout = "rows" }: Props) {
-  const { folders } = useInventoryFolders();
+export function FoldersMap({ onClick, layout = "rows", folders }: Props) {
   const { folder } = useFolder();
   const { openFolder, openAFolder, closeAFolder, isOpen } = useOpenFolder();
 

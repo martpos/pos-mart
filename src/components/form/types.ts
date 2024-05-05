@@ -1,8 +1,17 @@
 import { HTMLInputTypeAttribute } from "react";
-import { Message, ValidationRule } from "react-hook-form";
+import {
+  FieldValues,
+  Message,
+  UseFormSetValue,
+  UseFormWatch,
+  ValidationRule,
+} from "react-hook-form";
 
 export interface PropsForm {
-  effect?: any;
+  fnWatch?: (
+    watch: FieldValues,
+    setValue: UseFormSetValue<FieldValues>
+  ) => void;
   inputs?: {
     label?: string;
     type?: HTMLInputTypeAttribute | undefined;

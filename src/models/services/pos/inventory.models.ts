@@ -3,7 +3,7 @@ export interface responseStatus {
   message?: string;
 }
 
-export interface docsInventory extends responseStatus {
+export interface docsInventory {
   docs?: inventory[] | undefined;
   totalDocs?: number;
   limit?: number;

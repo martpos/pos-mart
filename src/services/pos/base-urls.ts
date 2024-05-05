@@ -3,3 +3,4 @@ export const POS_BASE_URL =
 
 export const INVENTORY_BASE_URL = POS_BASE_URL + "/inventory";
 export const FOLDER_BASE_URL = POS_BASE_URL + "/folder";
+export const PRODUCT_BASE_URL = POS_BASE_URL + "/product";
