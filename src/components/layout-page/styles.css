@@ -1,0 +1,8 @@
+@keyframes bg {
+  from {
+    background-color: transparent;
+  }
+  to {
+    background-color: initial;
+  }
+}
