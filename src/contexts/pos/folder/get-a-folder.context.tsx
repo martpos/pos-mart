@@ -1,0 +1,64 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+"use client";
+
+import { createContext, useContext, useEffect, useState } from "react";
+import { cn, folder, returnFolder } from "@/models";
+import { getAFolder } from "@/services/pos/folder/folder.service";
+import { useReadLocalStorage } from "usehooks-ts";
+
+interface Values {
+  folder: folder | undefined;
+  dataFolder: returnFolder | undefined;
+  refreshFolder: () => void;
+}
+
+const FolderContext = createContext({});
+
+const FolderProvider = ({ children }: cn) => {
+  const [folder, setfolder] = useState<folder | undefined | null>();
+  const [dataFolder, setDataFolder] = useState<returnFolder | undefined | null>(
+    undefined
+  );
+  const [refresh, setRefresh] = useState(false);
+  const folder_id = useReadLocalStorage<string | null>("open-folder-id");
+
+  const refreshFolder = () => {
+    setRefresh(!refresh);
+  };
+
+  const getFolder = async () => {
+    setDataFolder(undefined);
+    setfolder(undefined);
+    const data = await getAFolder(folder_id as string);
+    setfolder(data.folder);
+    setDataFolder(data);
+  };
+
+  useEffect(() => {
+    if (folder_id === null) {
+      setDataFolder(null);
+      setfolder(null);
+      return;
+    }
+    getFolder();
+  }, [refresh, folder_id]);
+
+  return (
+    <FolderContext.Provider
+      value={{
+        folder,
+        dataFolder,
+        refreshFolder,
+      }}
+    >
+      {children}
+    </FolderContext.Provider>
+  );
+};
+
+const useFolder = () => {
+  const context = useContext(FolderContext) as Values;
+  return context;
+};
+
+export { FolderProvider, useFolder };
