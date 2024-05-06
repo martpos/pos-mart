@@ -1,87 +1,105 @@
 "use client";
 
-import { Form, H1, H3, Input, Label } from "@/components";
+import Link from "next/link";
+import { Button, Form, H1, H3, Label, Render } from "@/components";
 import { useDictionary, useFolder, useInventory } from "@/contexts";
 import { useProductMethodsCUD } from "@/contexts/pos/product";
-import { clsx } from "clsx";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Equal, Plus, RefreshCw } from "lucide-react";
+import { InputProps } from "@/components/form";
+import { InputForm } from "@/components/form/input-form";
+import { useForm } from "react-hook-form";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { TextColor } from "mart-next";
-import Link from "next/link";
-import { HTMLInputTypeAttribute } from "react";
-import { Message, ValidationRule, useForm } from "react-hook-form";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
-interface InputProps {
-  label?: string;
-  type?: HTMLInputTypeAttribute | undefined;
-  key?: string;
-  placeholder?: string;
-  required?: boolean;
-  value?: string | undefined;
-  default_message?: string;
-  options?: {
-    required?: Message | ValidationRule<boolean>;
-    min?: ValidationRule<number | string>;
-    max?: ValidationRule<number | string>;
-    maxLength?: ValidationRule<number | string>;
-    minLength?: ValidationRule<number | string>;
-    pattern?: ValidationRule;
-  };
-}
-
-export function InputForm({
-  label,
-  default_message,
-  options,
-  placeholder,
-  key,
-  required,
-  type,
-  value,
-}: InputProps) {
-  const {
-    register,
-    formState: { errors },
-  } = useForm();
-
-  return (
-    <div key={label} className="flex flex-col gap-1 w-full">
-      <Label>
-        {label} {required && TextColor("*", "red")}
-      </Label>
-      <Input
-        {...register(key!, {
-          required: options?.required,
-          max: options?.max,
-          min: options?.min,
-          maxLength: options?.maxLength as any,
-          minLength: options?.minLength as any,
-          pattern: options?.pattern as any,
-        })}
-        defaultValue={value!}
-        type={type}
-        placeholder={placeholder}
-        className={clsx({
-          "border-red-500 focus-visible:ring-0": errors?.[key!],
-        })}
-      />
-
-      <span
-        className={clsx("text-xs h-[10px] w-full", {
-          "text-red-500": errors?.[key!],
-          "text-neutral-500": !errors?.[key!],
-        })}
-      >
-        {errors?.[key!] ? (errors[key!]!.message as string) : default_message}
-      </span>
-    </div>
-  );
-}
+const inputs: InputProps[] = [
+  {
+    label: "Name",
+    placeholder: "Enter a precise and descriptive name",
+    required: true,
+    name: "name",
+    options: {
+      required: {
+        value: true,
+        message: "Name is required",
+      },
+      maxLength: {
+        value: 25,
+        message: `The maximum character is 25`,
+      },
+    },
+  },
+  {
+    label: "Description",
+    placeholder: "Brief description of your folder",
+    name: "description",
+    required: false,
+    options: {
+      maxLength: {
+        value: 82,
+        message: `The maximum character is 82`,
+      },
+    },
+  },
+  {
+    label: "Code",
+    placeholder: "Bar code of product",
+    name: "code",
+    required: true,
+    options: {
+      required: {
+        value: true,
+        message: "Bar code is required",
+      },
+    },
+  },
+  {
+    label: "Initial Cost",
+    placeholder: "Initial Cost of product",
+    name: "initial_cost",
+    required: false,
+  },
+];
 
 export default function CreateProductPage() {
-  const { lang } = useDictionary();
   const { folder } = useFolder();
   const { inventory } = useInventory();
   const { createProduct } = useProductMethodsCUD();
+  const [isSycnPrices, setIsSycnPrices] = useState(false);
+  const [taxe, setTaxe] = useState(0);
+  const {
+    register,
+    formState: { errors: formErrors },
+    watch: watchForm,
+    setValue,
+    handleSubmit,
+  } = useForm();
+  const { push } = useRouter();
+  const { lang } = useDictionary();
+
+  const calculateFinalPrice = (basePrice: string, taxRate: string): number => {
+    const basePriceAsNumber = parseFloat(basePrice);
+    const taxRateAsNumber = parseFloat(taxRate);
+    const increase = basePriceAsNumber * (taxRateAsNumber / 100);
+    const finalPrice = basePriceAsNumber + increase;
+
+    return finalPrice;
+  };
+
+  const { final_price, base_price } = watchForm();
+
+  useEffect(() => {
+    const price = calculateFinalPrice(base_price, taxe.toString());
+    setIsSycnPrices(!(Number(final_price) === price));
+  }, [final_price, base_price, taxe]);
 
   return (
     <div className="w-full flex justify-center">
@@ -104,111 +122,130 @@ export default function CreateProductPage() {
         </header>
         <article className="py-5 pb-10 flex flex-col gap-5 w-full">
           <section className="flex flex-col gap-5 w-full">
-            <H3 className="w-full border-b">Create Individual Product</H3>
-            <p className="text-sm text-muted-foreground">
-              Creates a product that is sold and handled as individual units.
-            </p>
-            <div className="max-w-[500px]">
-              <form></form>
-              <Form
-                fnWatch={(watch, setValue) => {
-                  const { taxes, base_price, final_price } = watch;
-                  if (base_price === "" || taxes === "") {
-                    return;
-                  } else {
-                    const basePriceAsNumber = parseFloat(base_price);
-                    const taxesAsNumber = parseFloat(taxes);
-
-                    const increase = basePriceAsNumber * (taxesAsNumber / 100);
-                    const price = basePriceAsNumber + increase;
-
-                    if (!price) return;
-                    if (final_price === "") {
-                      setValue("final_price", price.toString());
-                    } else {
-                      const basePrice = parseFloat(final_price);
-                      const plus = basePrice * (taxesAsNumber / 100);
-                      const asd = basePrice + plus;
-
-                      setValue("final_price", asd);
-                    }
-                  }
-                }}
-                button_submit={{
-                  text: "Create Product",
-                  cn: "border",
-                  variant: "secondary",
-                }}
-                fnSubmit={async (data) => {
-                  createProduct(data);
-                }}
-                inputs={[
-                  {
-                    label: "Name",
-                    placeholder: "Enter a precise and descriptive name",
-                    register: "name",
-                    required: true,
-                    options: {
+            <div className="max-w-[600px]">
+              <form
+                // onSubmit={handleSubmit(async (data) => {
+                //   await createProduct({
+                //     inventory_id: inventory?.uuid!,
+                //     folder_id: folder?.uuid!,
+                //     taxes: taxe,
+                //     category: data.category,
+                //     base_price: data.base_price,
+                //     code: data.code,
+                //     description: data.description,
+                //     final_price: data.final_price,
+                //     initial_cost: data.initial_cost,
+                //     name: data.name,
+                //     quantity_available: data.quantity_available,
+                //   });
+                //   push(`/${push}/inventory/${inventory?.uuid}`);
+                // })}
+                className="flex flex-col gap-3 w-full"
+              >
+                {inputs.map((props) => {
+                  return (
+                    <InputForm
+                      key={props.name}
+                      register={register}
+                      errors={formErrors}
+                      {...props}
+                    />
+                  );
+                })}
+                <div className="flex gap-3 items-center">
+                  <InputForm
+                    register={register}
+                    errors={formErrors}
+                    label="Base Price"
+                    name="base_price"
+                    required
+                    type="number"
+                    placeholder="Base Price of Product"
+                  />
+                  <span className="w-10 h-10 flex items-center justify-center">
+                    <Render
+                      condition={isSycnPrices}
+                      failed={<Plus className="icon text-neutral-500" />}
+                    >
+                      <RefreshCw
+                        onClick={() => {
+                          const final_price = calculateFinalPrice(
+                            base_price,
+                            taxe.toString()
+                          );
+                          setValue("final_price", final_price!.toString());
+                        }}
+                        className="icon cursor-pointer text-neutral-500 hover:text-current"
+                      />
+                    </Render>
+                  </span>
+                  <div className="flex flex-col gap-1">
+                    <Label>Iva {TextColor("*", "red")}</Label>
+                    <Select
+                      onValueChange={(iva) => {
+                        const base_price = watchForm("base_price");
+                        if (base_price === "") return;
+                        setTaxe(Number(iva));
+                        const final_price = calculateFinalPrice(
+                          base_price,
+                          iva
+                        );
+                        setValue("final_price", final_price!.toString());
+                      }}
+                      defaultValue={taxe.toString()}
+                    >
+                      <SelectTrigger className="w-fit">
+                        <SelectValue placeholder="Iva" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {[...Array(101).keys()].map((value) => (
+                          <SelectItem key={value} value={value.toString()}>
+                            {value}%
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <span className="h-[10px] text-xs opacity-0">iva</span>
+                  </div>
+                  <span className="w-10 h-10 flex items-center justify-center">
+                    <Equal className="icon text-neutral-500" />
+                  </span>
+                  <InputForm
+                    register={register}
+                    errors={formErrors}
+                    label="Final Price"
+                    name="final_price"
+                    required
+                    options={{
                       required: {
                         value: true,
-                        message: "Name is required",
+                        message: "Final Price is required",
                       },
-                      maxLength: {
-                        value: 25,
-                        message: `The maximum character is 25`,
-                      },
+                    }}
+                    type="number"
+                    placeholder="Final Price of Product"
+                  />
+                </div>
+                <InputForm
+                  register={register}
+                  errors={formErrors}
+                  label="Quantity Available"
+                  name="quantity_available"
+                  required
+                  value={1}
+                  options={{
+                    required: {
+                      value: true,
+                      message: "Quantity Available is required",
                     },
-                  },
-                  {
-                    label: "Description",
-                    placeholder: "Brief description of your folder",
-                    register: "description",
-                    required: false,
-                    options: {
-                      maxLength: {
-                        value: 82,
-                        message: `The maximum character is 82`,
-                      },
-                    },
-                  },
-                  {
-                    label: "Code",
-                    placeholder: "Bar code of product",
-                    register: "code",
-                    required: true,
-                  },
-                  {
-                    label: "Initial Cost",
-                    placeholder: "Initial Cost of product",
-                    register: "initial_cost",
-                    required: true,
-                  },
-                  {
-                    label: "Base Price",
-                    placeholder: "Base Price of product",
-                    register: "base_price",
-                    required: true,
-                  },
-                  {
-                    label: "Final Price",
-                    placeholder: "Final Price of product",
-                    register: "final_price",
-                    required: true,
-                  },
-                  {
-                    label: "Taxes",
-                    placeholder: "Taxes of product",
-                    register: "taxes",
-                    required: true,
-                  },
-                  {
-                    label: "Quantity Available",
-                    placeholder: "Quantity Available of product",
-                    register: "quantity_available",
-                    required: true,
-                  },
-                ]}
-              />
+                  }}
+                  type="number"
+                  placeholder="Quantity Available of product"
+                />
+                <Button variant="secondary" className="border w-fit">
+                  Create product
+                </Button>
+              </form>
             </div>
           </section>
         </article>
