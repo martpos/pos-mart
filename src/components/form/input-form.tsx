@@ -10,16 +10,17 @@ import { HTMLInputTypeAttribute } from "react";
 import { Input, Label } from "@/components";
 import { clsx } from "clsx";
 
-interface InputProps {
+export interface InputProps {
   label?: string;
   type?: HTMLInputTypeAttribute | undefined;
   name?: string;
   placeholder?: string;
   required?: boolean;
-  value?: string | undefined;
+  value?: string | undefined | number;
   default_message?: string;
-  register: UseFormRegister<FieldValues>;
-  errors: FieldErrors<FieldValues>;
+  register?: UseFormRegister<FieldValues>;
+  errors?: FieldErrors<FieldValues>;
+  classNameInput?: string;
   options?: {
     required?: Message | ValidationRule<boolean>;
     min?: ValidationRule<number | string>;
@@ -41,6 +42,7 @@ export function InputForm({
   value,
   register,
   errors,
+  classNameInput,
 }: InputProps) {
   return (
     <div key={label} className="flex flex-col gap-1 w-full">
@@ -48,7 +50,7 @@ export function InputForm({
         {label} {required && TextColor("*", "red")}
       </Label>
       <Input
-        {...register(name!, {
+        {...register!(name!, {
           required: options?.required,
           max: options?.max,
           min: options?.min,
@@ -59,7 +61,7 @@ export function InputForm({
         defaultValue={value!}
         type={type}
         placeholder={placeholder}
-        className={clsx({
+        className={clsx(classNameInput, {
           "border-red-500 focus-visible:ring-0": errors?.[name!],
         })}
       />
