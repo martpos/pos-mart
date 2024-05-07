@@ -29,7 +29,7 @@ export function ModalFolders({ children }: cn) {
         <DialogTrigger asChild>{children}</DialogTrigger>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Folders</DialogTitle>
+            <DialogTitle>Select a folder</DialogTitle>
             <DialogDescription>
               All these folders belong to the{" "}
               <span className="font-semibold">{inventory?.name}</span> inventory
