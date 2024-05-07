@@ -28,7 +28,7 @@ export const getInventoryFoldersService = async (
     const res = await folder.get(url);
     return res.data;
   } catch (error: any) {
-    return error.response.data;
+    return error.response?.data;
   }
 };
 

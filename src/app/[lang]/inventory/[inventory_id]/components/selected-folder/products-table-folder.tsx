@@ -48,7 +48,7 @@ export function ProductsTableFolder() {
                 <TableCell className="font-medium">
                   {quantity_available}
                 </TableCell>
-                <TableCell className="font-medium">{taxes}</TableCell>
+                <TableCell className="font-medium">{taxes}%</TableCell>
                 <TableCell className="font-medium">
                   {FormatPrice(initial_cost)}
                 </TableCell>

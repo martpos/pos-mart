@@ -6,11 +6,11 @@ import {
   UseFormRegister,
   ValidationRule,
 } from "react-hook-form";
-import { HTMLInputTypeAttribute } from "react";
+import { HTMLAttributes, HTMLInputTypeAttribute, HTMLProps } from "react";
 import { Input, Label } from "@/components";
 import { clsx } from "clsx";
 
-export interface InputProps {
+export interface InputProps extends HTMLProps<HTMLInputElement> {
   label?: string;
   type?: HTMLInputTypeAttribute | undefined;
   name?: string;
@@ -43,6 +43,7 @@ export function InputForm({
   register,
   errors,
   classNameInput,
+  ...props
 }: InputProps) {
   return (
     <div key={label} className="flex flex-col gap-1 w-full">
@@ -50,6 +51,7 @@ export function InputForm({
         {label} {required && TextColor("*", "red")}
       </Label>
       <Input
+        {...props}
         {...register!(name!, {
           required: options?.required,
           max: options?.max,
