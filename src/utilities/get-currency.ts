@@ -1,4 +1,4 @@
-export function getCurrency(country: string): string | undefined {
+export function getCurrency(country: string): string {
   const currenciesByCountry: { [key: string]: string } = {
     ar: "ARS",
     bo: "BOB",
@@ -30,5 +30,5 @@ export function getCurrency(country: string): string | undefined {
     pr: "USD",
   };
 
-  return currenciesByCountry[country] || undefined;
+  return currenciesByCountry[country] || "USD";
 }
