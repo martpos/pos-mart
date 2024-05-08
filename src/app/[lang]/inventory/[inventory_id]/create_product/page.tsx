@@ -1,61 +1,25 @@
-import * as Icons from "lucide-react";
+"use client";
+
 import Link from "next/link";
-import React from "react";
-import clsx from "clsx";
-import { Button, H2, H3 } from "@/components";
-import { Package, ArrowLeft } from "lucide-react";
+import { H2 } from "@/components";
+import { ArrowLeft } from "lucide-react";
+import { types_product } from "./data";
+import {
+  CardTypeProduct,
+  DescriptionHeaderCreateProduct,
+  SelectFolderButton,
+} from "./components";
 
-export default function CreateProduct({ params }: { params: any }) {
-  interface ProductType {
-    name: string;
-    description: string;
-    examples: string[];
-    icon: keyof typeof Icons;
-    color: string;
-  }
+interface Props {
+  params: {
+    inventory_id: string;
+    lang: string;
+  };
+}
 
-  const types_product: ProductType[] = [
-    {
-      name: "Fast Product",
-      description:
-        "Create quick products to sell, with the name and price, later you can convert this product to something more detailed",
-      examples: ["Cereal boxes", "Diaper packs", "Battery packs"],
-      icon: "FastForward",
-      color: "violet",
-    },
-    {
-      name: "Product box/unit",
-      description:
-        "Creates products that are sold both in boxes containing multiple units and in individual units",
-      examples: ["Cereal boxes", "Diaper packs", "Battery packs"],
-      icon: "FileBox",
-      color: "amber",
-    },
-    {
-      name: "Product unit with variants",
-      description:
-        "Creates products that are sold individually but may vary in characteristics such as size, color, flavor, or design",
-      examples: ["T-shirts", "Perfume bottles", "Gift wrapping paper"],
-      icon: "Files",
-      color: "blue",
-    },
-
-    {
-      name: "Bulk product",
-      description:
-        "Creates products that are sold without a pre-established packaging, and customers can buy the desired quantity, usually measured by weight or volume",
-      examples: [
-        "Nuts (almonds, walnuts, peanuts)",
-        "Grains (rice, beans, lentils)",
-        "Bulk candies",
-      ],
-      icon: "Anvil",
-      color: "red",
-    },
-  ];
-
+export default function CreateProduct({ params }: Props) {
   return (
-    <div className="w-full flex md:pt-5 justify-center">
+    <div className="w-full flex md:py-5 pb-5 justify-center">
       <div className="flex flex-col md:items-center gap-5 md:p-5 pt-5 md:border md:bg-muted/50 rounded-md justify-center w-full md:max-w-[600px] lg:max-w-[1000px]">
         <section className="flex flex-col lg:items-start md:w-[500px] lg:w-[700px]">
           <Link
@@ -66,39 +30,18 @@ export default function CreateProduct({ params }: { params: any }) {
             <span className="text-sm">Folder</span>
           </Link>
           <H2>Create Product</H2>
-          <p className="text-neutral-500">
-            Create a product of your preference or that fits your business or
-            type of product
-          </p>
+          <DescriptionHeaderCreateProduct />
         </section>
+        <SelectFolderButton />
         <section className="border flex flex-col overflow-hidden rounded-md md:w-[500px] lg:w-[700px] bg-background">
-          {types_product.map(({ name, description, icon, color }, i, arr) => {
-            const Icon = Icons[icon] as React.ElementType;
-
-            return (
-              <div
-                className={clsx("flex items-start justify-between p-5 gap-5", {
-                  "border-b": i !== arr.length - 1,
-                })}
-                key={name}
-              >
-                <div className="flex md:items-center max-md:flex-col gap-4">
-                  <span
-                    className={`w-10 h-10 rounded-md border flex items-center justify-center bg-${color}-500/40 border-${color}-500 dark:bg-${color}-700/60`}
-                  >
-                    <Icon className={`stroke-1 w-5 h-5 text-${color}-500`} />
-                  </span>
-                  <div>
-                    <span className="font-medium">{name}</span>
-                    <p className="text-sm text-neutral-500 max-w-[300px] lg:max-w-[500px]">
-                      {description}
-                    </p>
-                  </div>
-                </div>
-                <Button variant="outline">Create</Button>
-              </div>
-            );
-          })}
+          {types_product.map((product, i, arr) => (
+            <CardTypeProduct
+              key={product.name}
+              types_product={product}
+              index={i}
+              array={arr}
+            />
+          ))}
         </section>
       </div>
     </div>

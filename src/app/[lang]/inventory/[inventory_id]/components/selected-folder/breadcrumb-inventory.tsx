@@ -31,14 +31,59 @@ import { useWindowSize } from "usehooks-ts";
 import { FoldersMap } from "../folders-map";
 import { useRef } from "react";
 import { useParams } from "next/navigation";
+import { cn } from "@/models";
+
+export function DrawerFolders({ children }: cn) {
+  const refButtonClose = useRef<HTMLButtonElement | null>(null);
+  const { inventory } = useInventory();
+  const { dataFolders, folders } = useInventoryFolders();
+  const { width } = useWindowSize();
+
+  return (
+    <Render condition={width <= 768}>
+      <Drawer>
+        <DrawerTrigger asChild>{children}</DrawerTrigger>
+        <DrawerContent>
+          <DrawerHeader>
+            <DrawerTitle>Folders</DrawerTitle>
+            <DrawerDescription>
+              All these folders belong to the{" "}
+              <span className="font-semibold">{inventory?.name}</span>
+              inventory
+            </DrawerDescription>
+          </DrawerHeader>
+          <Render condition={dataFolders?.folders.totalDocs === 0}>
+            <div className="flex flex-col w-full justify-center items-center h-[150px]">
+              <FolderX className="stroke-[0.5px] w-10 h-10 text-neutral-500" />
+              <span className="text-sm text-neutral-500">No Folders</span>
+            </div>
+          </Render>
+          <Render condition={dataFolders?.folders.totalDocs !== 0}>
+            <div className="w-full pb-5 px-5 h-[400px] flex flex-col overflow-scroll">
+              <FoldersMap
+                folders={folders}
+                onClick={() => {
+                  if (refButtonClose.current) {
+                    refButtonClose.current.click();
+                  }
+                }}
+              />
+            </div>
+          </Render>
+          <DrawerClose ref={refButtonClose} className="hidden">
+            Close
+          </DrawerClose>
+        </DrawerContent>
+      </Drawer>
+    </Render>
+  );
+}
 
 export function BreadcrumbInventory() {
-  const refButtonClose = useRef<HTMLButtonElement | null>(null);
   const { inventory } = useInventory();
   const { inventory_id }: { inventory_id: string } = useParams();
   const { lang } = useDictionary();
   const { width } = useWindowSize();
-  const { dataFolders, folders } = useInventoryFolders();
 
   return (
     <Render condition={width <= 768}>
@@ -69,47 +114,12 @@ export function BreadcrumbInventory() {
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild className="flex items-center gap-1">
-                  <Drawer>
-                    <DrawerTrigger className="flex items-center gap-1 hover:bg-muted transition-colors w-full px-2 py-1.5 text-sm rounded-sm">
+                  <DrawerFolders>
+                    <span className="flex cursor-pointer items-center gap-1 hover:bg-muted transition-colors w-full px-2 py-1.5 text-sm rounded-sm">
                       <Folders className="icon" />
                       Folders
-                    </DrawerTrigger>
-                    <DrawerContent>
-                      <DrawerHeader>
-                        <DrawerTitle>Folders</DrawerTitle>
-                        <DrawerDescription>
-                          All these folders belong to the{" "}
-                          <span className="font-semibold">
-                            {inventory?.name}
-                          </span>
-                          inventory
-                        </DrawerDescription>
-                      </DrawerHeader>
-                      <Render condition={dataFolders?.folders.totalDocs === 0}>
-                        <div className="flex flex-col w-full justify-center items-center h-[150px]">
-                          <FolderX className="stroke-[0.5px] w-10 h-10 text-neutral-500" />
-                          <span className="text-sm text-neutral-500">
-                            No Folders
-                          </span>
-                        </div>
-                      </Render>
-                      <Render condition={dataFolders?.folders.totalDocs !== 0}>
-                        <div className="w-full pb-5 px-5 h-[400px] flex flex-col overflow-scroll">
-                          <FoldersMap
-                            folders={folders}
-                            onClick={() => {
-                              if (refButtonClose.current) {
-                                refButtonClose.current.click();
-                              }
-                            }}
-                          />
-                        </div>
-                      </Render>
-                      <DrawerClose ref={refButtonClose} className="hidden">
-                        Close
-                      </DrawerClose>
-                    </DrawerContent>
-                  </Drawer>
+                    </span>
+                  </DrawerFolders>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
