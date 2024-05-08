@@ -50,34 +50,32 @@ export function SheetNavigation({ dict }: { dict: Dictionary }) {
           </div>
           <div className="flex-1">
             <nav className="grid items-start text-sm font-medium">
-              <>
-                {buttonsSection1.map(({ text, path, icon }) => {
-                  return (
-                    <Link
-                      onClick={() => {
-                        setTimeout(() => {
-                          setSheet(!sheet);
-                        }, 300);
-                      }}
-                      key={path}
-                      icon={icon}
-                      path={path}
-                    >
-                      {text}
-                    </Link>
-                  );
-                })}
-                <div className="py-3 px-2">
-                  <Separator />
-                </div>
-                {buttonsSection2.map(({ text, path, icon }) => {
-                  return (
-                    <Link key={text} icon={icon} path={path}>
-                      {text}
-                    </Link>
-                  );
-                })}
-              </>
+              {buttonsSection1.map(({ text, path, icon }) => {
+                return (
+                  <Link
+                    onClick={() => {
+                      setTimeout(() => {
+                        setSheet(!sheet);
+                      }, 300);
+                    }}
+                    key={path}
+                    icon={icon}
+                    path={path}
+                  >
+                    {text}
+                  </Link>
+                );
+              })}
+              <div className="py-3 px-2">
+                <Separator />
+              </div>
+              {buttonsSection2.map(({ text, path, icon }) => {
+                return (
+                  <Link key={text} icon={icon} path={path}>
+                    {text}
+                  </Link>
+                );
+              })}
             </nav>
           </div>
         </div>

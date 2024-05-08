@@ -7,8 +7,7 @@ import {
 } from "@/contexts";
 import { LoadingInventory } from "./components/loading-inventory";
 import { OpenFolderProvider } from "./context/seleted-folder";
-import { ProviderProductMethodsCUD } from "@/contexts/pos/product";
-import { ProviderFolderProducts } from "@/contexts/pos/product/folder-products.context";
+import { ProviderProductMethodsCUD, ProviderFolderProducts } from "@/contexts";
 
 export default function LayoutInventoryID({ children }: cn) {
   return (

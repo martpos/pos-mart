@@ -46,7 +46,7 @@ export interface docsProduct {
   nextPage?: any;
 }
 
-export interface responseStatus {
+interface responseStatus {
   code: number;
   message: string;
 }

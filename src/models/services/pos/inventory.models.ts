@@ -4,16 +4,16 @@ export interface responseStatus {
 }
 
 export interface docsInventory {
-  docs?: inventory[] | undefined;
-  totalDocs?: number;
-  limit?: number;
-  totalPages?: number;
-  page?: number;
-  pagingCounter?: number;
-  hasPrevPage?: boolean;
-  hasNextPage?: boolean;
-  prevPage?: any;
-  nextPage?: any;
+  docs: inventory[] | undefined;
+  totalDocs: number;
+  limit: number;
+  totalPages: number;
+  page: number;
+  pagingCounter: number;
+  hasPrevPage: boolean;
+  hasNextPage: boolean;
+  prevPage: any;
+  nextPage: any;
 }
 
 export interface inventory {
@@ -30,7 +30,7 @@ export interface inventory {
 
 export interface createInventoryProps {
   name: string;
-  description?: string;
+  description: string;
 }
 
 export interface editInventoryProps extends createInventoryProps {}

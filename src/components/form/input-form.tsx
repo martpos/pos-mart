@@ -10,7 +10,7 @@ import { HTMLAttributes, HTMLInputTypeAttribute, HTMLProps } from "react";
 import { Input, Label } from "@/components";
 import { clsx } from "clsx";
 
-export interface InputProps extends HTMLProps<HTMLInputElement> {
+export interface InputPropsForm extends HTMLProps<HTMLInputElement> {
   label?: string;
   type?: HTMLInputTypeAttribute | undefined;
   name?: string;
@@ -44,7 +44,7 @@ export function InputForm({
   errors,
   classNameInput,
   ...props
-}: InputProps) {
+}: InputPropsForm) {
   return (
     <div key={label} className="flex flex-col gap-1 w-full">
       <Label>

@@ -2,6 +2,7 @@
 "use client";
 
 import {
+  ButtonLoader,
   Card,
   CardContent,
   CardDescription,
@@ -9,10 +10,8 @@ import {
   CardTitle,
   Input,
   Label,
-  ButtonLoader,
 } from "@/components";
 import { useAccount, useDictionary } from "@/contexts";
-import { Dictionary } from "@/models";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 

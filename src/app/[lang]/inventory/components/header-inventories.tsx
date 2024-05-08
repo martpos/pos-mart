@@ -1,11 +1,11 @@
 "use client";
 
-import { Button, H1, H2, Tabs, TabsList, TabsTrigger } from "@/components";
-import { Counter } from "mart-next";
-import { RefreshCcw, Search } from "lucide-react";
-import { ModalCreateInventory } from "./modal-create-inventory";
+import { Button, H2, Tabs, TabsList, TabsTrigger } from "@/components";
 import { useInventories } from "@/contexts";
+import { RefreshCcw, Search } from "lucide-react";
+import { Counter } from "mart-next";
 import { useDocumentTitle } from "usehooks-ts";
+import { ModalCreateInventory } from "./modal-create-inventory";
 
 export function HeaderInventories() {
   const { inventories, refreshsInventories, isRefrehsInventories } =
@@ -14,7 +14,7 @@ export function HeaderInventories() {
 
   return (
     <div
-      className={`flex flex-col z-10 py-3 gap-3 bg-background w-full sticky top-16`}
+      className={`flex flex-col z-10 py-3 gap-3 bg-background w-full sticky top-0`}
     >
       <div className={`flex gap-1 items-center`}>
         <H2>Inventories</H2>

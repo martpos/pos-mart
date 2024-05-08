@@ -43,7 +43,7 @@ export function DeleteInventory() {
           <AlertDialogCancel>Cancel</AlertDialogCancel>
           <AlertDialogAction
             onClick={() => {
-              deleteInventory(inventory?.uuid!, "/inventory");
+              deleteInventory(inventory?.uuid ?? "", "/inventory");
             }}
           >
             Delete this inventory

@@ -18,7 +18,7 @@ inventory.interceptors.response.use((response) => response, handleAuthErrors);
 
 export const getInventoriesService = async (
   querys?: query[] | undefined
-): Promise<docsInventory | undefined> => {
+): Promise<docsInventory> => {
   try {
     const query = queryString(
       querys ?? [
@@ -28,8 +28,8 @@ export const getInventoriesService = async (
     );
     const res = await inventory.get(`/inventories?${query}`);
     return res.data.inventory;
-  } catch (error) {
-    return undefined;
+  } catch (error: any) {
+    return error.response.data;
   }
 };
 
