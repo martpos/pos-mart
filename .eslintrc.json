@@ -1,3 +1,7 @@
 {
-  "extends": "next/core-web-vitals"
+  "extends": ["plugin:oxlint/recommended", "next/core-web-vitals"],
+  "rules": {
+    "no-empty-function": "warn",
+    "no-func-assign": "error"
+  }
 }
