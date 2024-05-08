@@ -33,7 +33,7 @@ export function FormLogin({ className, ...props }: UserAuthFormProps) {
       toast.error(res.error, {
         cancel: {
           label: "Close",
-          onClick: () => {},
+          onClick: () => null,
         },
       });
     }
@@ -41,7 +41,7 @@ export function FormLogin({ className, ...props }: UserAuthFormProps) {
       toast.success("Welcome to mart", {
         cancel: {
           label: "Close",
-          onClick: () => {},
+          onClick: () => null,
         },
       });
     }

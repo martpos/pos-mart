@@ -17,7 +17,7 @@ import {
 } from "react";
 import { toast } from "sonner";
 import { useCounter } from "usehooks-ts";
-import { useDictionary } from "../../dictionary.context";
+import { useDictionary } from "../dict/dictionary.context";
 
 interface ValuesContext {
   inventories: docsInventory | undefined;
@@ -63,18 +63,12 @@ const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
     resetPage();
   };
 
-  const getCountInventories = async () => {
-    const docsInventories = await getInventoriesService();
-    const totalDocs = docsInventories?.totalDocs;
-    setInventories({ ...inventories, totalDocs });
-  };
-
   const ShowMoreInventories = async () => {
     if (inventories === undefined) {
       toast.loading("Loading Inventories plase wait..", {
         cancel: {
           label: "Close",
-          onClick() {},
+          onClick: () => null,
         },
       });
       return;
@@ -86,12 +80,12 @@ const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
       { name: "page", value: page },
       { name: "limit", value: 20 },
     ]);
-    if (page === docsInventories?.totalPages! + 1) {
+    if (page === docsInventories?.totalPages + 1) {
       setLoadingMoreInventories(false);
       toast.warning("There is no more inventory to show", {
         cancel: {
           label: "Close",
-          onClick() {},
+          onClick: () => null,
         },
       });
       return;
@@ -131,7 +125,7 @@ const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
     toast.success(data.message, {
       cancel: {
         label: "Close",
-        onClick() {},
+        onClick: () => null,
       },
     });
     setIsDeletingInventory(false);

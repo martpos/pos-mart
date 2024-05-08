@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Button } from ".";
 import { Loader } from "lucide-react";
+import { Button } from ".";
 
 interface PropsAsync {
   fn?: () => Promise<void>;
@@ -23,7 +22,7 @@ interface PropsAsync {
 }
 
 export function ButtonLoaderAsync({
-  fn = async () => {},
+  fn,
   runFn,
   variant,
   disabled,
@@ -39,7 +38,7 @@ export function ButtonLoaderAsync({
       className="w-fit max-sm:w-full flex gap-1"
       onClick={async () => {
         if (runFn) {
-          await fn();
+          fn && (await fn());
         }
       }}
     >

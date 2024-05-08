@@ -1,10 +1,10 @@
-import { Metadata } from "next";
 import { LayoutPage, Providers } from "@/components";
-import { GeistSans } from "geist/font/sans";
+import { DictionaryProvider, InventoriesProvider } from "@/contexts";
 import { defaultLocale } from "@/middleware";
 import { getDictionary } from "@/utilities/dictionaries";
+import { GeistSans } from "geist/font/sans";
+import { Metadata } from "next";
 import "./globals.css";
-import { DictionaryProvider, InventoriesProvider } from "@/contexts";
 
 interface Props {
   children: React.ReactNode;

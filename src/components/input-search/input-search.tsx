@@ -1,3 +1,5 @@
+"use client";
+
 import { Button, Render } from "@/components";
 import { Search, X } from "lucide-react";
 import { useForm } from "react-hook-form";

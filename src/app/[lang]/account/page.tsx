@@ -163,7 +163,10 @@ export default function AccountPage() {
               <Dialog>
                 <DialogTrigger>
                   <Avatar className={`h-48 w-48 rounded-md`}>
-                    <AvatarImage src={account?.image?.url!} alt="@martpos" />
+                    <AvatarImage
+                      src={account?.image?.url ?? ""}
+                      alt="@martpos"
+                    />
                     <AvatarFallback></AvatarFallback>
                   </Avatar>
                 </DialogTrigger>
@@ -176,7 +179,7 @@ export default function AccountPage() {
                   <Avatar className={`h-full w-full rounded-lg`}>
                     <AvatarImage
                       onDoubleClick={uploadImageAccount}
-                      src={account?.image?.url!}
+                      src={account?.image?.url ?? ""}
                       alt="@martpos"
                     />
                     <AvatarFallback></AvatarFallback>

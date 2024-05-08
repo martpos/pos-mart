@@ -1,8 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
-import { useParams } from "next/navigation";
 import {
   cn,
   editInventoryProps,
@@ -10,10 +8,11 @@ import {
   inventory,
 } from "@/models";
 import {
-  deleteInventoryService,
   editInventoryService,
   getAInventoryService,
 } from "@/services/pos/inventory/inventory.service";
+import { useParams } from "next/navigation";
+import { createContext, useContext, useEffect, useState } from "react";
 import { toast } from "sonner";
 
 interface ValuesGetAInventory {
@@ -26,7 +25,7 @@ interface ValuesGetAInventory {
 const InventoryContext = createContext<ValuesGetAInventory | null>(null);
 
 const InventoryProvider = ({ children }: cn) => {
-  const [inventory, setInventory] = useState<inventory | undefined>();
+  const [inventory, setInventory] = useState<inventory>();
   const [inventoryData, setInventoryData] = useState<
     getAInventoryReturn | undefined
   >();

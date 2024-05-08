@@ -1,14 +1,12 @@
 "use client";
 
-import { createProduct, product } from "@/models";
+import { createProduct } from "@/models";
 import { createProductService } from "@/services/pos/product/product.service";
 import { ReactNode, createContext, useContext, useState } from "react";
 import { toast } from "sonner";
 
 interface ValuesContext {
   createProduct: (product: createProduct) => Promise<void>;
-  updateProduct: (product_id: string) => Promise<void>;
-  deleteProduct: (product_id: string) => Promise<void>;
   isCreatingProduct: boolean;
 }
 
@@ -25,16 +23,10 @@ const Provider = ({ children }: { children: ReactNode }) => {
     setIsCreatingProduct(false);
   };
 
-  const updateProduct = async (product_id: string) => {};
-
-  const deleteProduct = async (product_id: string) => {};
-
   return (
     <Context.Provider
       value={{
         createProduct,
-        updateProduct,
-        deleteProduct,
         isCreatingProduct,
       }}
     >

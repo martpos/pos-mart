@@ -39,13 +39,13 @@ export function ImageAccount() {
             <DialogContent className="rounded-lg w-11/12">
               <DialogHeader>
                 <DialogTitle className="text-center">
-                  {account?.name + " " + account?.last_name}
+                  {account.name + " " + account.last_name}
                 </DialogTitle>
               </DialogHeader>
               <Avatar className={`h-full w-full rounded-lg`}>
                 <AvatarImage
                   onDoubleClick={uploadImageAccount}
-                  src={account?.image?.url!}
+                  src={account.image.url}
                   alt="@martpos"
                 />
                 <AvatarFallback></AvatarFallback>
@@ -55,7 +55,7 @@ export function ImageAccount() {
           <div className="flex flex-col max-sm:w-full justify-start max-sm:items-center gap-2">
             {account ? (
               <span className="text-2xl max-sm:text-center font-bold">
-                {account?.name + " " + account?.last_name}
+                {account.name + " " + account.last_name}
               </span>
             ) : (
               <Skeleton className="h-8 w-full" />

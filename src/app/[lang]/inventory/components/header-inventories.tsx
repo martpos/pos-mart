@@ -1,11 +1,11 @@
 "use client";
 
-import { Button, H1, H2, Tabs, TabsList, TabsTrigger } from "@/components";
-import { Counter } from "mart-next";
-import { RefreshCcw, Search } from "lucide-react";
-import { ModalCreateInventory } from "./modal-create-inventory";
+import { Button, H2, Tabs, TabsList, TabsTrigger } from "@/components";
 import { useInventories } from "@/contexts";
+import { RefreshCcw, Search } from "lucide-react";
+import { Counter } from "mart-next";
 import { useDocumentTitle } from "usehooks-ts";
+import { ModalCreateInventory } from "./modal-create-inventory";
 
 export function HeaderInventories() {
   const { inventories, refreshsInventories, isRefrehsInventories } =
