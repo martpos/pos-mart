@@ -1,9 +1,5 @@
 "use client";
 
-import { TextColor } from "mart-next";
-import { Message, ValidationRule, useForm } from "react-hook-form";
-import { useEffect, useRef } from "react";
-import { DialogFormProps } from "./types";
 import {
   Button,
   Dialog,
@@ -15,7 +11,11 @@ import {
   DialogTrigger,
   Input,
   Label,
-} from "@/components";
+} from "@/ui";
+import { TextColor } from "mart-next";
+import { useRef } from "react";
+import { useForm } from "react-hook-form";
+import { DialogFormProps } from "./types";
 
 export function DialogForm(props: DialogFormProps) {
   const {
@@ -79,6 +79,7 @@ export function DialogForm(props: DialogFormProps) {
                         minLength: options?.minLength as any,
                         pattern: options?.pattern as any,
                       })}
+                      value={value}
                       type={type}
                       placeholder={placeholder}
                       className={`${errors[key!] ? "border-red-500 focus-visible:ring-0" : ""}`}
