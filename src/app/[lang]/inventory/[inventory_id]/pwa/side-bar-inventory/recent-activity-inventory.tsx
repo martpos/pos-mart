@@ -2,7 +2,7 @@
 
 import { Render } from "@/components";
 import { useInventoryFolders } from "@/contexts";
-import { Folder } from "../components";
+import { Folder } from "../../components";
 
 export function RecentActivityInventory() {
   const { recentFolders, dataFolders } = useInventoryFolders();

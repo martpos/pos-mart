@@ -1,6 +1,6 @@
 import { Button, Render } from "@/components";
 import { ArrowRight, FolderIcon, Loader2 } from "lucide-react";
-import { useOpenFolder } from "../../context/seleted-folder";
+import { useOpenFolder } from "../context/seleted-folder";
 import { useFolder } from "@/contexts";
 import { motion } from "framer-motion";
 

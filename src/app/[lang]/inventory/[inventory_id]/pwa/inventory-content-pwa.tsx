@@ -1,4 +1,4 @@
-import { LayoutSideBarContent } from "./components/layout-inventory-content";
+import { LayoutSideBarContent } from "@/components";
 import { ContentInventory } from "./content-inventory/content-inventory";
 import { SideBarInventory } from "./side-bar-inventory/side-bar-inventory";
 

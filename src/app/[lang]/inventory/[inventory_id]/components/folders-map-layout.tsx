@@ -1,10 +1,10 @@
 "use client";
 
+import { ArrowRight, Folder } from "lucide-react";
 import { Button, Render } from "@/components";
 import { useFolder } from "@/contexts";
-import { ArrowRight, Folder } from "lucide-react";
-import { useOpenFolder } from "../context/seleted-folder";
 import { folder } from "@/models";
+import { useOpenFolder } from "../context";
 
 interface Props {
   onClick?: () => void;

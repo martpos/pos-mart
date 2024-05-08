@@ -5,7 +5,7 @@ import logo_dark from "../../public/logo-mart-dark.svg";
 import logo_light from "../../public/logo-mart-ligth.svg";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
-import { Avatar, AvatarFallback, AvatarImage } from "./ui";
+import { Avatar } from "./ui";
 
 interface Props {
   height?: number;

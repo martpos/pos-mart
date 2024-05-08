@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
-import { Render, ScrollArea } from "@/components";
+import { Render } from "@/components";
+import { ScrollArea } from "@/components/ui";
 
 interface Props {
   sidebar?: ReactNode;

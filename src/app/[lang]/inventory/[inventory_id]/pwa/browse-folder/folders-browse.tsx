@@ -1,8 +1,8 @@
 import { Render } from "@/components";
 import { FolderX, Loader, SearchX } from "lucide-react";
-import { FoldersMap } from "../../components/folders-map";
 import { useInventoryFolders, useSearchInventoryFolders } from "@/contexts";
 import { useLayoutFolder } from "../../hooks";
+import { FoldersMap } from "../../components";
 
 export function FoldersBrowse() {
   const { dataFolders, folders } = useInventoryFolders();
