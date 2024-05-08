@@ -14,7 +14,7 @@ export function HeaderInventories() {
 
   return (
     <div
-      className={`flex flex-col z-10 py-3 gap-3 bg-background w-full sticky top-16`}
+      className={`flex flex-col z-10 py-3 gap-3 bg-background w-full sticky top-0`}
     >
       <div className={`flex gap-1 items-center`}>
         <H2>Inventories</H2>

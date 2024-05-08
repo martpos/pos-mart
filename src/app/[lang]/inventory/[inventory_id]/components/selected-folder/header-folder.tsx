@@ -1,15 +1,15 @@
 "use client";
 
 import { Button, H3 } from "@/components";
-import { Ellipsis, EllipsisVertical, FolderOpen, Menu } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useOpenFolder } from "../../context/seleted-folder";
 import { useFolder } from "@/contexts";
+import { EllipsisVertical, FolderOpen } from "lucide-react";
+import { useOpenFolder } from "../../context/seleted-folder";
 
 export function HeaderFolder() {
   const { closeAFolder } = useOpenFolder();
