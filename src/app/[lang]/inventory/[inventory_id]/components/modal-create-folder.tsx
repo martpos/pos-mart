@@ -5,10 +5,7 @@ import { cn } from "@/models";
 
 export function ModalCreateFolder({
   children = (
-    <Button
-      variant="outline"
-      className="w-full rounded-none rounded-tr-md rounded-br-md shadow-none"
-    >
+    <Button variant="outline" className="w-full">
       Create Folder
     </Button>
   ),
