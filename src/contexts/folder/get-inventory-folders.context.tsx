@@ -1,15 +1,14 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
-import { useSession } from "next-auth/react";
-import { cn, docsFolder, folder, returnFolders } from "@/models";
+import { cn, folder, returnFolders } from "@/models";
 import { getInventoryFoldersService } from "@/services/pos/folder";
-import { useParams } from "next/navigation";
 import {
   createFolderService,
   deleteInventoryFolderService,
 } from "@/services/pos/folder/folder.service";
+import { useParams } from "next/navigation";
+import { createContext, useContext, useEffect, useState } from "react";
 import { toast } from "sonner";
 
 interface ValuesInventoryFolders {
@@ -31,6 +30,7 @@ const InventoryFoldersProvider = ({ children }: cn) => {
   const [dataFolders, setDataFolders] = useState<returnFolders | undefined>();
   const [refresh, setRefresh] = useState(false);
   const { inventory_id }: { inventory_id: string } = useParams();
+  const [isCreatingFolder, setIsCreatingFolder] = useState(false);
 
   const refreshFolders = () => {
     setRefresh(!refresh);
@@ -65,27 +65,34 @@ const InventoryFoldersProvider = ({ children }: cn) => {
     name: string,
     description?: string
   ) => {
-    const data = await createFolderService({
+    if (isCreatingFolder) {
+      toast.info("Please wait while the folder is created.");
+      return;
+    }
+    setIsCreatingFolder(true);
+    const dataCreateFolder = {
       description: description ?? "",
       inventory_id,
       name,
+    };
+    toast.promise(createFolderService(dataCreateFolder), {
+      loading: "Creating Folder",
+      success({ message }) {
+        setIsCreatingFolder(false);
+        return message;
+      },
+      error({ message }) {
+        setIsCreatingFolder(false);
+        return message;
+      },
+      closeButton: true,
     });
-
-    if (data.code === 400) {
-      toast.success(data.message);
-      return;
-    }
-    if (data.code === 201) {
-      toast.success(data.message);
-      refreshFolders();
-      return;
-    }
   };
 
   useEffect(() => {
     getFolders();
     getRecentFolders();
-  }, [refresh]);
+  }, [refresh, isCreatingFolder]);
 
   return (
     <Context.Provider

@@ -1,9 +1,9 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
 import { cn, folder, returnFolder } from "@/models";
-import { getAFolder } from "@/services/pos/folder/folder.service";
+import { getAFolderService } from "@/services/pos/folder/folder.service";
+import { createContext, useContext, useEffect, useState } from "react";
 import { useReadLocalStorage } from "usehooks-ts";
 
 interface Values {
@@ -29,7 +29,7 @@ const FolderProvider = ({ children }: cn) => {
   const getFolder = async () => {
     setDataFolder(undefined);
     setfolder(undefined);
-    const data = await getAFolder(folder_id as string);
+    const data = await getAFolderService(folder_id as string);
     setfolder(data.folder);
     setDataFolder(data);
   };
