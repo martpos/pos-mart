@@ -1,9 +1,22 @@
 "use client";
 
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuPortal,
+  DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { useAccount } from "@/contexts";
+import {
   Check,
   Languages,
-  Laptop,
   LifeBuoy,
   LogOut,
   Moon,
@@ -16,25 +29,10 @@ import {
 } from "lucide-react";
 import { signOut, useSession } from "next-auth/react";
 import { useTheme } from "next-themes";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuPortal,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import Link from "next/link";
-import { Button } from "..";
-import { useAccount } from "@/contexts";
-import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { useParams, usePathname, useRouter } from "next/navigation";
+import { Button } from "..";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 export const not_picture_url =
   "https://res.cloudinary.com/jeffersoncloud/image/upload/v1701628837/photos/e9fqfyuthrjjo9ojcw6p.jpg";
 

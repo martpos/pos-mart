@@ -99,7 +99,7 @@ export default function AccountPage() {
   return (
     <div className="w-full flex justify-center">
       <div className="w-full flex gap-2 items-start max-md:flex-col">
-        <header className="py-5 z-10 bg-background sticky top-16 h-fit md:max-w-[300px] w-full">
+        <header className="py-5 z-10 bg-background sticky top-0 h-fit md:max-w-[300px] w-full">
           <H1>Settings Account</H1>
           <p className="text-sm text-neutral-500">
             {account?.name + " " + account?.last_name}

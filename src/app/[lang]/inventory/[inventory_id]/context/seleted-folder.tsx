@@ -2,13 +2,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import {
-  ReactNode,
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
+import { ReactNode, createContext, useContext, useEffect } from "react";
 import { useLocalStorage } from "usehooks-ts";
 
 interface ValuesContext {
@@ -21,7 +15,7 @@ interface ValuesContext {
 const Context = createContext<ValuesContext | null>(null);
 
 const Provider = ({ children }: { children: ReactNode }) => {
-  const [isOpen, setIsOpen] = useState<boolean>();
+  const [isOpen, setIsOpen] = useLocalStorage<boolean>("isOpenFolder", false);
   const [openFolder, setOpenFolder] = useLocalStorage<string | null>(
     "open-folder-id",
     null
@@ -33,7 +27,6 @@ const Provider = ({ children }: { children: ReactNode }) => {
   const { inventory_id }: { inventory_id: string } = useParams();
 
   const openAFolder = (id: string) => setOpenFolder(id);
-
   const closeAFolder = () => setOpenFolder(null);
 
   useEffect(() => {

@@ -1,29 +1,28 @@
-import { folderInstance as folder } from "./folder.instance";
 import { setTokenInterceptor } from "@/interceptors";
 import {
   CreateFolder,
-  resFolderCud,
-  returnFolders,
-  returnFolder,
-  resDeleteInventory,
   resDeleteInventoryFolder,
+  resFolderCud,
   resSearchInventoryFolders,
+  returnFolder,
+  returnFolders,
 } from "@/models";
 import { query, queryString } from "@/utilities";
+import { folderInstance as folder } from "./folder.instance";
 
 folder.interceptors.request.use(setTokenInterceptor);
-
-const defaultQuery: query[] = [
-  { name: "page", value: 1 },
-  { name: "limit", value: 20 },
-];
 
 export const getInventoryFoldersService = async (
   inventory_id: string,
   querys?: query[] | undefined
 ): Promise<returnFolders | undefined> => {
   try {
-    const query = queryString(querys ?? defaultQuery);
+    const query = queryString(
+      querys ?? [
+        { name: "page", value: 1 },
+        { name: "limit", value: 50 },
+      ]
+    );
     const url = `/inventoryFolders/${inventory_id}?${query}`;
     const res = await folder.get(url);
     return res.data;
@@ -32,7 +31,9 @@ export const getInventoryFoldersService = async (
   }
 };
 
-export const getAFolder = async (folder_id: string): Promise<returnFolder> => {
+export const getAFolderService = async (
+  folder_id: string
+): Promise<returnFolder> => {
   try {
     const res = await folder.get(`/folder/${folder_id}`);
     return res.data;
@@ -54,12 +55,8 @@ export const searchInventoryFoldersService = async (
 export const createFolderService = async (
   data: CreateFolder
 ): Promise<resFolderCud> => {
-  try {
-    const res = await folder.post("/folder", data);
-    return res.data;
-  } catch (error: any) {
-    return error.responses.data;
-  }
+  const res = await folder.post("/folder", data);
+  return res.data;
 };
 
 export const deleteInventoryFolderService = async (

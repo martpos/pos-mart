@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import { Button, LogoMart } from "@/components";
 import Link from "next/link";
-import { Button } from "@/components";
 import { usePathname } from "next/navigation";
 import "../app/[lang]/globals.css";
 
@@ -13,15 +12,9 @@ export function NotFoundPage() {
   const lang = u + d;
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-[100vh] gap-2 text-center">
-      <Image
-        alt="Illustration"
-        className="overflow-hidden rounded-lg object-contain object-center"
-        height="150"
-        src="/logo-mart-square.svg"
-        width="150"
-      />
-      <div className="space-y-2">
+    <div className="flex flex-col items-center justify-center min-h-[100vh] gap-1 text-center">
+      <LogoMart width={150} height={150} />
+      <div className="space-b-1">
         <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
           Page Not Found
         </h1>
@@ -30,7 +23,7 @@ export function NotFoundPage() {
         </p>
       </div>
       <Button asChild>
-        <Link href={`/${lang}`}>Go Back</Link>
+        <Link href={`/${lang}`}>Home</Link>
       </Button>
     </div>
   );

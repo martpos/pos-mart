@@ -13,7 +13,7 @@
       "isBackground": true,
       "detail": "Ejecution mode developer",
       "runOptions": {
-        "runOn": "default"
+        "runOn": "folderOpen"
       }
     }
   ]

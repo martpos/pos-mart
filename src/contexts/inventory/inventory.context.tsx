@@ -91,7 +91,9 @@ const Provider = ({ children }: { children: ReactNode }): JSX.Element => {
       return;
     }
     const docs = docsInventories?.docs;
-    const mergedDocs = inventories ? [...inventories?.docs!, ...docs!] : docs;
+    const mergedDocs = inventories.docs
+      ? [...inventories?.docs, ...docs!]
+      : docs;
     setInventories({ ...inventories, docs: mergedDocs });
     setLoadingMoreInventories(false);
   };

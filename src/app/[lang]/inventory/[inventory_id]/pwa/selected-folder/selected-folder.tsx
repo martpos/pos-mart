@@ -3,7 +3,7 @@ import { HeadBoardFolder } from "./headboard-folder";
 
 export function SelectedFolder() {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex w-full h-full flex-col gap-3">
       <HeadBoardFolder />
       <BarFolder />
     </div>

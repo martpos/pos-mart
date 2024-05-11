@@ -2,6 +2,7 @@ import { Button, InputSearch, Render } from "@/components";
 import { useSearchInventoryFolders } from "@/contexts";
 import { Grid2X2, Rows3 } from "lucide-react";
 import { useLayoutFolder } from "../../hooks";
+import { ModalCreateFolder } from "../../components";
 
 export function BarBrowse() {
   const { layoutFolder, switchLayoutFolder } = useLayoutFolder();
@@ -13,9 +14,11 @@ export function BarBrowse() {
 
   return (
     <nav className="flex gap-3">
-      <Button className="border md:hidden" variant="secondary">
-        Create Folder
-      </Button>
+      <ModalCreateFolder>
+        <Button className="border md:hidden" variant="secondary">
+          Create Folder
+        </Button>
+      </ModalCreateFolder>
       <InputSearch
         onSubmit={searchInventoryFolders}
         onChange={(search) => setSearchValueInventoryFolders(search)}

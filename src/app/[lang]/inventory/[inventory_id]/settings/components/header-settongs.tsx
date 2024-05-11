@@ -10,7 +10,7 @@ export function HeaderSettings() {
   const { inventory } = useInventory();
 
   return (
-    <header className="py-5 z-10 bg-background sticky top-16 h-fit md:max-w-[300px] w-full">
+    <header className="py-5 z-10 bg-background sticky top-0 h-fit md:max-w-[300px] w-full">
       <Link
         className="flex gap-0 text-neutral-500 hover:text-current justify-start transition-all group w-fit items-center"
         href={`/${lang}/inventory/${inventory?.uuid}`}

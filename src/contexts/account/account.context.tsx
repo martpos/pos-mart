@@ -3,11 +3,10 @@
 
 import { account, cn, editAccount } from "@/models";
 import {
-  getAccountService,
   editAccountService,
+  getAccountService,
   uploadImageAccountService,
 } from "@/services";
-import { useSession } from "next-auth/react";
 import {
   createContext,
   createRef,

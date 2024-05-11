@@ -19,9 +19,14 @@ export function CardTypeProduct(props: Props) {
 
   return (
     <div
-      className={clsx("flex items-start justify-between p-5 gap-5", {
-        "border-b": i !== arr.length - 1,
-      })}
+      className={clsx(
+        "flex items-start bg-background justify-between p-5 gap-5 border-x",
+        {
+          "border-b": i !== arr.length,
+          "rounded-b-md": i === arr.length - 1,
+          "border-t rounded-t-md": i === 0,
+        }
+      )}
       key={name}
     >
       <div className="flex md:items-center max-md:flex-col gap-4">
