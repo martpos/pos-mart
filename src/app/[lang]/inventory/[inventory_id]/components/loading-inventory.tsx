@@ -23,7 +23,7 @@ export function LoadingInventory({ children }: cn) {
     <Render
       condition={inventory !== undefined}
       failed={
-        <div className="w-full h-[300px] flex justify-center items-center">
+        <div className="w-full h-[400px] flex justify-center items-center">
           <Loader2 className="stroke-1 animate-spin" />
         </div>
       }
