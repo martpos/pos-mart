@@ -4,10 +4,7 @@ import { Render } from "@/components";
 import { useInventoryFolders } from "@/contexts";
 import { Folder } from "../../components";
 
-export function name() {}
-
 export function AllFoldersInventory() {
-  name();
   const { dataFolders, folders } = useInventoryFolders();
 
   return (

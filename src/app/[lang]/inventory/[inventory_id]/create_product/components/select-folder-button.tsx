@@ -9,15 +9,13 @@ export function SelectFolderButton() {
   const { dataFolder } = useFolder();
   let isErrors = dataFolder?.code === 401 || dataFolder?.code === 404;
 
-  const selectFolder = <></>;
-
   return (
     <>
       <Render condition={!isOpen}>
-        <div className="md:w-[500px] lg:w-[700px]">{selectFolder}</div>{" "}
+        <div className="md:w-[500px] lg:w-[700px]">{}</div>{" "}
       </Render>
       <Render condition={isErrors}>
-        <div className="md:w-[500px] lg:w-[700px]">{selectFolder}</div>{" "}
+        <div className="md:w-[500px] lg:w-[700px]">{}</div>{" "}
       </Render>
     </>
   );

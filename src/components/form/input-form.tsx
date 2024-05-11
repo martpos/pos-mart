@@ -1,4 +1,7 @@
+import { Input, Label } from "@/components";
+import { clsx } from "clsx";
 import { TextColor } from "mart-next";
+import { HTMLInputTypeAttribute, HTMLProps } from "react";
 import {
   FieldErrors,
   FieldValues,
@@ -6,9 +9,6 @@ import {
   UseFormRegister,
   ValidationRule,
 } from "react-hook-form";
-import { HTMLAttributes, HTMLInputTypeAttribute, HTMLProps } from "react";
-import { Input, Label } from "@/components";
-import { clsx } from "clsx";
 
 export interface InputPropsForm extends HTMLProps<HTMLInputElement> {
   label?: string;
