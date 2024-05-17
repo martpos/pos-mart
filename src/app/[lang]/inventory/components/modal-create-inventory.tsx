@@ -33,6 +33,11 @@ export function ModalCreateInventory() {
                 value: 25,
                 message: `The maximum character is 25`,
               },
+
+              pattern: {
+                value: /^(?!\s*$).+/,
+                message: "The string must not be all whitespace.",
+              },
             },
           },
           {
@@ -44,6 +49,10 @@ export function ModalCreateInventory() {
               maxLength: {
                 value: 82,
                 message: `The maximum character is 82`,
+              },
+              pattern: {
+                value: /^(?!\s*$).+/,
+                message: "The string must not be all whitespace.",
               },
             },
           },
