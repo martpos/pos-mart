@@ -9,15 +9,17 @@ import { useDocumentTitle } from "usehooks-ts";
 
 export function LoadingInventory({ children }: cn) {
   const { inventory, inventoryData } = useInventory();
-  const [titleDocument, setTitleDocument] = useState("Inventory | POS - Mart");
+  const [titleDocument, setTitleDocument] = useState("Inventories • POS Mart");
   let isErrors = inventoryData?.code === 401 || inventoryData?.code === 404;
   useDocumentTitle(titleDocument);
 
   useEffect(() => {
     if (isErrors) {
-      setTitleDocument(`${inventoryData?.message} | POS - Mart`);
+      setTitleDocument(`${inventoryData?.message} • POS Mart`);
+      return;
     }
-  }, [inventoryData, isErrors]);
+    setTitleDocument(`${inventory?.name ?? "Inventory"} • POS Mart`);
+  }, [inventoryData, isErrors, inventory]);
 
   return (
     <Render

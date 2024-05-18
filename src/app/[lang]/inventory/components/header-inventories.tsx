@@ -10,7 +10,7 @@ import { ModalCreateInventory } from "./modal-create-inventory";
 export function HeaderInventories() {
   const { inventories, refreshsInventories, isRefrehsInventories } =
     useInventories();
-  useDocumentTitle("Inventories | POS - Mart");
+  useDocumentTitle("Inventories • POS Mart");
 
   return (
     <div
