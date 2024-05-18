@@ -13,7 +13,7 @@ export function BarBrowse() {
   } = useSearchInventoryFolders();
 
   return (
-    <nav className="flex gap-3">
+    <nav className="flex gap-1">
       <ModalCreateFolder>
         <Button variant="secondary">Create Folder</Button>
       </ModalCreateFolder>

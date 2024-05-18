@@ -12,7 +12,7 @@ export function HeaderInventory() {
     useParams();
 
   return (
-    <div className="flex flex-col gap-1 w-full overflow-hidden items-start">
+    <div className="flex flex-col gap-1 w-full items-start">
       <div className="flex items-center gap-1">
         <Button
           variant="secondary"

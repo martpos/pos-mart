@@ -16,10 +16,12 @@ export function LayoutSideBarContent(props: Props) {
     <Render>
       <div className="flex max-md:hidden justify-between gap-3 h-full w-full">
         <ScrollArea className="w-full py-3 h-full max-w-[300px]">
-          <div className="px-1 w-full h-full">{sidebar}</div>
+          <div className="p-1 w-full h-full">{sidebar}</div>
         </ScrollArea>
         <div className="border-l" />
-        <ScrollArea className="w-full py-3 h-full">{children}</ScrollArea>
+        <ScrollArea className="w-full py-3 h-full">
+          <div className="p-1 w-full h-full">{children}</div>
+        </ScrollArea>
       </div>
       <div className="h-full w-full md:hidden py-3">{children}</div>
     </Render>
