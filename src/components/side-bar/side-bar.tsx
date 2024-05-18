@@ -29,7 +29,7 @@ export function SideBar({ buttons, className }: Props) {
               key={name}
               href={router}
               className={clsx(
-                "whitespace-nowrap p-3 text-start focus:outline-none active:border-none hover:text-current hover:dark:text-current cursor-pointer text-sm transition-colors",
+                "whitespace-nowrap p-3 text-start focus:outline-none active:border-none hover:text-current hover:dark:text-current focus-visible:text-current cursor-pointer text-sm transition-colors",
                 {
                   "text-current dark:text-current": router === path,
                   "text-neutral-500 dark:text-neutral-400": router !== path,
