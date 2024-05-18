@@ -1,13 +1,13 @@
-import { cn } from "@/models";
 import {
   FolderProvider,
   InventoryFoldersProvider,
   InventoryProvider,
   ProviderSearchInventoryFolders,
 } from "@/contexts";
+import { ProviderBasicProductsCUD } from "@/contexts/basic-product/basic-product-cud";
+import { cn } from "@/models";
 import { LoadingInventory } from "./components/loading-inventory";
 import { OpenFolderProvider } from "./context/seleted-folder";
-import { ProviderProductMethodsCUD, ProviderFolderProducts } from "@/contexts";
 
 export default function LayoutInventoryID({ children }: cn) {
   return (
@@ -16,13 +16,9 @@ export default function LayoutInventoryID({ children }: cn) {
         <LoadingInventory>
           <OpenFolderProvider>
             <FolderProvider>
-              <ProviderProductMethodsCUD>
-                <ProviderFolderProducts>
-                  <ProviderSearchInventoryFolders>
-                    {children}
-                  </ProviderSearchInventoryFolders>
-                </ProviderFolderProducts>
-              </ProviderProductMethodsCUD>
+              <ProviderSearchInventoryFolders>
+                <ProviderBasicProductsCUD>{children}</ProviderBasicProductsCUD>
+              </ProviderSearchInventoryFolders>
             </FolderProvider>
           </OpenFolderProvider>
         </LoadingInventory>
