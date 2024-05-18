@@ -15,9 +15,7 @@ export function BarBrowse() {
   return (
     <nav className="flex gap-3">
       <ModalCreateFolder>
-        <Button className="border md:hidden" variant="secondary">
-          Create Folder
-        </Button>
+        <Button variant="secondary">Create Folder</Button>
       </ModalCreateFolder>
       <InputSearch
         onSubmit={searchInventoryFolders}

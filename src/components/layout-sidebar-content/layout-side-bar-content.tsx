@@ -1,10 +1,10 @@
 import { ReactNode } from "react";
 import { Render } from "@/components";
 import { ScrollArea } from "@/components/ui";
+import { cn } from "@/models";
 
-interface Props {
+interface Props extends cn {
   sidebar?: ReactNode;
-  children?: ReactNode;
 }
 
 export function LayoutSideBarContent(props: Props) {
@@ -14,13 +14,14 @@ export function LayoutSideBarContent(props: Props) {
   } = props;
   return (
     <Render>
-      <div className="flex max-md:hidden justify-between h-full w-full">
-        <ScrollArea className="w-full py-5 h-full md:border-r max-w-[300px]">
-          {sidebar}
+      <div className="flex max-md:hidden justify-between gap-3 h-full w-full">
+        <ScrollArea className="w-full py-3 h-full max-w-[300px]">
+          <div className="px-1 w-full h-full">{sidebar}</div>
         </ScrollArea>
-        <ScrollArea className="w-full pl-5 py-5 h-full">{children}</ScrollArea>
+        <div className="border-l" />
+        <ScrollArea className="w-full py-3 h-full">{children}</ScrollArea>
       </div>
-      <div className="h-full w-full md:hidden py-5">{children}</div>
+      <div className="h-full w-full md:hidden py-3">{children}</div>
     </Render>
   );
 }

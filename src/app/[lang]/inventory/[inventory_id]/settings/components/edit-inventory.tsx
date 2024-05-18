@@ -26,7 +26,6 @@ export function EditInventory() {
             default_message: "Place a name that adds value to your inventory.",
             value: inventory?.name,
             required: true,
-
             options: {
               required: {
                 value: true,
@@ -35,6 +34,10 @@ export function EditInventory() {
               maxLength: {
                 value: 25,
                 message: `The maximum character is 25`,
+              },
+              pattern: {
+                value: /^(?!\s*$).+/,
+                message: "The string must not be all whitespace.",
               },
             },
           },
@@ -50,6 +53,10 @@ export function EditInventory() {
               maxLength: {
                 value: 82,
                 message: `The maximum character is 82`,
+              },
+              pattern: {
+                value: /^(?!\s*$).+/,
+                message: "The string must not be all whitespace.",
               },
             },
           },

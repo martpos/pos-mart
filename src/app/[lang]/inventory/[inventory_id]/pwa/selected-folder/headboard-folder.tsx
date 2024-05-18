@@ -8,7 +8,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useFolder } from "@/contexts";
-import { FolderOpen, MoreVertical } from "lucide-react";
+import { ChevronRight, FolderOpen, MoreVertical } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useOpenFolder } from "../../context/seleted-folder";
@@ -23,8 +23,9 @@ export function HeadBoardFolder() {
     <header className="flex w-full max-lg:flex-col gap-3 justify-between items-start">
       <div className="flex flex-col justify-start w-full">
         <div className="flex items-center justify-between gap-3 w-full">
-          <div className="flex items-end">
+          <div className="flex items-center">
             <FolderOpen className="stroke-1 w-5 h-5 fill-yellow-500/50  text-yellow-500 dark:text-yellow-300 dark:fill-yellow-500" />
+            <ChevronRight className="icon text-neutral-500" />
             <span className="text-neutral-500 text-sm">Folder</span>
           </div>
           <div className="flex items-center gap-1">
