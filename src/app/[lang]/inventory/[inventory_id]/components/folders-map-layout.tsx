@@ -18,7 +18,7 @@ export function FoldersMap({ onClick, layout = "rows", folders }: Props) {
 
   if (layout === "rows") {
     return (
-      <div className="flex w-full flex-wrap">
+      <div className="lg:flex w-full lg:flex-wrap ">
         {folders?.map(({ uuid, name }) => {
           return (
             <Button
@@ -34,7 +34,7 @@ export function FoldersMap({ onClick, layout = "rows", folders }: Props) {
               }}
               key={uuid}
               variant="ghost"
-              className="flex w-[50%] items-center px-2 justify-start gap-1"
+              className="flex max-lg:w-full lg:w-[50%] items-center px-2 justify-start gap-1"
             >
               <Render
                 condition={openFolder === uuid}
@@ -44,7 +44,9 @@ export function FoldersMap({ onClick, layout = "rows", folders }: Props) {
               >
                 <ArrowRight className="icon" />
               </Render>
-              <span>{name}</span>
+              <span className="max-[100px] text-ellipsis overflow-hidden">
+                {name}
+              </span>
             </Button>
           );
         })}
