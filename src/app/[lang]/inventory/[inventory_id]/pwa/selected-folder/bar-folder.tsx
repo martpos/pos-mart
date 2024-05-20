@@ -3,10 +3,12 @@ import { Button, InputSearch, ScrollArea, ScrollBar } from "@/components";
 import { useParams } from "next/navigation";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BasicProductsRender } from "./basic-products-render";
+import { useManyBasicProductsFolder } from "@/contexts";
 
 export function BarFolder() {
   const { lang, inventory_id }: { lang: string; inventory_id: string } =
     useParams();
+  const { basicProducts } = useManyBasicProductsFolder();
 
   return (
     <nav className="flex flex-col gap-2">
@@ -20,34 +22,34 @@ export function BarFolder() {
       </div>
       <Tabs defaultValue="basic-products">
         <ScrollArea>
-          <TabsList>
-            {/* <TabsTrigger className="shadow-none rounded-sm" value="all">
-              All
-            </TabsTrigger> */}
+          <TabsList className="border">
             <TabsTrigger
               className="shadow-none rounded-sm"
               value="basic-products"
             >
-              Basic Products
+              Basic {basicProducts?.totalDocs ?? 0}
             </TabsTrigger>
-            {/* <TabsTrigger
+            <TabsTrigger
               className="shadow-none rounded-sm"
               value="product-box-unit"
+              disabled
             >
-              Product box/unit
+              Box unit 0
             </TabsTrigger>
             <TabsTrigger
               className="shadow-none rounded-sm"
               value="product-unit-with-variants"
+              disabled
             >
-              Product unit with variants
+              Unit variants 0
             </TabsTrigger>
             <TabsTrigger
               className="shadow-none rounded-sm"
               value="bulk-product"
+              disabled
             >
-              Bulk product
-            </TabsTrigger> */}
+              Bulk 0
+            </TabsTrigger>
           </TabsList>
           <ScrollBar orientation="horizontal" />
         </ScrollArea>

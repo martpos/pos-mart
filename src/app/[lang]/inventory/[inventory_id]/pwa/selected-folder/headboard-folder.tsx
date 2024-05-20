@@ -9,11 +9,25 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useFolder } from "@/contexts";
 import { motion } from "framer-motion";
-import { ChevronRight, FolderOpen, MoreVertical } from "lucide-react";
+import {
+  ChevronRight,
+  FolderOpen,
+  MoreVertical,
+  Pen,
+  Settings,
+  Trash,
+  X,
+} from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useIntersectionObserver } from "usehooks-ts";
 import { useOpenFolder } from "../../context/seleted-folder";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 export function HeadBoardFolder() {
   const { closeAFolder } = useOpenFolder();
@@ -24,9 +38,38 @@ export function HeadBoardFolder() {
 
   const actions = (
     <div className="flex items-center gap-1">
+      <TooltipProvider delayDuration={0}>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button className="border" variant="secondary" size="icon">
+              <Pen className="icon" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom">
+            <p>Edit Folder</p>
+          </TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
+      <TooltipProvider delayDuration={0}>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              onClick={closeAFolder}
+              className="border"
+              variant="secondary"
+              size="icon"
+            >
+              <X className="icon" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom">
+            <p>Close Folder</p>
+          </TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="secondary" size="icon">
+          <Button className="border" variant="secondary" size="icon">
             <MoreVertical className="icon" />
           </Button>
         </DropdownMenuTrigger>
@@ -36,14 +79,13 @@ export function HeadBoardFolder() {
               href={`/${lang}/inventory/${inventory_id}/settings`}
               className="flex gap-1 items-center"
             >
-              Settings Inventory
+              <Settings className="icon" />
+              <span>Settings Inventory</span>
             </Link>
           </DropdownMenuItem>
-          <DropdownMenuItem className="cursor-pointer">
-            Edit folder
-          </DropdownMenuItem>
-          <DropdownMenuItem className="cursor-pointer" onClick={closeAFolder}>
-            Close folder
+          <DropdownMenuItem className="cursor-pointer flex gap-1">
+            <Trash className="icon" />
+            <span>Delete Folder</span>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

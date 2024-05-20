@@ -19,6 +19,7 @@ import {
 interface ValuesContext {
   basicProducts: PaginateResult<BasicProduct | null> | null;
   basicProductsData: GetManyBasicProductsResponse | null;
+  loadingBasicProducts: boolean;
   refreshBasicProducts(): void;
 }
 
@@ -30,13 +31,16 @@ const Provider = ({ children }: { children: ReactNode }) => {
   const [basicProductsData, setBasicProductsData] =
     useState<GetManyBasicProductsResponse | null>(null);
   const [refrehs, setRefrehs] = useState(false);
+  const [loadingBasicProducts, setLoadingBasicProducts] = useState(false);
   const { folder } = useFolder();
 
   const getManyBasicProductsFromAnFolder = async () => {
     if (folder?.uuid) {
+      setLoadingBasicProducts(true);
       const data = await getManyBasicProductsFromAnFolderService(folder.uuid);
       setBasicProducts(data.products);
       setBasicProductsData(data);
+      setLoadingBasicProducts(false);
     }
   };
 
@@ -55,7 +59,12 @@ const Provider = ({ children }: { children: ReactNode }) => {
 
   return (
     <Context.Provider
-      value={{ basicProducts, basicProductsData, refreshBasicProducts }}
+      value={{
+        basicProducts,
+        basicProductsData,
+        refreshBasicProducts,
+        loadingBasicProducts,
+      }}
     >
       {children}
     </Context.Provider>
