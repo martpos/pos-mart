@@ -19,6 +19,7 @@ export interface PropsForm {
     required?: boolean;
     value?: string;
     default_message?: string;
+    disabled?: boolean;
     options?: {
       required?: Message | ValidationRule<boolean>;
       min?: ValidationRule<number | string>;
