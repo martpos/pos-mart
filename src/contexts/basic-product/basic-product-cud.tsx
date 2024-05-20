@@ -15,7 +15,7 @@ interface ValuesContext {
   createBasicProduct: (
     product: CreateBasicProduct
   ) => Promise<CreateBasicProductsResponse>;
-  uploadImageAccount(): void;
+  uploadImageBasicProduct(): void;
   basicProductImageSrc: string | null;
 }
 
@@ -46,7 +46,7 @@ const Provider = ({ children }: { children: ReactNode }) => {
     setPhoto(selectedFile);
   };
 
-  function uploadImageAccount() {
+  function uploadImageBasicProduct() {
     if (inputFileRef.current) {
       inputFileRef.current.click();
     }
@@ -56,7 +56,7 @@ const Provider = ({ children }: { children: ReactNode }) => {
     <Context.Provider
       value={{
         createBasicProduct,
-        uploadImageAccount,
+        uploadImageBasicProduct,
         basicProductImageSrc,
       }}
     >
