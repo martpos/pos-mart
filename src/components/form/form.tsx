@@ -26,6 +26,7 @@ export function Form({
     watch,
     setValue,
     register,
+
     formState: { errors },
   } = useForm();
   const [isSubmit, setIsSubmit] = useState(false);
@@ -47,7 +48,7 @@ export function Form({
         }
         setIsSubmit(false);
       })}
-      className="flex flex-col gap-5"
+      className="flex w-full flex-col gap-5"
     >
       <Render condition={inputs !== undefined}>
         <div className="flex flex-col gap-3">
@@ -62,6 +63,7 @@ export function Form({
                 default_message,
                 type,
                 value,
+                disabled,
               } = input;
 
               return (
@@ -77,6 +79,8 @@ export function Form({
                   name={key}
                   register={register}
                   errors={errors}
+                  disabled={disabled}
+                  step="any"
                 />
               );
             })}
