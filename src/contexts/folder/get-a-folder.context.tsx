@@ -14,7 +14,7 @@ interface Values {
 
 const FolderContext = createContext({});
 
-const FolderProvider = ({ children }: cn) => {
+const ProviderAFolder = ({ children }: cn) => {
   const [folder, setfolder] = useState<folder | undefined | null>();
   const [dataFolder, setDataFolder] = useState<returnFolder | undefined | null>(
     undefined
@@ -61,4 +61,4 @@ const useFolder = () => {
   return context;
 };
 
-export { FolderProvider, useFolder };
+export { ProviderAFolder, useFolder };

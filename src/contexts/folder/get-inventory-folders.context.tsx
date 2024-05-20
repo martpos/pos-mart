@@ -24,7 +24,7 @@ interface ValuesInventoryFolders {
 
 const Context = createContext<ValuesInventoryFolders | null>(null);
 
-const InventoryFoldersProvider = ({ children }: cn) => {
+const ProviderInventoryFolders = ({ children }: cn) => {
   const [folders, setFolders] = useState<folder[] | undefined>();
   const [recentFolders, setRecentFolders] = useState<folder[] | undefined>();
   const [dataFolders, setDataFolders] = useState<returnFolders | undefined>();
@@ -116,4 +116,4 @@ const useInventoryFolders = () => {
   return context;
 };
 
-export { InventoryFoldersProvider, useInventoryFolders };
+export { ProviderInventoryFolders, useInventoryFolders };

@@ -47,7 +47,7 @@ const Provider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     if (folder?.uuid) {
       getManyBasicProductsFromAnFolder();
-      return
+      return;
     }
     setBasicProducts(null);
     setBasicProductsData(null);
@@ -69,6 +69,6 @@ const useValues = () => {
 };
 
 export {
-  Provider as ManyBasicProductsFolderProvider,
+  Provider as ProviderManyBasicProductsFolder,
   useValues as useManyBasicProductsFolder,
 };
