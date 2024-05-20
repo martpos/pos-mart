@@ -20,10 +20,10 @@ export const getInventoryFoldersService = async (
     const query = queryString(
       querys ?? [
         { name: "page", value: 1 },
-        { name: "limit", value: 50 },
+        { name: "limit", value: 100 },
       ]
     );
-    const url = `/inventoryFolders/${inventory_id}?${query}`;
+    const url = `/inventoryFolders/${inventory_id}${query}`;
     const res = await folder.get(url);
     return res.data;
   } catch (error: any) {
@@ -47,7 +47,7 @@ export const searchInventoryFoldersService = async (
   querys?: query[] | undefined
 ): Promise<resSearchInventoryFolders> => {
   const query = queryString(querys ?? [{ name: "search", value: "" }]);
-  const url = `/searchInventoryFolders/${inventory_id}?${query}`;
+  const url = `/searchInventoryFolders/${inventory_id}${query}`;
   const res = await folder.get(url);
   return res.data;
 };

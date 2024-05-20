@@ -6,11 +6,12 @@ import { RefreshCcw, Search } from "lucide-react";
 import { Counter } from "mart-next";
 import { useDocumentTitle } from "usehooks-ts";
 import { ModalCreateInventory } from "./modal-create-inventory";
+import { documentTitleString } from "@/utilities";
 
 export function HeaderInventories() {
   const { inventories, refreshsInventories, isRefrehsInventories } =
     useInventories();
-  useDocumentTitle("Inventories | POS - Mart");
+  useDocumentTitle(documentTitleString([{ text: "Inventories" }]));
 
   return (
     <div

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, H3 } from "@/components";
+import { Button, H3, Render } from "@/components";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -8,9 +8,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useFolder } from "@/contexts";
+import { motion } from "framer-motion";
 import { ChevronRight, FolderOpen, MoreVertical } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { useIntersectionObserver } from "usehooks-ts";
 import { useOpenFolder } from "../../context/seleted-folder";
 
 export function HeadBoardFolder() {
@@ -18,54 +20,76 @@ export function HeadBoardFolder() {
   const { folder } = useFolder();
   const { inventory_id, lang }: { lang: string; inventory_id: string } =
     useParams();
+  const [ref, isIntersecting, entry] = useIntersectionObserver();
+
+  const actions = (
+    <div className="flex items-center gap-1">
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="secondary" size="icon">
+            <MoreVertical className="icon" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuItem className="cursor-pointer" asChild>
+            <Link
+              href={`/${lang}/inventory/${inventory_id}/settings`}
+              className="flex gap-1 items-center"
+            >
+              Settings Inventory
+            </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem className="cursor-pointer">
+            Edit folder
+          </DropdownMenuItem>
+          <DropdownMenuItem className="cursor-pointer" onClick={closeAFolder}>
+            Close folder
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
 
   return (
-    <header className="flex w-full max-lg:flex-col gap-3 justify-between items-start">
-      <div className="flex flex-col justify-start w-full">
-        <div className="flex items-center justify-between gap-3 w-full">
-          <div className="flex items-center">
-            <FolderOpen className="stroke-1 w-5 h-5 fill-yellow-500/50  text-yellow-500 dark:text-yellow-300 dark:fill-yellow-500" />
-            <ChevronRight className="icon text-neutral-500" />
-            <span className="text-neutral-500 text-sm">Folder</span>
+    <Render>
+      <Render condition={entry === undefined ? false : !isIntersecting}>
+        <header className="flex border-b z-10 w-full bg-background py-2 md:pt-0 sticky top-0 max-lg:flex-col gap-3 justify-between items-start">
+          <div className="flex items-center justify-between gap-3 w-full">
+            <motion.div
+              initial={{ y: -10 }}
+              animate={{ y: 0 }}
+              className="flex items-center"
+            >
+              <FolderOpen className="stroke-1 w-5 h-5 fill-yellow-500/50  text-yellow-500 dark:text-yellow-300 dark:fill-yellow-500" />
+              <ChevronRight className="icon text-neutral-500" />
+              <span className="text-neutral-500 text-sm">{folder?.name}</span>
+            </motion.div>
           </div>
-          <div className="flex items-center gap-1">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="secondary" size="icon">
-                  <MoreVertical className="icon" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem className="cursor-pointer" asChild>
-                  <Link
-                    href={`/${lang}/inventory/${inventory_id}/settings`}
-                    className="flex gap-1 items-center"
-                  >
-                    Settings Inventory
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem className="cursor-pointer">
-                  Edit folder
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  className="cursor-pointer"
-                  onClick={closeAFolder}
-                >
-                  Close folder
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+        </header>
+      </Render>
+      <header className="flex w-full max-lg:flex-col gap-3 justify-between items-start">
+        <div className="flex flex-col justify-start w-full">
+          <div className="flex items-center justify-between gap-3 w-full">
+            <div className="flex items-center">
+              <FolderOpen className="stroke-1 w-5 h-5 fill-yellow-500/50  text-yellow-500 dark:text-yellow-300 dark:fill-yellow-500" />
+              <ChevronRight className="icon text-neutral-500" />
+              <span className="text-neutral-500 text-sm">Folder</span>
+            </div>
+            {actions}
           </div>
+          <H3 className="flex items-start">
+            <span
+              ref={ref}
+              className="max-lg:max-w-[350px] overflow-hidden text-ellipsis"
+            >
+              {folder?.name}
+            </span>
+          </H3>
+          <p className="text-sm text-ellipsis overflow-hidden max-lg:max-w-[300px] text-neutral-500">
+            {folder?.description ?? "No description"}
+          </p>
         </div>
-        <H3 className="flex items-start">
-          <span className="max-lg:max-w-[350px] overflow-hidden text-ellipsis">
-            {folder?.name}
-          </span>
-        </H3>
-        <p className="text-sm text-ellipsis overflow-hidden max-lg:max-w-[300px] text-neutral-500">
-          {folder?.description ?? "No description"}
-        </p>
-      </div>
-    </header>
+      </header>
+    </Render>
   );
 }

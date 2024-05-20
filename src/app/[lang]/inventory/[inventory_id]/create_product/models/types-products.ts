@@ -6,4 +6,6 @@ export interface TypeProduct {
   examples: string[];
   icon: keyof typeof Icons;
   color: string;
+  status: boolean;
+  slug: string;
 }

@@ -26,7 +26,7 @@ export const getInventoriesService = async (
         { name: "limit", value: 20 },
       ]
     );
-    const res = await inventory.get(`/inventories?${query}`);
+    const res = await inventory.get(`/inventories${query}`);
     return res.data.inventory;
   } catch (error: any) {
     return error.response.data;

@@ -22,7 +22,7 @@ export const getInventoryProductsService = async (
   querys?: query[] | undefined
 ): Promise<resInventoryProducts> => {
   const query = queryString(querys ?? defaultQuery);
-  const res = await product.get(`/inventoryProducts/${inventory_id}?${query}`);
+  const res = await product.get(`/inventoryProducts/${inventory_id}${query}`);
   return res.data;
 };
 
@@ -31,7 +31,7 @@ export const getFolderProductsService = async (
   querys?: query[] | undefined
 ): Promise<resFolderProducts> => {
   const query = queryString(querys ?? defaultQuery);
-  const res = await product.get(`/folderProducts/${folder_id}?${query}`);
+  const res = await product.get(`/folderProducts/${folder_id}${query}`);
   return res.data;
 };
 
