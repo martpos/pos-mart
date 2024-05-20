@@ -1,6 +1,6 @@
 "use client";
 
-import { CreateBasicProduct, CreateBasicProductsResponse } from "@/models";
+import { CreateBasicProduct } from "@/models";
 import { createBasicProductService } from "@/services/basic-product";
 import {
   ChangeEvent,
@@ -10,12 +10,13 @@ import {
   useContext,
   useState,
 } from "react";
+import { toast } from "sonner";
+import { useManyBasicProductsFolder } from "./many-basic-products-from-an-folder";
 
 interface ValuesContext {
-  createBasicProduct: (
-    product: CreateBasicProduct
-  ) => Promise<CreateBasicProductsResponse>;
+  createBasicProduct: (product: CreateBasicProduct) => Promise<void>;
   uploadImageBasicProduct(): void;
+  RemoveImagenBasicProduct(): void;
   basicProductImageSrc: string | null;
 }
 
@@ -27,11 +28,26 @@ const Provider = ({ children }: { children: ReactNode }) => {
     string | null
   >(null);
   const inputFileRef = createRef<HTMLInputElement>();
+  const { refreshBasicProducts } = useManyBasicProductsFolder();
+
+  function RemoveImagenBasicProduct() {
+    setPhoto(null);
+    setBasicProductImageSrc(null);
+  }
 
   async function createBasicProduct(product: CreateBasicProduct) {
-    const data = await createBasicProductService(product, photo);
-    setPhoto(null);
-    return data;
+    toast.promise(createBasicProductService(product, photo), {
+      loading: "Creating Basic Product",
+      success(data) {
+        console.log(data);
+        RemoveImagenBasicProduct();
+        refreshBasicProducts();
+        return data.message;
+      },
+      error(error) {
+        return error.message;
+      },
+    });
   }
 
   const selectImage = (event: ChangeEvent<HTMLInputElement>) => {
@@ -58,6 +74,7 @@ const Provider = ({ children }: { children: ReactNode }) => {
         createBasicProduct,
         uploadImageBasicProduct,
         basicProductImageSrc,
+        RemoveImagenBasicProduct,
       }}
     >
       <input
