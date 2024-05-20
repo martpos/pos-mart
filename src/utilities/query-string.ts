@@ -23,5 +23,6 @@ export interface query {
  * console.log(result); // Output: "?search=openai&page=1&sort=desc"
  */
 export function queryString(querys: query[]): string {
-  return querys.map((query) => `?${query.name}=${query.value}`).join("&");
+  const query = querys.map((query) => `${query.name}=${query.value}`).join("&");
+  return "?" + query;
 }
