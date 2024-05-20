@@ -80,6 +80,7 @@ export function Form({
                   register={register}
                   errors={errors}
                   disabled={disabled}
+                  step="any"
                 />
               );
             })}

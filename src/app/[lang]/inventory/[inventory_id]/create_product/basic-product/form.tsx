@@ -57,6 +57,7 @@ export function FormCreateBasicProduct() {
           required: true,
           placeholder: "10",
           type: "number",
+
           options: {
             required: {
               value: true,
