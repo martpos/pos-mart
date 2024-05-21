@@ -3,6 +3,7 @@ import { handleAuthErrors } from "@/interceptors/handle-auth-errors";
 import {
   CreateBasicProduct,
   CreateBasicProductsResponse,
+  DeleteManyBasicProductsResponse,
   GetManyBasicProductsResponse,
 } from "@/models";
 import basicProduct from "./basic-product.instance";
@@ -15,6 +16,13 @@ export const getManyBasicProductsFromAnFolderService = async (
 ): Promise<GetManyBasicProductsResponse> => {
   const url = `/manyBasicProductsFromAnFolder/${folder_id}`;
   const res = await basicProduct.get(url);
+  return res.data;
+};
+export const deleteManyBasicProductsFromAnFolderService = async (
+  folder_id: string
+): Promise<DeleteManyBasicProductsResponse> => {
+  const url = `/deleteManyBasicProductsFromAnFolder/${folder_id}`;
+  const res = await basicProduct.delete(url);
   return res.data;
 };
 
@@ -38,6 +46,5 @@ export const createBasicProductService = async (
     },
   });
 
-  console.log(res);
   return res.data;
 };
