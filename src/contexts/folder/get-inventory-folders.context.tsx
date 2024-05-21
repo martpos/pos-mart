@@ -3,10 +3,7 @@
 
 import { cn, folder, returnFolders } from "@/models";
 import { getInventoryFoldersService } from "@/services/pos/folder";
-import {
-  createFolderService,
-  deleteInventoryFolderService,
-} from "@/services/pos/folder/folder.service";
+import { deleteInventoryFolderService } from "@/services/pos/folder/folder.service";
 import { useParams } from "next/navigation";
 import { createContext, useContext, useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -16,10 +13,7 @@ interface ValuesInventoryFolders {
   recentFolders: folder[] | undefined;
   dataFolders: returnFolders | undefined;
   deleteInventoryFolders: () => Promise<void>;
-  createFolderInInventory: (
-    name: string,
-    description?: string
-  ) => Promise<void>;
+  refreshFolders: () => void;
 }
 
 const Context = createContext<ValuesInventoryFolders | null>(null);
@@ -30,7 +24,6 @@ const ProviderInventoryFolders = ({ children }: cn) => {
   const [dataFolders, setDataFolders] = useState<returnFolders | undefined>();
   const [refresh, setRefresh] = useState(false);
   const { inventory_id }: { inventory_id: string } = useParams();
-  const [isCreatingFolder, setIsCreatingFolder] = useState(false);
 
   const refreshFolders = () => {
     setRefresh(!refresh);
@@ -61,38 +54,10 @@ const ProviderInventoryFolders = ({ children }: cn) => {
     }
   };
 
-  const createFolderInInventory = async (
-    name: string,
-    description?: string
-  ) => {
-    if (isCreatingFolder) {
-      toast.info("Please wait while the folder is created.");
-      return;
-    }
-    setIsCreatingFolder(true);
-    const dataCreateFolder = {
-      description: description ?? "",
-      inventory_id,
-      name,
-    };
-    toast.promise(createFolderService(dataCreateFolder), {
-      loading: "Creating Folder",
-      success({ message }) {
-        setIsCreatingFolder(false);
-        return message;
-      },
-      error({ message }) {
-        setIsCreatingFolder(false);
-        return message;
-      },
-      closeButton: true,
-    });
-  };
-
   useEffect(() => {
     getFolders();
     getRecentFolders();
-  }, [refresh, isCreatingFolder]);
+  }, [refresh]);
 
   return (
     <Context.Provider
@@ -100,8 +65,8 @@ const ProviderInventoryFolders = ({ children }: cn) => {
         folders,
         dataFolders,
         recentFolders,
-        createFolderInInventory,
         deleteInventoryFolders,
+        refreshFolders,
       }}
     >
       {children}
