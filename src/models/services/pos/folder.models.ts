@@ -1,7 +1,14 @@
 export interface CreateFolder {
   name: string;
-  description: string;
+  description: string | null | undefined;
   inventory_id: string;
+}
+
+export interface UpdateFolder {
+  name: string;
+  description: string | null | undefined;
+  inventory_id: string;
+  folder_id: string;
 }
 
 interface responseStatus {
