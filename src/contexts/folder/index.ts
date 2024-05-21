@@ -1,3 +1,4 @@
-export * from './get-a-folder.context';
-export * from './get-inventory-folders.context';
-export * from './search-inventory-folders.context';
+export * from "./folder.provider";
+export { useFolder } from "./get-a-folder.context";
+export { useInventoryFolders } from "./get-inventory-folders.context";
+export { useSearchInventoryFolders } from "./search-inventory-folders.context";

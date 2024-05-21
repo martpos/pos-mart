@@ -29,7 +29,7 @@ export function BasicProductsRender() {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead className="sticky left-0 bg-background">Image</TableHead>
+          <TableHead>Image</TableHead>
           <TableHead className="whitespace-nowrap min-w-[300px] text-nowrap">
             Name
           </TableHead>
@@ -44,7 +44,7 @@ export function BasicProductsRender() {
           basicProducts?.docs?.map((p) => {
             return (
               <TableRow key={p?.uuid}>
-                <TableCell className="sticky left-0 bg-background">
+                <TableCell>
                   {p?.picture.url ? (
                     <Image
                       className="rounded-md bg-muted border"

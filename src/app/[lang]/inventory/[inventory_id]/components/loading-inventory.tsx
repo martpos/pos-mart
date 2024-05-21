@@ -18,8 +18,7 @@ export function LoadingInventory({ children }: cn) {
       setTitleDocument(`${inventoryData?.message} • POS Mart`);
       return;
     }
-    setTitleDocument(`${inventory?.name ?? "Inventory"} • POS Mart`);
-  }, [inventoryData, isErrors, inventory]);
+  }, [inventoryData, isErrors]);
 
   return (
     <Render
