@@ -3,11 +3,12 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components";
 import { useManyBasicProductsFolder } from "@/contexts/basic-product/many-basic-products-from-an-folder";
 import { Anvil, FastForward, FileBox, Files } from "lucide-react";
+import "./cards-info.css";
 
 export function CardsInfo() {
   const { basicProducts } = useManyBasicProductsFolder();
   return (
-    <div className="flex w-full max-xl:flex-col gap-3">
+    <div className="flex w-full max-[780px]:flex-col content-cards gap-3">
       <div className="flex w-full gap-3">
         <Card className="shadow-none w-full">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -36,7 +37,7 @@ export function CardsInfo() {
         <Card className="shadow-none w-full">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-normal">
-              Product unit with variants
+              Product unit/variants
             </CardTitle>
             <Files className="h-4 w-4 stroke-1 text-muted-foreground" />
           </CardHeader>
