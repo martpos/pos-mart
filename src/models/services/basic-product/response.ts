@@ -5,6 +5,13 @@ export interface GetManyBasicProductsResponse extends StatusMessage {
   products: PaginateResult<BasicProduct | null> | null;
 }
 
+export interface DeleteManyBasicProductsResponse extends StatusMessage {
+  data: {
+    acknowledged: boolean;
+    deletedCount: number;
+  };
+}
+
 export interface CreateBasicProductsResponse extends StatusMessage {
   product: BasicProduct | null;
 }

@@ -1,7 +1,9 @@
-import { useInventoryFolders } from "@/contexts";
+import { useInventory } from "@/contexts";
 import { DialogForm } from "@/components/dialog-form";
 import { Button } from "@/components";
 import { cn } from "@/models";
+import { useFolderCUD } from "@/contexts/folder/folder-cud.context";
+import { inputsFolder } from "../data";
 
 export function ModalCreateFolder({
   children = (
@@ -10,7 +12,8 @@ export function ModalCreateFolder({
     </Button>
   ),
 }: cn) {
-  const { createFolderInInventory } = useInventoryFolders();
+  const { createFolder } = useFolderCUD();
+  const { inventory } = useInventory();
 
   return (
     <DialogForm
@@ -25,38 +28,9 @@ export function ModalCreateFolder({
         },
       }}
       form={{
-        inputs: [
-          {
-            label: "Name",
-            placeholder: "Enter a precise and descriptive name",
-            register: "name",
-            required: true,
-            options: {
-              required: {
-                value: true,
-                message: "Name is required",
-              },
-              maxLength: {
-                value: 25,
-                message: `The maximum character is 25`,
-              },
-            },
-          },
-          {
-            label: "Description",
-            placeholder: "Brief description of your folder",
-            register: "description",
-            required: false,
-            options: {
-              maxLength: {
-                value: 82,
-                message: `The maximum character is 82`,
-              },
-            },
-          },
-        ],
+        inputs: inputsFolder,
         async handleSubmit(data) {
-          await createFolderInInventory(data.name, data.description);
+          await createFolder(data.name, inventory?.uuid!, data.description);
         },
       }}
     />

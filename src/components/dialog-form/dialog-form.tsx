@@ -79,7 +79,7 @@ export function DialogForm(props: DialogFormProps) {
                         minLength: options?.minLength as any,
                         pattern: options?.pattern as any,
                       })}
-                      value={value}
+                      defaultValue={value}
                       type={type}
                       placeholder={placeholder}
                       className={`${errors[key!] ? "border-red-500 focus-visible:ring-0" : ""}`}

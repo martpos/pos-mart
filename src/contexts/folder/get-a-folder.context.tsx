@@ -10,6 +10,7 @@ interface Values {
   folder: folder | undefined;
   dataFolder: returnFolder | undefined;
   refreshFolder: () => void;
+  getFolder: () => Promise<void>;
 }
 
 const FolderContext = createContext({});
@@ -27,8 +28,6 @@ const ProviderAFolder = ({ children }: cn) => {
   };
 
   const getFolder = async () => {
-    setDataFolder(undefined);
-    setfolder(undefined);
     const data = await getAFolderService(folder_id as string);
     setfolder(data.folder);
     setDataFolder(data);
@@ -40,6 +39,8 @@ const ProviderAFolder = ({ children }: cn) => {
       setfolder(null);
       return;
     }
+    setDataFolder(undefined);
+    setfolder(undefined);
     getFolder();
   }, [refresh, folder_id]);
 
@@ -49,6 +50,7 @@ const ProviderAFolder = ({ children }: cn) => {
         folder,
         dataFolder,
         refreshFolder,
+        getFolder,
       }}
     >
       {children}

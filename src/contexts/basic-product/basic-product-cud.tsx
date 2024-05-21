@@ -1,7 +1,10 @@
 "use client";
 
 import { CreateBasicProduct } from "@/models";
-import { createBasicProductService } from "@/services/basic-product";
+import {
+  createBasicProductService,
+  deleteManyBasicProductsFromAnFolderService,
+} from "@/services/basic-product";
 import {
   ChangeEvent,
   ReactNode,
@@ -17,7 +20,11 @@ interface ValuesContext {
   createBasicProduct: (product: CreateBasicProduct) => Promise<void>;
   uploadImageBasicProduct(): void;
   RemoveImagenBasicProduct(): void;
+  deleteManyBasicProductsFromAnFolder(
+    folder_id: string
+  ): Promise<string | number | undefined>;
   basicProductImageSrc: string | null;
+  isDeletingAllBasicProducts: boolean;
 }
 
 const Context = createContext<ValuesContext | null>(null);
@@ -27,6 +34,8 @@ const Provider = ({ children }: { children: ReactNode }) => {
   const [basicProductImageSrc, setBasicProductImageSrc] = useState<
     string | null
   >(null);
+  const [isDeletingAllBasicProducts, setIsDeletingAllBasicProducts] =
+    useState(false);
   const inputFileRef = createRef<HTMLInputElement>();
   const { refreshBasicProducts } = useManyBasicProductsFolder();
 
@@ -39,13 +48,31 @@ const Provider = ({ children }: { children: ReactNode }) => {
     toast.promise(createBasicProductService(product, photo), {
       loading: "Creating Basic Product",
       success(data) {
-        console.log(data);
         RemoveImagenBasicProduct();
         refreshBasicProducts();
         return data.message;
       },
       error(error) {
         return error.message;
+      },
+    });
+  }
+
+  async function deleteManyBasicProductsFromAnFolder(folder_id: string) {
+    if (isDeletingAllBasicProducts) {
+      return toast.info("Wait for products to be removed");
+    }
+    setIsDeletingAllBasicProducts(true);
+    toast.promise(deleteManyBasicProductsFromAnFolderService(folder_id), {
+      loading: "Removed all basic products, please wait",
+      success(data) {
+        setIsDeletingAllBasicProducts(false);
+        refreshBasicProducts();
+        return data.message;
+      },
+      error() {
+        setIsDeletingAllBasicProducts(false);
+        return "Error removing basic products";
       },
     });
   }
@@ -75,6 +102,8 @@ const Provider = ({ children }: { children: ReactNode }) => {
         uploadImageBasicProduct,
         basicProductImageSrc,
         RemoveImagenBasicProduct,
+        deleteManyBasicProductsFromAnFolder,
+        isDeletingAllBasicProducts,
       }}
     >
       <input
