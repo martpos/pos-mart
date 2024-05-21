@@ -1,6 +1,7 @@
 import { setTokenInterceptor } from "@/interceptors";
 import {
   CreateFolder,
+  UpdateFolder,
   resDeleteInventoryFolder,
   resFolderCud,
   resSearchInventoryFolders,
@@ -55,7 +56,14 @@ export const searchInventoryFoldersService = async (
 export const createFolderService = async (
   data: CreateFolder
 ): Promise<resFolderCud> => {
-  const res = await folder.post("/folder", data);
+  const res = await folder.post("", data);
+  return res.data;
+};
+
+export const updateFolderService = async (
+  data: UpdateFolder
+): Promise<resFolderCud> => {
+  const res = await folder.put("", data);
   return res.data;
 };
 
