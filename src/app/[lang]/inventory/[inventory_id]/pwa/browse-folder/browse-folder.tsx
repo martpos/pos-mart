@@ -4,7 +4,7 @@ import HeadboardBrowse from "./headboard-browse";
 
 export function BrowseFolder() {
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex py-2 flex-col gap-5">
       <HeadboardBrowse />
       <BarBrowse />
       <FoldersBrowse />
