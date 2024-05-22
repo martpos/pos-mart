@@ -9,12 +9,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { useBasicProductsCUD, useFolder, useInventory } from "@/contexts";
 import { motion } from "framer-motion";
 import {
@@ -48,45 +42,33 @@ export function HeadBoardFolder() {
   const { deleteManyBasicProductsFromAnFolder } = useBasicProductsCUD();
 
   const actions = (
-    <div className="flex items-center gap-1">
-      <TooltipProvider delayDuration={0}>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <ModalUpdateFolder>
-              <Button className="border" variant="secondary" size="icon">
-                <Pen className="icon" />
-              </Button>
-            </ModalUpdateFolder>
-          </TooltipTrigger>
-          <TooltipContent side="bottom">
-            <p>Edit Folder</p>
-          </TooltipContent>
-        </Tooltip>
-      </TooltipProvider>
-      <TooltipProvider delayDuration={0}>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              onClick={closeAFolder}
-              className="border"
-              variant="secondary"
-              size="icon"
-            >
-              <X className="icon" />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent side="bottom">
-            <p>Close Folder</p>
-          </TooltipContent>
-        </Tooltip>
-      </TooltipProvider>
+    <div className="flex items-center">
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button className="border" variant="secondary" size="icon">
+          <Button variant="ghost" size="icon">
             <MoreVertical className="icon" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
+          <DropdownMenuItem asChild>
+            <ModalUpdateFolder>
+              <Button
+                className="cursor-pointer select-none items-center rounded-sm py-1.5 text-sm font-normal flex justify-start px-2 gap-1 w-full"
+                variant="ghost"
+              >
+                <Pen className="icon" />
+                <span>Edit Folder</span>
+              </Button>
+            </ModalUpdateFolder>
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            onClick={closeAFolder}
+            className="cursor-pointer flex gap-1"
+          >
+            <X className="icon" />
+            <span>Closed Folder</span>
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
           <DropdownMenuItem disabled className="cursor-pointer flex gap-1">
             <Anvil className="icon" />
             <span>Eliminate all bulk</span>
@@ -106,7 +88,6 @@ export function HeadBoardFolder() {
             <FastForward className="icon" />
             <span>Eliminate all basic products</span>
           </DropdownMenuItem>
-          <DropdownMenuSeparator />
           <DropdownMenuItem className="cursor-pointer flex gap-1">
             <Trash className="icon" />
             <span>Delete Folder</span>
@@ -120,7 +101,9 @@ export function HeadBoardFolder() {
     <div className="flex items-center max-lg:hidden">
       <FolderOpen className="stroke-1 w-5 h-5 fill-yellow-500/50  text-yellow-500 dark:text-yellow-300 dark:fill-yellow-500" />
       <ChevronRight className="icon text-neutral-500" />
-      <span className="text-neutral-500 text-sm">Folder</span>
+      <span className="text-neutral-500 text-sm">
+        {!isIntersecting ? folder?.name : "Folder"}
+      </span>
     </div>
   );
 

@@ -24,16 +24,13 @@ export function BarFolder() {
         <InputSearch placeholder="Search Product" />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button
-              className="border flex gap-3 justify-between"
-              variant="secondary"
-            >
+            <Button className="flex w-fit gap-2 justify-between">
               <span>Create Product</span>
               <ChevronDown className="icon" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent>
-            <DropdownMenuItem asChild className="border bg-muted">
+            <DropdownMenuItem asChild className="bg-muted">
               <Link
                 className="cursor-pointer"
                 href={`/${lang}/inventory/${inventory_id}/create_product`}
@@ -58,29 +55,29 @@ export function BarFolder() {
       </div>
       <Tabs defaultValue="basic-products">
         <ScrollArea>
-          <TabsList className="border">
+          <TabsList>
             <TabsTrigger
-              className="shadow-none rounded-sm"
+              className="shadow-none data-[state=active]:shadow-none rounded-sm"
               value="basic-products"
             >
               Basic {basicProducts?.totalDocs ?? 0}
             </TabsTrigger>
             <TabsTrigger
-              className="shadow-none rounded-sm"
+              className="shadow-none data-[state=active]:shadow-none rounded-sm"
               value="product-box-unit"
               disabled
             >
               Box unit 0
             </TabsTrigger>
             <TabsTrigger
-              className="shadow-none rounded-sm"
+              className="shadow-none data-[state=active]:shadow-none rounded-sm"
               value="product-unit-with-variants"
               disabled
             >
               Unit variants 0
             </TabsTrigger>
             <TabsTrigger
-              className="shadow-none rounded-sm"
+              className="shadow-none data-[state=active]:shadow-none rounded-sm"
               value="bulk-product"
               disabled
             >
@@ -89,7 +86,7 @@ export function BarFolder() {
           </TabsList>
           <ScrollBar orientation="horizontal" />
         </ScrollArea>
-        <TabsContent className="w-full" value="basic-products">
+        <TabsContent className="w-full pt-1 max-md:pb-3" value="basic-products">
           <BasicProductsRender />
         </TabsContent>
       </Tabs>

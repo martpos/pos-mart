@@ -1,5 +1,3 @@
-import Image from "next/image";
-import clsx from "clsx";
 import {
   Button,
   DropdownMenu,
@@ -10,7 +8,9 @@ import {
 import { TimeAgo } from "@/components/time-ago";
 import { BasicProduct } from "@/models";
 import { FormatPrice, formatDateToMonthDayYear } from "@/utilities";
-import { MoreVertical, Tag } from "lucide-react";
+import clsx from "clsx";
+import { Circle, MoreHorizontal, Pen, Tag, Trash } from "lucide-react";
+import Image from "next/image";
 
 export function CardBasicProducts({
   name,
@@ -22,24 +22,35 @@ export function CardBasicProducts({
   function Information({ className }: { className: string }) {
     return (
       <div className={clsx("flex flex-col", className)}>
-        <p className="text-sm text-neutral-500">Active: yes</p>
-        <p className="text-sm text-neutral-500">Amount: 1</p>
-        <p className="text-sm text-neutral-500">
-          Created ago: <TimeAgo dateString={createdAt} />
+        <p className="text-sm flex items-center gap-1 text-neutral-500">
+          Status
+          <Circle className="w-2 h-2 text-green-500 fill-green-500" />
         </p>
         <p className="text-sm text-neutral-500">
-          Last update: {formatDateToMonthDayYear(updatedAt)}
+          Amount <span className="font-medium">1</span>
+        </p>
+        <p className="text-sm text-neutral-500">
+          Created ago{" "}
+          <span className="font-medium">
+            <TimeAgo dateString={createdAt} />
+          </span>
+        </p>
+        <p className="text-sm text-neutral-500">
+          Last update{" "}
+          <span className="font-medium">
+            {formatDateToMonthDayYear(updatedAt)}
+          </span>
         </p>
       </div>
     );
   }
 
   return (
-    <article className="flex justify-between p-3 gap-2 rounded-md border-[0.5px] border-neutral-500/10">
-      <div className="flex gap-2">
+    <article className="flex justify-between border bg-card p-3 gap-2 rounded-xl">
+      <div className="flex gap-3">
         {picture?.url ? (
           <Image
-            className="rounded-md w-[80px] h-[80px] bg-muted border"
+            className="rounded-xl w-[80px] h-[80px] bg-muted"
             src={picture?.url}
             alt="product name"
             height={80}
@@ -48,19 +59,20 @@ export function CardBasicProducts({
             priority
           />
         ) : (
-          <span className="w-[80px] min-w-[80px] h-[80px] flex items-center border justify-center bg-muted rounded-md">
+          <span className="w-[80px] min-w-[80px] h-[80px] flex items-center justify-center bg-muted rounded-xl">
             <Tag className="icon" />
           </span>
         )}
-        <div className="flex flex-col w-full justify-between">
+        <div className="flex flex-col w-full">
           <div className="flex flex-col">
             <span className="font-semibold text-lg">{name ?? "Name"}</span>
             <p className="text-sm text-neutral-500">No description</p>
           </div>
           <Information className="md:hidden" />
-          <span className="text-sm max-w-[100px] text-green-500">
-            {FormatPrice(price) ?? "$0"}{" "}
-          </span>
+          <p className="text-sm max-w-[100px] text-green-500">
+            <span className="font-medium">{FormatPrice(price) ?? "$0"}</span>{" "}
+            <span className="text-neutral-500">Price</span>
+          </p>
         </div>
       </div>
       <div className="flex xl:gap-40">
@@ -68,12 +80,18 @@ export function CardBasicProducts({
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button className="px-[9px]" variant="ghost">
-              <MoreVertical className="icon" />
+              <MoreHorizontal className="icon" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem>Edit</DropdownMenuItem>
-            <DropdownMenuItem>Delete</DropdownMenuItem>
+            <DropdownMenuItem className="flex gap-1 items-center">
+              <Pen className="icon" />
+              <span>Edit</span>
+            </DropdownMenuItem>
+            <DropdownMenuItem className="flex gap-1 items-center">
+              <Trash className="icon" />
+              <span>Delete</span>
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
