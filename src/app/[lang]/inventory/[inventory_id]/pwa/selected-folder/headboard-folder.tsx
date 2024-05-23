@@ -20,6 +20,7 @@ import {
   FileBox,
   Files,
   FolderOpen,
+  Folders,
   MoreVertical,
   Pen,
   Settings,
@@ -127,18 +128,26 @@ export function HeadBoardFolder() {
         <DropdownMenuContent align="start">
           <DropdownMenuLabel>{inventory?.name}</DropdownMenuLabel>
           <DropdownMenuSeparator />
+          <DropdownMenuItem
+            onClick={closeAFolder}
+            className="flex items-center gap-1"
+          >
+            <Folders className="icon" />
+            <span>Folders</span>
+          </DropdownMenuItem>
           <DropdownMenuItem asChild className="flex items-center gap-1">
             <Link
               href={`/${lang}/inventory/${inventory_id}/settings`}
               className="flex gap-1 items-center"
             >
               <Settings className="icon" />
-              <span>Settings Inventory</span>
+              <span>Settings</span>
             </Link>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
       <ChevronRight className="icon text-neutral-500" />
+      <FolderOpen className="stroke-1 w-[18px] h-[18px] fill-yellow-500/50  text-yellow-500 dark:text-yellow-300 dark:fill-yellow-500" />
       <span className="text-neutral-500 text-sm">
         {!isIntersecting ? folder?.name : "Folder"}
       </span>
