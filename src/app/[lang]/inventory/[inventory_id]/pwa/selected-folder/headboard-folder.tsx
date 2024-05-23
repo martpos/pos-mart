@@ -103,7 +103,11 @@ export function HeadBoardFolder() {
       <FolderOpen className="stroke-1 w-5 h-5 fill-yellow-500/50  text-yellow-500 dark:text-yellow-300 dark:fill-yellow-500" />
       <ChevronRight className="icon text-neutral-500" />
       <span className="text-neutral-500 text-sm">
-        {!isIntersecting ? folder?.name : "Folder"}
+        {entry === undefined
+          ? "Folder"
+          : !isIntersecting
+            ? folder?.name
+            : "Folder"}
       </span>
     </div>
   );
@@ -149,7 +153,11 @@ export function HeadBoardFolder() {
       <ChevronRight className="icon text-neutral-500" />
       <FolderOpen className="stroke-1 w-[18px] h-[18px] fill-yellow-500/50  text-yellow-500 dark:text-yellow-300 dark:fill-yellow-500" />
       <span className="text-neutral-500 text-sm">
-        {!isIntersecting ? folder?.name : "Folder"}
+        {entry === undefined
+          ? "Folder"
+          : !isIntersecting
+            ? folder?.name
+            : "Folder"}
       </span>
     </div>
   );

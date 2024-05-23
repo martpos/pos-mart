@@ -33,15 +33,21 @@ const ProviderAFolder = ({ children }: cn) => {
     setDataFolder(data);
   };
 
+  const getFolderReset = async () => {
+    setDataFolder(undefined);
+    setfolder(undefined);
+    const data = await getAFolderService(folder_id as string);
+    setfolder(data.folder);
+    setDataFolder(data);
+  };
+
   useEffect(() => {
     if (folder_id === null) {
       setDataFolder(null);
       setfolder(null);
       return;
     }
-    setDataFolder(undefined);
-    setfolder(undefined);
-    getFolder();
+    getFolderReset();
   }, [refresh, folder_id]);
 
   return (
