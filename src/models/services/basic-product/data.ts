@@ -18,6 +18,7 @@ export interface StatusMessage {
 export interface BasicProduct {
   picture: Picture;
   uuid: string;
+  mid: string;
   name: string;
   price: number;
   create_by: string;

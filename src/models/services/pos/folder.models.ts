@@ -31,8 +31,8 @@ export interface docsFolder {
 }
 
 export interface folder {
-  _id: string;
   uuid: string;
+  mid: string;
   name: string;
   description: string;
   creation_date: string;
