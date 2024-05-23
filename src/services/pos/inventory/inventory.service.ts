@@ -1,17 +1,18 @@
-import { inventoryInstance as inventory } from "./inventory.instance";
-import { handleAuthErrors } from "@/interceptors/handle-auth-errors";
 import { setTokenInterceptor } from "@/interceptors";
+import { handleAuthErrors } from "@/interceptors/handle-auth-errors";
 import {
-  docsInventory,
   createInventoryProps,
-  resInventoryCud,
-  getAInventoryReturn,
+  docsInventory,
   editInventoryProps,
+  getAInventoryReturn,
   resDeleteInventory,
   resDeleteInventoryContent,
+  resInventoryCud,
 } from "@/models";
 import { query, queryString } from "@/utilities";
 import { deleteInventoryFolderService } from "../folder/folder.service";
+import { inventoryInstance as inventory } from "./inventory.instance";
+import { deleteManyBasicProductsFromAnInventoryService } from "@/services/basic-product";
 
 inventory.interceptors.request.use(setTokenInterceptor);
 inventory.interceptors.response.use((response) => response, handleAuthErrors);
@@ -63,23 +64,24 @@ export const editInventoryService = async (
   return res.data;
 };
 
-export const deleteInventoryService = async (
+export const deleteInventory = async (
   inventory_id: string
 ): Promise<resDeleteInventory> => {
   const res = await inventory.delete(`/inventory/${inventory_id}`);
   return res.data;
 };
 
-export const deleteInventoryContentService = async (
+export const deleteInventoryService = async (
   inventory_id: string
 ): Promise<resDeleteInventoryContent> => {
   const res = await Promise.all([
-    deleteInventoryService(inventory_id),
+    deleteInventory(inventory_id),
     deleteInventoryFolderService(inventory_id),
+    deleteManyBasicProductsFromAnInventoryService(inventory_id),
   ]);
   const inventory_name = res[0].inventory.name;
   const folders_count = res[1].folders.deletedCount;
-  const products_count = 0;
+  const products_count = res[2].products.deletedCount ?? 0;
   const message = `${inventory_name} with ${folders_count} folders and ${products_count} products has been successfully deleted`;
 
   const data = {
