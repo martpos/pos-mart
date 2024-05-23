@@ -6,13 +6,14 @@ import {
   editInventoryProps,
   getAInventoryReturn,
   resDeleteInventory,
-  resDeleteInventoryContent,
+  resDeleteInventoryContentService,
+  resDeleteInventoryService,
   resInventoryCud,
 } from "@/models";
+import { deleteManyBasicProductsFromAnInventoryService } from "@/services/basic-product";
 import { query, queryString } from "@/utilities";
 import { deleteInventoryFolderService } from "../folder/folder.service";
 import { inventoryInstance as inventory } from "./inventory.instance";
-import { deleteManyBasicProductsFromAnInventoryService } from "@/services/basic-product";
 
 inventory.interceptors.request.use(setTokenInterceptor);
 inventory.interceptors.response.use((response) => response, handleAuthErrors);
@@ -71,9 +72,29 @@ export const deleteInventory = async (
   return res.data;
 };
 
+export const deleteInventoryContentService = async (
+  inventory_id: string
+): Promise<resDeleteInventoryContentService> => {
+  const res = await Promise.all([
+    deleteInventoryFolderService(inventory_id),
+    deleteManyBasicProductsFromAnInventoryService(inventory_id),
+  ]);
+  const folders_count = res[0].folders.deletedCount;
+  const products_count = res[1].products.deletedCount ?? 0;
+  const message = `${folders_count} folders and ${products_count} products has been successfully deleted`;
+
+  const data = {
+    message,
+    code: 200,
+    data: {
+      folders: res[0].folders,
+    },
+  };
+  return data;
+};
 export const deleteInventoryService = async (
   inventory_id: string
-): Promise<resDeleteInventoryContent> => {
+): Promise<resDeleteInventoryService> => {
   const res = await Promise.all([
     deleteInventory(inventory_id),
     deleteInventoryFolderService(inventory_id),

@@ -18,8 +18,8 @@ import { useOpenFolder } from "../../context/seleted-folder";
 
 export function DeleteInventory() {
   const { deleteInventory } = useInventories();
-  const { inventory } = useInventory();
-  const { deleteInventoryFolders } = useInventoryFolders();
+  const { inventory, deleteInventoryContent } = useInventory();
+  const { refreshFolders } = useInventoryFolders();
   const { closeAFolder } = useOpenFolder();
 
   const deleteInventoryAlertDialog = (
@@ -72,10 +72,12 @@ export function DeleteInventory() {
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
           <AlertDialogAction
-            onClick={() => {
-              deleteInventoryFolders();
-              closeAFolder();
-            }}
+            onClick={() =>
+              deleteInventoryContent(() => {
+                closeAFolder();
+                refreshFolders();
+              })
+            }
           >
             Delete content from this inventory
           </AlertDialogAction>

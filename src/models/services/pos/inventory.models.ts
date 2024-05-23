@@ -46,7 +46,15 @@ export interface resDeleteInventory extends responseStatus {
   inventory: inventory;
 }
 
-export interface resDeleteInventoryContent extends responseStatus {
+export interface resDeleteInventoryContentService extends responseStatus {
+  data: {
+    folders: {
+      acknowledged: boolean;
+      deletedCount: number;
+    };
+  };
+}
+export interface resDeleteInventoryService extends responseStatus {
   data: {
     folders: {
       acknowledged: boolean;
