@@ -47,6 +47,10 @@ export interface resFolderCud extends responseStatus {
   folder: folder;
 }
 
+export interface resDeleteFolder extends responseStatus {
+  folder: folder;
+}
+
 export interface returnFolders extends responseStatus {
   folders: docsFolder;
 }

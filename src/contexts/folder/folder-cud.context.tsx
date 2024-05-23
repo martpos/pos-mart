@@ -1,22 +1,20 @@
 "use client";
 
+import { UpdateFolder } from "@/models";
 import {
   createFolderService,
+  deleteFolderService,
   updateFolderService,
-} from "@/services/pos/folder/folder.service";
+} from "@/services";
 import { ReactNode, createContext, useContext, useState } from "react";
 import { toast } from "sonner";
-import { useInventoryFolders } from "./get-inventory-folders.context";
-import { UpdateFolder } from "@/models";
 import { useFolder } from "./get-a-folder.context";
+import { useInventoryFolders } from "./get-inventory-folders.context";
 
 interface ValuesContext {
-  createFolder: (
-    name: string,
-    inventory_id: string,
-    description?: string
-  ) => Promise<void>;
-  updateFolder: (data: UpdateFolder) => Promise<void>;
+  updateFolder(data: UpdateFolder): void;
+  createFolder(name: string, inventory_id: string, description?: string): void;
+  deleteFolder(folder_id: string, callback?: () => void): void;
 }
 
 const Context = createContext<ValuesContext | null>(null);
@@ -24,10 +22,11 @@ const Context = createContext<ValuesContext | null>(null);
 const Provider = ({ children }: { children: ReactNode }) => {
   const [isCreatingFolder, setIsCreatingFolder] = useState(false);
   const [isUpdatingFolder, setIsUpdatingFolder] = useState(false);
+  const [isDeletingFolder, setIsDeletingFolder] = useState(false);
   const { refreshFolders } = useInventoryFolders();
   const { getFolder } = useFolder();
 
-  const updateFolder = async (data: UpdateFolder) => {
+  function updateFolder(data: UpdateFolder) {
     if (isUpdatingFolder) {
       toast.info("Please wait while the folder is updating.");
       return;
@@ -54,13 +53,13 @@ const Provider = ({ children }: { children: ReactNode }) => {
       },
       closeButton: true,
     });
-  };
+  }
 
-  const createFolder = async (
+  function createFolder(
     name: string,
     inventory_id: string,
     description?: string
-  ) => {
+  ) {
     if (isCreatingFolder) {
       toast.info("Please wait while the folder is created.");
       return;
@@ -84,10 +83,33 @@ const Provider = ({ children }: { children: ReactNode }) => {
       },
       closeButton: true,
     });
-  };
+  }
+
+  function deleteFolder(folder_id: string, callback?: () => void) {
+    if (isDeletingFolder) {
+      toast.info("Please wait for deletion to complete");
+      return;
+    }
+    setIsDeletingFolder(true);
+    toast.promise(deleteFolderService(folder_id), {
+      loading: "Deleting Folder, please wait",
+      success(data) {
+        setIsDeletingFolder(false);
+        refreshFolders();
+        if (callback) {
+          callback();
+        }
+        return data.message;
+      },
+      error() {
+        setIsDeletingFolder(false);
+        return "Error deleting folder";
+      },
+    });
+  }
 
   return (
-    <Context.Provider value={{ createFolder, updateFolder }}>
+    <Context.Provider value={{ createFolder, updateFolder, deleteFolder }}>
       {children}
     </Context.Provider>
   );
