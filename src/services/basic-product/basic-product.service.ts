@@ -26,6 +26,14 @@ export const deleteManyBasicProductsFromAnFolderService = async (
   return res.data;
 };
 
+export const deleteManyBasicProductsFromAnInventoryService = async (
+  inventory_id: string
+): Promise<DeleteManyBasicProductsResponse> => {
+  const url = `/deleteManyBasicProductsFromAnInventory/${inventory_id}`;
+  const res = await basicProduct.delete(url);
+  return res.data;
+};
+
 export const createBasicProductService = async (
   product: CreateBasicProduct,
   photo: File | null

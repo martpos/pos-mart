@@ -6,7 +6,7 @@ export interface GetManyBasicProductsResponse extends StatusMessage {
 }
 
 export interface DeleteManyBasicProductsResponse extends StatusMessage {
-  data: {
+  products: {
     acknowledged: boolean;
     deletedCount: number;
   };

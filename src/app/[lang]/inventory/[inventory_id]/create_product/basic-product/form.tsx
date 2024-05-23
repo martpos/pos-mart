@@ -57,22 +57,18 @@ export function FormCreateBasicProduct() {
           required: true,
           placeholder: "10",
           type: "number",
-
+          value: "0",
           options: {
             required: {
               value: true,
               message: "Please enter a price",
             },
+            pattern: {
+              value: /^(?!0$)([1-9]\d*)(\.\d+)?$/,
+              message:
+                "The product price must be a positive number greater than zero.",
+            },
           },
-        },
-        {
-          label: "Amount",
-          register: "amount",
-          default_message: "Amount of basic product",
-          required: false,
-          placeholder: "Coming soon",
-          type: "number",
-          disabled: true,
         },
       ]}
     />
