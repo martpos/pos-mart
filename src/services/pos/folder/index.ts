@@ -1,2 +1,2 @@
-export { folderInstance } from './folder.instance';
-export { getInventoryFoldersService } from './folder.service';
+export * from './folder.instance';
+export * from './folder.service';
