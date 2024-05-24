@@ -1,7 +1,7 @@
 "use client";
 
 import { Button, Render } from "@/components";
-import { Search, X } from "lucide-react";
+import { Loader, Search, X } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { useLocalStorage } from "usehooks-ts";
 
@@ -12,16 +12,19 @@ interface Props {
   onSubmit?(search: string): void;
   onChange?(search: string): void;
   clear?(): void;
+  isSearch?: boolean;
 }
 
-export function InputSearch({
-  name = "searchInputValue",
-  onSubmit,
-  onChange,
-  clear,
-  placeholder = "Search",
-  value = "",
-}: Props) {
+export function InputSearch(props: Props) {
+  const {
+    name = "searchinputvalue",
+    onSubmit,
+    onChange,
+    clear,
+    placeholder = "Search",
+    value = "",
+    isSearch,
+  } = props;
   const { register, handleSubmit } = useForm();
   const [searchInputValue, setSearchInputValue] = useLocalStorage(name, value);
 
@@ -56,11 +59,20 @@ export function InputSearch({
         </Button>
       </Render>
       <Button
-        type="submit"
+        type={isSearch ? "button" : "submit"}
         variant="secondary"
         className="border-l focus-visible:ring-0 focus:text-current text-neutral-500 hover:text-current rounded-tl-none rounded-bl-none"
       >
-        <Search className="w-5 h-5 stroke-[1.5px]" />
+        <Render
+          condition={!isSearch}
+          failed={
+            <span className="w-5 h-5 flex items-center justify-center">
+              <Loader className="w-4 h-4 stroke-[1.5px] animate-spin" />
+            </span>
+          }
+        >
+          <Search className="w-5 h-5 stroke-[1.5px]" />
+        </Render>
       </Button>
     </form>
   );
