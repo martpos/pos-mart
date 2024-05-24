@@ -5,6 +5,7 @@ import {
   docsInventory,
   editInventoryProps,
   getAInventoryReturn,
+  inventory as InventoryType,
   resDeleteInventory,
   resDeleteInventoryContentService,
   resDeleteInventoryService,
@@ -17,6 +18,18 @@ import { inventoryInstance as inventory } from "./inventory.instance";
 
 inventory.interceptors.request.use(setTokenInterceptor);
 inventory.interceptors.response.use((response) => response, handleAuthErrors);
+
+export const searchInventories = async (
+  search: string
+): Promise<InventoryType[]> => {
+  const query = queryString([{ name: "search", value: search }]);
+  try {
+    const res = await inventory.get(`/searchInventories${query}`);
+    return res.data;
+  } catch (error: any) {
+    return error.response.data;
+  }
+};
 
 export const getInventoriesService = async (
   querys?: query[] | undefined
@@ -39,7 +52,7 @@ export const getAInventoryService = async (
   id: string
 ): Promise<getAInventoryReturn> => {
   try {
-    const res = await inventory.get(`/inventory/${id}`);
+    const res = await inventory.get(`/i/${id}`);
     return res.data;
   } catch (error: any) {
     return error.response.data;
@@ -50,7 +63,7 @@ export const createInventoryService = async (
   create: createInventoryProps
 ): Promise<resInventoryCud> => {
   try {
-    const res = await inventory.post("/inventory", create);
+    const res = await inventory.post("/", create);
     return res.data;
   } catch (error: any) {
     return error.response.data;
@@ -61,14 +74,14 @@ export const editInventoryService = async (
   data: editInventoryProps,
   inventory_id: string
 ): Promise<resInventoryCud> => {
-  const res = await inventory.put(`/inventory/${inventory_id}`, data);
+  const res = await inventory.put(`/${inventory_id}`, data);
   return res.data;
 };
 
 export const deleteInventory = async (
   inventory_id: string
 ): Promise<resDeleteInventory> => {
-  const res = await inventory.delete(`/inventory/${inventory_id}`);
+  const res = await inventory.delete(`/${inventory_id}`);
   return res.data;
 };
 

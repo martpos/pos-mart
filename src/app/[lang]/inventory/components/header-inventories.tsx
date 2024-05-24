@@ -6,11 +6,18 @@ import { documentTitleString } from "@/utilities";
 import { Loader, RotateCw } from "lucide-react";
 import { useDocumentTitle } from "usehooks-ts";
 import { ModalCreateInventory } from "./modal-create-inventory";
+import { useSearchInventory } from "@/contexts/inventory/searchInventory.context";
 
 export function HeaderInventories() {
   const { inventories, refreshsInventories, isRefrehsInventories } =
     useInventories();
   useDocumentTitle(documentTitleString([{ text: "Inventories" }]));
+  const {
+    searchInventory,
+    setSearchValueInventory,
+    clearSearchInventory,
+    isSearchInventory,
+  } = useSearchInventory();
 
   return (
     <div
@@ -24,7 +31,14 @@ export function HeaderInventories() {
       </div>
       <div className="flex w-full gap-2 items-center">
         <ModalCreateInventory />
-        <InputSearch placeholder="Search an inventory" />
+        <InputSearch
+          onSubmit={searchInventory}
+          onChange={(search) => setSearchValueInventory(search)}
+          clear={clearSearchInventory}
+          name="searchInventory"
+          placeholder="Search an inventory"
+          isSearch={isSearchInventory}
+        />
         <Button
           onClick={refreshsInventories}
           variant="secondary"
