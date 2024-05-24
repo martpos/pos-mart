@@ -47,9 +47,9 @@ export const getAFolderService = async (
 
 export const searchInventoryFoldersService = async (
   inventory_id: string,
-  querys?: query[] | undefined
+  search: string
 ): Promise<resSearchInventoryFolders> => {
-  const query = queryString(querys ?? [{ name: "search", value: "" }]);
+  const query = queryString([{ name: "search", value: search }]);
   const url = `/searchInventoryFolders/${inventory_id}${query}`;
   const res = await folder.get(url);
   return res.data;

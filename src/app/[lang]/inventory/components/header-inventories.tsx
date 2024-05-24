@@ -4,14 +4,20 @@ import { Button, H2, InputSearch, Render } from "@/components";
 import { useInventories } from "@/contexts";
 import { documentTitleString } from "@/utilities";
 import { Loader, RotateCw } from "lucide-react";
-import { Counter } from "mart-next";
 import { useDocumentTitle } from "usehooks-ts";
 import { ModalCreateInventory } from "./modal-create-inventory";
+import { useSearchInventory } from "@/contexts/inventory/searchInventory.context";
 
 export function HeaderInventories() {
   const { inventories, refreshsInventories, isRefrehsInventories } =
     useInventories();
   useDocumentTitle(documentTitleString([{ text: "Inventories" }]));
+  const {
+    searchInventory,
+    setSearchValueInventory,
+    clearSearchInventory,
+    isSearchInventory,
+  } = useSearchInventory();
 
   return (
     <div
@@ -20,13 +26,19 @@ export function HeaderInventories() {
       <div className={`flex gap-1 items-center`}>
         <H2>Inventories</H2>
         <span className={`text-base transition-all`}>
-          <Counter value={inventories?.docs?.length ?? 0} />/
-          {inventories?.totalDocs ?? 0}
+          {inventories?.docs?.length ?? 0}/{inventories?.totalDocs ?? 0}
         </span>
       </div>
       <div className="flex w-full gap-2 items-center">
         <ModalCreateInventory />
-        <InputSearch placeholder="Search an inventory" />
+        <InputSearch
+          onSubmit={searchInventory}
+          onChange={(search) => setSearchValueInventory(search)}
+          clear={clearSearchInventory}
+          name="searchInventory"
+          placeholder="Search an inventory"
+          isSearch={isSearchInventory}
+        />
         <Button
           onClick={refreshsInventories}
           variant="secondary"
