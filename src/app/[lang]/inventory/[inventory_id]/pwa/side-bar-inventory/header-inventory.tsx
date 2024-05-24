@@ -1,37 +1,24 @@
 "use client";
 
-import Link from "next/link";
-import { Button } from "@/components";
 import { useInventory } from "@/contexts";
-import { useParams } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
+import Link from "next/link";
+import { useParams } from "next/navigation";
 
 export function HeaderInventory() {
   const { inventory } = useInventory();
-  const { lang, inventory_id }: { lang: string; inventory_id: string } =
-    useParams();
+  const { lang }: { lang: string } = useParams();
 
   return (
-    <div className="flex flex-col gap-1 w-full items-start">
-      <div className="flex items-center gap-1">
-        <Button
-          variant="secondary"
-          className="rounded-full px-2"
-          size="sm"
-          asChild
+    <div className="flex flex-col w-full items-start">
+      <div className="flex items-center">
+        <Link
+          className="flex gap-0 text-neutral-500 hover:text-current justify-start transition-all group w-fit items-center"
+          href={`/${lang}/inventory`}
         >
-          <Link className="text-sm" href={`/${lang}/inventory`}>
-            <ChevronLeft className="icon" />
-          </Link>
-        </Button>
-        <Button variant="secondary" className="rounded-full" size="sm" asChild>
-          <Link
-            className="text-sm"
-            href={`/${lang}/inventory/${inventory_id}/settings`}
-          >
-            Settings
-          </Link>
-        </Button>
+          <ChevronLeft className="icon relative right-0 group-hover:right-1 transition-all" />
+          <span className="text-sm">Inventories</span>
+        </Link>
       </div>
       <div className="flex flex-col w-full">
         <h1 className="break-words w-full">{inventory?.name}</h1>
