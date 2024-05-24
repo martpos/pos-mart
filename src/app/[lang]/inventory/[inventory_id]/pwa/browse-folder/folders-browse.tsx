@@ -1,8 +1,8 @@
 import { Render } from "@/components";
-import { FolderX, Loader, SearchX } from "lucide-react";
 import { useInventoryFolders, useSearchInventoryFolders } from "@/contexts";
-import { useLayoutFolder } from "../../hooks";
+import { Loader, SearchX } from "lucide-react";
 import { FoldersMap } from "../../components";
+import { useLayoutFolder } from "../../hooks";
 
 export function FoldersBrowse() {
   const { dataFolders, folders } = useInventoryFolders();
@@ -25,8 +25,7 @@ export function FoldersBrowse() {
         </div>
       </Render>
       <Render condition={dataFolders?.folders.totalDocs === 0}>
-        <div className="w-full flex-col gap-1 rounded-md px-5 h-[100px] flex items-center justify-center border border-dotted">
-          <FolderX className="icon" />
+        <div className="w-full px-5 h-[300px] flex items-center justify-center">
           <span className="text-sm text-neutral-500">No Folders</span>
         </div>
       </Render>

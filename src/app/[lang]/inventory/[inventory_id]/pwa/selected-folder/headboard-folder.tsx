@@ -9,7 +9,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useBasicProductsCUD, useFolder, useInventory } from "@/contexts";
+import {
+  useBasicProductsCUD,
+  useFolder,
+  useFolderCUD,
+  useInventory,
+} from "@/contexts";
 import { motion } from "framer-motion";
 import {
   Anvil,
@@ -41,6 +46,13 @@ export function HeadBoardFolder() {
   const [ref, isIntersecting, entry] = useIntersectionObserver();
   const { inventory } = useInventory();
   const { deleteManyBasicProductsFromAnFolder } = useBasicProductsCUD();
+  const { deleteFolder } = useFolderCUD();
+
+  const inventoryNameLength = inventory?.name?.length || 0;
+  const inventoryName =
+    inventoryNameLength > 8
+      ? inventory?.name.substring(0, 15)
+      : inventory?.name;
 
   const actions = (
     <div className="flex items-center">
@@ -89,7 +101,12 @@ export function HeadBoardFolder() {
             <FastForward className="icon" />
             <span>Eliminate all basic products</span>
           </DropdownMenuItem>
-          <DropdownMenuItem className="cursor-pointer flex gap-1">
+          <DropdownMenuItem
+            onClick={() => {
+              deleteFolder(folder?.uuid!, closeAFolder);
+            }}
+            className="cursor-pointer flex gap-1"
+          >
             <Trash className="icon" />
             <span>Delete Folder</span>
           </DropdownMenuItem>
@@ -111,12 +128,6 @@ export function HeadBoardFolder() {
       </span>
     </div>
   );
-
-  const inventoryNameLength = inventory?.name?.length || 0;
-  const inventoryName =
-    inventoryNameLength > 8
-      ? inventory?.name.substring(0, 15)
-      : inventory?.name;
 
   const BreadcrumbInventoryFolder = (
     <div className="flex gap-1 items-center lg:hidden">

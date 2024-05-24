@@ -8,6 +8,7 @@ import {
   inventory,
 } from "@/models";
 import {
+  deleteInventoryContentService,
   editInventoryService,
   getAInventoryService,
 } from "@/services/pos/inventory/inventory.service";
@@ -20,6 +21,7 @@ interface ValuesGetAInventory {
   inventoryData: getAInventoryReturn | undefined;
   refreshInventory: () => void;
   editInventory: (inventory: editInventoryProps) => Promise<void>;
+  deleteInventoryContent(callback?: () => void): void;
 }
 
 const InventoryContext = createContext<ValuesGetAInventory | null>(null);
@@ -50,6 +52,22 @@ const InventoryProvider = ({ children }: cn) => {
     }
   };
 
+  function deleteInventoryContent(callback?: () => void) {
+    toast.promise(deleteInventoryContentService(inventory_id), {
+      loading: "Deleting inventory content, please wait...",
+      success(data) {
+        refreshInventory();
+        if (callback) {
+          callback();
+        }
+        return data?.message;
+      },
+      error() {
+        return "Error deleting inventory content";
+      },
+    });
+  }
+
   useEffect(() => {
     getInventory();
   }, [refresh, inventory_id]);
@@ -57,6 +75,7 @@ const InventoryProvider = ({ children }: cn) => {
   return (
     <InventoryContext.Provider
       value={{
+        deleteInventoryContent,
         inventory,
         inventoryData,
         refreshInventory,
