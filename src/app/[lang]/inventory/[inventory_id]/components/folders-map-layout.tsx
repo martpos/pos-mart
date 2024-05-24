@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowRight, Folder } from "lucide-react";
 import { Button, Render } from "@/components";
 import { useFolder } from "@/contexts";
 import { folder } from "@/models";
+import { ArrowRight, Folder } from "lucide-react";
 import { useOpenFolder } from "../context";
 
 interface Props {
@@ -58,8 +58,12 @@ export function FoldersMap({ onClick, layout = "rows", folders }: Props) {
     return (
       <div className="flex justify-start w-full flex-wrap gap-1">
         {folders?.map(({ uuid, name }) => {
+          const NameLength = name?.length;
+          const Name =
+            NameLength > 8 ? name.substring(0, 8).concat("...") : name;
+
           return (
-            <div
+            <button
               onClick={() => {
                 onClick && onClick();
                 if (openFolder === uuid) {
@@ -69,14 +73,14 @@ export function FoldersMap({ onClick, layout = "rows", folders }: Props) {
                 }
                 openAFolder(uuid);
               }}
-              className="flex group flex-col items-center cursor-pointer w-[125px] transition-all"
+              className="flex focus:outline-none focus:bg-muted hover:bg-muted group flex-col justify-center rounded-lg items-center cursor-pointer h-[125px] w-[125px] transition-colors"
               key={uuid}
             >
-              <Folder className="w-[100px] h-[100px] stroke-[0.2px] fill-yellow-500/50 text-yellow-500 dark:text-yellow-300 dark:fill-yellow-500" />
-              <span className="text-center max-w-[120px] break-words text-sm">
-                {name}
+              <Folder className="w-[95px] h-[95px] stroke-[0.2px] fill-yellow-500/50 text-yellow-500 dark:text-yellow-300 dark:fill-yellow-500" />
+              <span className="text-center max-w-[120px] relative bottom-1 w-full break-words text-sm font-medium">
+                {Name}
               </span>
-            </div>
+            </button>
           );
         })}
       </div>
