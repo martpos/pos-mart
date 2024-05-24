@@ -4,7 +4,6 @@ import { Button, H2, InputSearch, Render } from "@/components";
 import { useInventories } from "@/contexts";
 import { documentTitleString } from "@/utilities";
 import { Loader, RotateCw } from "lucide-react";
-import { Counter } from "mart-next";
 import { useDocumentTitle } from "usehooks-ts";
 import { ModalCreateInventory } from "./modal-create-inventory";
 
@@ -20,8 +19,7 @@ export function HeaderInventories() {
       <div className={`flex gap-1 items-center`}>
         <H2>Inventories</H2>
         <span className={`text-base transition-all`}>
-          <Counter value={inventories?.docs?.length ?? 0} />/
-          {inventories?.totalDocs ?? 0}
+          {inventories?.docs?.length ?? 0}/{inventories?.totalDocs ?? 0}
         </span>
       </div>
       <div className="flex w-full gap-2 items-center">
