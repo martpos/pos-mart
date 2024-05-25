@@ -8,7 +8,7 @@ export function ModalCreateInventory() {
   return (
     <DialogForm
       dialog={{
-        trigger: <Button>Create Inventory</Button>,
+        trigger: <Button>New Inventory</Button>,
         title: "New Inventory",
         description:
           "A new inventory can help you store new products, have better order and expand your possibilities",
