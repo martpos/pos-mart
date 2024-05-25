@@ -9,7 +9,16 @@ import { TimeAgo } from "@/components/time-ago";
 import { BasicProduct } from "@/models";
 import { FormatPrice, formatDateToMonthDayYear } from "@/utilities";
 import clsx from "clsx";
-import { Circle, MoreHorizontal, Pen, Tag, Trash } from "lucide-react";
+import {
+  Circle,
+  Copy,
+  Layers2,
+  MoreHorizontal,
+  Move,
+  Pen,
+  Tag,
+  Trash,
+} from "lucide-react";
 import Image from "next/image";
 
 export function CardBasicProducts({
@@ -86,11 +95,23 @@ export function CardBasicProducts({
           <DropdownMenuContent align="end">
             <DropdownMenuItem className="flex gap-1 items-center">
               <Pen className="icon" />
-              <span>Edit</span>
+              <span>Edit product</span>
             </DropdownMenuItem>
             <DropdownMenuItem className="flex gap-1 items-center">
               <Trash className="icon" />
-              <span>Delete</span>
+              <span>Delete product</span>
+            </DropdownMenuItem>
+            <DropdownMenuItem className="flex gap-1 items-center">
+              <Layers2 className="icon" />
+              <span>Duplicate product</span>
+            </DropdownMenuItem>
+            <DropdownMenuItem className="flex gap-1 items-center">
+              <Move className="icon" />
+              <span>Move product</span>
+            </DropdownMenuItem>
+            <DropdownMenuItem className="flex gap-1 items-center">
+              <Copy className="icon" />
+              <span>Copy product</span>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

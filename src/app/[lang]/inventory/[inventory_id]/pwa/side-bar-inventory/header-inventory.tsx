@@ -1,7 +1,7 @@
 "use client";
 
 import { useInventory } from "@/contexts";
-import { ChevronLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 
@@ -16,7 +16,7 @@ export function HeaderInventory() {
           className="flex gap-0 text-neutral-500 hover:text-current justify-start transition-all group w-fit items-center"
           href={`/${lang}/inventory`}
         >
-          <ChevronLeft className="icon relative right-0 group-hover:right-1 transition-all" />
+          <ArrowLeft className="icon relative right-0 group-hover:right-1 transition-all" />
           <span className="text-sm">Inventories</span>
         </Link>
       </div>

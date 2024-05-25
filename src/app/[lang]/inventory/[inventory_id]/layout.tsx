@@ -1,5 +1,5 @@
 import { cn } from "@/models";
-import { ProviderFolder, InventoryProvider } from "@/contexts";
+import { InventoryProvider, ProviderFolder } from "@/contexts";
 import { ProviderBasicProduct } from "@/contexts/basic-product/";
 import { LoadingInventory } from "./components/loading-inventory";
 import { OpenFolderProvider } from "./context/seleted-folder";
