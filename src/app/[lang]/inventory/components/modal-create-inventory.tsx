@@ -1,33 +1,33 @@
-import { useInventories } from "@/contexts";
-import { DialogForm } from "@/components/dialog-form";
-import { Button } from "@/components";
+import { useInventories, useInventoryActions } from '@/hooks';
+import { DialogForm } from '@/components/dialog-form';
+import { Button } from '@/components';
 
 export function ModalCreateInventory() {
-  const { createInventory } = useInventories();
+  const { createInventory } = useInventoryActions();
+  const { refreshInventories } = useInventories();
 
   return (
     <DialogForm
       dialog={{
         trigger: <Button>New Inventory</Button>,
-        title: "New Inventory",
-        description:
-          "A new inventory can help you store new products, have better order and expand your possibilities",
+        title: 'New Inventory',
+        description: 'A new inventory can help you store new products, have better order and expand your possibilities',
         buttons: {
-          closed: "Close",
-          success: "Create Inventory",
+          closed: 'Close',
+          success: 'Create Inventory',
         },
       }}
       form={{
         inputs: [
           {
-            label: "Name",
-            placeholder: "Enter a precise and descriptive name",
-            register: "name",
+            label: 'Name',
+            placeholder: 'Enter a precise and descriptive name',
+            register: 'name',
             required: true,
             options: {
               required: {
                 value: true,
-                message: "Name is required",
+                message: 'Name is required',
               },
               maxLength: {
                 value: 25,
@@ -36,14 +36,14 @@ export function ModalCreateInventory() {
 
               pattern: {
                 value: /^(?!\s*$).+/,
-                message: "The string must not be all whitespace.",
+                message: 'The string must not be all whitespace.',
               },
             },
           },
           {
-            label: "Description",
-            placeholder: "Brief description of your inventory",
-            register: "description",
+            label: 'Description',
+            placeholder: 'Brief description of your inventory',
+            register: 'description',
             required: false,
             options: {
               maxLength: {
@@ -52,16 +52,21 @@ export function ModalCreateInventory() {
               },
               pattern: {
                 value: /^(?!\s*$).+/,
-                message: "The string must not be all whitespace.",
+                message: 'The string must not be all whitespace.',
               },
             },
           },
         ],
         async handleSubmit(data) {
-          await createInventory({
-            name: data.name,
-            description: data.description,
-          });
+          await createInventory(
+            {
+              name: data.name,
+              description: data.description,
+            },
+            () => {
+              refreshInventories();
+            },
+          );
         },
       }}
     />

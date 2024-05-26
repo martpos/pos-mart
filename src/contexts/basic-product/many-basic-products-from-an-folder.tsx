@@ -1,20 +1,10 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-"use client";
+'use client';
 
-import { getManyBasicProductsFromAnFolderService } from "@/services/basic-product";
-import {
-  ReactNode,
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
-import { useFolder } from "../folder";
-import {
-  BasicProduct,
-  GetManyBasicProductsResponse,
-  PaginateResult,
-} from "@/models";
+import { getManyBasicProductsFromAnFolderService } from '@/services/basic-product';
+import { ReactNode, createContext, useContext, useEffect, useState } from 'react';
+import { useFolder } from '@/hooks';
+import { BasicProduct, GetManyBasicProductsResponse, PaginateResult } from '@/models';
 
 interface ValuesContext {
   basicProducts: PaginateResult<BasicProduct | null> | null;
@@ -26,10 +16,8 @@ interface ValuesContext {
 const Context = createContext<ValuesContext | null>(null);
 
 const Provider = ({ children }: { children: ReactNode }) => {
-  const [basicProducts, setBasicProducts] =
-    useState<PaginateResult<BasicProduct | null> | null>(null);
-  const [basicProductsData, setBasicProductsData] =
-    useState<GetManyBasicProductsResponse | null>(null);
+  const [basicProducts, setBasicProducts] = useState<PaginateResult<BasicProduct | null> | null>(null);
+  const [basicProductsData, setBasicProductsData] = useState<GetManyBasicProductsResponse | null>(null);
   const [refrehs, setRefrehs] = useState(false);
   const [loadingBasicProducts, setLoadingBasicProducts] = useState(false);
   const { folder } = useFolder();
@@ -73,11 +61,8 @@ const Provider = ({ children }: { children: ReactNode }) => {
 
 const useValues = () => {
   const context = useContext(Context);
-  if (!context) throw new Error("useValues must be used within a Provider");
+  if (!context) throw new Error('useValues must be used within a Provider');
   return context;
 };
 
-export {
-  Provider as ProviderManyBasicProductsFolder,
-  useValues as useManyBasicProductsFolder,
-};
+export { Provider as ProviderManyBasicProductsFolder, useValues as useManyBasicProductsFolder };
