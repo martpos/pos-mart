@@ -12,12 +12,13 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
-import { useInventory, useInventoryActions, useInventoryFolders, useOpenFolder } from '@/hooks';
+import { useInventories, useInventory, useInventoryActions, useInventoryFolders, useOpenFolder } from '@/hooks';
 import { TextColor as tc } from 'mart-next';
 
 export function DeleteInventory() {
   const { deleteInventory } = useInventoryActions();
   const { inventory, deleteInventoryContent } = useInventory();
+  const { refreshInventories } = useInventories();
   const { refreshFolders } = useInventoryFolders();
   const { closeFolder } = useOpenFolder();
 
@@ -40,7 +41,9 @@ export function DeleteInventory() {
           <AlertDialogCancel>Cancel</AlertDialogCancel>
           <AlertDialogAction
             onClick={() => {
-              deleteInventory(inventory?.uuid ?? '', '/inventory');
+              deleteInventory(inventory?.uuid ?? '', '/inventory', () => {
+                refreshInventories();
+              });
             }}
           >
             Delete this inventory

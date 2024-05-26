@@ -1,10 +1,11 @@
 'use client';
 
 import { Render } from '@/components';
-import { useInventoryFolders, useInventoryFoldersSearch } from '@/hooks';
+import { useInventoryFolders } from '@/hooks';
 import { Loader, SearchX } from 'lucide-react';
 import { FoldersMap } from './folders-map-layout';
 import { useLayoutFolder } from '../hooks';
+import { useInventoryFoldersSearch } from '@/contexts';
 
 export function FoldersBrowse() {
   const { foldersData, folders } = useInventoryFolders();

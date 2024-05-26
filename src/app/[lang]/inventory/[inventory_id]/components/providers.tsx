@@ -2,6 +2,7 @@ import {
   FolderActionsProvider,
   FolderProvider,
   InventoryFoldersProvider,
+  InventoryFoldersSearchProvider,
   InventoryProvider,
   OpenFolderProvider,
   ProviderBasicProduct,
@@ -15,11 +16,13 @@ export function ProvidersInventoryID({ children }: cn) {
       <InventoryFoldersProvider>
         <LoaderInventoryHoc>
           <OpenFolderProvider>
-            <FolderProvider>
-              <FolderActionsProvider>
-                <ProviderBasicProduct>{children}</ProviderBasicProduct>
-              </FolderActionsProvider>
-            </FolderProvider>
+            <InventoryFoldersSearchProvider>
+              <FolderProvider>
+                <FolderActionsProvider>
+                  <ProviderBasicProduct>{children}</ProviderBasicProduct>
+                </FolderActionsProvider>
+              </FolderProvider>
+            </InventoryFoldersSearchProvider>
           </OpenFolderProvider>
         </LoaderInventoryHoc>
       </InventoryFoldersProvider>

@@ -2,10 +2,11 @@
 'use client';
 
 import { Render } from '@/components';
-import { useInventories, useSearchInventory } from '@/hooks';
+import { useInventories } from '@/hooks';
 import { Loader, Loader2, SearchX } from 'lucide-react';
 import { CardInventory } from './card-inventory';
 import { NoInventoriesCreated } from './no-inventories';
+import { useSearchInventory } from '@/contexts';
 
 export function InventoryMap() {
   const { inventories, hasMoreInventoriesToLoad, noInventoriesCreated } = useInventories();

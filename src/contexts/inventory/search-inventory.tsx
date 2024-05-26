@@ -1,8 +1,8 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
-import { SearchProvider } from '@/contexts/search';
-import { cn } from '@/models';
+import { SearchProvider, useSearch } from '@/contexts/search';
+import { cn, inventory } from '@/models';
 import { searchInventories } from '@/services/pos/inventory';
 
 export const SearchInventoryProvider = ({ children }: cn) => {
@@ -16,4 +16,24 @@ export const SearchInventoryProvider = ({ children }: cn) => {
       {children}
     </SearchProvider>
   );
+};
+
+export const useSearchInventory = () => {
+  const {
+    startSearch: searchInventory,
+    clearSearch: clearSearchInventory,
+    isSearch: isSearchInventory,
+    results: resultsInventory,
+    setSearchValue: setSearchValueInventory,
+    searchValue: searchValueInventory,
+  } = useSearch<inventory[]>();
+
+  return {
+    searchInventory,
+    clearSearchInventory,
+    isSearchInventory,
+    resultsInventory,
+    setSearchValueInventory,
+    searchValueInventory,
+  };
 };

@@ -1,28 +1,28 @@
-"use client";
+'use client';
 
-import { Render } from "@/components";
-import { useOpenFolder } from "../context";
-import { useParams, useRouter } from "next/navigation";
-import { cn } from "@/models";
-import { LoadingFolder } from "../components";
+import { cn } from '@/models';
+import { Render } from '@/components';
+import { useOpenFolder } from '@/hooks';
+import { useParams, useRouter } from 'next/navigation';
+import { LoaderFolder } from '../parallel-routes/folder/loader';
 
 export function ValidateFolder({ children }: cn) {
-  const { isOpen } = useOpenFolder();
+  const { isFolderOpen } = useOpenFolder();
   const { push } = useRouter();
   const params = useParams();
   const url_back = `/${params.lang}/inventory/${params.inventory_id}`;
 
   return (
     <Render
-      condition={isOpen}
-      dependencies={[isOpen]}
+      condition={isFolderOpen}
+      dependencies={[isFolderOpen]}
       fn={() => {
-        if (!isOpen) {
+        if (!isFolderOpen) {
           push(url_back);
         }
       }}
     >
-      <LoadingFolder>{children}</LoadingFolder>
+      <LoaderFolder>{children}</LoaderFolder>
     </Render>
   );
 }

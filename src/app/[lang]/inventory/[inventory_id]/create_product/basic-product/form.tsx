@@ -1,22 +1,21 @@
-"use client";
+'use client';
 
-import { Form } from "@/components";
-import { useFolder, useInventory } from "@/contexts";
-import { useBasicProductsCUD } from "@/contexts/basic-product/basic-product-cud";
-import { useParams, useRouter } from "next/navigation";
+import { Form } from '@/components';
+import { useFolder, useInventory } from '@/hooks';
+import { useBasicProductsCUD } from '@/contexts/basic-product/basic-product-cud';
+import { useParams, useRouter } from 'next/navigation';
 
 export function FormCreateBasicProduct() {
   const { createBasicProduct } = useBasicProductsCUD();
   const { inventory } = useInventory();
   const { folder } = useFolder();
   const { push } = useRouter();
-  const { lang, inventory_id }: { lang: string; inventory_id: string } =
-    useParams();
+  const { lang, inventory_id }: { lang: string; inventory_id: string } = useParams();
 
   return (
     <Form
       button_submit={{
-        text: "Create Product",
+        text: 'Create Product',
       }}
       config={{
         reset_form_on_submission: true,
@@ -34,39 +33,38 @@ export function FormCreateBasicProduct() {
       }}
       inputs={[
         {
-          label: "Name",
-          register: "name",
-          default_message: "Name of basic product",
+          label: 'Name',
+          register: 'name',
+          default_message: 'Name of basic product',
           required: true,
-          placeholder: "Short",
+          placeholder: 'Short',
           options: {
             required: {
               value: true,
-              message: "Please enter a name",
+              message: 'Please enter a name',
             },
             maxLength: {
               value: 80,
-              message: "The maximum number of characters for the name is 80",
+              message: 'The maximum number of characters for the name is 80',
             },
           },
         },
         {
-          label: "Price",
-          register: "price",
-          default_message: "Price of basic product",
+          label: 'Price',
+          register: 'price',
+          default_message: 'Price of basic product',
           required: true,
-          placeholder: "10",
-          type: "number",
-          value: "0",
+          placeholder: '10',
+          type: 'number',
+          value: '0',
           options: {
             required: {
               value: true,
-              message: "Please enter a price",
+              message: 'Please enter a price',
             },
             pattern: {
               value: /^(?!0$)([1-9]\d*)(\.\d+)?$/,
-              message:
-                "The product price must be a positive number greater than zero.",
+              message: 'The product price must be a positive number greater than zero.',
             },
           },
         },
