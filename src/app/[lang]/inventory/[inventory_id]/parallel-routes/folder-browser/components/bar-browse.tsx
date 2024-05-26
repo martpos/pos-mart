@@ -1,10 +1,10 @@
 'use client';
 
 import { Button, InputSearch, Render } from '@/components';
-import { useInventoryFoldersSearch } from '@/hooks';
 import { Grid2X2, Rows3 } from 'lucide-react';
 import { useLayoutFolder } from '../hooks';
 import { ModalCreateFolder } from '../modals';
+import { useInventoryFoldersSearch } from '@/contexts';
 
 export function BarBrowse() {
   const { layoutFolder, switchLayoutFolder } = useLayoutFolder();

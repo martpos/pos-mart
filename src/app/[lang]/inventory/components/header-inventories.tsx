@@ -1,11 +1,12 @@
 'use client';
 
 import { Button, H2, InputSearch, Render } from '@/components';
-import { useInventories, useSearchInventory } from '@/hooks';
+import { useInventories } from '@/hooks';
 import { documentTitleString } from '@/utilities';
 import { Loader, RotateCw } from 'lucide-react';
 import { useDocumentTitle } from 'usehooks-ts';
 import { ModalCreateInventory } from './modal-create-inventory';
+import { useSearchInventory } from '@/contexts';
 
 export function HeaderInventories() {
   const { inventories, isRefreshingInventories, refreshInventories } = useInventories();
