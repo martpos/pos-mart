@@ -1,9 +1,9 @@
-import { useInventory } from "@/contexts";
-import { DialogForm } from "@/components/dialog-form";
-import { Button } from "@/components";
-import { cn } from "@/models";
-import { useFolderCUD } from "@/contexts/folder/folder-cud.context";
-import { inputsFolder } from "../data";
+import { useInventory } from '@/contexts';
+import { DialogForm } from '@/components/dialog-form';
+import { Button } from '@/components';
+import { cn } from '@/models';
+import { useFolderCUD } from '@/contexts/folder/folder-actions-provider';
+import { inputsFolder } from '../data';
 
 export function ModalCreateFolder({
   children = (
@@ -19,12 +19,11 @@ export function ModalCreateFolder({
     <DialogForm
       dialog={{
         trigger: children,
-        title: "Create Folder",
-        description:
-          "The folders will help you better organize your products by sections, be creative!",
+        title: 'Create Folder',
+        description: 'The folders will help you better organize your products by sections, be creative!',
         buttons: {
-          closed: "Close",
-          success: "Create Folder",
+          closed: 'Close',
+          success: 'Create Folder',
         },
       }}
       form={{

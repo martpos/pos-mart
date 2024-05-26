@@ -1,8 +1,8 @@
-import { Button } from "@/components";
-import { DialogForm } from "@/components/dialog-form";
-import { useFolder, useInventory } from "@/contexts";
-import { useFolderCUD } from "@/contexts/folder/folder-cud.context";
-import { cn } from "@/models";
+import { Button } from '@/components';
+import { DialogForm } from '@/components/dialog-form';
+import { useFolder, useInventory } from '@/contexts';
+import { useFolderCUD } from '@/contexts/folder/folder-actions-provider';
+import { cn } from '@/models';
 
 export function ModalUpdateFolder({
   children = (
@@ -20,24 +20,24 @@ export function ModalUpdateFolder({
       dialog={{
         trigger: children,
         title: folder?.name,
-        description: "Update the information in this folder",
+        description: 'Update the information in this folder',
         buttons: {
-          closed: "Close",
-          success: "Save changes",
+          closed: 'Close',
+          success: 'Save changes',
         },
       }}
       form={{
         inputs: [
           {
-            label: "Name",
-            placeholder: "Enter a precise and descriptive name",
-            register: "name",
+            label: 'Name',
+            placeholder: 'Enter a precise and descriptive name',
+            register: 'name',
             required: true,
             value: folder?.name,
             options: {
               required: {
                 value: true,
-                message: "Name is required",
+                message: 'Name is required',
               },
               maxLength: {
                 value: 25,
@@ -46,9 +46,9 @@ export function ModalUpdateFolder({
             },
           },
           {
-            label: "Description",
-            placeholder: "Brief description of your folder",
-            register: "description",
+            label: 'Description',
+            placeholder: 'Brief description of your folder',
+            register: 'description',
             required: false,
             value: folder?.description,
             options: {
