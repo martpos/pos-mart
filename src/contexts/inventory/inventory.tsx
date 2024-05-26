@@ -4,7 +4,7 @@
 import { cn, getAInventoryReturn, inventory } from '@/models';
 import { deleteInventoryContentService, getAInventoryService } from '@/services/pos/inventory/inventory.service';
 import { useParams } from 'next/navigation';
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useEffect, useState } from 'react';
 import { toast } from 'sonner';
 
 interface InventoryContextValues {
@@ -14,9 +14,9 @@ interface InventoryContextValues {
   deleteInventoryContent: (callback?: () => void) => void;
 }
 
-const InventoryContext = createContext<InventoryContextValues | null>(null);
+export const InventoryContext = createContext<InventoryContextValues | null>(null);
 
-const InventoryProvider = ({ children }: cn) => {
+export const InventoryProvider = ({ children }: cn) => {
   const { inventory_id }: { inventory_id: string } = useParams();
   const [inventory, setInventory] = useState<inventory>();
   const [inventoryData, setInventoryData] = useState<getAInventoryReturn | undefined>();
@@ -65,11 +65,3 @@ const InventoryProvider = ({ children }: cn) => {
     </InventoryContext.Provider>
   );
 };
-
-const useInventory = () => {
-  const context = useContext(InventoryContext);
-  if (!context) throw new Error('useInventory must be used within a Provider');
-  return context;
-};
-
-export { InventoryProvider, useInventory };
