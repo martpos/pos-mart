@@ -9,7 +9,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { useBasicProductsCUD } from '@/contexts';
 import { motion } from 'framer-motion';
 import {
   Anvil,
@@ -31,7 +30,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useIntersectionObserver } from 'usehooks-ts';
 import { ModalUpdateFolder } from '../modals';
-import { useFolder, useFolderActions, useInventory, useOpenFolder } from '@/hooks';
+import { useFolder, useFolderActions, useInventory, useOpenFolder, useBasicProductActions } from '@/hooks';
 
 export function HeadBoardFolder() {
   const { closeFolder } = useOpenFolder();
@@ -39,7 +38,7 @@ export function HeadBoardFolder() {
   const { inventory_id, lang }: { lang: string; inventory_id: string } = useParams();
   const [ref, isIntersecting, entry] = useIntersectionObserver();
   const { inventory } = useInventory();
-  const { deleteManyBasicProductsFromAnFolder } = useBasicProductsCUD();
+  const { deleteAllBasicProductsFromFolder } = useBasicProductActions();
   const { deleteFolder } = useFolderActions();
 
   const inventoryNameLength = inventory?.name?.length || 0;
@@ -83,7 +82,7 @@ export function HeadBoardFolder() {
             <span>Eliminate all box unit</span>
           </DropdownMenuItem>
           <DropdownMenuItem
-            onClick={() => deleteManyBasicProductsFromAnFolder(folder?.uuid!)}
+            onClick={() => deleteAllBasicProductsFromFolder(folder?.uuid!)}
             className="cursor-pointer flex gap-1"
           >
             <FastForward className="icon" />

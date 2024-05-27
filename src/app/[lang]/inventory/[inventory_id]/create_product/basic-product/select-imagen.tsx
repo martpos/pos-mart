@@ -1,16 +1,12 @@
-"use client";
+'use client';
 
-import { Button, Label, Render } from "@/components";
-import { useBasicProductsCUD } from "@/contexts/basic-product/basic-product-cud";
-import { Tag } from "lucide-react";
-import Image from "next/image";
+import { Button, Label, Render } from '@/components';
+import { useBasicProductActions } from '@/hooks';
+import { Tag } from 'lucide-react';
+import Image from 'next/image';
 
 export function SelectImagen() {
-  const {
-    uploadImageBasicProduct,
-    basicProductImageSrc,
-    RemoveImagenBasicProduct,
-  } = useBasicProductsCUD();
+  const { uploadImageBasicProduct, basicProductImageSrc, removeImageBasicProduct } = useBasicProductActions();
   return (
     <div className="flex w-[150px] flex-col gap-1">
       <Label>Image</Label>
@@ -32,7 +28,7 @@ export function SelectImagen() {
         </span>
       )}
       <Render condition={basicProductImageSrc !== null}>
-        <Button onClick={RemoveImagenBasicProduct} variant="secondary">
+        <Button onClick={removeImageBasicProduct} variant="secondary">
           Remove
         </Button>
       </Render>

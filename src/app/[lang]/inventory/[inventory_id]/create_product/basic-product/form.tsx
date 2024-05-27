@@ -1,12 +1,11 @@
 'use client';
 
 import { Form } from '@/components';
-import { useFolder, useInventory } from '@/hooks';
-import { useBasicProductsCUD } from '@/contexts/basic-product/basic-product-cud';
+import { useFolder, useInventory, useBasicProductActions } from '@/hooks';
 import { useParams, useRouter } from 'next/navigation';
 
 export function FormCreateBasicProduct() {
-  const { createBasicProduct } = useBasicProductsCUD();
+  const { createBasicProduct } = useBasicProductActions();
   const { inventory } = useInventory();
   const { folder } = useFolder();
   const { push } = useRouter();
