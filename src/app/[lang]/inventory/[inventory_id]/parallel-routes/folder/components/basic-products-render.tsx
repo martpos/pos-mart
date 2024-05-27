@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
-import { Render } from "@/components";
-import { useManyBasicProductsFolder } from "@/contexts/basic-product/many-basic-products-from-an-folder";
-import { Loader2 } from "lucide-react";
-import { CardBasicProducts } from "./card-basic-products";
+import { Render } from '@/components';
+import { useBasicProductsFolder } from '@/hooks';
+import { Loader2 } from 'lucide-react';
+import { CardBasicProducts } from './card-basic-products';
 
 export function BasicProductsRender() {
-  const { basicProducts, loadingBasicProducts } = useManyBasicProductsFolder();
+  const { basicProducts, isLoadingBasicProducts } = useBasicProductsFolder();
 
   return (
     <Render
-      condition={!loadingBasicProducts}
+      condition={!isLoadingBasicProducts}
       failed={
         <div className="w-full h-[400px] flex justify-center items-center">
           <Loader2 className="stroke-1 animate-spin" />

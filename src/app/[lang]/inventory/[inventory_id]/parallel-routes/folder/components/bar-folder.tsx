@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { useManyBasicProductsFolder } from '@/contexts';
+import { useBasicProductsFolder } from '@/hooks';
 import { ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
@@ -17,7 +17,7 @@ import { BasicProductsRender } from './basic-products-render';
 
 export function BarFolder() {
   const { lang, inventory_id }: { lang: string; inventory_id: string } = useParams();
-  const { basicProducts } = useManyBasicProductsFolder();
+  const { basicProducts } = useBasicProductsFolder();
 
   return (
     <nav className="flex flex-col gap-3">
