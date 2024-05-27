@@ -1,20 +1,10 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-"use client";
+'use client';
 
-import { account, cn, editAccount } from "@/models";
-import {
-  editAccountService,
-  getAccountService,
-  uploadImageAccountService,
-} from "@/services";
-import {
-  createContext,
-  createRef,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
-import { toast } from "sonner";
+import { account, cn, editAccount } from '@/models';
+import { editAccountService, getAccountService, uploadImageAccountService } from '@/services';
+import { createContext, createRef, useContext, useEffect, useState } from 'react';
+import { toast } from 'sonner';
 
 interface values {
   account: account;
@@ -36,7 +26,7 @@ export const AccountProvider = ({ children }: cn) => {
 
   const editAccount = async (data: editAccount) => {
     toast.promise(editAccountService(data), {
-      loading: "Making the changes",
+      loading: 'Making the changes',
       success(data) {
         if (data.status === 200) {
           getAccount();
@@ -46,16 +36,13 @@ export const AccountProvider = ({ children }: cn) => {
           return data.message;
         }
       },
-      error(err) {
-        console.log(err);
-        return "";
-      },
+      error: 'Error editing account',
     });
   };
 
   const uploadImage = async () => {
     toast.promise(uploadImageAccountService(file.photo), {
-      loading: "Loading image",
+      loading: 'Loading image',
       success(res) {
         setFile({ photo: null });
         getAccount();
@@ -89,14 +76,12 @@ export const AccountProvider = ({ children }: cn) => {
   }, [file]);
 
   return (
-    <AccountContext.Provider
-      value={{ account, editAccount, uploadImageAccount }}
-    >
+    <AccountContext.Provider value={{ account, editAccount, uploadImageAccount }}>
       <input
         accept="image/*"
         type="file"
         hidden
-        style={{ display: "none" }}
+        style={{ display: 'none' }}
         ref={inputFileRef}
         onChange={selectImage}
       />
