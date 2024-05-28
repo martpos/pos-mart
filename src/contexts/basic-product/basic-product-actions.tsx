@@ -2,16 +2,21 @@
 
 import { useUploadImage } from '@/hooks';
 import { CreateBasicProduct } from '@/models';
-import { createBasicProductService, deleteManyBasicProductsFromAnFolderService } from '@/services/basic-product';
+import {
+  createBasicProductService,
+  deleteBasicProductService,
+  deleteManyBasicProductsFromAnFolderService,
+} from '@/services/basic-product';
 import { ReactNode, createContext, useState } from 'react';
 import { toast } from 'sonner';
 import { useBasicProductsFolder } from '@/hooks';
 
 interface Values {
-  createBasicProduct: (product: CreateBasicProduct) => Promise<void>;
+  createBasicProduct: (product: CreateBasicProduct, { loading, success, error }: ToastMessage) => Promise<void>;
   uploadImageBasicProduct: () => void;
   removeImageBasicProduct: () => void;
   deleteAllBasicProductsFromFolder: (folder_id: string) => Promise<void>;
+  deleteBasicProduct: (product_id: string, callback?: () => void | undefined) => Promise<void>;
   basicProductImageSrc: string | null;
   isDeletingAllBasicProducts: boolean;
   isCreatingBasicProduct: boolean;
@@ -19,32 +24,62 @@ interface Values {
 
 export const BasicProductActionsContext = createContext<Values | null>(null);
 
+interface ToastMessage {
+  loading?: string;
+  success?: string;
+  error?: string;
+}
+
 export const BasicProductActionsProvider = ({ children }: { children: ReactNode }) => {
   const [isDeletingAllBasicProducts, setIsDeletingAllBasicProducts] = useState(false);
+  const [isDeletingBasicProduct, setIsDeletingBasicProduct] = useState(false);
   const [isCreatingBasicProduct, setIsCreatingBasicProduct] = useState(false);
   const { refreshBasicProducts } = useBasicProductsFolder();
   const { inputSelector, imageSrc, photo, removeImage, uploadImage } = useUploadImage();
 
-  const createBasicProduct = async (product: CreateBasicProduct) => {
-    if (isCreatingBasicProduct || isDeletingAllBasicProducts) {
-      toast.info('Please wait, a process is already running');
+  const createBasicProduct = async (product: CreateBasicProduct, { loading, success, error }: ToastMessage) => {
+    if (isCreatingBasicProduct) {
+      toast.info('A product is being created, please wait.');
       return;
     }
 
     setIsCreatingBasicProduct(true);
 
     toast.promise(createBasicProductService(product, photo), {
-      loading: 'Creating Basic Product',
+      loading: loading ?? 'Creating Basic Product',
       success(data) {
         removeImage();
         refreshBasicProducts();
-        return data.message;
+        return success ?? data.message;
       },
-      error(error) {
-        return error.message;
+      error(err) {
+        return error ?? err.message;
       },
       finally() {
         setIsCreatingBasicProduct(false);
+      },
+    });
+  };
+
+  const deleteBasicProduct = async (product_id: string, callback?: () => void | undefined) => {
+    if (isDeletingBasicProduct) {
+      toast.info('A product is being removed, please wait.');
+      return;
+    }
+    setIsDeletingBasicProduct(true);
+    toast.promise(deleteBasicProductService(product_id), {
+      loading: 'Deleting Basic Product, please wait...',
+      success(data) {
+        if (callback) {
+          callback();
+        }
+        return data.message;
+      },
+      error() {
+        return 'Error Deleting Basic Product';
+      },
+      finally() {
+        setIsDeletingBasicProduct(false);
       },
     });
   };
@@ -75,6 +110,7 @@ export const BasicProductActionsProvider = ({ children }: { children: ReactNode 
     <BasicProductActionsContext.Provider
       value={{
         createBasicProduct,
+        deleteBasicProduct,
         uploadImageBasicProduct: uploadImage,
         removeImageBasicProduct: removeImage,
         deleteAllBasicProductsFromFolder,
