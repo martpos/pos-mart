@@ -1,4 +1,5 @@
 /** @type {import('next').NextConfig} */
+
 const nextConfig = {
   // Image configuration
   images: {
@@ -33,12 +34,6 @@ const nextConfig = {
         source: '/(.*)',
         headers: [
           {
-            // Content Security Policy (CSP)
-            key: 'Content-Security-Policy',
-            value:
-              "default-src 'self'; script-src 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; frame-src 'self'; font-src 'self';",
-          },
-          {
             // Prevent MIME-type sniffing
             key: 'X-Content-Type-Options',
             value: 'nosniff',
@@ -62,9 +57,6 @@ const nextConfig = {
       },
     ];
   },
-
-  // Enable React Strict Mode to help identify potential problems
-  reactStrictMode: true,
 };
 
 export default nextConfig;
