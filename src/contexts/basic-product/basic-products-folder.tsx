@@ -1,64 +1,46 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
-import { useFolder } from '@/hooks';
-import { BasicProduct, GetManyBasicProductsResponse, PaginateResult } from '@/models';
+import { useDataFetching, useFolder } from '@/hooks';
+import { BasicProduct, PaginateResult } from '@/models';
 import { getManyBasicProductsFromAnFolderService } from '@/services/basic-product';
-import { ReactNode, createContext, useCallback, useEffect, useState } from 'react';
-import { toast } from 'sonner';
+import { ReactNode, createContext, useEffect } from 'react';
 
 interface BasicProductsContextValues {
   basicProducts: PaginateResult<BasicProduct | null> | null;
-  basicProductsData: GetManyBasicProductsResponse | null;
   isLoadingBasicProducts: boolean;
-  refreshBasicProducts(): void;
+  isRefreshingBasicProducts: boolean;
+  fetchDataBasicProducts: () => Promise<void>;
+  refreshDataBasicProducts: () => Promise<void>;
 }
 
 export const BasicProductsFolderContext = createContext<BasicProductsContextValues | null>(null);
 
 export const BasicProductsFolderProvider = ({ children }: { children: ReactNode }) => {
-  const [basicProducts, setBasicProducts] = useState<PaginateResult<BasicProduct | null> | null>(null);
-  const [basicProductsData, setBasicProductsData] = useState<GetManyBasicProductsResponse | null>(null);
-  const [isRefreshNeeded, setIsRefreshNeeded] = useState(false);
-  const [isLoadingBasicProducts, setIsLoadingBasicProducts] = useState(false);
   const { folder } = useFolder();
 
-  const fetchBasicProductsFromFolder = useCallback(async () => {
-    if (!folder?.uuid) {
-      setBasicProducts(null);
-      setBasicProductsData(null);
-      return;
-    }
+  const fetchBasicProducts = async () => {
+    if (!folder?.uuid) return null;
+    const data = await getManyBasicProductsFromAnFolderService(folder.uuid);
+    return data.products;
+  };
 
-    try {
-      setIsLoadingBasicProducts(true);
-      const data = await getManyBasicProductsFromAnFolderService(folder.uuid);
-      setBasicProducts(data.products);
-      setBasicProductsData(data);
-    } catch (error) {
-      toast.error('Error fetching basic products');
-      setBasicProducts(null);
-      setBasicProductsData(null);
-    } finally {
-      setIsLoadingBasicProducts(false);
-    }
-  }, [folder?.uuid]);
-
-  const refreshBasicProducts = useCallback(() => {
-    setIsRefreshNeeded((prevState) => !prevState);
-  }, []);
+  // Solo necesitas usar `fetchBasicProducts` aquí, no `fetchData` ni `refreshData`.
+  const { data, fetchData, isLoading, isRefreshing, refreshData } =
+    useDataFetching<PaginateResult<BasicProduct | null> | null>(fetchBasicProducts);
 
   useEffect(() => {
-    fetchBasicProductsFromFolder();
-  }, [fetchBasicProductsFromFolder, isRefreshNeeded]);
+    fetchData();
+  }, [folder?.uuid]);
 
   return (
     <BasicProductsFolderContext.Provider
       value={{
-        basicProducts,
-        basicProductsData,
-        isLoadingBasicProducts,
-        refreshBasicProducts,
+        basicProducts: data,
+        isLoadingBasicProducts: isLoading,
+        isRefreshingBasicProducts: isRefreshing,
+        fetchDataBasicProducts: fetchData,
+        refreshDataBasicProducts: refreshData,
       }}
     >
       {children}
