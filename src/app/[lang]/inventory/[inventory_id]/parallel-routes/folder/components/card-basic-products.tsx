@@ -42,7 +42,7 @@ export function CardBasicProducts({
     );
   }
   const { deleteBasicProduct, createBasicProduct } = useBasicProductActions();
-  const { refreshBasicProducts } = useBasicProductsFolder();
+  const { refreshDataBasicProducts } = useBasicProductsFolder();
 
   return (
     <article className="flex justify-between border bg-card p-3 gap-2 rounded-xl">
@@ -90,7 +90,7 @@ export function CardBasicProducts({
             <DropdownMenuItem
               onClick={() =>
                 deleteBasicProduct(uuid, () => {
-                  refreshBasicProducts();
+                  refreshDataBasicProducts();
                 })
               }
               className="flex gap-1 items-center"
@@ -107,11 +107,7 @@ export function CardBasicProducts({
                     folder_id,
                     inventory_id,
                   },
-                  {
-                    loading: 'Duplicating basic product',
-                    success: 'Duplicate basic product',
-                    error: 'Error duplication basic product',
-                  },
+                  true,
                 );
               }}
               className="flex gap-1 items-center"

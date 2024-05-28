@@ -12,7 +12,7 @@ import { toast } from 'sonner';
 import { useBasicProductsFolder } from '@/hooks';
 
 interface Values {
-  createBasicProduct: (product: CreateBasicProduct, { loading, success, error }: ToastMessage) => Promise<void>;
+  createBasicProduct: (product: CreateBasicProduct, isDuplicate?: boolean) => Promise<void>;
   uploadImageBasicProduct: () => void;
   removeImageBasicProduct: () => void;
   deleteAllBasicProductsFromFolder: (folder_id: string) => Promise<void>;
@@ -24,36 +24,34 @@ interface Values {
 
 export const BasicProductActionsContext = createContext<Values | null>(null);
 
-interface ToastMessage {
-  loading?: string;
-  success?: string;
-  error?: string;
-}
-
 export const BasicProductActionsProvider = ({ children }: { children: ReactNode }) => {
   const [isDeletingAllBasicProducts, setIsDeletingAllBasicProducts] = useState(false);
   const [isDeletingBasicProduct, setIsDeletingBasicProduct] = useState(false);
   const [isCreatingBasicProduct, setIsCreatingBasicProduct] = useState(false);
-  const { refreshBasicProducts } = useBasicProductsFolder();
+  const { refreshDataBasicProducts } = useBasicProductsFolder();
   const { inputSelector, imageSrc, photo, removeImage, uploadImage } = useUploadImage();
 
-  const createBasicProduct = async (product: CreateBasicProduct, { loading, success, error }: ToastMessage) => {
+  const createBasicProduct = async (product: CreateBasicProduct, isDuplicate?: boolean) => {
+    const actionMessage = isDuplicate ? 'Duplicating product...' : 'Creating Basic Product';
+
     if (isCreatingBasicProduct) {
-      toast.info('A product is being created, please wait.');
+      toast.info(`A product is being ${actionMessage.toLowerCase()}, please wait.`);
       return;
     }
 
     setIsCreatingBasicProduct(true);
 
     toast.promise(createBasicProductService(product, photo), {
-      loading: loading ?? 'Creating Basic Product',
+      loading: actionMessage,
       success(data) {
         removeImage();
-        refreshBasicProducts();
-        return success ?? data.message;
+        refreshDataBasicProducts();
+        const successMessage = isDuplicate ? 'Product duplicated successfully!' : data.message;
+        return successMessage;
       },
       error(err) {
-        return error ?? err.message;
+        const errorMessage = isDuplicate ? 'Error duplicating product' : err.message;
+        return errorMessage;
       },
       finally() {
         setIsCreatingBasicProduct(false);
@@ -96,7 +94,7 @@ export const BasicProductActionsProvider = ({ children }: { children: ReactNode 
       loading: 'Removed all basic products, please wait',
       success(data) {
         setIsDeletingAllBasicProducts(false);
-        refreshBasicProducts();
+        refreshDataBasicProducts();
         return data.message;
       },
       error() {
