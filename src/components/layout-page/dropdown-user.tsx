@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import {
   DropdownMenu,
@@ -12,8 +12,8 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { useAccount } from "@/contexts";
+} from '@/components/ui/dropdown-menu';
+import { useAccount } from '@/contexts';
 import {
   Check,
   Languages,
@@ -26,15 +26,18 @@ import {
   Sun,
   SunMoon,
   User,
-} from "lucide-react";
-import { signOut, useSession } from "next-auth/react";
-import { useTheme } from "next-themes";
-import Link from "next/link";
-import { useParams, usePathname, useRouter } from "next/navigation";
-import { Button } from "..";
-import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+  Wifi,
+  WifiOff,
+} from 'lucide-react';
+import { signOut, useSession } from 'next-auth/react';
+import { useTheme } from 'next-themes';
+import Link from 'next/link';
+import { useParams, usePathname, useRouter } from 'next/navigation';
+import { Button, Render } from '..';
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { useInternetConnection } from '@/hooks';
 export const not_picture_url =
-  "https://res.cloudinary.com/jeffersoncloud/image/upload/v1701628837/photos/e9fqfyuthrjjo9ojcw6p.jpg";
+  'https://res.cloudinary.com/jeffersoncloud/image/upload/v1701628837/photos/e9fqfyuthrjjo9ojcw6p.jpg';
 
 export function DropdownUser() {
   const { data: session } = useSession();
@@ -43,8 +46,9 @@ export function DropdownUser() {
   const { lang }: any = useParams();
   const path = usePathname();
   const { replace } = useRouter();
+  const { isOnline } = useInternetConnection();
 
-  function setLang(lang: "en" | "es") {
+  function setLang(lang: 'en' | 'es') {
     return path.substring(0, 1) + lang + path.substring(3);
   }
 
@@ -53,17 +57,14 @@ export function DropdownUser() {
       <DropdownMenuTrigger className="focus:outline-none" asChild>
         <Button variant="ghost" className="h-10 ml-3  w-10 rounded-full">
           <Avatar className="h-10 w-10 drop-shadow-2xl outline-neutral-500">
-            <AvatarImage
-              src={!account?.image?.url ? not_picture_url : account?.image?.url}
-              alt="@martpos"
-            />
+            <AvatarImage src={!account?.image?.url ? not_picture_url : account?.image?.url} alt="@martpos" />
             <AvatarFallback></AvatarFallback>
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-[200px]" align="end">
         <DropdownMenuLabel className="font-normal text-ellipsis overflow-hidden">
-          {session?.user?.email ?? "Your Account"}
+          {session?.user?.email ?? 'Your Account'}
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
@@ -72,6 +73,12 @@ export function DropdownUser() {
               <User strokeWidth={1.5} className="mr-2 h-4 w-4" />
               Account
             </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem className="flex items-center gap-1">
+            <Render condition={isOnline} failed={<WifiOff strokeWidth={1.5} className="mr-2 h-4 w-4" />}>
+              <Wifi strokeWidth={1.5} className="mr-2 h-4 w-4" />
+            </Render>
+            {isOnline ? 'Online' : 'Offline'}
           </DropdownMenuItem>
           <DropdownMenuSub>
             <DropdownMenuSubTrigger>
@@ -82,7 +89,7 @@ export function DropdownUser() {
               <DropdownMenuSubContent>
                 <DropdownMenuItem
                   onClick={() => {
-                    setTheme("dark");
+                    setTheme('dark');
                   }}
                 >
                   <Moon strokeWidth={1.5} className="mr-2 h-4 w-4" />
@@ -90,7 +97,7 @@ export function DropdownUser() {
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => {
-                    setTheme("light");
+                    setTheme('light');
                   }}
                 >
                   <Sun strokeWidth={1.5} className="mr-2 h-4 w-4" />
@@ -108,26 +115,18 @@ export function DropdownUser() {
               <DropdownMenuSubContent>
                 <DropdownMenuItem
                   onClick={() => {
-                    replace(setLang("es"));
+                    replace(setLang('es'));
                   }}
                 >
-                  <Check
-                    className={`mr-2 h-4 w-4  ${
-                      lang === "es" ? "opacity-100" : "opacity-0"
-                    } `}
-                  />
+                  <Check className={`mr-2 h-4 w-4  ${lang === 'es' ? 'opacity-100' : 'opacity-0'} `} />
                   <span>Español</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => {
-                    replace(setLang("en"));
+                    replace(setLang('en'));
                   }}
                 >
-                  <Check
-                    className={`mr-2 h-4 w-4 ${
-                      lang === "en" ? "opacity-100" : "opacity-0"
-                    }`}
-                  />
+                  <Check className={`mr-2 h-4 w-4 ${lang === 'en' ? 'opacity-100' : 'opacity-0'}`} />
                   <span>English</span>
                 </DropdownMenuItem>
               </DropdownMenuSubContent>
