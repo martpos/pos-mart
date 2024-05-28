@@ -9,7 +9,16 @@ import clsx from 'clsx';
 import { Circle, Copy, Layers2, MoreHorizontal, Move, Pen, Tag, Trash } from 'lucide-react';
 import Image from 'next/image';
 
-export function CardBasicProducts({ name, price, createdAt, updatedAt, picture, uuid }: BasicProduct) {
+export function CardBasicProducts({
+  name,
+  price,
+  createdAt,
+  updatedAt,
+  picture,
+  uuid,
+  folder_id,
+  inventory_id,
+}: BasicProduct) {
   function Information({ className }: { className: string }) {
     return (
       <div className={clsx('flex flex-col', className)}>
@@ -32,7 +41,7 @@ export function CardBasicProducts({ name, price, createdAt, updatedAt, picture, 
       </div>
     );
   }
-  const { deleteBasicProduct } = useBasicProductActions();
+  const { deleteBasicProduct, createBasicProduct } = useBasicProductActions();
   const { refreshBasicProducts } = useBasicProductsFolder();
 
   return (
@@ -89,7 +98,24 @@ export function CardBasicProducts({ name, price, createdAt, updatedAt, picture, 
               <Trash className="icon" />
               <span>Delete product</span>
             </DropdownMenuItem>
-            <DropdownMenuItem className="flex gap-1 items-center">
+            <DropdownMenuItem
+              onClick={() => {
+                createBasicProduct(
+                  {
+                    name,
+                    price,
+                    folder_id,
+                    inventory_id,
+                  },
+                  {
+                    loading: 'Duplicating basic product',
+                    success: 'Duplicate basic product',
+                    error: 'Error duplication basic product',
+                  },
+                );
+              }}
+              className="flex gap-1 items-center"
+            >
               <Layers2 className="icon" />
               <span>Duplicate product</span>
             </DropdownMenuItem>

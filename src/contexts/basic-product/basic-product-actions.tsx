@@ -12,7 +12,7 @@ import { toast } from 'sonner';
 import { useBasicProductsFolder } from '@/hooks';
 
 interface Values {
-  createBasicProduct: (product: CreateBasicProduct) => Promise<void>;
+  createBasicProduct: (product: CreateBasicProduct, { loading, success, error }: ToastMessage) => Promise<void>;
   uploadImageBasicProduct: () => void;
   removeImageBasicProduct: () => void;
   deleteAllBasicProductsFromFolder: (folder_id: string) => Promise<void>;
@@ -24,6 +24,12 @@ interface Values {
 
 export const BasicProductActionsContext = createContext<Values | null>(null);
 
+interface ToastMessage {
+  loading?: string;
+  success?: string;
+  error?: string;
+}
+
 export const BasicProductActionsProvider = ({ children }: { children: ReactNode }) => {
   const [isDeletingAllBasicProducts, setIsDeletingAllBasicProducts] = useState(false);
   const [isDeletingBasicProduct, setIsDeletingBasicProduct] = useState(false);
@@ -31,7 +37,7 @@ export const BasicProductActionsProvider = ({ children }: { children: ReactNode 
   const { refreshBasicProducts } = useBasicProductsFolder();
   const { inputSelector, imageSrc, photo, removeImage, uploadImage } = useUploadImage();
 
-  const createBasicProduct = async (product: CreateBasicProduct) => {
+  const createBasicProduct = async (product: CreateBasicProduct, { loading, success, error }: ToastMessage) => {
     if (isCreatingBasicProduct) {
       toast.info('A product is being created, please wait.');
       return;
@@ -40,14 +46,14 @@ export const BasicProductActionsProvider = ({ children }: { children: ReactNode 
     setIsCreatingBasicProduct(true);
 
     toast.promise(createBasicProductService(product, photo), {
-      loading: 'Creating Basic Product',
+      loading: loading ?? 'Creating Basic Product',
       success(data) {
         removeImage();
         refreshBasicProducts();
-        return data.message;
+        return success ?? data.message;
       },
-      error(error) {
-        return error.message;
+      error(err) {
+        return error ?? err.message;
       },
       finally() {
         setIsCreatingBasicProduct(false);
