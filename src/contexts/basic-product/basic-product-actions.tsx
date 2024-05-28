@@ -16,7 +16,7 @@ interface Values {
   uploadImageBasicProduct: () => void;
   removeImageBasicProduct: () => void;
   deleteAllBasicProductsFromFolder: (folder_id: string) => Promise<void>;
-  deleteBasicProduct: (product_id: string) => Promise<void>;
+  deleteBasicProduct: (product_id: string, callback?: () => void | undefined) => Promise<void>;
   basicProductImageSrc: string | null;
   isDeletingAllBasicProducts: boolean;
   isCreatingBasicProduct: boolean;
@@ -55,7 +55,7 @@ export const BasicProductActionsProvider = ({ children }: { children: ReactNode 
     });
   };
 
-  const deleteBasicProduct = async (product_id: string) => {
+  const deleteBasicProduct = async (product_id: string, callback?: () => void | undefined) => {
     if (isDeletingBasicProduct) {
       toast.info('A product is being removed, please wait.');
       return;
@@ -64,6 +64,9 @@ export const BasicProductActionsProvider = ({ children }: { children: ReactNode 
     toast.promise(deleteBasicProductService(product_id), {
       loading: 'Deleting Basic Product, please wait...',
       success(data) {
+        if (callback) {
+          callback();
+        }
         return data.message;
       },
       error() {

@@ -1,36 +1,18 @@
-import {
-  Button,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components";
-import { TimeAgo } from "@/components/time-ago";
-import { BasicProduct } from "@/models";
-import { FormatPrice, formatDateToMonthDayYear } from "@/utilities";
-import clsx from "clsx";
-import {
-  Circle,
-  Copy,
-  Layers2,
-  MoreHorizontal,
-  Move,
-  Pen,
-  Tag,
-  Trash,
-} from "lucide-react";
-import Image from "next/image";
+'use client';
 
-export function CardBasicProducts({
-  name,
-  price,
-  createdAt,
-  updatedAt,
-  picture,
-}: BasicProduct) {
+import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components';
+import { TimeAgo } from '@/components/time-ago';
+import { useBasicProductActions, useBasicProductsFolder } from '@/hooks';
+import { BasicProduct } from '@/models';
+import { FormatPrice, formatDateToMonthDayYear } from '@/utilities';
+import clsx from 'clsx';
+import { Circle, Copy, Layers2, MoreHorizontal, Move, Pen, Tag, Trash } from 'lucide-react';
+import Image from 'next/image';
+
+export function CardBasicProducts({ name, price, createdAt, updatedAt, picture, uuid }: BasicProduct) {
   function Information({ className }: { className: string }) {
     return (
-      <div className={clsx("flex flex-col", className)}>
+      <div className={clsx('flex flex-col', className)}>
         <p className="text-sm flex items-center gap-1 text-neutral-500">
           Status
           <Circle className="w-2 h-2 text-green-500 fill-green-500" />
@@ -39,20 +21,19 @@ export function CardBasicProducts({
           Amount <span className="font-medium">1</span>
         </p>
         <p className="text-sm text-neutral-500">
-          Created ago{" "}
+          Created ago{' '}
           <span className="font-medium">
             <TimeAgo dateString={createdAt} />
           </span>
         </p>
         <p className="text-sm text-neutral-500">
-          Last update{" "}
-          <span className="font-medium">
-            {formatDateToMonthDayYear(updatedAt)}
-          </span>
+          Last update <span className="font-medium">{formatDateToMonthDayYear(updatedAt)}</span>
         </p>
       </div>
     );
   }
+  const { deleteBasicProduct } = useBasicProductActions();
+  const { refreshBasicProducts } = useBasicProductsFolder();
 
   return (
     <article className="flex justify-between border bg-card p-3 gap-2 rounded-xl">
@@ -74,12 +55,12 @@ export function CardBasicProducts({
         )}
         <div className="flex flex-col w-full">
           <div className="flex flex-col">
-            <span className="font-semibold text-lg">{name ?? "Name"}</span>
+            <span className="font-semibold text-lg">{name ?? 'Name'}</span>
             <p className="text-sm text-neutral-500">No description</p>
           </div>
           <Information className="md:hidden" />
           <p className="text-sm max-w-[100px] text-green-500">
-            <span className="font-medium">{FormatPrice(price) ?? "$0"}</span>{" "}
+            <span className="font-medium">{FormatPrice(price) ?? '$0'}</span>{' '}
             <span className="text-neutral-500">Price</span>
           </p>
         </div>
@@ -97,7 +78,14 @@ export function CardBasicProducts({
               <Pen className="icon" />
               <span>Edit product</span>
             </DropdownMenuItem>
-            <DropdownMenuItem className="flex gap-1 items-center">
+            <DropdownMenuItem
+              onClick={() =>
+                deleteBasicProduct(uuid, () => {
+                  refreshBasicProducts();
+                })
+              }
+              className="flex gap-1 items-center"
+            >
               <Trash className="icon" />
               <span>Delete product</span>
             </DropdownMenuItem>
