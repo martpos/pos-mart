@@ -8,6 +8,7 @@ export function useUploadImage() {
   const inputFileRef = useRef<HTMLInputElement>(null);
 
   const selectImage = (event: ChangeEvent<HTMLInputElement>) => {
+    event.stopPropagation();
     const selectedFile = event.target.files?.[0];
     if (selectedFile) {
       const reader = new FileReader();
@@ -24,8 +25,11 @@ export function useUploadImage() {
     setImageSrc(null);
   };
 
-  const uploadImage = () => {
-    inputFileRef.current?.click();
+  const uploadImage = (event: React.MouseEvent<HTMLButtonElement, MouseEvent> | any) => {
+    event.stopPropagation();
+    if (inputFileRef.current) {
+      inputFileRef.current.click();
+    }
   };
 
   const inputSelector = (

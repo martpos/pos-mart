@@ -9,6 +9,15 @@ export interface CreateBasicProduct {
   inventory_id: string;
   folder_id: string;
 }
+export interface UpdateBasicProduct {
+  product_id: string;
+  picture_id: string;
+  picture_url: string;
+  name: string;
+  price: number;
+  folder_id: string;
+  inventory_id: string;
+}
 
 export interface StatusMessage {
   code: number;

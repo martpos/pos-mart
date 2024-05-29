@@ -1,25 +1,30 @@
 'use client';
 
 import { useUploadImage } from '@/hooks';
-import { CreateBasicProduct } from '@/models';
+import { CreateBasicProduct, UpdateBasicProduct } from '@/models';
 import {
   createBasicProductService,
   deleteBasicProductService,
   deleteManyBasicProductsFromAnFolderService,
+  updateBasicProductService,
 } from '@/services/basic-product';
 import { ReactNode, createContext, useState } from 'react';
 import { toast } from 'sonner';
 import { useBasicProductsFolder } from '@/hooks';
 
 interface Values {
-  createBasicProduct: (product: CreateBasicProduct, isDuplicate?: boolean) => Promise<void>;
-  uploadImageBasicProduct: () => void;
+  createBasicProduct: (product: CreateBasicProduct, isDuplicate?: boolean) => void;
+  uploadImageBasicProduct: (event: any) => void;
   removeImageBasicProduct: () => void;
   deleteAllBasicProductsFromFolder: (folder_id: string) => Promise<void>;
   deleteBasicProduct: (product_id: string, callback?: () => void | undefined) => Promise<void>;
+  updateBasicProduct: (product: UpdateBasicProduct, callback?: () => void | undefined) => Promise<void>;
   basicProductImageSrc: string | null;
   isDeletingAllBasicProducts: boolean;
   isCreatingBasicProduct: boolean;
+  imageSrcUpdate: string | null;
+  uploadImageUpdate: (event: any) => void;
+  removeImageUpdate: () => void;
 }
 
 export const BasicProductActionsContext = createContext<Values | null>(null);
@@ -30,8 +35,15 @@ export const BasicProductActionsProvider = ({ children }: { children: ReactNode 
   const [isCreatingBasicProduct, setIsCreatingBasicProduct] = useState(false);
   const { refreshDataBasicProducts } = useBasicProductsFolder();
   const { inputSelector, imageSrc, photo, removeImage, uploadImage } = useUploadImage();
+  const {
+    inputSelector: inputSelectorUpdate,
+    imageSrc: imageSrcUpdate,
+    photo: photoUpdate,
+    uploadImage: uploadImageUpdate,
+    removeImage: removeImageUpdate,
+  } = useUploadImage();
 
-  const createBasicProduct = async (product: CreateBasicProduct, isDuplicate?: boolean) => {
+  const createBasicProduct = (product: CreateBasicProduct, isDuplicate?: boolean) => {
     const actionMessage = isDuplicate ? 'Duplicating product...' : 'Creating Basic Product';
 
     if (isCreatingBasicProduct) {
@@ -56,6 +68,19 @@ export const BasicProductActionsProvider = ({ children }: { children: ReactNode 
       finally() {
         setIsCreatingBasicProduct(false);
       },
+    });
+  };
+
+  const updateBasicProduct = async (product: UpdateBasicProduct, callback?: () => void | undefined) => {
+    toast.promise(updateBasicProductService(product, photoUpdate), {
+      loading: 'Editing Basic Product, please wait...',
+      success: () => {
+        if (callback) {
+          callback();
+        }
+        return 'Basic Product has been updated';
+      },
+      error: 'Error updating Basic Product',
     });
   };
 
@@ -112,12 +137,17 @@ export const BasicProductActionsProvider = ({ children }: { children: ReactNode 
         uploadImageBasicProduct: uploadImage,
         removeImageBasicProduct: removeImage,
         deleteAllBasicProductsFromFolder,
+        uploadImageUpdate,
+        imageSrcUpdate,
         isDeletingAllBasicProducts,
         isCreatingBasicProduct,
         basicProductImageSrc: imageSrc,
+        updateBasicProduct,
+        removeImageUpdate,
       }}
     >
       {inputSelector}
+      {inputSelectorUpdate}
       {children}
     </BasicProductActionsContext.Provider>
   );
