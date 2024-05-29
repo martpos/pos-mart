@@ -14,7 +14,7 @@ export function ActionsInventory() {
   const className = 'flex items-center justify-start gap-1 w-full';
 
   return (
-    <div className="w-full flex flex-col gap-2">
+    <div className="w-full flex flex-col gap-1">
       <div className="w-full flex flex-col gap-1">
         <Card className="shadow-none bg-muted border-none w-full">
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
