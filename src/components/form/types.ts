@@ -1,23 +1,15 @@
-import { HTMLInputTypeAttribute } from "react";
-import {
-  FieldValues,
-  Message,
-  UseFormSetValue,
-  ValidationRule,
-} from "react-hook-form";
+import { HTMLInputTypeAttribute } from 'react';
+import { FieldValues, Message, UseFormSetValue, ValidationRule } from 'react-hook-form';
 
 export interface PropsForm {
-  fnWatch?: (
-    watch: FieldValues,
-    setValue: UseFormSetValue<FieldValues>
-  ) => void;
+  fnWatch?: (watch: FieldValues, setValue: UseFormSetValue<FieldValues>) => void;
   inputs?: {
     label?: string;
     type?: HTMLInputTypeAttribute | undefined;
     register?: string;
     placeholder?: string;
     required?: boolean;
-    value?: string;
+    value?: string | number;
     default_message?: string;
     disabled?: boolean;
     options?: {
@@ -32,15 +24,7 @@ export interface PropsForm {
   fnSubmit?: (data: any) => Promise<void> | void;
   button_submit?: {
     text?: string;
-    variant?:
-      | "link"
-      | "default"
-      | "destructive"
-      | "outline"
-      | "secondary"
-      | "ghost"
-      | null
-      | undefined;
+    variant?: 'link' | 'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | null | undefined;
     cn?: string;
   };
   config?: {
