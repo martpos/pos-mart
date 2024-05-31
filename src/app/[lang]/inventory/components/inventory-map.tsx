@@ -1,15 +1,15 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
-import { Render } from '@/components';
+import { Message, Render } from '@/components';
+import { useSearchInventory } from '@/contexts';
 import { useInventories } from '@/hooks';
-import { Loader, Loader2, SearchX } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { CardInventory } from './card-inventory';
 import { NoInventoriesCreated } from './no-inventories';
-import { useSearchInventory } from '@/contexts';
 
 export function InventoryMap() {
-  const { inventories, hasMoreInventoriesToLoad, noInventoriesCreated } = useInventories();
+  const { inventories, inventoriesData, hasMoreInventoriesToLoad, noInventoriesCreated } = useInventories();
   const { resultsInventory, isSearchInventory } = useSearchInventory();
 
   const inventoriesRender = isSearchInventory ? [] : resultsInventory ?? inventories?.docs;
@@ -25,19 +25,16 @@ export function InventoryMap() {
             </div>
           }
         >
-          <Render condition={resultsInventory?.length === 0}>
-            <div className="w-full flex-col gap-1 px-5 h-[300px] flex items-center justify-center">
-              <SearchX className="icon" />
-              <span className="text-sm text-neutral-500">Without results</span>
-            </div>
-          </Render>
-          <Render condition={isSearchInventory}>
-            <div className="w-full flex-col gap-1 px-5 h-[300px] flex items-center justify-center">
-              <Loader className="icon animate-spin" />
-              <span className="text-sm text-neutral-500">Searching inventories</span>
-            </div>
-          </Render>
-          <Render condition={inventoriesRender?.length !== 0}>
+          <Message condition={resultsInventory?.length === 0} icon="SearchX">
+            Without results
+          </Message>
+          <Message condition={isSearchInventory} icon="Loader">
+            Searching inventories
+          </Message>
+          <Message condition={inventoriesData?.code === 404 && !isSearchInventory} icon="PackageX">
+            Error getting inventories
+          </Message>
+          <Render condition={inventoriesRender?.length !== 0 && inventoriesData?.code !== 404}>
             <div className="w-full flex flex-col border rounded-lg overflow-hidden">
               {inventoriesRender?.map((doc, i, arr) => {
                 return (
