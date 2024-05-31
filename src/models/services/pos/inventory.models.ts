@@ -1,6 +1,6 @@
 export interface responseStatus {
-  code?: number;
-  message?: string;
+  code: number;
+  message: string;
 }
 
 export interface docsInventory {
@@ -26,6 +26,10 @@ export interface inventory {
   createdAt: string;
   updatedAt: string;
   __v: number;
+}
+
+export interface GetInventoriesResponse extends responseStatus {
+  inventory: docsInventory | null;
 }
 
 export interface createInventoryProps {
