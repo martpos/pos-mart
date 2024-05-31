@@ -1,28 +1,26 @@
-import { setTokenInterceptor } from "@/interceptors";
-import { handleAuthErrors } from "@/interceptors/handle-auth-errors";
+import { setTokenInterceptor } from '@/interceptors';
+import { handleAuthErrors } from '@/interceptors/handle-auth-errors';
 import {
+  inventory as InventoryType,
   createInventoryProps,
-  docsInventory,
   editInventoryProps,
   getAInventoryReturn,
-  inventory as InventoryType,
+  GetInventoriesResponse,
   resDeleteInventory,
   resDeleteInventoryContentService,
   resDeleteInventoryService,
   resInventoryCud,
-} from "@/models";
-import { deleteManyBasicProductsFromAnInventoryService } from "@/services/basic-product";
-import { query, queryString } from "@/utilities";
-import { deleteInventoryFolderService } from "../folder/folder.service";
-import { inventoryInstance as inventory } from "./inventory.instance";
+} from '@/models';
+import { deleteManyBasicProductsFromAnInventoryService } from '@/services/basic-product';
+import { query, queryString } from '@/utilities';
+import { deleteInventoryFolderService } from '../folder/folder.service';
+import { inventoryInstance as inventory } from './inventory.instance';
 
 inventory.interceptors.request.use(setTokenInterceptor);
 inventory.interceptors.response.use((response) => response, handleAuthErrors);
 
-export const searchInventories = async (
-  search: string
-): Promise<InventoryType[]> => {
-  const query = queryString([{ name: "search", value: search }]);
+export const searchInventories = async (search: string): Promise<InventoryType[]> => {
+  const query = queryString([{ name: 'search', value: search }]);
   try {
     const res = await inventory.get(`/searchInventories${query}`);
     return res.data;
@@ -31,26 +29,22 @@ export const searchInventories = async (
   }
 };
 
-export const getInventoriesService = async (
-  querys?: query[] | undefined
-): Promise<docsInventory> => {
+export const getInventoriesService = async (querys?: query[] | undefined): Promise<GetInventoriesResponse> => {
   try {
     const query = queryString(
       querys ?? [
-        { name: "page", value: 1 },
-        { name: "limit", value: 20 },
-      ]
+        { name: 'page', value: 1 },
+        { name: 'limit', value: 20 },
+      ],
     );
     const res = await inventory.get(`/inventories${query}`);
-    return res.data.inventory;
+    return res.data;
   } catch (error: any) {
     return error.response.data;
   }
 };
 
-export const getAInventoryService = async (
-  id: string
-): Promise<getAInventoryReturn> => {
+export const getAInventoryService = async (id: string): Promise<getAInventoryReturn> => {
   try {
     const res = await inventory.get(`/i/${id}`);
     return res.data;
@@ -59,11 +53,9 @@ export const getAInventoryService = async (
   }
 };
 
-export const createInventoryService = async (
-  create: createInventoryProps
-): Promise<resInventoryCud> => {
+export const createInventoryService = async (create: createInventoryProps): Promise<resInventoryCud> => {
   try {
-    const res = await inventory.post("/", create);
+    const res = await inventory.post('/', create);
     return res.data;
   } catch (error: any) {
     return error.response.data;
@@ -72,21 +64,19 @@ export const createInventoryService = async (
 
 export const editInventoryService = async (
   data: editInventoryProps,
-  inventory_id: string
+  inventory_id: string,
 ): Promise<resInventoryCud> => {
   const res = await inventory.put(`/${inventory_id}`, data);
   return res.data;
 };
 
-export const deleteInventory = async (
-  inventory_id: string
-): Promise<resDeleteInventory> => {
+export const deleteInventory = async (inventory_id: string): Promise<resDeleteInventory> => {
   const res = await inventory.delete(`/${inventory_id}`);
   return res.data;
 };
 
 export const deleteInventoryContentService = async (
-  inventory_id: string
+  inventory_id: string,
 ): Promise<resDeleteInventoryContentService> => {
   const res = await Promise.all([
     deleteInventoryFolderService(inventory_id),
@@ -105,9 +95,7 @@ export const deleteInventoryContentService = async (
   };
   return data;
 };
-export const deleteInventoryService = async (
-  inventory_id: string
-): Promise<resDeleteInventoryService> => {
+export const deleteInventoryService = async (inventory_id: string): Promise<resDeleteInventoryService> => {
   const res = await Promise.all([
     deleteInventory(inventory_id),
     deleteInventoryFolderService(inventory_id),
