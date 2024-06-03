@@ -1,21 +1,20 @@
-"use client";
+'use client';
 
-import { Render } from "@/components";
-import { useFolder } from "@/contexts";
-import { useOpenFolder } from "../../context/seleted-folder";
+import { Render } from '@/components';
+import { useOpenFolder, useFolder } from '@/hooks';
 
 export function SelectFolderButton() {
-  const { isOpen } = useOpenFolder();
-  const { dataFolder } = useFolder();
-  let isErrors = dataFolder?.code === 401 || dataFolder?.code === 404;
+  const { isFolderOpen } = useOpenFolder();
+  const { folderData } = useFolder();
+  let isErrors = folderData?.code === 401 || folderData?.code === 404;
 
   return (
     <>
-      <Render condition={!isOpen}>
-        <div className="md:w-[500px] lg:w-[700px]">{}</div>{" "}
+      <Render condition={!isFolderOpen}>
+        <div className="md:w-[500px] lg:w-[700px]">{}</div>{' '}
       </Render>
       <Render condition={isErrors}>
-        <div className="md:w-[500px] lg:w-[700px]">{}</div>{" "}
+        <div className="md:w-[500px] lg:w-[700px]">{}</div>{' '}
       </Render>
     </>
   );
