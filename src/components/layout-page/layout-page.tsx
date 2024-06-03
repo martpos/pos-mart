@@ -10,9 +10,9 @@ interface Props {
 
 export function LayoutPage({ children, lang }: Props) {
   const buttons_bar = [
-    { name: 'Check in', href: '' },
+    { name: 'Check in', href: 'check_in' },
     { name: 'Inventories', href: 'inventory' },
-    { name: 'Cash Registers', href: '' },
+    { name: 'Cash Registers', href: 'box' },
     { name: 'Account', href: 'account' },
   ];
 
