@@ -14,28 +14,15 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useAccount } from '@/contexts';
-import {
-  Check,
-  Languages,
-  LifeBuoy,
-  LogOut,
-  Moon,
-  PackagePlus,
-  PlusCircle,
-  Settings,
-  Sun,
-  SunMoon,
-  User,
-  Wifi,
-  WifiOff,
-} from 'lucide-react';
+import { useInternetConnection } from '@/hooks';
+import { Check, Languages, LogOut, Moon, Sun, SunMoon, User, Wifi, WifiOff } from 'lucide-react';
 import { signOut, useSession } from 'next-auth/react';
 import { useTheme } from 'next-themes';
 import Link from 'next/link';
 import { useParams, usePathname, useRouter } from 'next/navigation';
 import { Button, Render } from '..';
-import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
-import { useInternetConnection } from '@/hooks';
+import { Avatar, AvatarImage } from '../ui/avatar';
+
 export const not_picture_url =
   'https://res.cloudinary.com/jeffersoncloud/image/upload/v1701628837/photos/e9fqfyuthrjjo9ojcw6p.jpg';
 
@@ -55,10 +42,11 @@ export function DropdownUser() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="focus:outline-none" asChild>
-        <Button variant="ghost" className="h-10 ml-3  w-10 rounded-full">
-          <Avatar className="h-10 w-10 drop-shadow-2xl outline-neutral-500">
-            <AvatarImage src={!account?.image?.url ? not_picture_url : account?.image?.url} alt="@martpos" />
-            <AvatarFallback></AvatarFallback>
+        <Button variant="secondary" className="h-10 border flex items-center gap-3 ml-3 rounded-full">
+          <span>{account?.name ?? 'Loading'}</span>
+
+          <Avatar className="h-8 w-8 drop-shadow-2xl outline-neutral-500">
+            <AvatarImage src={account?.image?.url ? account?.image?.url : not_picture_url} alt="@martpos" />
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
@@ -133,32 +121,6 @@ export function DropdownUser() {
             </DropdownMenuPortal>
           </DropdownMenuSub>
         </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          <DropdownMenuItem asChild>
-            <Link href="/">
-              <PackagePlus strokeWidth={1.5} className="mr-2 h-4 w-4" />
-              <span>New Inventory</span>
-            </Link>
-          </DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <Link href="/">
-              <PlusCircle strokeWidth={1.5} className="mr-2 h-4 w-4" />
-              <span>New Cash Register</span>
-            </Link>
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem disabled>
-          <LifeBuoy strokeWidth={1.5} className="mr-2 h-4 w-4" />
-          <span>Support</span>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href="/">
-            <Settings strokeWidth={1.5} className="mr-2 h-4 w-4" />
-            <span>Settings</span>
-          </Link>
-        </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
           onClick={() => {
