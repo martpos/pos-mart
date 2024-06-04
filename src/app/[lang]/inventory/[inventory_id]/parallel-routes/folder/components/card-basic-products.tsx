@@ -1,13 +1,13 @@
 'use client';
 
+import clsx from 'clsx';
+import Image from 'next/image';
 import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, Render } from '@/components';
 import { TimeAgo } from '@/components/time-ago';
 import { useBasicProductActions, useBasicProductsFolder } from '@/hooks';
 import { BasicProduct } from '@/models';
 import { FormatPrice, formatDateToMonthDayYear } from '@/utilities';
-import clsx from 'clsx';
-import { Circle, Copy, Layers2, MoreHorizontal, Move, Pen, Tag, Trash } from 'lucide-react';
-import Image from 'next/image';
+import { Circle, Layers2, MoreHorizontal, Pen, Tag, Trash } from 'lucide-react';
 import { ModalEditBasicProduct } from '../modals';
 
 export function CardBasicProducts({
@@ -137,14 +137,14 @@ export function CardBasicProducts({
                 <Layers2 className="icon" />
                 <span>Duplicate product</span>
               </DropdownMenuItem>
-              <DropdownMenuItem className="flex gap-1 items-center">
+              {/* <DropdownMenuItem className="flex gap-1 items-center">
                 <Move className="icon" />
                 <span>Move product</span>
               </DropdownMenuItem>
               <DropdownMenuItem className="flex gap-1 items-center">
                 <Copy className="icon" />
                 <span>Copy product</span>
-              </DropdownMenuItem>
+              </DropdownMenuItem> */}
             </DropdownMenuContent>
           </DropdownMenu>
         </div>

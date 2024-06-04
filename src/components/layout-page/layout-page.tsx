@@ -1,6 +1,6 @@
-import { Dictionary } from "@/models";
-import { DropdownUser, LogoMart, SideBar } from "..";
-import { ValidatePath } from ".";
+import { Dictionary } from '@/models';
+import { DropdownUser, LogoMart, SideBar } from '..';
+import { ValidatePath } from '.';
 
 interface Props {
   children?: React.ReactNode;
@@ -10,14 +10,10 @@ interface Props {
 
 export function LayoutPage({ children, lang }: Props) {
   const buttons_bar = [
-    { name: "Check in", href: "" },
-    { name: "Dashboard", href: "" },
-    { name: "Inventories", href: "inventory" },
-    { name: "Cash Registers", href: "" },
-    { name: "Customers", href: "" },
-    { name: "Employees", href: "" },
-    { name: "Business", href: "" },
-    { name: "Settings", href: "" },
+    { name: 'Check in', href: 'check_in' },
+    { name: 'Inventories', href: 'inventory' },
+    { name: 'Cash Registers', href: 'box' },
+    { name: 'Account', href: 'account' },
   ];
 
   return (

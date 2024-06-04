@@ -1,16 +1,12 @@
-import { getDictionary } from "@/utilities/dictionaries";
-import { SelectLang, SelectTheme } from "@/components/selects";
-interface Props {
-  params: { lang: string };
-}
+import { Badge } from '@/components';
 
-export default async function Page({ params: { lang } }: Props) {
-  const dict = await getDictionary(lang);
+export default function Page() {
   return (
-    <div>
-      <button>{dict.products.cart}</button>
-      <SelectLang />
-      <SelectTheme />
+    <div className="flex w-full h-full items-center justify-center p-10">
+      <h1 className="flex items-center flex-col gap-3">
+        <span className="text-5xl">Welcome to</span>
+        <Badge>POS MART</Badge>
+      </h1>
     </div>
   );
 }
