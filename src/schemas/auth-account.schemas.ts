@@ -1,4 +1,4 @@
-import { Schema, model, models } from "mongoose";
+import { Schema, model, models } from 'mongoose';
 
 const authSchema = new Schema({
   id: {
@@ -15,19 +15,19 @@ const authSchema = new Schema({
     required: true,
     match: [
       /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/,
-      "Email is not a valid",
+      'Email is not a valid',
     ],
   },
   password: {
     type: String,
-    required: [true, "Password is required"],
+    required: [true, 'Password is required'],
     select: false,
   },
   account: {
     type: String,
-    default: "mart",
+    default: 'mart',
   },
 });
 
-const authModel = models.auth_account || model("auth_account", authSchema);
+const authModel = models.auth_account || model('auth', authSchema);
 export default authModel;
