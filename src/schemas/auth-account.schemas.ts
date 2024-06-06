@@ -29,5 +29,5 @@ const authSchema = new Schema({
   },
 });
 
-const authModel = models.auth_account || model('auth', authSchema);
+const authModel = models.auth || model('auth', authSchema);
 export default authModel;
