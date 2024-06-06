@@ -42,11 +42,10 @@ export function DropdownUser() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="focus:outline-none" asChild>
-        <Button variant="secondary" className="h-10 border flex items-center gap-3 ml-3 rounded-full">
-          <span>{account?.name ?? 'Loading'}</span>
-
+        <Button variant="secondary" className="h-10 px-1 border flex items-center gap-3 ml-3 rounded-full">
+          {/* <span>{account?.name ?? 'Loading'}</span> */}
           <Avatar className="h-8 w-8 drop-shadow-2xl outline-neutral-500">
-            <AvatarImage src={account?.image?.url ? account?.image?.url : not_picture_url} alt="@martpos" />
+            <AvatarImage src={account?.image?.url ?? not_picture_url} alt="@martpos" />
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
