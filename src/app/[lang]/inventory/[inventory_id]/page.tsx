@@ -1,13 +1,13 @@
 import { RenderFolderHoc } from './components';
-import { LayoutSideBarContent } from '@/components';
+import { SplitViewLayout } from '@/components';
 import { ParallelFolder, ParallelInventorySideBar } from './parallel-routes';
 
 export default function PageInventoryId() {
   return (
-    <LayoutSideBarContent sidebar={<ParallelInventorySideBar />}>
+    <SplitViewLayout sidebar={<ParallelInventorySideBar />}>
       <RenderFolderHoc>
         <ParallelFolder />
       </RenderFolderHoc>
-    </LayoutSideBarContent>
+    </SplitViewLayout>
   );
 }
