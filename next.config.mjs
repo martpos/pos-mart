@@ -20,7 +20,7 @@ const nextConfig = {
   // Environment variables
   env: {
     API_ACCOUNT: process.env.API_ACCOUNT,
-    API_SYSTEM_POS: process.env.API_SYSTEM_POS,
+    SERVER_POS_INVENTORY: process.env.SERVER_POS_INVENTORY,
     URL_MONGO_DB_ATLAS: process.env.URL_MONGO_DB_ATLAS,
   },
 

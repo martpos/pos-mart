@@ -2,7 +2,7 @@
 'use client';
 
 import { GetInventoriesResponse, docsInventory } from '@/models';
-import { getInventoriesService } from '@/services/pos/inventory/inventory.service';
+import { getInventoriesService } from '@/services/inventory/inventory.service';
 import { usePathname } from 'next/navigation';
 import { ReactNode, createContext, useEffect, useState } from 'react';
 import { toast } from 'sonner';

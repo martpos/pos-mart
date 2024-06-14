@@ -1,1 +1,1 @@
-export * from './url-endpoints-pos.data';
+export * from './endpoints-inventory-pos';

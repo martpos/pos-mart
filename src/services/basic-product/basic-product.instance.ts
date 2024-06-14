@@ -1,8 +1,8 @@
-import axios from "axios";
-import { POS_BASIC_PRODUCT_BASE_URL } from "@/data";
+import axios from 'axios';
+import { ENDPOINT_BASIC_PRODUCT } from '@/data';
 
 const basicProductInstance = axios.create({
-  baseURL: POS_BASIC_PRODUCT_BASE_URL,
+  baseURL: ENDPOINT_BASIC_PRODUCT,
   withCredentials: true,
 });
 
