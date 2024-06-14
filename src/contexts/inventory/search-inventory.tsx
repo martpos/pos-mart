@@ -3,7 +3,7 @@
 
 import { SearchProvider, useSearch } from '@/contexts/search';
 import { cn, inventory } from '@/models';
-import { searchInventories } from '@/services/pos/inventory';
+import { searchInventories } from '@/services/inventory';
 
 export const SearchInventoryProvider = ({ children }: cn) => {
   return (

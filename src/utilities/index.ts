@@ -6,4 +6,5 @@ export * from './format-date-to-month-day-year';
 export * from './format-price';
 export * from './get-currency';
 export * from './loading-text';
+export * from './merge-endpoint';
 export * from './query-string';

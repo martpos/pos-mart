@@ -2,7 +2,7 @@
 'use client';
 
 import { cn, folder, returnFolder } from '@/models';
-import { getAFolderService } from '@/services/pos/folder/folder.service';
+import { getAFolderService } from '@/services/folder/folder.service';
 import { createContext, useEffect, useState } from 'react';
 import { useReadLocalStorage } from 'usehooks-ts';
 

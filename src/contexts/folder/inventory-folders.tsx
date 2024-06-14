@@ -2,7 +2,7 @@
 'use client';
 
 import { cn, folder, returnFolders } from '@/models';
-import { deleteInventoryFolderService, getInventoryFoldersService } from '@/services/pos/folder/folder.service';
+import { deleteInventoryFolderService, getInventoryFoldersService } from '@/services/folder/folder.service';
 import { useParams } from 'next/navigation';
 import { createContext, useEffect, useState } from 'react';
 import { toast } from 'sonner';

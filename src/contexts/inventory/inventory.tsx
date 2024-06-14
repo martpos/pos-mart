@@ -2,7 +2,7 @@
 'use client';
 
 import { cn, getAInventoryReturn, inventory } from '@/models';
-import { deleteInventoryContentService, getAInventoryService } from '@/services/pos/inventory/inventory.service';
+import { deleteInventoryContentService, getAInventoryService } from '@/services/inventory/inventory.service';
 import { useParams } from 'next/navigation';
 import { createContext, useEffect, useState } from 'react';
 import { toast } from 'sonner';
