@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { Button, Render } from "@/components";
-import { Loader, Search, X } from "lucide-react";
-import { useForm } from "react-hook-form";
-import { useLocalStorage } from "usehooks-ts";
+import { Button, Render } from '@/components';
+import { Loader, Search, X } from 'lucide-react';
+import { useForm } from 'react-hook-form';
+import { useLocalStorage } from 'usehooks-ts';
 
 interface Props {
   name?: string;
@@ -16,15 +16,7 @@ interface Props {
 }
 
 export function InputSearch(props: Props) {
-  const {
-    name = "searchinputvalue",
-    onSubmit,
-    onChange,
-    clear,
-    placeholder = "Search",
-    value = "",
-    isSearch,
-  } = props;
+  const { name = 'searchinputvalue', onSubmit, onChange, clear, placeholder = 'Search', value = '', isSearch } = props;
   const { register, handleSubmit } = useForm();
   const [searchInputValue, setSearchInputValue] = useLocalStorage(name, value);
 
@@ -36,19 +28,19 @@ export function InputSearch(props: Props) {
       className="flex h-9 w-full rounded-lg border border-input bg-transparent text-sm overflow-hidden transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
     >
       <input
-        {...register("search")}
+        {...register('search')}
         onChange={({ target: { value } }) => {
           setSearchInputValue(value);
           onChange && onChange(value);
         }}
         value={searchInputValue}
         placeholder={placeholder}
-        className="w-full pl-3 h-full bg-transparent placeholder:text-muted-foreground focus:outline-none"
+        className="w-full pl-3 h-full bg-card placeholder:text-muted-foreground focus:outline-none"
       />
-      <Render condition={searchInputValue !== ""}>
+      <Render condition={searchInputValue !== ''}>
         <Button
           onClick={() => {
-            setSearchInputValue("");
+            setSearchInputValue('');
             clear && clear();
           }}
           type="button"
@@ -59,7 +51,7 @@ export function InputSearch(props: Props) {
         </Button>
       </Render>
       <Button
-        type={isSearch ? "button" : "submit"}
+        type={isSearch ? 'button' : 'submit'}
         variant="secondary"
         className="border-l focus-visible:ring-0 focus:text-current text-neutral-500 hover:text-current rounded-tl-none rounded-bl-none"
       >
