@@ -1,15 +1,12 @@
 'use client';
 
-import Link from 'next/link';
 import { Button, Card, CardHeader, CardTitle } from '@/components';
 import { useInventoryFolders, useOpenFolder } from '@/hooks';
-import { Folders, Settings } from 'lucide-react';
-import { useParams } from 'next/navigation';
+import { Folders } from 'lucide-react';
 
 export function ActionsInventory() {
   const { closeFolder, isFolderOpen } = useOpenFolder();
   const { foldersData } = useInventoryFolders();
-  const { lang, inventory_id }: { lang: string; inventory_id: string } = useParams();
 
   const className = 'flex items-center justify-start gap-1 w-full';
 
@@ -35,12 +32,6 @@ export function ActionsInventory() {
         <Button onClick={closeFolder} className={className} variant={!isFolderOpen ? 'secondary' : 'ghost'}>
           <Folders className="icon" />
           <span>See all folders</span>
-        </Button>
-        <Button variant="ghost" className={className} asChild>
-          <Link href={`/${lang}/inventory/${inventory_id}/settings`}>
-            <Settings className="icon" />
-            Settings
-          </Link>
         </Button>
       </div>
     </div>
