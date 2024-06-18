@@ -1,6 +1,10 @@
+'use client';
+
 import { Button, Card, CardHeader, CardTitle, H1, H3, InputSearch, SplitViewLayout } from '@/components';
+import { createCashRegistersService, getCashRegistersService } from '@/services';
 
 import { Plus } from 'lucide-react';
+import { useEffect } from 'react';
 
 export function Header() {
   return (
@@ -30,7 +34,11 @@ export function Header() {
   );
 }
 
-export default function page() {
+export default function PageCashRegisters() {
+  useEffect(() => {
+    getCashRegistersService();
+  }, []);
+
   return (
     <SplitViewLayout sidebar={<Header />}>
       <div className="flex flex-col gap-5 w-full">
@@ -61,7 +69,7 @@ export default function page() {
           <H3>Browse</H3>
           <div className="flex gap-3 items-center">
             <InputSearch />
-            <Button className="flex items-center gap-1">
+            <Button onClick={createCashRegistersService} className="flex items-center gap-1">
               <Plus className="icon" />
               <span>Create</span>
             </Button>
