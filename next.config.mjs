@@ -20,6 +20,7 @@ const nextConfig = {
     SERVER_POS_INVENTORY: process.env.SERVER_POS_INVENTORY,
     SERVER_POS_CASH_REGISTER: process.env.SERVER_POS_CASH_REGISTER,
     URL_MONGO_DB_ATLAS: process.env.URL_MONGO_DB_ATLAS,
+    APP_KEY: process.env.APP_KEY,
   },
   poweredByHeader: false,
   async headers() {
