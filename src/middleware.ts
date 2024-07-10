@@ -19,15 +19,14 @@ function intlMiddleware(request: NextRequest) {
   const locale = getLocale(request);
   const { pathname } = request.nextUrl;
 
-  if (request.nextUrl.pathname !== `/${locale}/authenticate`) {
+  if (request.nextUrl.pathname !== `/${locale}` && request.nextUrl.pathname !== `/${locale}/authenticate`) {
     if (token?.value === undefined) {
-      request.nextUrl.pathname = `/${locale}/authenticate`;
+      request.nextUrl.pathname = `/${locale}`;
       return NextResponse.redirect(request.nextUrl);
     }
   } else {
     if (token?.value !== undefined) {
-      request.nextUrl.pathname = `/${locale}`;
-      request.nextUrl.searchParams.delete('token');
+      request.nextUrl.pathname = `/${locale}/home`;
       return NextResponse.redirect(request.nextUrl);
     }
   }
