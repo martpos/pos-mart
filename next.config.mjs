@@ -21,6 +21,12 @@ const nextConfig = {
     SERVER_POS_CASH_REGISTER: process.env.SERVER_POS_CASH_REGISTER,
     URL_MONGO_DB_ATLAS: process.env.URL_MONGO_DB_ATLAS,
     APP_KEY: process.env.APP_KEY,
+    MART_CLIENT_ID: process.env.MART_CLIENT_ID,
+    MART_STATE_PUBLIC: process.env.MART_STATE_PUBLIC,
+    MART_STATE_PRIVATE: process.env.MART_STATE_PRIVATE,
+    MART_SECRET_KEY: process.env.MART_SECRET_KEY,
+    MART_STATE_SECRET_KEY: process.env.MART_STATE_SECRET_KEY,
+    MART_EXPIRE_SECRET_KEY: process.env.MART_EXPIRE_SECRET_KEY,
   },
   poweredByHeader: false,
   async headers() {
