@@ -53,12 +53,6 @@ export function DropdownUser() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuItem asChild>
-            <Link href={`/${lang}/account`}>
-              <User strokeWidth={1.5} className="mr-2 h-4 w-4" />
-              Account
-            </Link>
-          </DropdownMenuItem>
           <DropdownMenuItem className="flex items-center gap-1">
             <Render condition={isOnline} failed={<WifiOff strokeWidth={1.5} className="mr-2 h-4 w-4" />}>
               <Wifi strokeWidth={1.5} className="mr-2 h-4 w-4" />
