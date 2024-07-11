@@ -15,9 +15,8 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useMartSession } from '@/contexts/session';
 import { useInternetConnection } from '@/hooks';
-import { Check, Languages, LogOut, Moon, Sun, SunMoon, User, Wifi, WifiOff } from 'lucide-react';
+import { Check, Languages, LogOut, Moon, Sun, SunMoon, Wifi, WifiOff } from 'lucide-react';
 import { useTheme } from 'next-themes';
-import Link from 'next/link';
 import { useParams, usePathname, useRouter } from 'next/navigation';
 import { Button, Render } from '..';
 import { Avatar, AvatarImage } from '../ui/avatar';
