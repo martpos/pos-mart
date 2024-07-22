@@ -27,6 +27,7 @@ const nextConfig = {
     MART_SECRET_KEY: process.env.MART_SECRET_KEY,
     MART_STATE_SECRET_KEY: process.env.MART_STATE_SECRET_KEY,
     MART_EXPIRE_SECRET_KEY: process.env.MART_EXPIRE_SECRET_KEY,
+    MART_SERVER_AUTH: process.env.MART_SERVER_AUTH,
   },
   poweredByHeader: false,
   async headers() {
