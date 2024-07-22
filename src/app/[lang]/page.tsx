@@ -1,13 +1,16 @@
-import { Badge } from '@/components';
+import { Button, LogoMart } from '@/components';
+import Link from 'next/link';
 
-export default function Page() {
+export default function Page({params} : {params : {lang : string}}) {
+
   return (
-    <div className="flex w-full h-full items-center justify-center p-10">
-      <h1 className="flex items-center flex-col gap-3">
-        <span className="text-5xl">Welcome to</span>
-
-        <Badge>POS MART</Badge>
-      </h1>
+    <div className="flex w-full h-screen items-center justify-center">
+      <Button asChild>
+        <Link href={`/${params.lang}/authenticate`}>
+          <LogoMart inverse height={24} width={24} />
+          Log in with Mart
+        </Link>
+      </Button>
     </div>
   );
 }

@@ -12,5 +12,5 @@ export function ValidatePath({
   lang: string;
 }) {
   const path = usePathname();
-  return path !== `/${lang}/check_in` && path !== `/${lang}/authenticate` ? children : invalid;
+  return path !== `/${lang}/check_in` && path !== `/${lang}/authenticate` && path !== `/${lang}` ? children : invalid;
 }

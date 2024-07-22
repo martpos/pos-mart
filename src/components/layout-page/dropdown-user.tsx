@@ -13,12 +13,10 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { useAccount } from '@/contexts';
+import { useMartSession } from '@/contexts/session';
 import { useInternetConnection } from '@/hooks';
-import { Check, Languages, LogOut, Moon, Sun, SunMoon, User, Wifi, WifiOff } from 'lucide-react';
-import { signOut, useSession } from 'next-auth/react';
+import { Check, Languages, LogOut, Moon, Sun, SunMoon, Wifi, WifiOff } from 'lucide-react';
 import { useTheme } from 'next-themes';
-import Link from 'next/link';
 import { useParams, usePathname, useRouter } from 'next/navigation';
 import { Button, Render } from '..';
 import { Avatar, AvatarImage } from '../ui/avatar';
@@ -27,8 +25,7 @@ export const not_picture_url =
   'https://res.cloudinary.com/jeffersoncloud/image/upload/v1701628837/photos/e9fqfyuthrjjo9ojcw6p.jpg';
 
 export function DropdownUser() {
-  const { data: session } = useSession();
-  const { account } = useAccount();
+  const { session, leaveApp } = useMartSession();
   const { setTheme } = useTheme();
   const { lang }: any = useParams();
   const path = usePathname();
@@ -45,22 +42,16 @@ export function DropdownUser() {
         <Button variant="secondary" className="h-10 px-1 border flex items-center gap-3 ml-3 rounded-full">
           {/* <span>{account?.name ?? 'Loading'}</span> */}
           <Avatar className="h-8 w-8 drop-shadow-2xl outline-neutral-500">
-            <AvatarImage src={account?.image?.url ?? not_picture_url} alt="@martpos" />
+            <AvatarImage src={session?.image} alt="@martpos" />
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-[200px]" align="end">
         <DropdownMenuLabel className="font-normal text-ellipsis overflow-hidden">
-          {session?.user?.email ?? 'Your Account'}
+          {session?.email ?? 'Your Account'}
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuItem asChild>
-            <Link href={`/${lang}/account`}>
-              <User strokeWidth={1.5} className="mr-2 h-4 w-4" />
-              Account
-            </Link>
-          </DropdownMenuItem>
           <DropdownMenuItem className="flex items-center gap-1">
             <Render condition={isOnline} failed={<WifiOff strokeWidth={1.5} className="mr-2 h-4 w-4" />}>
               <Wifi strokeWidth={1.5} className="mr-2 h-4 w-4" />
@@ -123,11 +114,11 @@ export function DropdownUser() {
         <DropdownMenuSeparator />
         <DropdownMenuItem
           onClick={() => {
-            signOut();
+            leaveApp();
           }}
         >
           <LogOut strokeWidth={1.5} className="mr-2 h-4 w-4" />
-          <span>Log out</span>
+          <span>Leave Mart POS</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

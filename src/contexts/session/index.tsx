@@ -1,6 +1,10 @@
 'use client';
 
-import { ReactNode, createContext, useContext } from 'react';
+import { decodeToken } from '@/utilities/decode-token-jwt';
+import { deleteCookie } from 'cookies-next';
+import { usePathname, useRouter } from 'next/navigation';
+import { ReactNode, createContext, useContext, useEffect, useState } from 'react';
+import { useDictionary } from '../dict';
 
 export interface Session {
   id: string;
@@ -11,25 +15,43 @@ export interface Session {
 
 interface Values {
   session: Session;
-  isAuth: boolean;
+  isAuthenticated: boolean;
+  leaveApp(): void;
 }
 
-export const SessionContext = createContext<Values | null>(null);
+export const MartSessionContext = createContext<Values | null>(null);
 
-export const SessionProvider = ({
-  children,
-  data,
-  isAuth,
-}: {
-  children: ReactNode;
-  data: Session;
-  isAuth: boolean;
-}) => {
-  return <SessionContext.Provider value={{ session: data, isAuth }}>{children}</SessionContext.Provider>;
+export const MartSessionProvider = ({ children }: { children: ReactNode }) => {
+  const [session, setSession] = useState<Session>();
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const { push } = useRouter();
+  const { lang } = useDictionary();
+  const path = usePathname();
+
+  useEffect(() => {
+    const tokenData = decodeToken();
+    if (tokenData) {
+      setSession(tokenData);
+      setIsAuthenticated(true);
+      return;
+    }
+    setIsAuthenticated(false);
+  }, [path]);
+
+  function leaveApp() {
+    deleteCookie('mart-auth.session-token');
+    push(`/${lang}`);
+  }
+
+  return (
+    <MartSessionContext.Provider value={{ session: session!, isAuthenticated, leaveApp }}>
+      {children}
+    </MartSessionContext.Provider>
+  );
 };
 
-export const useSession = () => {
-  const context = useContext(SessionContext);
-  if (!context) throw new Error('useSession must be used within a SessionProvider');
+export const useMartSession = () => {
+  const context = useContext(MartSessionContext);
+  if (!context) throw new Error('useMartSession must be used within a MartSessionProvider');
   return context;
 };

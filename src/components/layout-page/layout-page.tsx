@@ -13,7 +13,6 @@ export function LayoutPage({ children, lang }: Props) {
     { name: 'Check in', href: 'check_in' },
     { name: 'Inventories', href: 'inventory' },
     { name: 'Cash Registers', href: 'box' },
-    { name: 'Account', href: 'account' },
   ];
 
   return (
