@@ -9,7 +9,7 @@ export const validateExchangeTokenService = async (
 ) => {
   try {
     const res = await auth.get('/internal-app/validate-exchange-token', {
-      baseURL: 'http://localhost:4203/api/authorize',
+      baseURL: `${process.env.MART_SERVER_AUTH}/authorize`,
       headers: {
         exchange_token: exchange_token,
         mart_client_id: mart_client_id,
