@@ -14,11 +14,11 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useMartSession } from '@/contexts/session';
-import { useInternetConnection } from '@/hooks';
-import { Check, Languages, LogOut, Moon, Sun, SunMoon, Wifi, WifiOff } from 'lucide-react';
+import { Check, Languages, LogOut, Moon, Sun, SunMoon } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useParams, usePathname, useRouter } from 'next/navigation';
-import { Button, Render } from '..';
+import { useCallback } from 'react';
+import { Button, LogoMart } from '..';
 import { Avatar, AvatarImage } from '../ui/avatar';
 
 export const not_picture_url =
@@ -30,7 +30,11 @@ export function DropdownUser() {
   const { lang }: any = useParams();
   const path = usePathname();
   const { replace } = useRouter();
-  const { isOnline } = useInternetConnection();
+
+  const urlAccountManager = useCallback(() => {
+    let url = `http://localhost:3000/${lang}/account`;
+    window.location.href = url;
+  }, [lang]);
 
   function setLang(lang: 'en' | 'es') {
     return path.substring(0, 1) + lang + path.substring(3);
@@ -52,11 +56,11 @@ export function DropdownUser() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuItem className="flex items-center gap-1">
-            <Render condition={isOnline} failed={<WifiOff strokeWidth={1.5} className="mr-2 h-4 w-4" />}>
-              <Wifi strokeWidth={1.5} className="mr-2 h-4 w-4" />
-            </Render>
-            {isOnline ? 'Online' : 'Offline'}
+          <DropdownMenuItem onClick={urlAccountManager} className="flex items-center gap-1">
+            <span className="relative right-[2px]">
+              <LogoMart height={20} width={20} />
+            </span>
+            Manage Your Account
           </DropdownMenuItem>
           <DropdownMenuSub>
             <DropdownMenuSubTrigger>
@@ -118,7 +122,7 @@ export function DropdownUser() {
           }}
         >
           <LogOut strokeWidth={1.5} className="mr-2 h-4 w-4" />
-          <span>Leave Mart POS</span>
+          <span>Leave</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

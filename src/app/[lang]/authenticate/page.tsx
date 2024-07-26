@@ -26,11 +26,11 @@ export default function AuthenticatePage() {
   const paramsScope = searchParams.get('scope');
 
   const redirectToSSO = useCallback(() => {
-    const url = generateUrlToAuth();
+    const url = generateUrlToAuth(lang);
     if (url) {
       window.location.href = url;
     }
-  }, []);
+  }, [lang]);
 
   useEffect(() => {
     if (!paramsCode || !paramsMid || !paramsScope || !paramsState || !paramsExpires) {

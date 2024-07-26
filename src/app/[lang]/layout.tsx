@@ -54,8 +54,8 @@ export default async function RootLang({ children, params }: Readonly<Props>) {
   return (
     <html lang={params.lang ?? defaultLocale}>
       <body className={GeistSans.className}>
-        <MartSessionProvider>
-          <DictionaryProvider lang={params.lang} dict={dict}>
+        <DictionaryProvider lang={params.lang} dict={dict}>
+          <MartSessionProvider>
             <Providers>
               <LayoutPage dict={dict} lang={params.lang}>
                 <InventoriesProvider>
@@ -65,8 +65,8 @@ export default async function RootLang({ children, params }: Readonly<Props>) {
                 </InventoriesProvider>
               </LayoutPage>
             </Providers>
-          </DictionaryProvider>
-        </MartSessionProvider>
+          </MartSessionProvider>
+        </DictionaryProvider>
       </body>
     </html>
   );
