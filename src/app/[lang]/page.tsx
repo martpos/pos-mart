@@ -1,14 +1,13 @@
 import { Button, LogoMart } from '@/components';
 import Link from 'next/link';
 
-export default function Page({params} : {params : {lang : string}}) {
-
+export default function Page({ params: { lang } }: { params: { lang: string } }) {
   return (
     <div className="flex w-full h-screen items-center justify-center">
       <Button asChild>
-        <Link href={`/${params.lang}/authenticate`}>
+        <Link href={`/${lang}/home`}>
           <LogoMart inverse height={24} width={24} />
-          Log in with Mart
+          Enter
         </Link>
       </Button>
     </div>

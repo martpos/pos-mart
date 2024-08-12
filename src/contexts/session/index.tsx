@@ -39,6 +39,7 @@ export const MartSessionProvider = ({ children }: { children: ReactNode }) => {
   }, [path]);
 
   function leaveApp() {
+    deleteCookie('_Secure-mart-auth.session.token');
     deleteCookie('mart-auth.session-token');
     push(`/${lang}`);
   }

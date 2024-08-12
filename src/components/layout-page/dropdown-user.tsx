@@ -32,7 +32,7 @@ export function DropdownUser() {
   const { replace } = useRouter();
 
   const urlAccountManager = useCallback(() => {
-    let url = `http://localhost:3000/${lang}/account`;
+    let url = `https://accounts.mart.lat/${lang}/account`;
     window.location.href = url;
   }, [lang]);
 
@@ -44,7 +44,6 @@ export function DropdownUser() {
     <DropdownMenu>
       <DropdownMenuTrigger className="focus:outline-none" asChild>
         <Button variant="secondary" className="h-10 px-1 border flex items-center gap-3 ml-3 rounded-full">
-          {/* <span>{account?.name ?? 'Loading'}</span> */}
           <Avatar className="h-8 w-8 drop-shadow-2xl outline-neutral-500">
             <AvatarImage src={session?.image} alt="@martpos" />
           </Avatar>
@@ -122,7 +121,7 @@ export function DropdownUser() {
           }}
         >
           <LogOut strokeWidth={1.5} className="mr-2 h-4 w-4" />
-          <span>Leave</span>
+          <span>Sign Off</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

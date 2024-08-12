@@ -5,7 +5,6 @@ export * from './dictionaries';
 export * from './document-title-string';
 export * from './format-date-to-month-day-year';
 export * from './format-price';
-export * from './generate-url-to-sso';
 export * from './get-currency';
 export * from './get-session';
 export * from './loading-text';

@@ -15,20 +15,21 @@ function getLocale(request: NextRequest) {
 }
 
 function intlMiddleware(request: NextRequest) {
+  const secureToken = request.cookies.get('_Secure-mart-auth.session.token');
   const token = request.cookies.get('mart-auth.session-token');
   const locale = getLocale(request);
   const { pathname } = request.nextUrl;
+  const callback = request.url;
 
-  if (request.nextUrl.pathname !== `/${locale}` && request.nextUrl.pathname !== `/${locale}/authenticate`) {
-    if (token?.value === undefined) {
-      request.nextUrl.pathname = `/${locale}`;
-      return NextResponse.redirect(request.nextUrl);
-    }
-  } else {
-    if (token?.value !== undefined) {
-      request.nextUrl.pathname = `/${locale}/home`;
-      return NextResponse.redirect(request.nextUrl);
-    }
+  if (request.nextUrl.pathname === `/${locale}`) {
+    return;
+  }
+
+  if (!secureToken?.value || !token?.value) {
+    const query = `?callback=${encodeURIComponent(callback)}`;
+    let urlLocal = `http://localhost:3000/${locale}/login${query}`;
+    let urlProduction = `https://accounts.mart.lat/${locale}/login${query}`;
+    return NextResponse.redirect(process.env.DEVELOMENT === 'true' ? urlLocal : urlProduction);
   }
 
   const pathnameHasLocale = locales.some((locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`);
