@@ -21,6 +21,11 @@ function intlMiddleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const callback = request.url;
 
+  if (request.nextUrl.pathname === `/`) {
+    request.nextUrl.pathname = `/${locale}`;
+    return NextResponse.redirect(request.nextUrl);
+  }
+
   if (request.nextUrl.pathname === `/${locale}`) {
     return;
   }
