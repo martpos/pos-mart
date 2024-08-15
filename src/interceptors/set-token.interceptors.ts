@@ -1,5 +1,5 @@
-import { InternalAxiosRequestConfig } from "axios";
-import { getCookie } from "mart-next";
+import { InternalAxiosRequestConfig } from 'axios';
+import { getCookie } from 'mart-next';
 
 interface Request extends InternalAxiosRequestConfig<any> {}
 
@@ -8,7 +8,7 @@ export async function setTokenInterceptor(request: Request) {
 }
 
 const config = async (request: Request) => {
-  request.headers.Authorization = await getCookie("next-auth.session-token");
+  request.headers.Authorization = await getCookie('_Secure-mart-auth.session.token');
   return request;
 };
 
