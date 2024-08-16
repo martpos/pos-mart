@@ -1,3 +1,5 @@
+"use client"
+
 import { Button, Card, CardHeader, CardTitle, H1, H3, InputSearch, SplitViewLayout } from '@/components';
 import { createCashRegistersService } from '@/services';
 import { Plus } from 'lucide-react';
