@@ -14,7 +14,7 @@ import { createCashRegistersService } from '@/services';
 import { Plus } from 'lucide-react';
 import { CardCashRegister } from './components';
 
-export function ModalCreateBox({
+function ModalCreateBox({
   children = (
     <Button variant="outline" className="w-full">
       Create Folder
