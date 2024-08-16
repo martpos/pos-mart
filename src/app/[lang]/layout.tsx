@@ -6,6 +6,7 @@ import { getDictionary } from '@/utilities/dictionaries';
 import { GeistSans } from 'geist/font/sans';
 import { Metadata } from 'next';
 import './globals.css';
+import { CashRegistersProvider } from '@/contexts/cash-registers/cash-registers';
 
 interface Props {
   children: React.ReactNode;
@@ -60,7 +61,9 @@ export default async function RootLang({ children, params }: Readonly<Props>) {
               <LayoutPage dict={dict} lang={params.lang}>
                 <InventoriesProvider>
                   <SearchInventoryProvider>
-                    <InventoryActionsProvider>{children}</InventoryActionsProvider>
+                    <InventoryActionsProvider>
+                      <CashRegistersProvider>{children}</CashRegistersProvider>
+                    </InventoryActionsProvider>
                   </SearchInventoryProvider>
                 </InventoriesProvider>
               </LayoutPage>

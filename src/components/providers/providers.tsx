@@ -1,21 +1,13 @@
-"use client";
+'use client';
 
-import { SessionProvider } from "next-auth/react";
-import { ThemeProvider } from ".";
-import { Toaster } from "sonner";
+import { ThemeProvider } from '.';
+import { Toaster } from 'sonner';
 
 export function Providers({ children }: { children?: React.ReactNode }) {
   return (
-    <ThemeProvider
-      attribute="class"
-      defaultTheme="light"
-      enableSystem
-      disableTransitionOnChange
-    >
-      <SessionProvider>
-          {children}
-        <Toaster position="top-center" />
-      </SessionProvider>
+    <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
+      {children}
+      <Toaster position="top-center" />
     </ThemeProvider>
   );
 }

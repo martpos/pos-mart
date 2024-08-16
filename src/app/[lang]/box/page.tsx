@@ -1,85 +1,103 @@
-"use client"
+'use client';
 
-import { Button, Card, CardHeader, CardTitle, H1, H3, InputSearch, SplitViewLayout } from '@/components';
+import { Button, DialogForm, InputSearch } from '@/components';
+import {
+  SplitView,
+  SplitViewContent,
+  SplitViewSBHeader,
+  SplitViewSideBar,
+  SplitViewTrigger,
+} from '@/components/split-view';
+import { useCashRegisters } from '@/contexts/cash-registers/cash-registers';
+import { cn } from '@/models';
 import { createCashRegistersService } from '@/services';
 import { Plus } from 'lucide-react';
+import { CardCashRegister } from './components';
 
-function Header() {
+export function ModalCreateBox({
+  children = (
+    <Button variant="outline" className="w-full">
+      Create Folder
+    </Button>
+  ),
+}: cn) {
+  const { refreshBoxes } = useCashRegisters();
+
   return (
-    <div className="flex flex-col gap-5">
-      <H1>Cash Registers</H1>
-      <div className="flex flex-col gap-2">
-        <Card className="shadow-none bg-muted border-none w-full">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0">
-            <CardTitle className="text-sm font-normal">Cash Registers</CardTitle>
-            <span className="font-normal pr-3">0</span>
-          </CardHeader>
-        </Card>
-        <Card className="shadow-none bg-muted border-none w-full">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0">
-            <CardTitle className="text-sm font-normal">Closures</CardTitle>
-            <span className="font-normal pr-3">0</span>
-          </CardHeader>
-        </Card>
-        <Card className="shadow-none bg-muted border-none w-full">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0">
-            <CardTitle className="text-sm font-normal">Bills</CardTitle>
-            <span className="font-normal pr-3">0</span>
-          </CardHeader>
-        </Card>
-      </div>
-    </div>
+    <DialogForm
+      dialog={{
+        trigger: children,
+        title: 'Create Box',
+        buttons: {
+          closed: 'Cancel',
+          success: 'Create',
+        },
+      }}
+      form={{
+        inputs: [
+          {
+            label: 'Name',
+            placeholder: 'Enter name box',
+            register: 'name',
+            options: {
+              required: {
+                value: true,
+                message: 'Name is required',
+              },
+              maxLength: {
+                value: 25,
+                message: `The maximum character is 25`,
+              },
+            },
+            default_message: 'Name is required',
+          },
+        ],
+        async handleSubmit(data) {
+          createCashRegistersService(data.name);
+          refreshBoxes();
+        },
+      }}
+    />
   );
 }
 
-export default function PageCashRegisters() {
+export default function Page() {
+  const { boxes } = useCashRegisters();
+
   return (
-    <SplitViewLayout sidebar={<Header />}>
-      <div className="flex flex-col gap-5 w-full">
-        <div className="flex flex-col lg:hidden gap-3">
-          <H1>Cash Registers</H1>
-          <div className="flex gap-2">
-            <Card className="shadow-none bg-muted border-none w-full">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0">
-                <CardTitle className="text-sm font-normal">Cash Registers</CardTitle>
-                <span className="font-normal pr-3">0</span>
-              </CardHeader>
-            </Card>
-            <Card className="shadow-none bg-muted border-none w-full">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0">
-                <CardTitle className="text-sm font-normal">Closures</CardTitle>
-                <span className="font-normal pr-3">0</span>
-              </CardHeader>
-            </Card>
-            <Card className="shadow-none bg-muted border-none w-full">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0">
-                <CardTitle className="text-sm font-normal">Bills</CardTitle>
-                <span className="font-normal pr-3">0</span>
-              </CardHeader>
-            </Card>
-          </div>
-        </div>
-        <div>
-          <H3>Browse</H3>
+    <SplitView defaultValue="boxes">
+      <SplitViewSideBar>
+        <SplitViewSBHeader>Cash Register</SplitViewSBHeader>
+        <SplitViewTrigger value="boxes">Boxes</SplitViewTrigger>
+        <SplitViewTrigger disabled>Cash Closings</SplitViewTrigger>
+        <SplitViewTrigger disabled>Products Sold</SplitViewTrigger>
+      </SplitViewSideBar>
+      <SplitViewContent value="boxes">
+        <div className="flex flex-col gap-3 w-full">
           <div className="flex gap-3 items-center">
             <InputSearch />
-            <Button onClick={createCashRegistersService} className="flex items-center gap-1">
-              <Plus className="icon" />
-              <span>Create</span>
-            </Button>
+            <ModalCreateBox>
+              <Button className="flex items-center gap-1">
+                <Plus className="icon" />
+                <span>New Box</span>
+              </Button>
+            </ModalCreateBox>
+          </div>
+          <div className="flex flex-wrap gap-3 w-full">
+            {boxes?.map(({ uuid, updatedAt, inventories, name }) => {
+              return (
+                <CardCashRegister
+                  id={uuid}
+                  inventories={inventories.length}
+                  title={name}
+                  last_updated={updatedAt}
+                  key={uuid}
+                />
+              );
+            })}
           </div>
         </div>
-        <div className="flex bg-background h-[400px] flex-col gap-3 items-center border-dotted rounded-lg justify-center">
-          <span className="text-sm text-neutral-500">You do not have cash registers created</span>
-        </div>
-        <div className="flex flex-wrap gap-5 justify-between w-full">
-          {/* <CardCashRegister />
-          <CardCashRegister />
-          <CardCashRegister />
-          <CardCashRegister />
-          <CardCashRegister /> */}
-        </div>
-      </div>
-    </SplitViewLayout>
+      </SplitViewContent>
+    </SplitView>
   );
 }

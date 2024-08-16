@@ -29,7 +29,6 @@ export const InventoriesProvider = ({ children }: { children: ReactNode }): JSX.
   const [isRefreshingInventories, setIsRefreshingInventories] = useState(false);
   const [noInventoriesCreated, setNoInventoriesCreated] = useState(false);
   const [hasMoreInventoriesToLoad, setHasMoreInventoriesToLoad] = useState(true);
-
   const path = usePathname();
   const { lang } = useDictionary();
   const { increment: nextPage, count: page, reset: resetPage } = useCounter(2);
@@ -93,10 +92,10 @@ export const InventoriesProvider = ({ children }: { children: ReactNode }): JSX.
   }, [inventories]);
 
   useEffect(() => {
-    if (path !== `/${lang}/auth/login` && path !== `/${lang}/auth/register`) {
+    if (path !== `/${lang}`) {
       fetchInventories();
     }
-  }, []);
+  }, [path, lang]);
 
   return (
     <InventoriesContext.Provider

@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import {
   Button,
@@ -11,20 +11,20 @@ import {
   DialogTrigger,
   Input,
   Label,
-} from "@/ui";
-import { TextColor } from "mart-next";
-import { useRef } from "react";
-import { useForm } from "react-hook-form";
-import { DialogFormProps } from "./types";
+} from '@/ui';
+import { TextColor } from 'mart-next';
+import { useRef } from 'react';
+import { useForm } from 'react-hook-form';
+import { DialogFormProps } from './types';
 
 export function DialogForm(props: DialogFormProps) {
   const {
     form,
     dialog = {
-      title: "Title",
-      description: "Description",
+      title: 'Title',
+      description: 'Description',
       trigger: <Button>Open</Button>,
-      buttons: { closed: "Cancel", success: "Submit" },
+      buttons: { closed: 'Cancel', success: 'Submit' },
     },
     children,
   } = props;
@@ -55,20 +55,12 @@ export function DialogForm(props: DialogFormProps) {
           <div className="flex flex-col gap-3">
             {form?.inputs &&
               form?.inputs.map((input) => {
-                const {
-                  label,
-                  options,
-                  placeholder,
-                  register: key,
-                  required,
-                  type,
-                  value,
-                } = input;
+                const { label, options, placeholder, register: key, required, type, value, default_message } = input;
 
                 return (
                   <div key={label} className="flex flex-col gap-1 w-full">
                     <Label>
-                      {label} {required && TextColor("*", "red")}
+                      {label} {required && TextColor('*', 'red')}
                     </Label>
                     <Input
                       {...register(key!, {
@@ -82,11 +74,14 @@ export function DialogForm(props: DialogFormProps) {
                       defaultValue={value}
                       type={type}
                       placeholder={placeholder}
-                      className={`${errors[key!] ? "border-red-500 focus-visible:ring-0" : ""}`}
+                      className={`${errors[key!] ? 'border-red-500 focus-visible:ring-0' : ''}`}
                     />
-                    <span className="text-xs h-[10px] w-full text-red-500">
-                      {errors?.[key!] && (errors[key!]!.message as string)}
-                    </span>
+                    {errors?.[key!] && (
+                      <span className="text-xs h-[10px] w-full text-red-500">{errors[key!]!.message as string}</span>
+                    )}
+                    {!errors?.[key!] && (
+                      <span className="text-xs h-[10px] text-muted-foreground w-full">{default_message}</span>
+                    )}
                   </div>
                 );
               })}
@@ -94,12 +89,7 @@ export function DialogForm(props: DialogFormProps) {
           {children}
           <div className="flex gap-3 w-full md:justify-end max-md:justify-between">
             <DialogClose ref={closedButtonRef} asChild>
-              <Button
-                onClick={reset}
-                className="w-full md:w-fit"
-                type="button"
-                variant="ghost"
-              >
+              <Button onClick={reset} className="w-full md:w-fit" type="button" variant="secondary">
                 {dialog?.buttons?.closed}
               </Button>
             </DialogClose>

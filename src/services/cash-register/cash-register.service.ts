@@ -8,7 +8,6 @@ cashRegister.interceptors.response.use((response) => response, handleAuthErrors)
 export const getCashRegistersService = async () => {
   try {
     const res = await cashRegister.get('/');
-    console.log(res.data);
     return res.data;
   } catch (error: any) {
     console.log(error.response.data);
@@ -16,15 +15,14 @@ export const getCashRegistersService = async () => {
   }
 };
 
-export const createCashRegistersService = async () => {
+export const createCashRegistersService = async (name: string) => {
   try {
     const res = await cashRegister.post('/', {
-      name: 'Cash',
+      name: name,
     });
-    console.log(res.data);
     return res.data;
   } catch (error: any) {
-    console.log(error.response.data);
+    console.log(error.response?.data);
     return error.response.data;
   }
 };

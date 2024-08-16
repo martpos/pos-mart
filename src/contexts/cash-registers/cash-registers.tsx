@@ -1,13 +1,55 @@
 'use client';
 
-import { ReactNode, createContext, useContext } from 'react';
+import { CashRegister, DocumentCashRegister } from '@/models/services/cash-register/data';
+import { getCashRegistersService } from '@/services';
+import { usePathname } from 'next/navigation';
+import { ReactNode, createContext, useContext, useEffect, useState } from 'react';
+import { useDictionary } from '../dict';
 
-interface Values {}
+interface Values {
+  boxes: CashRegister[] | undefined | null;
+  documentBoxex: DocumentCashRegister | undefined;
+  refreshBoxes(): void;
+}
 
 export const CashRegistersContext = createContext<Values | null>(null);
 
 export const CashRegistersProvider = ({ children }: { children: ReactNode }) => {
-  return <CashRegistersContext.Provider value={{}}>{children}</CashRegistersContext.Provider>;
+  const [boxes, setBoxes] = useState<CashRegister[] | undefined | null>();
+  const [documentBoxex, setDocumentBoxex] = useState<DocumentCashRegister | undefined>();
+  const [refresh, setRefresh] = useState(false);
+  const path = usePathname();
+  const { lang } = useDictionary();
+
+  function refreshBoxes() {
+    setRefresh(!refresh);
+  }
+
+  async function getCashRegisters() {
+    const data = await getCashRegistersService();
+    if (data.code === 204) {
+      setBoxes(data?.cash_registers?.docs);
+      setDocumentBoxex(data?.cash_registers);
+    }
+  }
+
+  useEffect(() => {
+    if (path !== `/${lang}`) {
+      getCashRegisters();
+    }
+  }, [refresh, path, lang]);
+
+  return (
+    <CashRegistersContext.Provider
+      value={{
+        boxes,
+        documentBoxex,
+        refreshBoxes,
+      }}
+    >
+      {children}
+    </CashRegistersContext.Provider>
+  );
 };
 
 export const useCashRegisters = () => {
