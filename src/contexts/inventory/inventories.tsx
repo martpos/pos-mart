@@ -34,11 +34,12 @@ export const InventoriesProvider = ({ children }: { children: ReactNode }): JSX.
   const { increment: nextPage, count: page, reset: resetPage } = useCounter(2);
 
   const fetchInventories = async () => {
-    setInventories(undefined);
-    const inventoryData = await getInventoriesService();
-    setInventories(inventoryData?.inventory);
-    setInventoriesData(inventoryData);
-    resetPage();
+    if (path !== `/${lang}`) {
+      const inventoryData = await getInventoriesService();
+      setInventories(inventoryData?.inventory);
+      setInventoriesData(inventoryData);
+      resetPage();
+    }
   };
 
   const refreshInventories = async () => {
@@ -92,10 +93,8 @@ export const InventoriesProvider = ({ children }: { children: ReactNode }): JSX.
   }, [inventories]);
 
   useEffect(() => {
-    if (path !== `/${lang}`) {
-      fetchInventories();
-    }
-  }, [path, lang]);
+    fetchInventories();
+  }, []);
 
   return (
     <InventoriesContext.Provider

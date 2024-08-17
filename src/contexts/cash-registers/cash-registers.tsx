@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
 import { CashRegister, DocumentCashRegister } from '@/models/services/cash-register/data';
@@ -26,18 +27,18 @@ export const CashRegistersProvider = ({ children }: { children: ReactNode }) => 
   }
 
   async function getCashRegisters() {
-    const data = await getCashRegistersService();
-    if (data.code === 204) {
-      setBoxes(data?.cash_registers?.docs);
-      setDocumentBoxex(data?.cash_registers);
+    if (path !== `/${lang}`) {
+      const data = await getCashRegistersService();
+      if (data.code === 204) {
+        setBoxes(data?.cash_registers?.docs);
+        setDocumentBoxex(data?.cash_registers);
+      }
     }
   }
 
   useEffect(() => {
-    if (path !== `/${lang}`) {
-      getCashRegisters();
-    }
-  }, [refresh, path, lang]);
+    getCashRegisters();
+  }, [refresh]);
 
   return (
     <CashRegistersContext.Provider
