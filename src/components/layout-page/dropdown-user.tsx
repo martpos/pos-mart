@@ -17,7 +17,6 @@ import { useMartSession } from '@/contexts/session';
 import { Check, Languages, LogOut, Moon, Sun, SunMoon } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useParams, usePathname, useRouter } from 'next/navigation';
-import { useCallback } from 'react';
 import { Button, LogoMart } from '..';
 import { Avatar, AvatarImage } from '../ui/avatar';
 
@@ -30,11 +29,6 @@ export function DropdownUser() {
   const { lang }: any = useParams();
   const path = usePathname();
   const { replace } = useRouter();
-
-  const urlAccountManager = useCallback(() => {
-    let url = `https://accounts.mart.lat/${lang}/account`;
-    window.location.href = url;
-  }, [lang]);
 
   function setLang(lang: 'en' | 'es') {
     return path.substring(0, 1) + lang + path.substring(3);
@@ -49,17 +43,19 @@ export function DropdownUser() {
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-[200px]" align="end">
+      <DropdownMenuContent className="w-[250px]" align="end">
         <DropdownMenuLabel className="font-normal text-ellipsis overflow-hidden">
           {session?.email ?? 'Your Account'}
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuItem onClick={urlAccountManager} className="flex items-center gap-1">
-            <span className="relative right-[2px]">
-              <LogoMart height={20} width={20} />
-            </span>
-            Manage Your Account
+          <DropdownMenuItem asChild className="flex items-center gap-1">
+            <a target="_blank" href={`https://accounts.mart.lat/${lang}/account`}>
+              <span className="relative min-w-[20px] right-[2px]">
+                <LogoMart height={20} width={20} />
+              </span>
+              <span>Manage Your Account</span>
+            </a>
           </DropdownMenuItem>
           <DropdownMenuSub>
             <DropdownMenuSubTrigger>
