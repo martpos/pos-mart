@@ -1,13 +1,12 @@
 'use client';
 
 import clsx from 'clsx';
-import { ReactNode, useEffect, useState } from 'react';
+import { ChevronLeft } from 'lucide-react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
+import { H1 } from '../texts';
 import { Button, Skeleton } from '../ui';
 import { ScrollArea, ScrollBar } from '../ui/scroll-area';
-import { ChevronLeft } from 'lucide-react';
-import { createContext, useContext } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { H1 } from '../texts';
 
 interface Values {
   currentView: string | undefined;
@@ -91,7 +90,20 @@ export const SplitView = ({ children, defaultValue }: SplitViewProps) => {
         selectTap,
       }}
     >
-      <div className="flex justify-between gap-5 h-full w-full">{children}</div>
+      <div className="flex justify-between gap-5 h-full w-full">
+        {children}
+        {isInitialized && !contents.includes(currentView ?? '') && (
+          <ScrollArea
+            className={clsx('w-full max-lg:hidden py-3 h-full', {
+              'max-lg:hidden': currentView,
+            })}
+          >
+            <div className="w-full text-muted-foreground text-sm h-[400px] flex-col gap-1 flex items-center justify-center">
+              Please select one of the views
+            </div>
+          </ScrollArea>
+        )}
+      </div>
     </SplitViewContext.Provider>
   );
 };
