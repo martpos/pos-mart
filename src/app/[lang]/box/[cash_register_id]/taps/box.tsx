@@ -71,7 +71,9 @@ export function Box() {
             {formatDateToMonthDayYear(aCashRegister.createdAt)}
           </p>
         </div>
-        <Button className="w-fit">Check In</Button>
+        <Button size="sm" className="w-fit">
+          Enter
+        </Button>
       </div>
     </section>
   ) : (
