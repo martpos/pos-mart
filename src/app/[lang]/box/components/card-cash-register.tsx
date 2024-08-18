@@ -1,6 +1,10 @@
+'use client';
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { useDictionary } from '@/contexts';
 import { formatDateToMonthDayYear } from '@/utilities';
+import Link from 'next/link';
 
 interface Card {
   title: string;
@@ -10,11 +14,13 @@ interface Card {
 }
 
 export function CardCashRegister({ title, id, inventories, last_updated }: Card) {
+  const { lang } = useDictionary();
+
   return (
     <Card className="overflow-hidden xl:w-[49.3%]  max-xl:w-full rounded-md shadow-none">
-      <CardHeader className="flex px-6 flex-row bg-muted/50">
+      <CardHeader className="flex justify-between items-center px-6 flex-row bg-muted/50">
         <div className="grid gap-0.5">
-          <CardTitle className="cursor-auto flex items-center gap-2 text-lg">{title}</CardTitle>
+          <CardTitle className="text-lg whitespace-nowrap text-ellipsis overflow-hidden w-full">{title}</CardTitle>
           <span className="text-xs whitespace-nowrap text-ellipsis overflow-hidden w-full text-muted-foreground">
             {id}
           </span>
@@ -32,9 +38,18 @@ export function CardCashRegister({ title, id, inventories, last_updated }: Card)
           </li>
         </ul>
       </CardContent>
-      <CardFooter className="flex flex-row items-center px-6 py-3">
-        <Button variant="secondary" className="border max-xl:w-full">
+      <CardFooter className="flex justify-between w-full gap-3 items-center px-6 py-3">
+        <Button variant="secondary" size="sm" className="w-full">
           Enter
+        </Button>
+        <Button asChild size="sm" className="w-full">
+          <Link
+            href={{
+              pathname: `/${lang}/box/${id}`,
+            }}
+          >
+            Manage Box
+          </Link>
         </Button>
       </CardFooter>
     </Card>

@@ -7,6 +7,7 @@ import { createContext, ReactNode, useContext, useEffect, useState } from 'react
 import { H1 } from '../texts';
 import { Button, Skeleton } from '../ui';
 import { ScrollArea, ScrollBar } from '../ui/scroll-area';
+import { useDictionary } from '@/contexts';
 
 interface Values {
   currentView: string | undefined;
@@ -17,11 +18,13 @@ interface Values {
   contents: string[];
   selectTap(): void;
   isInitialized: boolean;
+  title: string | undefined;
 }
 
 interface SplitViewProps {
   children: ReactNode;
   defaultValue?: string | undefined;
+  title?: string | undefined;
 }
 
 interface Taps {
@@ -31,13 +34,10 @@ interface Taps {
 
 export const SplitViewContext = createContext<Values | null>(null);
 
-export const SplitView = ({ children, defaultValue }: SplitViewProps) => {
+export const SplitView = ({ children, defaultValue = 'defaultValue', title }: SplitViewProps) => {
   const sp = useSearchParams();
   const paramTap = sp.get('tap');
-  const paramSelect = sp.get('s');
-  const [currentView, setCurrentView] = useState<string | undefined>(
-    paramTap ?? (paramSelect === 'true' ? undefined : defaultValue),
-  );
+  const [currentView, setCurrentView] = useState<string | undefined>(paramTap ?? defaultValue);
   const [taps, setTaps] = useState<Taps[]>([]);
   const [contents, setContents] = useState<string[]>([]);
   const [isInitialized, setIsInitialized] = useState(false);
@@ -51,18 +51,15 @@ export const SplitView = ({ children, defaultValue }: SplitViewProps) => {
 
   useEffect(() => {
     push(`?tap=${encodeURIComponent(currentView ?? '')}`);
-    if (paramSelect === 'true') {
-      setCurrentView(undefined);
-    }
-  }, [currentView, push, paramSelect]);
+  }, [currentView, push]);
 
   const selectTap = () => {
     setCurrentView(undefined);
   };
 
   const changeView = (value: string | undefined) => {
-    push(`?tap=${encodeURIComponent(value ?? '')}`);
     setCurrentView(value);
+    push(`?tap=${encodeURIComponent(value ?? '')}`);
   };
 
   const addTap = (value: string | undefined, label: string | undefined) => {
@@ -88,6 +85,7 @@ export const SplitView = ({ children, defaultValue }: SplitViewProps) => {
         addContent,
         contents,
         selectTap,
+        title,
       }}
     >
       <div className="flex justify-between gap-5 h-full w-full">
@@ -119,11 +117,11 @@ export function SplitViewSideBar({ children }: { children?: ReactNode }) {
   return (
     <ScrollArea
       className={clsx('py-3 h-full', {
-        'max-lg:hidden min-w-[270px] text-wrap whitespace-pre-wrap break-words': currentView,
+        'max-lg:hidden min-w-[270px] text-wrap whitespace-pre-wrap break-words max-w-[270px] w-[270px]': currentView,
         'w-full lg:min-w-[270px] lg:w-[270px]': !currentView,
       })}
     >
-      <div className="p-1 w-full space-y-1 h-full">{children}</div>
+      <div className="p-1 w-full h-full">{children}</div>
       <ScrollBar className="opacity-0 hover:opacity-0"></ScrollBar>
     </ScrollArea>
   );
@@ -132,10 +130,27 @@ export function SplitViewSideBar({ children }: { children?: ReactNode }) {
 export function SplitViewSBHeader({ children }: { children?: ReactNode }) {
   return (
     <header className="w-full pb-5 flex justify-between gap-4 max-md:flex-col">
-      <div className="flex min-w-[270px] break-words text-wrap whitespace-pre-wrap flex-col justify-start gap-2">
+      <div className="flex lg:w-[270px] min-w-[270px] break-words text-wrap whitespace-pre-wrap flex-col justify-start gap-2">
         <H1>{children}</H1>
       </div>
     </header>
+  );
+}
+
+export function SplitViewButtonBack({ children, path, tap }: { children?: string; path?: string; tap?: boolean }) {
+  const { push } = useRouter();
+  const { lang } = useDictionary();
+  const { get } = useSearchParams();
+  const queryTap = `?tap=${get('tap')}`;
+
+  return (
+    <button
+      onClick={() => push(`/${lang}${path ?? ''}${tap ? queryTap : ''}`)}
+      className="flex cursor-pointer text-muted-foreground hover:text-current active:text-current text-sm items-center justify-start"
+    >
+      <ChevronLeft className="w-4 h-4 text-current" />
+      {children}
+    </button>
   );
 }
 
@@ -160,7 +175,7 @@ export function SplitViewTrigger({
     <Button
       disabled={disabled}
       onClick={() => changeView(value ?? '')}
-      className={clsx('mr-1 flex w-full lg:w-[265px] px-[10px] rounded-sm justify-start text-muted-foreground', {
+      className={clsx('mr-1 mb-1 flex w-full lg:w-[265px] px-[10px] rounded-sm justify-start text-muted-foreground', {
         'text-current': value === currentView,
       })}
       variant={value === currentView ? 'secondary' : 'ghost'}
@@ -170,10 +185,11 @@ export function SplitViewTrigger({
   );
 }
 
-export function SplitViewContent({ children, value }: { children?: ReactNode; value?: string }) {
-  const { currentView, addContent, selectTap, taps } = useSplitView();
+export function SplitViewContent({ children, value = 'content' }: { children?: ReactNode; value?: string }) {
+  const { currentView, addContent, selectTap, taps, title } = useSplitView();
 
-  const tap = taps.find((t) => t.value === currentView)?.label;
+  let tap = taps.find((t) => t.value === currentView)?.label;
+  tap = title ?? tap;
 
   useEffect(() => {
     addContent(value);
@@ -188,7 +204,7 @@ export function SplitViewContent({ children, value }: { children?: ReactNode; va
               onClick={() => {
                 selectTap();
               }}
-              className="flex text-sm items-center justify-start"
+              className="flex cursor-pointer text-muted-foreground hover:text-current active:text-current text-sm items-center justify-start"
             >
               <ChevronLeft className="w-4 h-4 text-current" />
               Back

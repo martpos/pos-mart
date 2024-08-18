@@ -17,6 +17,10 @@ export interface StatusMessage {
   message: string;
 }
 
+export interface DataCashRegister extends StatusMessage {
+  cash_register: CashRegister | null;
+}
+
 export interface DocumentCashRegister {
   docs: CashRegister[] | null;
   totalDocs: number;
