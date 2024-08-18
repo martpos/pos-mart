@@ -7,6 +7,7 @@ import { createContext, ReactNode, useContext, useEffect, useState } from 'react
 import { H1 } from '../texts';
 import { Button, Skeleton } from '../ui';
 import { ScrollArea, ScrollBar } from '../ui/scroll-area';
+import { useDictionary } from '@/contexts';
 
 interface Values {
   currentView: string | undefined;
@@ -191,7 +192,7 @@ export function SplitViewTrigger({
 }
 
 export function SplitViewContent({ children, value }: { children?: ReactNode; value?: string }) {
-  const { currentView, addContent, selectTap, taps } = useSplitView();
+  const { currentView, addContent, selectTap, taps, title } = useSplitView();
 
   let tap = taps.find((t) => t.value === currentView)?.label;
   tap = title ?? tap;
