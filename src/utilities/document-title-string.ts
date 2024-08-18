@@ -3,5 +3,5 @@ interface Texts {
 }
 
 export function documentTitleString(texts: Texts[]) {
-  return texts.map(({ text }) => `${text} • POS Mart`).join(" • ");
+  return texts.map(({ text }) => `${text} • Mart POS`).join(' • ');
 }

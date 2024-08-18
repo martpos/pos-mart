@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { ScrollArea, ScrollBar } from "@/components";
-import { useParams, usePathname } from "next/navigation";
-import { clsx } from "clsx";
+import { ScrollArea, ScrollBar } from '@/components';
+import { clsx } from 'clsx';
+import Link from 'next/link';
+import { useParams, usePathname } from 'next/navigation';
 
 interface Button {
   name: string;
@@ -21,19 +21,19 @@ export function SideBar({ buttons, className }: Props) {
 
   return (
     <ScrollArea className="w-full flex items-start">
-      <nav className={clsx("flex items-start w-full", className)}>
+      <nav className={clsx('flex items-start w-full', className)}>
         {buttons.map(({ name, href }) => {
-          const router = `/${lang}/${href ?? ""}`;
+          const router = `/${lang}/${href ?? ''}`;
           return (
             <Link
               key={name}
               href={router}
               className={clsx(
-                "whitespace-nowrap p-3 text-start focus:outline-none active:border-none hover:text-current hover:dark:text-current focus-visible:text-current cursor-pointer text-sm transition-colors",
+                'whitespace-nowrap p-3 text-start focus:outline-none active:border-none hover:text-current hover:dark:text-current focus-visible:text-current cursor-pointer text-sm transition-colors',
                 {
-                  "text-current dark:text-current": router === path,
-                  "text-neutral-500 dark:text-neutral-400": router !== path,
-                }
+                  'text-current dark:text-current': router === path,
+                  'text-neutral-500 dark:text-neutral-400': router !== path,
+                },
               )}
             >
               {name}

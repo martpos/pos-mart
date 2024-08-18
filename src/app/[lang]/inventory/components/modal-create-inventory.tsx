@@ -11,19 +11,18 @@ export function ModalCreateInventory() {
       dialog={{
         trigger: <Button>New Inventory</Button>,
         title: 'New Inventory',
-        description: 'A new inventory can help you store new products, have better order and expand your possibilities',
         buttons: {
-          closed: 'Close',
-          success: 'Create Inventory',
+          closed: 'Cancel',
+          success: 'Create',
         },
       }}
       form={{
         inputs: [
           {
             label: 'Name',
-            placeholder: 'Enter a precise and descriptive name',
+            placeholder: 'Enter name inventory',
             register: 'name',
-            required: true,
+            default_message: 'Name is required',
             options: {
               required: {
                 value: true,
@@ -32,23 +31,6 @@ export function ModalCreateInventory() {
               maxLength: {
                 value: 25,
                 message: `The maximum character is 25`,
-              },
-
-              pattern: {
-                value: /^(?!\s*$).+/,
-                message: 'The string must not be all whitespace.',
-              },
-            },
-          },
-          {
-            label: 'Description',
-            placeholder: 'Brief description of your inventory',
-            register: 'description',
-            required: false,
-            options: {
-              maxLength: {
-                value: 82,
-                message: `The maximum character is 82`,
               },
               pattern: {
                 value: /^(?!\s*$).+/,
@@ -61,7 +43,7 @@ export function ModalCreateInventory() {
           await createInventory(
             {
               name: data.name,
-              description: data.description,
+              description: '',
             },
             () => {
               refreshInventories();

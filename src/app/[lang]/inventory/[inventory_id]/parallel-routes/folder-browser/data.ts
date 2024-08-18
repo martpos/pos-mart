@@ -3,9 +3,9 @@ import { FormInputs } from '@/components';
 export const inputsFolder: FormInputs[] = [
   {
     label: 'Name',
-    placeholder: 'Enter a precise and descriptive name',
+    placeholder: 'Enter a name folder',
     register: 'name',
-    required: true,
+    default_message: 'Name is required',
     options: {
       required: {
         value: true,
@@ -14,18 +14,6 @@ export const inputsFolder: FormInputs[] = [
       maxLength: {
         value: 25,
         message: `The maximum character is 25`,
-      },
-    },
-  },
-  {
-    label: 'Description',
-    placeholder: 'Brief description of your folder',
-    register: 'description',
-    required: false,
-    options: {
-      maxLength: {
-        value: 82,
-        message: `The maximum character is 82`,
       },
     },
   },

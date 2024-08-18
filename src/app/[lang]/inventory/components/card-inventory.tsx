@@ -20,7 +20,7 @@ export function CardInventory({ name, uuid, className }: Props) {
       <div className="flex flex-col px-5 gap-3">
         <nav className="flex max-sm:flex-col gap-3 justify-between">
           <div className="flex items-start gap-3">
-            <div className="w-16 h-16 rounded-md flex items-center justify-center bg-muted">
+            <div className="w-16 h-16 rounded-md flex items-center justify-center border bg-muted/50">
               <Package strokeWidth={1.5} className="w-5 h-5 text-neutral-500" />
             </div>
             <div className="flex flex-col">
@@ -30,8 +30,8 @@ export function CardInventory({ name, uuid, className }: Props) {
               <p className="text-muted-foreground text-xs flex items-center gap-1">{uuid}</p>
             </div>
           </div>
-          <Button variant="secondary" className="border" asChild>
-            <Link href={`/${lang}/inventory/${uuid}`}>Enter</Link>
+          <Button size="sm" asChild>
+            <Link href={`/${lang}/inventory/${uuid}`}>Manage</Link>
           </Button>
         </nav>
       </div>

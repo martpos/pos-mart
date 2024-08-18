@@ -136,7 +136,10 @@ export function SplitViewSideBar({ children }: { children?: ReactNode }) {
 export function SplitViewSBHeader({ children }: { children?: ReactNode }) {
   return (
     <header className="w-full pb-5 flex justify-between gap-4 max-md:flex-col">
-      <div className="flex lg:w-[270px] min-w-[270px] break-words text-wrap whitespace-pre-wrap flex-col justify-start gap-2">
+      <div
+        translate="no"
+        className="flex lg:w-[270px] min-w-[270px] break-words text-wrap whitespace-pre-wrap flex-col justify-start gap-2"
+      >
         <H1>{children}</H1>
       </div>
     </header>
@@ -213,7 +216,7 @@ export function SplitViewContent({ children, value }: { children?: ReactNode; va
               className="flex cursor-pointer text-muted-foreground hover:text-current active:text-current text-sm items-center justify-start"
             >
               <ChevronLeft className="w-4 h-4 text-current" />
-              Back
+              {title ? taps.find((t) => t.value === currentView)?.label : 'Back'}
             </button>
             {tap && <H1>{tap}</H1>}
             {!tap && (

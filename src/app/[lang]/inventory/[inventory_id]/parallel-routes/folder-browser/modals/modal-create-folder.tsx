@@ -19,16 +19,15 @@ export function ModalCreateFolder({
       dialog={{
         trigger: children,
         title: 'Create Folder',
-        description: 'The folders will help you better organize your products by sections, be creative!',
         buttons: {
-          closed: 'Close',
-          success: 'Create Folder',
+          closed: 'Cancel',
+          success: 'Create',
         },
       }}
       form={{
         inputs: inputsFolder,
         async handleSubmit(data) {
-          await createFolder(data.name, inventory?.uuid!, data.description);
+          await createFolder(data.name, inventory?.uuid!, '');
         },
       }}
     />
