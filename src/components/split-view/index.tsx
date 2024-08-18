@@ -181,7 +181,7 @@ export function SplitViewTrigger({
     <Button
       disabled={disabled}
       onClick={() => changeView(value ?? '')}
-      className={clsx('mr-1 flex w-full lg:w-[265px] px-[10px] rounded-sm justify-start text-muted-foreground', {
+      className={clsx('mr-1 mb-1 flex w-full lg:w-[265px] px-[10px] rounded-sm justify-start text-muted-foreground', {
         'text-current': value === currentView,
       })}
       variant={value === currentView ? 'secondary' : 'ghost'}
