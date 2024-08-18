@@ -7,7 +7,6 @@ import { createContext, ReactNode, useContext, useEffect, useState } from 'react
 import { H1 } from '../texts';
 import { Button, Skeleton } from '../ui';
 import { ScrollArea, ScrollBar } from '../ui/scroll-area';
-import { useDictionary } from '@/contexts';
 
 interface Values {
   currentView: string | undefined;
@@ -37,7 +36,10 @@ export const SplitViewContext = createContext<Values | null>(null);
 export const SplitView = ({ children, defaultValue = 'defaultValue', title }: SplitViewProps) => {
   const sp = useSearchParams();
   const paramTap = sp.get('tap');
-  const [currentView, setCurrentView] = useState<string | undefined>(paramTap ?? defaultValue);
+  const paramSelect = sp.get('s');
+  const [currentView, setCurrentView] = useState<string | undefined>(
+    paramTap ?? (paramSelect === 'true' ? undefined : defaultValue),
+  );
   const [taps, setTaps] = useState<Taps[]>([]);
   const [contents, setContents] = useState<string[]>([]);
   const [isInitialized, setIsInitialized] = useState(false);
@@ -51,15 +53,18 @@ export const SplitView = ({ children, defaultValue = 'defaultValue', title }: Sp
 
   useEffect(() => {
     push(`?tap=${encodeURIComponent(currentView ?? '')}`);
-  }, [currentView, push]);
+    if (paramSelect === 'true') {
+      setCurrentView(undefined);
+    }
+  }, [currentView, push, paramSelect]);
 
   const selectTap = () => {
     setCurrentView(undefined);
   };
 
   const changeView = (value: string | undefined) => {
-    setCurrentView(value);
     push(`?tap=${encodeURIComponent(value ?? '')}`);
+    setCurrentView(value);
   };
 
   const addTap = (value: string | undefined, label: string | undefined) => {
@@ -117,7 +122,7 @@ export function SplitViewSideBar({ children }: { children?: ReactNode }) {
   return (
     <ScrollArea
       className={clsx('py-3 h-full', {
-        'max-lg:hidden min-w-[270px] text-wrap whitespace-pre-wrap break-words max-w-[270px] w-[270px]': currentView,
+        'max-lg:hidden min-w-[270px] text-wrap whitespace-pre-wrap break-words': currentView,
         'w-full lg:min-w-[270px] lg:w-[270px]': !currentView,
       })}
     >
@@ -175,7 +180,7 @@ export function SplitViewTrigger({
     <Button
       disabled={disabled}
       onClick={() => changeView(value ?? '')}
-      className={clsx('mr-1 mb-1 flex w-full lg:w-[265px] px-[10px] rounded-sm justify-start text-muted-foreground', {
+      className={clsx('mr-1 flex w-full lg:w-[265px] px-[10px] rounded-sm justify-start text-muted-foreground', {
         'text-current': value === currentView,
       })}
       variant={value === currentView ? 'secondary' : 'ghost'}
@@ -185,8 +190,8 @@ export function SplitViewTrigger({
   );
 }
 
-export function SplitViewContent({ children, value = 'content' }: { children?: ReactNode; value?: string }) {
-  const { currentView, addContent, selectTap, taps, title } = useSplitView();
+export function SplitViewContent({ children, value }: { children?: ReactNode; value?: string }) {
+  const { currentView, addContent, selectTap, taps } = useSplitView();
 
   let tap = taps.find((t) => t.value === currentView)?.label;
   tap = title ?? tap;
