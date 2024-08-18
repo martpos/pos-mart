@@ -46,6 +46,9 @@ export function CardCashRegister({ title, id, inventories, last_updated }: Card)
           <Link
             href={{
               pathname: `/${lang}/box/${id}`,
+              query: {
+                tap: '',
+              },
             }}
           >
             Manage Box

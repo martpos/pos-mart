@@ -12,7 +12,7 @@ export function LayoutPage({ children, lang }: Props) {
   const buttons_bar = [
     { name: 'Check in', href: 'check_in' },
     { name: 'Inventories', href: 'inventory' },
-    { name: 'Cash Registers', href: 'box' },
+    { name: 'Cash Registers', href: 'box?tap=' },
   ];
 
   return (
