@@ -11,7 +11,7 @@ import {
 import { useCashRegisters } from '@/contexts/cash-registers/cash-registers';
 import { cn } from '@/models';
 import { createCashRegistersService } from '@/services';
-import { Plus } from 'lucide-react';
+import { Loader2, Plus } from 'lucide-react';
 import { CardCashRegister } from './components';
 
 function ModalCreateBox({
@@ -95,6 +95,11 @@ export default function Page() {
                 />
               );
             })}
+            {boxes === undefined && (
+              <div className="w-full text-muted-foreground gap-1 flex-col h-[400px] flex justify-center items-center">
+                <Loader2 className="animate-spin w-4 h-4" />
+              </div>
+            )}
           </div>
         </div>
       </SplitViewContent>
