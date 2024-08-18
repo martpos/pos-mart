@@ -123,11 +123,11 @@ export function SplitViewSideBar({ children }: { children?: ReactNode }) {
   return (
     <ScrollArea
       className={clsx('py-3 h-full', {
-        'max-lg:hidden min-w-[270px] text-wrap whitespace-pre-wrap break-words': currentView,
-        'w-full lg:min-w-[270px] lg:w-[270px]': !currentView,
+        'max-lg:hidden min-w-[305px] text-wrap whitespace-pre-wrap break-words': currentView,
+        'w-full lg:min-w-[305px] lg:w-[305px]': !currentView,
       })}
     >
-      <div className="p-1 w-full h-full">{children}</div>
+      <div className="p-1 w-full lg:w-[300px] h-full">{children}</div>
       <ScrollBar className="opacity-0 hover:opacity-0"></ScrollBar>
     </ScrollArea>
   );
@@ -135,14 +135,22 @@ export function SplitViewSideBar({ children }: { children?: ReactNode }) {
 
 export function SplitViewSBHeader({ children }: { children?: ReactNode }) {
   return (
-    <header className="w-full pb-5 flex justify-between gap-4 max-md:flex-col">
+    <header className="w-full pb-3 flex justify-between gap-4 max-md:flex-col">
       <div
         translate="no"
-        className="flex lg:w-[270px] min-w-[270px] break-words text-wrap whitespace-pre-wrap flex-col justify-start gap-2"
+        className="flex lg:w-[305px] lg:min-w-[305px] break-words text-wrap whitespace-pre-wrap flex-col justify-start gap-2"
       >
         <H1>{children}</H1>
       </div>
     </header>
+  );
+}
+
+export function SplitViewSeparator() {
+  return (
+    <div className="py-2 w-full">
+      <div className="border-b border-muted w-full" />
+    </div>
   );
 }
 
@@ -184,7 +192,7 @@ export function SplitViewTrigger({
     <Button
       disabled={disabled}
       onClick={() => changeView(value ?? '')}
-      className={clsx('mr-1 mb-1 flex w-full lg:w-[265px] px-[10px] rounded-sm justify-start text-muted-foreground', {
+      className={clsx('mb-1 flex w-full px-[10px] rounded-sm justify-start text-muted-foreground', {
         'text-current': value === currentView,
       })}
       variant={value === currentView ? 'secondary' : 'ghost'}
