@@ -52,7 +52,7 @@ export function DropdownUser() {
           <DropdownMenuItem asChild className="flex items-center gap-1">
             <a target="_blank" href={`https://accounts.mart.lat/${lang}/account`}>
               <span className="relative min-w-[20px] right-[2px]">
-                <LogoMart height={20} width={20} />
+                <LogoMart size={20} />
               </span>
               <span>Manage Your Account</span>
             </a>

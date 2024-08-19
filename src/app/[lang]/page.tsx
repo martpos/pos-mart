@@ -6,7 +6,7 @@ export default function Page({ params: { lang } }: { params: { lang: string } })
     <div className="flex w-full h-screen items-center justify-center">
       <Button asChild>
         <Link href={`/${lang}/dashboard`}>
-          <LogoMart inverse height={24} width={24} />
+          <LogoMart inverse size={24} />
           Enter
         </Link>
       </Button>

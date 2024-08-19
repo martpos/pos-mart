@@ -1,17 +1,9 @@
-"use client";
+'use client';
 
-import { Menu } from "lucide-react";
-import {
-  Button,
-  Link,
-  LogoMart,
-  Separator,
-  Sheet,
-  SheetContent,
-  SheetTrigger,
-} from "..";
-import { Dictionary, Links } from "@/models";
-import { useState } from "react";
+import { Menu } from 'lucide-react';
+import { Button, Link, LogoMart, Separator, Sheet, SheetContent, SheetTrigger } from '..';
+import { Dictionary, Links } from '@/models';
+import { useState } from 'react';
 
 export function SheetNavigation({ dict }: { dict: Dictionary }) {
   const { buttonsSection1, buttonsSection2 } = Links(dict);
@@ -32,14 +24,11 @@ export function SheetNavigation({ dict }: { dict: Dictionary }) {
           <span className="sr-only">Toggle navigation menu</span>
         </Button>
       </SheetTrigger>
-      <SheetContent
-        className="rounded-tr-lg rounded-br-lg flex flex-col justify-between gap-3"
-        side="left"
-      >
+      <SheetContent className="rounded-tr-lg rounded-br-lg flex flex-col justify-between gap-3" side="left">
         <div className="flex max-h-screen flex-col gap-2">
           <div className="flex h-14 items-center px-2">
             <div className="flex items-center gap-2 font-semibold">
-              <LogoMart height={24} width={24} />
+              <LogoMart size={24} />
               <span
                 translate="no"
                 className="w-[100px] md:w-[150px] text-2xl font-black whitespace-nowrap overflow-hidden text-ellipsis"

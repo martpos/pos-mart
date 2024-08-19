@@ -166,9 +166,9 @@ export function SplitViewButtonBack({ children, path, tap }: { children?: string
   return (
     <button
       onClick={() => push(`/${lang}${path ?? ''}${tap ? queryTap : ''}`)}
-      className="flex cursor-pointer text-muted-foreground hover:text-current active:text-current text-sm items-center justify-start"
+      className="flex text-blue-500 cursor-pointer text-sm items-center justify-start"
     >
-      <ChevronLeft className="w-4 h-4 text-current" />
+      <ChevronLeft className="w-4 h-4 text-blue-500" />
       {children}
     </button>
   );
@@ -223,9 +223,9 @@ export function SplitViewContent({ children, value }: { children?: ReactNode; va
               onClick={() => {
                 selectTap();
               }}
-              className="flex cursor-pointer text-muted-foreground hover:text-current active:text-current text-sm items-center justify-start"
+              className="flex text-blue-500 cursor-pointer text-sm items-center justify-start"
             >
-              <ChevronLeft className="w-4 h-4 text-current" />
+              <ChevronLeft className="w-4 text-blue-500 h-4" />
               Back
             </button>
             {tap && (

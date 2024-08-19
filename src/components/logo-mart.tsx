@@ -1,30 +1,37 @@
+'use client';
+
+import { useTheme } from 'next-themes';
 import Image from 'next/image';
+import { useEffect, useState } from 'react';
 import logo_dark from '../../public/logo-mart-dark.svg';
 import logo_light from '../../public/logo-mart-ligth.svg';
 import { Avatar } from './ui';
-import { getCookie } from 'cookies-next';
 
 interface Props {
-  height?: number;
-  width?: number;
+  size?: number;
   className?: string;
   inverse?: boolean;
-  theme?: string; // Nueva prop para el tema
 }
 
-export function LogoMart({ height = 40, width = 40, inverse = false, className }: Props) {
-  const theme = getCookie('theme');
-  const isInverse = inverse ? 'light' : 'dark';
-  const logo = theme === isInverse ? logo_light : logo_dark;
+export function LogoMart(props: Props) {
+  const { size = 40 } = props;
+  const { theme } = useTheme();
+  const [logo, setLogo] = useState(logo_light);
+
+  useEffect(() => {
+    let isInverse = props.inverse ? 'light' : 'dark';
+    const condition_logo = theme === isInverse;
+    setLogo(condition_logo ? logo_light : logo_dark);
+  }, [props.inverse, theme]);
 
   return (
-    <Avatar className={`w-[${width}px] h-[${height}px]`}>
+    <Avatar className={`w-[${size}px] h-[${size}px]`}>
       <Image
-        className={`rounded-md aspect-auto w-[${width}px] h-[${height}px] overflow-hidden ${className}`}
+        className={`rounded-md aspect-auto w-[${size}px] h-[${size}px] overflow-hidden ${props.className}`}
         src={logo}
         priority
-        height={height}
-        width={width}
+        height={size}
+        width={size}
         alt="Logo Mart"
       />
     </Avatar>

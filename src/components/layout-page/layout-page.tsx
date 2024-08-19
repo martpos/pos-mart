@@ -1,6 +1,7 @@
 import { Dictionary } from '@/models';
-import { DropdownUser, LogoMart, SideBar } from '..';
 import { ValidatePath } from '.';
+import { DropdownUser, SideBar } from '..';
+import { Logo } from './logo';
 
 interface Props {
   children?: React.ReactNode;
@@ -19,14 +20,12 @@ export function LayoutPage({ children, lang }: Props) {
   return (
     <ValidatePath invalid={children} lang={lang}>
       <div className="flex flex-col items-center h-screen overflow-hidden w-full">
-        <header className="flex max-w-[1800px] w-full justify-between bg-card z-50 sticky top-0 items-center min-h-16 border-b px-4 lg:px-20">
-          <LogoMart />
+        <header className="flex max-w-[1800px] w-full justify-between bg-card/50 z-50 sticky top-0 items-center min-h-16 border-b px-4 lg:px-20">
+          <Logo />
           <SideBar buttons={buttons_bar} />
           <DropdownUser />
         </header>
-        <main className="flex max-w-[1800px] h-full overflow-scroll w-full bg-[#fff] dark:bg-[#000] gap-4 px-4 lg:px-20">
-          {children}
-        </main>
+        <main className="flex max-w-[1800px] h-full overflow-scroll w-full gap-4 px-4 lg:px-20">{children}</main>
       </div>
     </ValidatePath>
   );

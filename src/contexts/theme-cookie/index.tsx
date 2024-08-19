@@ -14,7 +14,10 @@ export const ThemeCookieProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     const isDefaultTheme = getCookie('theme');
     if (!Boolean(isDefaultTheme)) {
-      setCookie('theme', theme);
+      setCookie('theme', theme, {
+        expires: new Date(Date.now() + 31536000000),
+        path: '/',
+      });
       return;
     }
     setCookie('theme', theme);
