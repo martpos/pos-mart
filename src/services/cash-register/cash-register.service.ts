@@ -11,8 +11,7 @@ export const getCashRegistersService = async () => {
     const res = await cashRegister.get('/');
     return res.data;
   } catch (error: any) {
-    console.log(error.response.data);
-    return error.response.data;
+    return error?.response?.data;
   }
 };
 
@@ -38,7 +37,7 @@ export const UpdateCashRegisterService = async (uuid: string, name: string) => {
     return res.data;
   } catch (error: any) {
     toast.error(error?.response?.data?.message);
-    return error.response.data;
+    return error?.response?.data;
   }
 };
 
@@ -49,7 +48,7 @@ export const DeleteCashRegisterService = async (uuid: string) => {
     return res.data;
   } catch (error: any) {
     toast.error(error?.response?.data?.message);
-    return error.response.data;
+    return error?.response?.data;
   }
 };
 
@@ -58,9 +57,10 @@ export const createCashRegistersService = async (name: string) => {
     const res = await cashRegister.post('/', {
       name: name,
     });
+    toast.success(res.data?.message);
     return res.data;
   } catch (error: any) {
-    console.log(error.response?.data);
-    return error.response.data;
+    toast.error(error?.response?.data?.message);
+    return error?.response?.data;
   }
 };
