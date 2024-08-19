@@ -63,7 +63,7 @@ function ModalCreateBox({
 }
 
 export default function Page() {
-  const { boxes } = useCashRegisters();
+  const { boxes, dataBoxex } = useCashRegisters();
 
   return (
     <SplitView defaultValue="boxes">
@@ -98,9 +98,14 @@ export default function Page() {
                 />
               );
             })}
-            {boxes === undefined && (
+            {dataBoxex === undefined && (
               <div className="w-full text-muted-foreground gap-1 flex-col h-[400px] flex justify-center items-center">
                 <Loader2 className="animate-spin w-4 h-4" />
+              </div>
+            )}
+            {dataBoxex?.code === 404 && (
+              <div className="w-full text-muted-foreground gap-1 flex-col h-[400px] flex justify-center items-center">
+                <p className="text-sm">{dataBoxex.message}</p>
               </div>
             )}
           </div>

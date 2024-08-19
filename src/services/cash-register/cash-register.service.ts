@@ -1,6 +1,7 @@
 import cashRegister from './cash-register.instance';
 import { setTokenInterceptor } from '@/interceptors';
 import { handleAuthErrors } from '@/interceptors/handle-auth-errors';
+import { toast } from 'sonner';
 
 cashRegister.interceptors.request.use(setTokenInterceptor);
 cashRegister.interceptors.response.use((response) => response, handleAuthErrors);
@@ -33,8 +34,21 @@ export const getACashRegisterService = async (uuid: string) => {
 export const UpdateCashRegisterService = async (uuid: string, name: string) => {
   try {
     const res = await cashRegister.put(`/${uuid}`, { name });
+    toast.success(res.data?.message);
     return res.data;
   } catch (error: any) {
+    toast.error(error?.response?.data?.message);
+    return error.response.data;
+  }
+};
+
+export const DeleteCashRegisterService = async (uuid: string) => {
+  try {
+    const res = await cashRegister.delete(`/${uuid}`);
+    toast.success(res.data?.message);
+    return res.data;
+  } catch (error: any) {
+    toast.error(error?.response?.data?.message);
     return error.response.data;
   }
 };

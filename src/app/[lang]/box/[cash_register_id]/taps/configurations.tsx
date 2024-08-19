@@ -1,12 +1,14 @@
 'use client';
 
 import { Button, Form, H3 } from '@/components';
+import { useDictionary } from '@/contexts';
 import { useCashRegisters } from '@/contexts/cash-registers/cash-registers';
-import { UpdateCashRegisterService } from '@/services';
+import { DeleteCashRegisterService, UpdateCashRegisterService } from '@/services';
 import { useRouter } from 'next/navigation';
 
 export function Configurations({ aCashRegister }: { aCashRegister: any }) {
-  const { refresh } = useRouter();
+  const { refresh, push } = useRouter();
+  const { lang } = useDictionary();
   const { refreshBoxes } = useCashRegisters();
 
   return (
@@ -58,7 +60,16 @@ export function Configurations({ aCashRegister }: { aCashRegister: any }) {
             This action is not reversible. The information on this cash register, sales reports, cash register closings,
             invoice history, products sold and the link to assigned inventories will be permanently deleted.
           </p>
-          <Button size="sm" className="w-fit" variant="destructive">
+          <Button
+            onClick={async () => {
+              await DeleteCashRegisterService(aCashRegister?.uuid);
+              refreshBoxes();
+              push(`/${lang}/box?tap=boxes`);
+            }}
+            size="sm"
+            className="w-fit"
+            variant="destructive"
+          >
             Delete This Cash Register
           </Button>
         </div>
