@@ -14,7 +14,7 @@ import { Box } from './taps/box';
 
 export default async function Page({ params }: { params: { cash_register_id: string } }) {
   const data = await getACashRegisterService(params.cash_register_id);
-  const aCashRegister = data.cash_register;
+  const aCashRegister = data?.cash_register;
 
   return (
     <SplitView title={aCashRegister?.name} defaultValue="box">

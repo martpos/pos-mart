@@ -16,7 +16,7 @@ export async function Box({ aCashRegister }: { aCashRegister: any }) {
           >
             ID
           </label>
-          <p className="text-sm text-muted-foreground">{aCashRegister.uuid}</p>
+          <p className="text-sm text-muted-foreground">{aCashRegister?.uuid}</p>
         </div>
         <div className="grid gap-1.5 leading-none">
           <label
@@ -25,7 +25,7 @@ export async function Box({ aCashRegister }: { aCashRegister: any }) {
           >
             Name
           </label>
-          <p className="text-sm text-muted-foreground">{aCashRegister.name}</p>
+          <p className="text-sm text-muted-foreground">{aCashRegister?.name}</p>
         </div>
         <div className="grid gap-1.5 leading-none">
           <label
@@ -34,7 +34,7 @@ export async function Box({ aCashRegister }: { aCashRegister: any }) {
           >
             Total Products Sold
           </label>
-          <p className="text-sm text-muted-foreground">{aCashRegister.total_products_sold}</p>
+          <p className="text-sm text-muted-foreground">{aCashRegister?.total_products_sold}</p>
         </div>
         <div className="grid gap-1.5 leading-none">
           <label
@@ -43,7 +43,7 @@ export async function Box({ aCashRegister }: { aCashRegister: any }) {
           >
             Money Generated
           </label>
-          <p className="text-sm text-muted-foreground">${aCashRegister.money_generated}</p>
+          <p className="text-sm text-muted-foreground">${aCashRegister?.money_generated}</p>
         </div>
         <div className="grid gap-1.5 leading-none">
           <label
@@ -52,7 +52,7 @@ export async function Box({ aCashRegister }: { aCashRegister: any }) {
           >
             Assigned inventories
           </label>
-          <p className="text-sm text-muted-foreground capitalize">{aCashRegister.inventories.length}</p>
+          <p className="text-sm text-muted-foreground capitalize">{aCashRegister?.inventories.length}</p>
         </div>
         <div className="grid gap-1.5 leading-none">
           <label
@@ -62,7 +62,7 @@ export async function Box({ aCashRegister }: { aCashRegister: any }) {
             Create Date
           </label>
           <p className="text-sm text-muted-foreground capitalize">
-            {formatDateToMonthDayYear(aCashRegister.createdAt)}
+            {formatDateToMonthDayYear(aCashRegister?.createdAt)}
           </p>
         </div>
         <Button size="sm" className="w-fit">
