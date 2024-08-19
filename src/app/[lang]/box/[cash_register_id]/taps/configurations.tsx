@@ -1,11 +1,8 @@
 'use client';
 
 import { Button, Form, H3 } from '@/components';
-import { useACashRegister } from '@/contexts/cash-registers/a-cash-register';
 
-export function Configurations() {
-  const { aCashRegister } = useACashRegister();
-
+export function Configurations({ aCashRegister }: { aCashRegister: any }) {
   return (
     <article className="pb-10 flex flex-col gap-5 w-full">
       <section className="flex flex-col gap-5 w-full">

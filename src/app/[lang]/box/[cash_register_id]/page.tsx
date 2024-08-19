@@ -1,22 +1,22 @@
-'use client';
-
+import { Render } from '@/components';
 import {
   SplitView,
   SplitViewButtonBack,
   SplitViewContent,
+  SplitViewDescription,
   SplitViewSBHeader,
-  SplitViewSeparator,
   SplitViewSideBar,
+  SplitViewTitle,
   SplitViewTrigger,
 } from '@/components/split-view';
-import { Box } from './taps/box';
-import { useACashRegister } from '@/contexts/cash-registers/a-cash-register';
-import { Render } from '@/components';
 import { Loader2 } from 'lucide-react';
 import { Configurations } from './taps';
+import { Box } from './taps/box';
+import { getACashRegisterService } from '@/services';
 
-export default function Page() {
-  const { aCashRegister } = useACashRegister();
+export default async function Page({ params }: { params: { cash_register_id: string } }) {
+  const data = await getACashRegisterService(params.cash_register_id);
+  const aCashRegister = data.cash_register;
 
   return (
     <Render
@@ -30,23 +30,17 @@ export default function Page() {
       <SplitView title={aCashRegister?.name} defaultValue="box">
         <SplitViewSideBar>
           <SplitViewButtonBack path="/box">Cash Registers</SplitViewButtonBack>
-          <SplitViewSBHeader>{aCashRegister?.name}</SplitViewSBHeader>
-          <SplitViewSeparator />
+          <SplitViewSBHeader>
+            <SplitViewTitle>Manage</SplitViewTitle>
+            <SplitViewDescription>{aCashRegister?.name}</SplitViewDescription>
+          </SplitViewSBHeader>
           <SplitViewTrigger value="box">Box</SplitViewTrigger>
           <SplitViewTrigger value="assigned-inventories">Assigned inventories</SplitViewTrigger>
           <SplitViewTrigger value="cash-closings">Cash closings</SplitViewTrigger>
           <SplitViewTrigger value="invoices">Invoices</SplitViewTrigger>
           <SplitViewTrigger value="products-sold">Products Sold</SplitViewTrigger>
           <SplitViewTrigger value="configurations">Configurations</SplitViewTrigger>
-          <SplitViewSeparator />
-          <div className="flex flex-col gap-1 w-full">
-            <span className="text-sm font-medium">Recent activity</span>
-            <span className="border py-10 text-xs rounded-md border-dashed flex items-center justify-center text-neutral-500 p-5">
-              There is no recent activity
-            </span>
-          </div>
         </SplitViewSideBar>
-
         <SplitViewContent value="cash-closings">
           <div className="w-full text-muted-foreground gap-1 flex-col h-[400px] flex justify-center items-center">
             <p className="text-sm">There are still no reports of cash closings</p>
@@ -68,10 +62,10 @@ export default function Page() {
           </div>
         </SplitViewContent>
         <SplitViewContent value="box">
-          <Box />
+          <Box aCashRegister={aCashRegister} />
         </SplitViewContent>
         <SplitViewContent value="configurations">
-          <Configurations />
+          <Configurations aCashRegister={aCashRegister} />
         </SplitViewContent>
       </SplitView>
     </Render>

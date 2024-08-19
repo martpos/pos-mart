@@ -6,6 +6,7 @@ import {
   SplitViewContent,
   SplitViewSBHeader,
   SplitViewSideBar,
+  SplitViewTitle,
   SplitViewTrigger,
 } from '@/components/split-view';
 import { useCashRegisters } from '@/contexts/cash-registers/cash-registers';
@@ -67,7 +68,9 @@ export default function Page() {
   return (
     <SplitView defaultValue="boxes">
       <SplitViewSideBar>
-        <SplitViewSBHeader>Cash Register</SplitViewSBHeader>
+        <SplitViewSBHeader>
+          <SplitViewTitle>Cash Registers</SplitViewTitle>
+        </SplitViewSBHeader>
         <SplitViewTrigger value="boxes">Boxes</SplitViewTrigger>
         <SplitViewTrigger disabled>Cash Closings</SplitViewTrigger>
         <SplitViewTrigger disabled>Products Sold</SplitViewTrigger>

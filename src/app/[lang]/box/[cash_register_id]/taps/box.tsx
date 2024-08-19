@@ -1,14 +1,8 @@
-'use client';
-
 import { Button, H3 } from '@/components';
-import { useACashRegister } from '@/contexts/cash-registers/a-cash-register';
 import { formatDateToMonthDayYear } from '@/utilities';
-import { Loader2 } from 'lucide-react';
 
-export function Box() {
-  const { aCashRegister } = useACashRegister();
-
-  return aCashRegister ? (
+export async function Box({ aCashRegister }: { aCashRegister: any }) {
+  return (
     <section className="flex flex-col gap-5 w-full">
       <div className="w-full flex justify-between items-center">
         <H3 className="w-full border-b border-muted">Information</H3>
@@ -76,9 +70,5 @@ export function Box() {
         </Button>
       </div>
     </section>
-  ) : (
-    <div className="w-full text-muted-foreground gap-1 flex-col h-[400px] flex justify-center items-center">
-      <Loader2 className="animate-spin w-4 h-4" />
-    </div>
   );
 }

@@ -136,14 +136,17 @@ export function SplitViewSideBar({ children }: { children?: ReactNode }) {
 export function SplitViewSBHeader({ children }: { children?: ReactNode }) {
   return (
     <header className="w-full pb-3 flex justify-between gap-4 max-md:flex-col">
-      <div
-        translate="no"
-        className="flex lg:w-[305px] lg:min-w-[305px] break-words text-wrap whitespace-pre-wrap flex-col justify-start gap-2"
-      >
-        <H1>{children}</H1>
-      </div>
+      <div className="flex flex-col justify-start">{children}</div>
     </header>
   );
+}
+
+export function SplitViewTitle({ children }: { children?: ReactNode }) {
+  return <H1 className="w-full break-words text-wrap whitespace-pre-wrap">{children}</H1>;
+}
+
+export function SplitViewDescription({ children }: { children?: ReactNode }) {
+  return <p className="w-full text-sm text-muted-foreground break-words text-wrap whitespace-pre-wrap">{children}</p>;
 }
 
 export function SplitViewSeparator() {
@@ -205,8 +208,7 @@ export function SplitViewTrigger({
 export function SplitViewContent({ children, value }: { children?: ReactNode; value?: string }) {
   const { currentView, addContent, selectTap, taps, title } = useSplitView();
 
-  let tap = taps.find((t) => t.value === currentView)?.label;
-  tap = title ?? tap;
+  const tap = taps.find((t) => t.value === currentView)?.label;
 
   useEffect(() => {
     addContent(value);
@@ -224,9 +226,14 @@ export function SplitViewContent({ children, value }: { children?: ReactNode; va
               className="flex cursor-pointer text-muted-foreground hover:text-current active:text-current text-sm items-center justify-start"
             >
               <ChevronLeft className="w-4 h-4 text-current" />
-              {title ? taps.find((t) => t.value === currentView)?.label : 'Back'}
+              Back
             </button>
-            {tap && <H1>{tap}</H1>}
+            {tap && (
+              <SplitViewSBHeader>
+                <SplitViewTitle>{tap}</SplitViewTitle>
+                <SplitViewDescription>{title}</SplitViewDescription>
+              </SplitViewSBHeader>
+            )}
             {!tap && (
               <Skeleton className="w-fit text-4xl font-extrabold tracking-tight md:text-5xl h-fit">
                 {currentView}
