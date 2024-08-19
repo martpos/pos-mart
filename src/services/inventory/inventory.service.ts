@@ -40,7 +40,7 @@ export const getInventoriesService = async (querys?: query[] | undefined): Promi
     const res = await inventory.get(`/inventories${query}`);
     return res.data;
   } catch (error: any) {
-    return error.response.data;
+    return error?.response?.data;
   }
 };
 

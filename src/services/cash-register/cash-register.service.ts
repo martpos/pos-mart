@@ -20,13 +20,7 @@ export const getACashRegisterService = async (uuid: string) => {
     const res = await cashRegister.get(`/${uuid}`);
     return res.data;
   } catch (error: any) {
-    if (error.response && error.response.data && error.response.data.message) {
-      throw new Error(error.response.data.message, {
-        cause: error.response.data,
-      });
-    } else {
-      throw new Error('An unexpected error occurred');
-    }
+    return error.response.data;
   }
 };
 
