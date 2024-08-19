@@ -1,4 +1,3 @@
-import { Render } from '@/components';
 import {
   SplitView,
   SplitViewButtonBack,
@@ -9,19 +8,19 @@ import {
   SplitViewTitle,
   SplitViewTrigger,
 } from '@/components/split-view';
+import { getACashRegisterService } from '@/services';
 import { Loader2 } from 'lucide-react';
+import { Suspense } from 'react';
 import { Configurations } from './taps';
 import { Box } from './taps/box';
-import { getACashRegisterService } from '@/services';
 
 export default async function Page({ params }: { params: { cash_register_id: string } }) {
   const data = await getACashRegisterService(params.cash_register_id);
   const aCashRegister = data.cash_register;
 
   return (
-    <Render
-      condition={aCashRegister !== undefined}
-      failed={
+    <Suspense
+      fallback={
         <div className="w-full text-muted-foreground gap-1 flex-col h-[400px] flex justify-center items-center">
           <Loader2 className="animate-spin w-4 h-4" />
         </div>
@@ -68,6 +67,6 @@ export default async function Page({ params }: { params: { cash_register_id: str
           <Configurations aCashRegister={aCashRegister} />
         </SplitViewContent>
       </SplitView>
-    </Render>
+    </Suspense>
   );
 }
