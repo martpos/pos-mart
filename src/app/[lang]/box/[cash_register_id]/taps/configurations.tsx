@@ -1,14 +1,25 @@
 'use client';
 
 import { Button, Form, H3 } from '@/components';
+import { useCashRegisters } from '@/contexts/cash-registers/cash-registers';
+import { UpdateCashRegisterService } from '@/services';
+import { useRouter } from 'next/navigation';
 
 export function Configurations({ aCashRegister }: { aCashRegister: any }) {
+  const { refresh } = useRouter();
+  const { refreshBoxes } = useCashRegisters();
+
   return (
     <article className="pb-10 flex flex-col gap-5 w-full">
       <section className="flex flex-col gap-5 w-full">
         <H3 className="w-full border-b">Edit</H3>
         <div className="w-full max-w-[500px]">
           <Form
+            fnSubmit={async (data) => {
+              await UpdateCashRegisterService(aCashRegister?.uuid, data.name);
+              refresh();
+              refreshBoxes();
+            }}
             inputs={[
               {
                 label: 'Name',

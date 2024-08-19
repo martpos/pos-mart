@@ -20,6 +20,15 @@ export const getACashRegisterService = async (uuid: string) => {
     const res = await cashRegister.get(`/${uuid}`);
     return res.data;
   } catch (error: any) {
+    return error?.response?.data;
+  }
+};
+
+export const UpdateCashRegisterService = async (uuid: string, name: string) => {
+  try {
+    const res = await cashRegister.put(`/${uuid}`, { name });
+    return res.data;
+  } catch (error: any) {
     return error.response.data;
   }
 };

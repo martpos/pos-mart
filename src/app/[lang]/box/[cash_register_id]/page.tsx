@@ -9,8 +9,6 @@ import {
   SplitViewTrigger,
 } from '@/components/split-view';
 import { getACashRegisterService } from '@/services';
-import { Loader2 } from 'lucide-react';
-import { Suspense } from 'react';
 import { Configurations } from './taps';
 import { Box } from './taps/box';
 
@@ -19,54 +17,46 @@ export default async function Page({ params }: { params: { cash_register_id: str
   const aCashRegister = data.cash_register;
 
   return (
-    <Suspense
-      fallback={
+    <SplitView title={aCashRegister?.name} defaultValue="box">
+      <SplitViewSideBar>
+        <SplitViewButtonBack path="/box">Cash Registers</SplitViewButtonBack>
+        <SplitViewSBHeader>
+          <SplitViewTitle>Manage</SplitViewTitle>
+          <SplitViewDescription>{aCashRegister?.name}</SplitViewDescription>
+        </SplitViewSBHeader>
+        <SplitViewTrigger value="box">Box</SplitViewTrigger>
+        <SplitViewTrigger value="assigned-inventories">Assigned inventories</SplitViewTrigger>
+        <SplitViewTrigger value="cash-closings">Cash closings</SplitViewTrigger>
+        <SplitViewTrigger value="invoices">Invoices</SplitViewTrigger>
+        <SplitViewTrigger value="products-sold">Products Sold</SplitViewTrigger>
+        <SplitViewTrigger value="configurations">Configurations</SplitViewTrigger>
+      </SplitViewSideBar>
+      <SplitViewContent value="cash-closings">
         <div className="w-full text-muted-foreground gap-1 flex-col h-[400px] flex justify-center items-center">
-          <Loader2 className="animate-spin w-4 h-4" />
+          <p className="text-sm">There are still no reports of cash closings</p>
         </div>
-      }
-    >
-      <SplitView title={aCashRegister?.name} defaultValue="box">
-        <SplitViewSideBar>
-          <SplitViewButtonBack path="/box">Cash Registers</SplitViewButtonBack>
-          <SplitViewSBHeader>
-            <SplitViewTitle>Manage</SplitViewTitle>
-            <SplitViewDescription>{aCashRegister?.name}</SplitViewDescription>
-          </SplitViewSBHeader>
-          <SplitViewTrigger value="box">Box</SplitViewTrigger>
-          <SplitViewTrigger value="assigned-inventories">Assigned inventories</SplitViewTrigger>
-          <SplitViewTrigger value="cash-closings">Cash closings</SplitViewTrigger>
-          <SplitViewTrigger value="invoices">Invoices</SplitViewTrigger>
-          <SplitViewTrigger value="products-sold">Products Sold</SplitViewTrigger>
-          <SplitViewTrigger value="configurations">Configurations</SplitViewTrigger>
-        </SplitViewSideBar>
-        <SplitViewContent value="cash-closings">
-          <div className="w-full text-muted-foreground gap-1 flex-col h-[400px] flex justify-center items-center">
-            <p className="text-sm">There are still no reports of cash closings</p>
-          </div>
-        </SplitViewContent>
-        <SplitViewContent value="invoices">
-          <div className="w-full text-muted-foreground gap-1 flex-col h-[400px] flex justify-center items-center">
-            <p className="text-sm">No invoices have been generated in this inventory</p>
-          </div>
-        </SplitViewContent>
-        <SplitViewContent value="products-sold">
-          <div className="w-full text-muted-foreground gap-1 flex-col h-[400px] flex justify-center items-center">
-            <p className="text-sm">No products have been sold in this box</p>
-          </div>
-        </SplitViewContent>
-        <SplitViewContent value="assigned-inventories">
-          <div className="w-full text-muted-foreground gap-1 flex-col h-[400px] flex justify-center items-center">
-            <p className="text-sm">No Assigned inventories</p>
-          </div>
-        </SplitViewContent>
-        <SplitViewContent value="box">
-          <Box aCashRegister={aCashRegister} />
-        </SplitViewContent>
-        <SplitViewContent value="configurations">
-          <Configurations aCashRegister={aCashRegister} />
-        </SplitViewContent>
-      </SplitView>
-    </Suspense>
+      </SplitViewContent>
+      <SplitViewContent value="invoices">
+        <div className="w-full text-muted-foreground gap-1 flex-col h-[400px] flex justify-center items-center">
+          <p className="text-sm">No invoices have been generated in this inventory</p>
+        </div>
+      </SplitViewContent>
+      <SplitViewContent value="products-sold">
+        <div className="w-full text-muted-foreground gap-1 flex-col h-[400px] flex justify-center items-center">
+          <p className="text-sm">No products have been sold in this box</p>
+        </div>
+      </SplitViewContent>
+      <SplitViewContent value="assigned-inventories">
+        <div className="w-full text-muted-foreground gap-1 flex-col h-[400px] flex justify-center items-center">
+          <p className="text-sm">No Assigned inventories</p>
+        </div>
+      </SplitViewContent>
+      <SplitViewContent value="box">
+        <Box aCashRegister={aCashRegister} />
+      </SplitViewContent>
+      <SplitViewContent value="configurations">
+        <Configurations aCashRegister={aCashRegister} />
+      </SplitViewContent>
+    </SplitView>
   );
 }
