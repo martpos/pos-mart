@@ -20,7 +20,7 @@ export const getACashRegisterService = async (uuid: string) => {
     const res = await cashRegister.get(`/${uuid}`);
     return res.data;
   } catch (error: any) {
-    return error.response.data;
+    return error?.response?.data;
   }
 };
 
@@ -28,7 +28,29 @@ export const UpdateCashRegisterService = async (uuid: string, name: string) => {
   try {
     const res = await cashRegister.put(`/${uuid}`, { name });
     toast.success(res.data?.message);
-    return res.data;
+    return res?.data;
+  } catch (error: any) {
+    toast.error(error?.response?.data?.message);
+    return error?.response?.data;
+  }
+};
+
+export const AssignedInventoryCashRegisterService = async (uuid: string, inventory_id: string) => {
+  try {
+    const res = await cashRegister.put(`/assignedInventory/${uuid}`, { inventory_id });
+    toast.success(res.data?.message);
+    return res?.data;
+  } catch (error: any) {
+    toast.error(error?.response?.data?.message);
+    return error?.response?.data;
+  }
+};
+
+export const DeleteAssignedInventoryCashRegisterService = async (uuid: string, inventory_id: string) => {
+  try {
+    const res = await cashRegister.put(`/deleteAssignedInventory/${uuid}`, { inventory_id });
+    toast.success(res.data?.message);
+    return res?.data;
   } catch (error: any) {
     toast.error(error?.response?.data?.message);
     return error?.response?.data;

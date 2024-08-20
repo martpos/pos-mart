@@ -10,6 +10,7 @@ import {
   resDeleteInventoryContentService,
   resDeleteInventoryService,
   resInventoryCud,
+  GetMultipleInventoriesResponse,
 } from '@/models';
 import { deleteManyBasicProductsFromAnInventoryService } from '@/services/basic-product';
 import { query, queryString } from '@/utilities';
@@ -38,6 +39,16 @@ export const getInventoriesService = async (querys?: query[] | undefined): Promi
       ],
     );
     const res = await inventory.get(`/inventories${query}`);
+    return res.data;
+  } catch (error: any) {
+    return error?.response?.data;
+  }
+};
+
+export const getMultipleInventories = async (ids: string[]): Promise<GetMultipleInventoriesResponse> => {
+  try {
+    const res = await inventory.post(`/getMultipleInventories`, { ids });
+    console.log(res.data);
     return res.data;
   } catch (error: any) {
     return error?.response?.data;

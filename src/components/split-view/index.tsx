@@ -133,7 +133,7 @@ export function SplitViewSideBar({ children }: { children?: ReactNode }) {
 
 export function SplitViewSBHeader({ children }: { children?: ReactNode }) {
   return (
-    <header className="w-full pb-3 flex justify-between gap-4 max-md:flex-col">
+    <header className="w-full flex justify-between max-md:flex-col">
       <div className="flex flex-col justify-start">{children}</div>
     </header>
   );

@@ -4,31 +4,34 @@ import {
   SplitViewContent,
   SplitViewDescription,
   SplitViewSBHeader,
+  SplitViewSeparator,
   SplitViewSideBar,
   SplitViewTitle,
   SplitViewTrigger,
 } from '@/components/split-view';
 import { getACashRegisterService } from '@/services';
-import { Configurations } from './taps';
-import { Box } from './taps/box';
 import { NotFount } from './not-fount';
+import { Configurations } from './taps';
+import { AssignedInventories } from './taps/assigned-inventories';
+import { Box } from './taps/box';
 
 export default async function Page({ params }: { params: { cash_register_id: string } }) {
   const data = await getACashRegisterService(params.cash_register_id);
   const aCashRegister = data?.cash_register;
 
-  if (data?.code === 404) {
+  if (aCashRegister && data?.code === 404) {
     return <NotFount />;
   }
 
   return (
-    <SplitView title={aCashRegister?.name} defaultValue="box">
+    <SplitView title={aCashRegister.name} defaultValue="box">
       <SplitViewSideBar>
         <SplitViewButtonBack path="/box">Cash Registers</SplitViewButtonBack>
         <SplitViewSBHeader>
           <SplitViewTitle>Manage</SplitViewTitle>
-          <SplitViewDescription>{aCashRegister?.name}</SplitViewDescription>
+          <SplitViewDescription>{aCashRegister.name}</SplitViewDescription>
         </SplitViewSBHeader>
+        <SplitViewSeparator />
         <SplitViewTrigger value="box">Box</SplitViewTrigger>
         <SplitViewTrigger value="assigned-inventories">Assigned inventories</SplitViewTrigger>
         <SplitViewTrigger value="cash-closings">Cash closings</SplitViewTrigger>
@@ -52,9 +55,7 @@ export default async function Page({ params }: { params: { cash_register_id: str
         </div>
       </SplitViewContent>
       <SplitViewContent value="assigned-inventories">
-        <div className="w-full text-muted-foreground gap-1 flex-col h-[400px] flex justify-center items-center">
-          <p className="text-sm">No Assigned inventories</p>
-        </div>
+        <AssignedInventories aCashRegister={aCashRegister} />
       </SplitViewContent>
       <SplitViewContent value="box">
         <Box aCashRegister={aCashRegister} />

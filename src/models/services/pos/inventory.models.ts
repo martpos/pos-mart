@@ -32,6 +32,10 @@ export interface GetInventoriesResponse extends responseStatus {
   inventory: docsInventory | null;
 }
 
+export interface GetMultipleInventoriesResponse extends responseStatus {
+  inventory: Pick<inventory, 'uuid' | 'name'>[];
+}
+
 export interface createInventoryProps {
   name: string;
   description: string;
