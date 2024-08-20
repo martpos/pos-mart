@@ -17,7 +17,7 @@ export default async function Page({ params }: { params: { cash_register_id: str
   const data = await getACashRegisterService(params.cash_register_id);
   const aCashRegister = data?.cash_register;
 
-  if (data.code === 404) {
+  if (data?.code === 404) {
     return <NotFount />;
   }
 

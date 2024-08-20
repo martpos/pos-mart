@@ -3,7 +3,7 @@
 import { Button, Render } from '@/components';
 import { Loader, Search, X } from 'lucide-react';
 import { useForm } from 'react-hook-form';
-import { useLocalStorage } from 'usehooks-ts';
+import { useDebounceCallback, useLocalStorage } from 'usehooks-ts';
 
 interface Props {
   name?: string;
@@ -20,10 +20,14 @@ export function InputSearch(props: Props) {
   const { register, handleSubmit } = useForm();
   const [searchInputValue, setSearchInputValue] = useLocalStorage(name, value);
 
+  const handleSubmitBounce = useDebounceCallback((search: string) => {
+    onSubmit && onSubmit(search);
+  }, 300);
+
   return (
     <form
       onSubmit={handleSubmit(({ search }) => {
-        onSubmit && onSubmit(search as string);
+        handleSubmitBounce(search);
       })}
       className="flex h-9 w-full rounded-lg border border-input bg-transparent text-sm overflow-hidden transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
     >

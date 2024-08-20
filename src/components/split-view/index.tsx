@@ -144,7 +144,7 @@ export function SplitViewTitle({ children }: { children?: ReactNode }) {
 }
 
 export function SplitViewDescription({ children }: { children?: ReactNode }) {
-  return <p className="w-full text-sm text-muted-foreground break-words text-wrap whitespace-pre-wrap">{children}</p>;
+  return <p className="w-full text-base break-words text-wrap whitespace-pre-wrap">{children}</p>;
 }
 
 export function SplitViewSeparator() {
