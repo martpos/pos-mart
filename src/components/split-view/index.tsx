@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
 import clsx from 'clsx';
@@ -35,16 +36,14 @@ interface Taps {
 export const SplitViewContext = createContext<Values | null>(null);
 
 export const SplitView = ({ children, defaultValue = 'defaultValue', title }: SplitViewProps) => {
-  const sp = useSearchParams();
-  const paramTap = sp.get('tap');
-  const paramSelect = sp.get('s');
-  const [currentView, setCurrentView] = useState<string | undefined>(
-    paramTap ?? (paramSelect === 'true' ? undefined : defaultValue),
-  );
+  const searchParams = useSearchParams();
+  const paramTap = searchParams.get('tap');
+  const [currentView, setCurrentView] = useState<string | undefined>(paramTap ?? defaultValue);
   const [taps, setTaps] = useState<Taps[]>([]);
   const [contents, setContents] = useState<string[]>([]);
   const [isInitialized, setIsInitialized] = useState(false);
-  const { push } = useRouter();
+  const { replace } = useRouter();
+  const params = new URLSearchParams(searchParams);
 
   useEffect(() => {
     if (defaultValue !== undefined) {
@@ -53,18 +52,17 @@ export const SplitView = ({ children, defaultValue = 'defaultValue', title }: Sp
   }, [defaultValue]);
 
   useEffect(() => {
-    push(`?tap=${encodeURIComponent(currentView ?? '')}`);
-    if (paramSelect === 'true') {
-      setCurrentView(undefined);
-    }
-  }, [currentView, push, paramSelect]);
+    params.set('tap', encodeURIComponent(currentView ?? ''));
+    replace(`?${params.toString()}`);
+  }, [currentView]);
 
   const selectTap = () => {
     setCurrentView(undefined);
   };
 
   const changeView = (value: string | undefined) => {
-    push(`?tap=${encodeURIComponent(value ?? '')}`);
+    params.set('tap', encodeURIComponent(value ?? ''));
+    replace(`?${params.toString()}`);
     setCurrentView(value);
   };
 
