@@ -136,7 +136,7 @@ export function AssignedInventories({ aCashRegister }: { aCashRegister: any }) {
             return (
               <div key={uuid} className="flex items-center gap-3 justify-between p-3 bg-secondary rounded-lg">
                 <div className="flex flex-col">
-                  <p className="font-bold">{name}</p>
+                  <p className="font-bold">{name ?? "No Found Inventory"}</p>
                   <span className="text-xs text-muted-foreground">{uuid}</span>
                 </div>
                 <Button
