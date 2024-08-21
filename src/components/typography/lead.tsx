@@ -1,7 +1,5 @@
-export function TypographyLead() {
-  return (
-    <p className="text-xl text-muted-foreground">
-      A modal dialog that interrupts the user with important content and expects a response.
-    </p>
-  );
+import { childstring } from './types';
+
+export function TypographyLead({ children }: childstring) {
+  return <p className="text-xl text-muted-foreground">{children}</p>;
 }

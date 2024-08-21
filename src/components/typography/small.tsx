@@ -1,3 +1,5 @@
-export function TypographySmall() {
-  return <small className="text-sm font-medium leading-none">Email address</small>;
+import { childstring } from './types';
+
+export function TypographySmall({ children }: childstring) {
+  return <small className="text-sm font-medium leading-none">{children}</small>;
 }

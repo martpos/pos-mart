@@ -1,7 +1,5 @@
-export function TypographyP() {
-  return (
-    <p className="leading-7 [&:not(:first-child)]:mt-6">
-      The king, seeing how much happier his subjects were, realized the error of his ways and repealed the joke tax.
-    </p>
-  );
+import { childstring } from './types';
+
+export function TypographyP({ children }: childstring) {
+  return <p className="leading-7 [&:not(:first-child)]:mt-6">{children}</p>;
 }
