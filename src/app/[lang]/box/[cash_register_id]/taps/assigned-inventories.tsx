@@ -2,6 +2,14 @@
 'use client';
 
 import { Button, DialogForm, InputSearch, Render } from '@/components';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { useDictionary } from '@/contexts';
 import { useInventories, useInventoryActions } from '@/hooks';
 import { inventory } from '@/models';
 import {
@@ -9,7 +17,9 @@ import {
   DeleteAssignedInventoryCashRegisterService,
   getMultipleInventories,
 } from '@/services';
-import { Loader2 } from 'lucide-react';
+import clsx from 'clsx';
+import { Loader2, MoreVertical } from 'lucide-react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
@@ -21,6 +31,7 @@ export function AssignedInventories({ aCashRegister }: { aCashRegister: any }) {
   const { createInventory } = useInventoryActions();
   const { refresh } = useRouter();
   let assignInventories: string[] = aCashRegister.inventories;
+  const { lang } = useDictionary();
 
   useEffect(() => {
     async function get() {
@@ -103,23 +114,64 @@ export function AssignedInventories({ aCashRegister }: { aCashRegister: any }) {
 
           {inventoriesAssing?.map(({ uuid, name }) => {
             return (
-              <div key={uuid} className="flex items-center gap-3 justify-between p-3 bg-secondary rounded-lg">
+              <div
+                key={uuid}
+                className={clsx('flex items-center gap-3 justify-between p-3 bg-secondary rounded-lg', {
+                  'border border-red-500 text-red-500': name === null,
+                })}
+              >
                 <div className="flex flex-col">
                   <p className="font-bold">{name ?? 'Inventory not found'}</p>
-                  <span className="text-xs text-muted-foreground">{uuid}</span>
+                  <span className="text-xs text-muted-foreground">
+                    {' '}
+                    <Render condition={name === null}>
+                      The assigned inventory <strong>{uuid}</strong> was deleted. Please remove this assignment.
+                    </Render>
+                    <Render condition={name !== null}>{uuid}</Render>
+                  </span>
                 </div>
-                <Button
-                  onClick={async () => {
-                    await DeleteAssignedInventoryCashRegisterService(aCashRegister.uuid, uuid);
-                    const data = await getMultipleInventories(assignInventories);
-                    setInventoriesAssing(data.inventory);
-                    refresh();
-                  }}
-                  variant="destructive"
-                  size="sm"
-                >
-                  Remove
-                </Button>
+                <Render condition={name !== null}>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button size="icon" variant="secondary">
+                        <MoreVertical />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuItem asChild>
+                        <Link href={`/${lang}/inventory/${uuid}`}>Manage Inventory</Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem asChild>
+                        <Link href={`/${lang}/inventory/${uuid}/settings`}>Configurations Inventory</Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem
+                        onClick={async () => {
+                          await DeleteAssignedInventoryCashRegisterService(aCashRegister.uuid, uuid);
+                          const data = await getMultipleInventories(assignInventories);
+                          setInventoriesAssing(data.inventory);
+                          refresh();
+                        }}
+                      >
+                        Remove Assignment
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </Render>
+                <Render condition={name === null}>
+                  <Button
+                    onClick={async () => {
+                      await DeleteAssignedInventoryCashRegisterService(aCashRegister.uuid, uuid);
+                      const data = await getMultipleInventories(assignInventories);
+                      setInventoriesAssing(data.inventory);
+                      refresh();
+                    }}
+                    variant="destructive"
+                    size="sm"
+                  >
+                    Remove
+                  </Button>
+                </Render>
               </div>
             );
           })}
