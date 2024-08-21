@@ -117,7 +117,7 @@ export function AssignedInventories({ aCashRegister }: { aCashRegister: any }) {
               />
             </div>
           )}
-          <Render condition={inventories?.docs?.length !== 0}>
+          <Render condition={inventories?.docs?.length !== 0 || inventoriesAssing?.length !== 0}>
             <div className="flex flex-col gap-5">
               <div className="flex flex-col gap-2">
                 <H3 className="text-muted-foreground text-lg">Assigned Inventories</H3>

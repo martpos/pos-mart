@@ -26,7 +26,7 @@ export const getACashRegisterService = async (uuid: string) => {
 
 export const UpdateCashRegisterService = async (uuid: string, name: string) => {
   try {
-    const res = await cashRegister.put(`/${uuid}`, { name });
+    const res = await cashRegister.put(`/edit/${uuid}`, { name });
     toast.success(res.data?.message);
     return res?.data;
   } catch (error: any) {
@@ -59,7 +59,7 @@ export const DeleteAssignedInventoryCashRegisterService = async (uuid: string, i
 
 export const removeAssingInventoryFromAllCashRegister = async (inventory_id: string) => {
   try {
-    const res = await cashRegister.put(`/removeAssingInventoryFromAllCashRegister/`, { inventory_id });
+    const res = await cashRegister.put(`/removeAssingInventoryFromAllCashRegister`, { inventory_id });
     return res?.data;
   } catch (error: any) {
     return error?.response?.data;

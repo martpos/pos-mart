@@ -12,8 +12,10 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
+import { useCashRegisters } from '@/contexts/cash-registers/cash-registers';
 import { useInventories, useInventory, useInventoryActions, useInventoryFolders, useOpenFolder } from '@/hooks';
 import { TextColor as tc } from 'mart-next';
+import { useRouter } from 'next/navigation';
 
 export function DeleteInventory() {
   const { deleteInventory } = useInventoryActions();
@@ -21,6 +23,8 @@ export function DeleteInventory() {
   const { refreshInventories } = useInventories();
   const { refreshFolders } = useInventoryFolders();
   const { closeFolder } = useOpenFolder();
+  const { refreshBoxes } = useCashRegisters();
+  const { refresh } = useRouter();
 
   const deleteInventoryAlertDialog = (
     <AlertDialog>
@@ -43,6 +47,8 @@ export function DeleteInventory() {
             onClick={() => {
               deleteInventory(inventory?.uuid ?? '', '/inventory', () => {
                 refreshInventories();
+                refreshBoxes();
+                refresh();
               });
             }}
           >
