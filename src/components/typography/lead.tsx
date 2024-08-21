@@ -1,5 +1,7 @@
-import { childstring } from './types';
+import clsx from 'clsx';
 
-export function TypographyLead({ children }: childstring) {
-  return <p className="text-xl text-muted-foreground">{children}</p>;
+interface Props extends React.HTMLAttributes<HTMLParagraphElement> {}
+
+export function TypographyLead({ children, className }: Props) {
+  return <p className={clsx('text-xl text-muted-foreground', className)}>{children}</p>;
 }

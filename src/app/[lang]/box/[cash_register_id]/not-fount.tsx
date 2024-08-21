@@ -1,5 +1,6 @@
 'use client';
 
+import { TypographyH1, TypographyP } from '@/components/typography';
 import { useDictionary } from '@/contexts';
 import Link from 'next/link';
 
@@ -10,11 +11,11 @@ export function NotFount() {
     <div className="flex w-full h-full flex-col items-center justify-center bg-background px-4 py-12 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-md text-center">
         <div className="mx-auto h-12 w-12 text-primary" />
-        <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Cash register not found</h1>
-        <p className="mt-4 text-muted-foreground">
+        <TypographyH1>Cash register not found</TypographyH1>
+        <TypographyP>
           The register you are trying to access does not exist. This could be because the register has been deleted or
           the URL entered is incorrect.
-        </p>
+        </TypographyP>
         <div className="mt-6">
           <Link
             href={`/${lang}/box?tap=boxes`}

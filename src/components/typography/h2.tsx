@@ -1,5 +1,7 @@
-import { childstring } from './types';
+import clsx from 'clsx';
 
-export function TypographyH2({ children }: childstring) {
-  return <h2 className="scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight first:mt-0">{children}</h2>;
+interface Props extends React.HTMLAttributes<HTMLHeadingElement> {}
+
+export function TypographyH2({ children, className }: Props) {
+  return <h2 className={clsx('pb-2 text-3xl font-bold tracking-tighter', className)}>{children}</h2>;
 }

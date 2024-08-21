@@ -19,17 +19,21 @@ export default async function Page({ params }: { params: { cash_register_id: str
   const data = await getACashRegisterService(params.cash_register_id);
   const aCashRegister = data?.cash_register;
 
-  if (aCashRegister && data?.code === 404) {
+  if (data?.code === 404) {
+    return <NotFount />;
+  }
+
+  if (aCashRegister) {
     return <NotFount />;
   }
 
   return (
-    <SplitView title={aCashRegister.name} defaultValue="box">
+    <SplitView title={aCashRegister?.name} defaultValue="box">
       <SplitViewSideBar>
         <SplitViewButtonBack path="/box">Cash Registers</SplitViewButtonBack>
         <SplitViewSBHeader>
           <SplitViewTitle>Manage</SplitViewTitle>
-          <SplitViewDescription>{aCashRegister.name}</SplitViewDescription>
+          <SplitViewDescription>{aCashRegister?.name}</SplitViewDescription>
         </SplitViewSBHeader>
         <SplitViewSeparator />
         <SplitViewTrigger value="box">Box</SplitViewTrigger>

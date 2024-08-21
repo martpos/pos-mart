@@ -1,5 +1,7 @@
-import { childstring } from './types';
+import clsx from 'clsx';
 
-export function TypographySmall({ children }: childstring) {
-  return <small className="text-sm font-medium leading-none">{children}</small>;
+interface Props extends React.HTMLAttributes<HTMLElement> {}
+
+export function TypographySmall({ children, className }: Props) {
+  return <small className={clsx('text-sm font-medium leading-none', className)}>{children}</small>;
 }

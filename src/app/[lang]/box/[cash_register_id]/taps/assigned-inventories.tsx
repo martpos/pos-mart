@@ -30,7 +30,7 @@ export function AssignedInventories({ aCashRegister }: { aCashRegister: any }) {
   const { inventories, refreshInventories } = useInventories();
   const { createInventory } = useInventoryActions();
   const { refresh } = useRouter();
-  let assignInventories: string[] = aCashRegister.inventories;
+  let assignInventories: string[] = aCashRegister?.inventories;
   const { lang } = useDictionary();
 
   const hasMoreInventoriesToAssign = inventories?.docs?.filter(
@@ -162,7 +162,7 @@ export function AssignedInventories({ aCashRegister }: { aCashRegister: any }) {
                               <DropdownMenuSeparator />
                               <DropdownMenuItem
                                 onClick={async () => {
-                                  await DeleteAssignedInventoryCashRegisterService(aCashRegister.uuid, uuid);
+                                  await DeleteAssignedInventoryCashRegisterService(aCashRegister?.uuid, uuid);
                                   const data = await getMultipleInventories(assignInventories);
                                   setInventoriesAssing(data.inventory);
                                   refresh();
@@ -176,7 +176,7 @@ export function AssignedInventories({ aCashRegister }: { aCashRegister: any }) {
                         <Render condition={name === null}>
                           <Button
                             onClick={async () => {
-                              await DeleteAssignedInventoryCashRegisterService(aCashRegister.uuid, uuid);
+                              await DeleteAssignedInventoryCashRegisterService(aCashRegister?.uuid, uuid);
                               const data = await getMultipleInventories(assignInventories);
                               setInventoriesAssing(data.inventory);
                               refresh();

@@ -1,5 +1,7 @@
-import { childstring } from './types';
+import clsx from 'clsx';
 
-export function TypographyP({ children }: childstring) {
-  return <p className="leading-7 [&:not(:first-child)]:mt-6">{children}</p>;
+interface Props extends React.HTMLAttributes<HTMLParagraphElement> {}
+
+export function TypographyP({ children, className }: Props) {
+  return <p className={clsx('leading-7', className)}>{children}</p>;
 }
