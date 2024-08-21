@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
-import { Button, DialogForm, InputSearch, Render } from '@/components';
+import { Button, DialogForm, H3, InputSearch, Render } from '@/components';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -33,6 +33,12 @@ export function AssignedInventories({ aCashRegister }: { aCashRegister: any }) {
   let assignInventories: string[] = aCashRegister.inventories;
   const { lang } = useDictionary();
 
+  const hasMoreInventoriesToAssign = inventories?.docs?.filter(
+    ({ uuid }) => !inventoriesAssing?.some((v) => v.uuid === uuid),
+  ).length;
+
+  const hasAssignedInventories = inventoriesAssing?.length;
+
   useEffect(() => {
     async function get() {
       const data = await getMultipleInventories(assignInventories);
@@ -55,7 +61,7 @@ export function AssignedInventories({ aCashRegister }: { aCashRegister: any }) {
           }
           condition={inventories?.docs !== undefined && inventoriesAssing !== undefined}
         >
-          {inventories?.docs?.length === 0 && (
+          {inventories?.docs?.length === 0 && inventoriesAssing?.length === 0 && (
             <div className="w-full text-muted-foreground gap-3 flex-col h-[500px] flex justify-center items-center">
               <p className="text-sm max-w-[600px] text-center">
                 You do not have any inventory created. To assign an inventory to this cash register, you must first
@@ -111,92 +117,118 @@ export function AssignedInventories({ aCashRegister }: { aCashRegister: any }) {
               />
             </div>
           )}
+          <Render condition={inventories?.docs?.length !== 0}>
+            <div className="flex flex-col gap-5">
+              <div className="flex flex-col gap-2">
+                <H3 className="text-muted-foreground text-lg">Assigned Inventories</H3>
 
-          {inventoriesAssing?.map(({ uuid, name }) => {
-            return (
-              <div
-                key={uuid}
-                className={clsx('flex items-center gap-3 justify-between p-3 bg-secondary rounded-lg', {
-                  'border border-red-500 text-red-500': name === null,
-                })}
-              >
-                <div className="flex flex-col">
-                  <p className="font-bold">{name ?? 'Inventory not found'}</p>
-                  <span className="text-xs text-muted-foreground">
-                    {' '}
-                    <Render condition={name === null}>
-                      The assigned inventory <strong>{uuid}</strong> was deleted. Please remove this assignment.
-                    </Render>
-                    <Render condition={name !== null}>{uuid}</Render>
-                  </span>
-                </div>
-                <Render condition={name !== null}>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button size="icon" variant="secondary">
-                        <MoreVertical />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem asChild>
-                        <Link href={`/${lang}/inventory/${uuid}`}>Manage Inventory</Link>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem asChild>
-                        <Link href={`/${lang}/inventory/${uuid}/settings`}>Configurations Inventory</Link>
-                      </DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem
+                {inventoriesAssing
+                  ?.sort((a, b) => {
+                    if (a.name === null) return -1;
+                    if (b.name === null) return 1;
+                    return a.name.localeCompare(b.name);
+                  })
+                  .map(({ uuid, name }) => {
+                    return (
+                      <div
+                        key={uuid}
+                        className={clsx('flex items-center gap-3 justify-between p-3 bg-secondary rounded-lg', {
+                          'border border-red-500 text-red-500': name === null,
+                        })}
+                      >
+                        <div className="flex flex-col">
+                          <p className="font-bold">{name ?? 'Inventory not found'}</p>
+                          <span className="text-xs text-muted-foreground">
+                            <Render condition={name === null}>
+                              The assigned inventory <strong>{uuid}</strong> was deleted. Please remove this assignment.
+                            </Render>
+                            <Render condition={name !== null}>{uuid}</Render>
+                          </span>
+                        </div>
+                        <Render condition={name !== null}>
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button size="icon" variant="secondary">
+                                <MoreVertical />
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                              <DropdownMenuItem asChild>
+                                <Link href={`/${lang}/inventory/${uuid}`}>Manage Inventory</Link>
+                              </DropdownMenuItem>
+                              <DropdownMenuItem asChild>
+                                <Link href={`/${lang}/inventory/${uuid}/settings`}>Configurations Inventory</Link>
+                              </DropdownMenuItem>
+                              <DropdownMenuSeparator />
+                              <DropdownMenuItem
+                                onClick={async () => {
+                                  await DeleteAssignedInventoryCashRegisterService(aCashRegister.uuid, uuid);
+                                  const data = await getMultipleInventories(assignInventories);
+                                  setInventoriesAssing(data.inventory);
+                                  refresh();
+                                }}
+                              >
+                                Remove Assignment
+                              </DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </Render>
+                        <Render condition={name === null}>
+                          <Button
+                            onClick={async () => {
+                              await DeleteAssignedInventoryCashRegisterService(aCashRegister.uuid, uuid);
+                              const data = await getMultipleInventories(assignInventories);
+                              setInventoriesAssing(data.inventory);
+                              refresh();
+                            }}
+                            variant="destructive"
+                            size="sm"
+                          >
+                            Remove
+                          </Button>
+                        </Render>
+                      </div>
+                    );
+                  })}
+                {hasAssignedInventories === undefined ||
+                  (hasAssignedInventories === 0 && (
+                    <div className="w-full text-muted-foreground gap-1 flex-col h-[300px] flex justify-center items-center">
+                      <p className="text-sm">There are no inventories assigned</p>
+                    </div>
+                  ))}
+              </div>
+              <div className="flex flex-col gap-2">
+                <H3 className="text-muted-foreground text-lg">Inventories</H3>
+                {inventories?.docs
+                  ?.filter(({ uuid }) => !inventoriesAssing?.some((v) => v.uuid === uuid))
+                  .map(({ uuid, name }) => (
+                    <div key={uuid} className="flex items-center gap-3 justify-between p-3 bg-secondary rounded-lg">
+                      <div className="flex flex-col">
+                        <p className="font-bold">{name}</p>
+                        <span className="text-xs text-muted-foreground">{uuid}</span>
+                      </div>
+                      <Button
                         onClick={async () => {
-                          await DeleteAssignedInventoryCashRegisterService(aCashRegister.uuid, uuid);
+                          await AssignedInventoryCashRegisterService(aCashRegister.uuid, uuid);
                           const data = await getMultipleInventories(assignInventories);
                           setInventoriesAssing(data.inventory);
                           refresh();
                         }}
+                        size="sm"
                       >
-                        Remove Assignment
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </Render>
-                <Render condition={name === null}>
-                  <Button
-                    onClick={async () => {
-                      await DeleteAssignedInventoryCashRegisterService(aCashRegister.uuid, uuid);
-                      const data = await getMultipleInventories(assignInventories);
-                      setInventoriesAssing(data.inventory);
-                      refresh();
-                    }}
-                    variant="destructive"
-                    size="sm"
-                  >
-                    Remove
-                  </Button>
-                </Render>
+                        Assign
+                      </Button>
+                    </div>
+                  ))}
+                {hasMoreInventoriesToAssign === undefined ||
+                  (hasMoreInventoriesToAssign === 0 && (
+                    <div className="w-full text-muted-foreground gap-1 flex-col h-[300px] flex justify-center items-center">
+                      <p className="text-sm">There are no more inventories to assign</p>
+                    </div>
+                  ))}
               </div>
-            );
-          })}
-
-          {inventories?.docs
-            ?.filter(({ uuid }) => !inventoriesAssing?.some((v) => v.uuid === uuid))
-            .map(({ uuid, name }) => (
-              <div key={uuid} className="flex items-center gap-3 justify-between p-3 bg-secondary rounded-lg">
-                <div className="flex flex-col">
-                  <p className="font-bold">{name}</p>
-                  <span className="text-xs text-muted-foreground">{uuid}</span>
-                </div>
-                <Button
-                  onClick={async () => {
-                    await AssignedInventoryCashRegisterService(aCashRegister.uuid, uuid);
-                    const data = await getMultipleInventories(assignInventories);
-                    setInventoriesAssing(data.inventory);
-                    refresh();
-                  }}
-                  size="sm"
-                >
-                  Add
-                </Button>
-              </div>
-            ))}
+            </div>
+          </Render>
         </Render>
       </div>
     </div>
