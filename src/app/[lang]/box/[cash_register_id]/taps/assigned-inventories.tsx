@@ -9,7 +9,7 @@ import {
   DeleteAssignedInventoryCashRegisterService,
   getMultipleInventories,
 } from '@/services';
-import { Loader2, TriangleAlert } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
