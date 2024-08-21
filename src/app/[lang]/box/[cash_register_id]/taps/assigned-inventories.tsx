@@ -13,7 +13,7 @@ import { Loader2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
-export function AssignedInventories({ aCashRegister }: { aCashRegister: any }) 
+export function AssignedInventories({ aCashRegister }: { aCashRegister: any }) {
   const [inventoriesAssing, setInventoriesAssing] = useState<Pick<inventory, 'uuid' | 'name'>[] | null | undefined>(
     undefined,
   );
@@ -105,7 +105,7 @@ export function AssignedInventories({ aCashRegister }: { aCashRegister: any })
             return (
               <div key={uuid} className="flex items-center gap-3 justify-between p-3 bg-secondary rounded-lg">
                 <div className="flex flex-col">
-                  <p className="font-bold">{name ?? "Inventory not found"}</p>
+                  <p className="font-bold">{name ?? 'Inventory not found'}</p>
                   <span className="text-xs text-muted-foreground">{uuid}</span>
                 </div>
                 <Button
