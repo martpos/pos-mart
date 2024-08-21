@@ -102,36 +102,6 @@ export function AssignedInventories({ aCashRegister }: { aCashRegister: any }) {
             </div>
           )}
 
-          {assignInventories
-            ?.filter((i) => !inventoriesAssing?.some((v) => v.uuid === i))
-            .map((i) => (
-              <div
-                key={i}
-                className="flex border border-red-500 items-center gap-4 justify-between p-4 bg-gray-100 rounded-lg shadow-sm"
-              >
-                <div className="flex items-center gap-4">
-                  <span className="w-[40px] h-[40px] rounded-md flex items-center justify-center">
-                    <TriangleAlert className="w-5 h-5 text-red-500" />
-                  </span>
-                  <div className="flex flex-col">
-                    <p className="font-semibold text-red-700">Inventory Not Found</p>
-                    <span className="text-xs text-gray-500">{i}</span>
-                  </div>
-                </div>
-                <Button
-                  size="sm"
-                  variant="destructive"
-                  onClick={async () => {
-                    await DeleteAssignedInventoryCashRegisterService(aCashRegister.uuid, i);
-                    setRefreshAssinedInventories(!refreshAssinedInventories);
-                    refresh();
-                  }}
-                >
-                  Remove Assignment
-                </Button>
-              </div>
-            ))}
-
           {inventoriesAssing?.map(({ uuid, name }) => {
             return (
               <div key={uuid} className="flex items-center gap-3 justify-between p-3 bg-secondary rounded-lg">
