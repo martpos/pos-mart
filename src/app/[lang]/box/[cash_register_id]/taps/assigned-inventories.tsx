@@ -13,8 +13,7 @@ import { Loader2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
-export function AssignedInventories({ aCashRegister }: { aCashRegister: any }) {
-  const [refreshAssinedInventories, setRefreshAssinedInventories] = useState(false);
+export function AssignedInventories({ aCashRegister }: { aCashRegister: any }) 
   const [inventoriesAssing, setInventoriesAssing] = useState<Pick<inventory, 'uuid' | 'name'>[] | null | undefined>(
     undefined,
   );
@@ -29,7 +28,7 @@ export function AssignedInventories({ aCashRegister }: { aCashRegister: any }) {
       setInventoriesAssing(data.inventory);
     }
     get();
-  }, [aCashRegister, assignInventories, refreshAssinedInventories]);
+  }, [aCashRegister, assignInventories]);
 
   return (
     <div className="flex flex-col gap-3">
