@@ -57,6 +57,15 @@ export const DeleteAssignedInventoryCashRegisterService = async (uuid: string, i
   }
 };
 
+export const removeAssingInventoryFromAllCashRegister = async (inventory_id: string) => {
+  try {
+    const res = await cashRegister.put(`/removeAssingInventoryFromAllCashRegister/`, { inventory_id });
+    return res?.data;
+  } catch (error: any) {
+    return error?.response?.data;
+  }
+};
+
 export const DeleteCashRegisterService = async (uuid: string) => {
   try {
     const res = await cashRegister.delete(`/${uuid}`);

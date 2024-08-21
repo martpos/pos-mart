@@ -48,7 +48,6 @@ export const getInventoriesService = async (querys?: query[] | undefined): Promi
 export const getMultipleInventories = async (ids: string[]): Promise<GetMultipleInventoriesResponse> => {
   try {
     const res = await inventory.post(`/getMultipleInventories`, { ids });
-    console.log(res.data);
     return res.data;
   } catch (error: any) {
     return error?.response?.data;

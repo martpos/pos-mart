@@ -89,11 +89,11 @@ export function DialogForm(props: DialogFormProps) {
           {children}
           <div className="flex gap-3 w-full md:justify-end max-md:justify-between">
             <DialogClose ref={closedButtonRef} asChild>
-              <Button onClick={reset} className="w-full md:w-fit" type="button" variant="secondary">
+              <Button onClick={reset} className="w-full" type="button" variant="secondary">
                 {dialog?.buttons?.closed}
               </Button>
             </DialogClose>
-            <Button className="w-full md:w-fit flex items-center gap-1" type="submit">
+            <Button className="w-full flex items-center gap-1" type="submit">
               {dialog?.buttons?.success}
             </Button>
           </div>
