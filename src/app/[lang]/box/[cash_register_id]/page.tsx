@@ -23,7 +23,7 @@ export default async function Page({ params }: { params: { cash_register_id: str
     return <NotFount />;
   }
 
-  if (aCashRegister) {
+  if (!aCashRegister) {
     return <NotFount />;
   }
 
