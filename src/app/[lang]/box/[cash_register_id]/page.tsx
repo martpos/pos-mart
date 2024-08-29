@@ -11,11 +11,12 @@ import {
 } from '@/components/split-view';
 import { getACashRegisterService } from '@/services';
 import { NotFount } from './not-fount';
-import { Configurations } from './taps';
-import { AssignedInventories } from './taps/assigned-inventories';
-import { Box } from './taps/box';
+import { Configurations } from './components/taps';
+import { AssignedInventories } from './components/taps/assigned-inventories';
+import { Box } from './components/taps/box';
+import { NoContentessage } from './components';
 
-export default async function Page({ params }: { params: { cash_register_id: string } }) {
+export default async function PageMangeBox({ params }: { params: { cash_register_id: string } }) {
   const data = await getACashRegisterService(params.cash_register_id);
   const aCashRegister = data?.cash_register;
 
@@ -44,19 +45,13 @@ export default async function Page({ params }: { params: { cash_register_id: str
         <SplitViewTrigger value="configurations">Configurations</SplitViewTrigger>
       </SplitViewSideBar>
       <SplitViewContent value="cash-closings">
-        <div className="w-full text-muted-foreground gap-1 flex-col h-[400px] flex justify-center items-center">
-          <p className="text-sm">There are still no reports of cash closings</p>
-        </div>
+        <NoContentessage>There are still no reports of cash closings</NoContentessage>
       </SplitViewContent>
       <SplitViewContent value="invoices">
-        <div className="w-full text-muted-foreground gap-1 flex-col h-[400px] flex justify-center items-center">
-          <p className="text-sm">No invoices have been generated in this inventory</p>
-        </div>
+        <NoContentessage>No invoices have been generated in this inventory</NoContentessage>
       </SplitViewContent>
       <SplitViewContent value="products-sold">
-        <div className="w-full text-muted-foreground gap-1 flex-col h-[400px] flex justify-center items-center">
-          <p className="text-sm">No products have been sold in this box</p>
-        </div>
+        <NoContentessage>No products have been sold in this box</NoContentessage>
       </SplitViewContent>
       <SplitViewContent value="assigned-inventories">
         <AssignedInventories aCashRegister={aCashRegister} />
