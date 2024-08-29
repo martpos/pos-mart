@@ -9,8 +9,6 @@
   "editor.minimap.enabled": false,
   "editor.fontLigatures": true,
   "editor.rulers": [120],
-  "editor.fontFamily": "Cascadia code",
-  "terminal.integrated.fontFamily": "Hack Nerd Font",
   "workbench.editor.customLabels.patterns": {
     "*/src/**/*": "${dirname} - ${filename} (${extname}) ",
     "*/*.*": "${filename} (${extname})",
