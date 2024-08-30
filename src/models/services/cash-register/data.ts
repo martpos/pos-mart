@@ -12,7 +12,7 @@ export interface CashRegister {
   updatedAt: string;
 }
 
-export interface StatusMessage {
+interface StatusMessage {
   code: number;
   message: string;
 }

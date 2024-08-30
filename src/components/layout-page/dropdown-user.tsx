@@ -13,15 +13,12 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { useMartSession } from '@/contexts/session';
 import { Check, Languages, LogOut, Moon, Sun, SunMoon } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useParams, usePathname, useRouter } from 'next/navigation';
 import { Button, LogoMart } from '..';
 import { Avatar, AvatarImage } from '../ui/avatar';
-
-export const not_picture_url =
-  'https://res.cloudinary.com/jeffersoncloud/image/upload/v1701628837/photos/e9fqfyuthrjjo9ojcw6p.jpg';
+import { useMartSession } from '@/contexts';
 
 export function DropdownUser() {
   const { session, leaveApp } = useMartSession();
