@@ -1,8 +1,8 @@
-import Link from "next/link";
-import { H2 } from "@/components";
-import { ArrowLeft } from "lucide-react";
-import { CardTypeProduct, DescriptionHeaderCreateProduct } from "./components";
-import { types_product } from "./data";
+import { TypographyH2 } from '@/components';
+import { ArrowLeft } from 'lucide-react';
+import Link from 'next/link';
+import { CardTypeProduct, DescriptionHeaderCreateProduct } from './components';
+import { types_product } from './data';
 
 interface Props {
   params: {
@@ -25,17 +25,12 @@ export default function CreateProduct({ params }: Props) {
             <ArrowLeft className="icon relative right-0 group-hover:right-1 transition-all" />
             <span className="text-sm">Folder</span>
           </Link>
-          <H2>Create Product</H2>
+          <TypographyH2>Create Product</TypographyH2>
           <DescriptionHeaderCreateProduct />
         </section>
         <section className="flex flex-col md:w-[500px] pb-5 lg:w-[700px]">
           {types_product.map((product, i, arr) => (
-            <CardTypeProduct
-              key={product.name}
-              types_product={product}
-              index={i}
-              array={arr}
-            />
+            <CardTypeProduct key={product.name} types_product={product} index={i} array={arr} />
           ))}
         </section>
       </div>

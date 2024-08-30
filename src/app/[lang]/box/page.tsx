@@ -5,7 +5,7 @@ import {
   SplitViewSideBar,
   SplitViewTitle,
   SplitViewTrigger,
-} from '@/components/split-view';
+} from '@/components/compounds/split-view';
 import { Boxes } from './components';
 
 export default function PageCashRegisters() {

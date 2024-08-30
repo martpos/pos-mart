@@ -1,12 +1,12 @@
 'use client';
 
-import { Button, H2, InputSearch, Render } from '@/components';
+import { Button, InputSearch, Render, TypographyH2 } from '@/components';
+import { useSearchInventory } from '@/contexts';
 import { useInventories } from '@/hooks';
 import { documentTitleString } from '@/utilities';
 import { Loader, RotateCw } from 'lucide-react';
 import { useDocumentTitle } from 'usehooks-ts';
 import { ModalCreateInventory } from './modal-create-inventory';
-import { useSearchInventory } from '@/contexts';
 
 export function HeaderInventories() {
   const { inventories, isRefreshingInventories, refreshInventories } = useInventories();
@@ -16,7 +16,7 @@ export function HeaderInventories() {
   return (
     <div className={`flex flex-col z-10 py-3 gap-3 bg-background w-full sticky top-0`}>
       <div className={`flex gap-1 items-center`}>
-        <H2>Inventories</H2>
+        <TypographyH2>Inventories</TypographyH2>
         <span className={`text-base transition-all`}>
           {inventories?.docs?.length ?? 0}/{inventories?.totalDocs ?? 0}
         </span>

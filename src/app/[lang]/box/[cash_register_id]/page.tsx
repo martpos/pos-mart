@@ -8,7 +8,7 @@ import {
   SplitViewSideBar,
   SplitViewTitle,
   SplitViewTrigger,
-} from '@/components/split-view';
+} from '@/components/compounds/split-view';
 import { getACashRegisterService } from '@/services';
 import { NotFount } from './not-fount';
 import { Configurations } from './components/taps';

@@ -1,14 +1,14 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
+import { TypographyH1 } from '@/components/typography';
+import { useDictionary } from '@/contexts';
 import clsx from 'clsx';
 import { ChevronLeft } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
-import { H1 } from '../texts';
-import { Button, Skeleton } from '../ui';
-import { ScrollArea, ScrollBar } from '../ui/scroll-area';
-import { useDictionary } from '@/contexts';
+import { Button, Skeleton } from '../../ui';
+import { ScrollArea, ScrollBar } from '../../ui/scroll-area';
 
 interface Values {
   currentView: string | undefined;
@@ -23,7 +23,7 @@ interface Values {
 }
 
 interface SplitViewProps {
-  children: ReactNode;
+  children?: ReactNode;
   defaultValue?: string | undefined;
   title?: string | undefined;
 }
@@ -140,7 +140,7 @@ export function SplitViewSBHeader({ children }: { children?: ReactNode }) {
 }
 
 export function SplitViewTitle({ children }: { children?: ReactNode }) {
-  return <H1 className="w-full break-words text-wrap whitespace-pre-wrap">{children}</H1>;
+  return <TypographyH1 className="w-full break-words text-wrap whitespace-pre-wrap">{children}</TypographyH1>;
 }
 
 export function SplitViewDescription({ children }: { children?: ReactNode }) {

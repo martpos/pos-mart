@@ -1,14 +1,10 @@
-import Link from "next/link";
-import { H2 } from "@/components";
-import { ArrowLeft } from "lucide-react";
-import { FormCreateBasicProduct } from "./form";
-import { SelectImagen } from "./select-imagen";
+import { TypographyH2 } from '@/components';
+import { ArrowLeft } from 'lucide-react';
+import Link from 'next/link';
+import { FormCreateBasicProduct } from './form';
+import { SelectImagen } from './select-imagen';
 
-export default function PageCreateBasicProduct({
-  params,
-}: {
-  params: { lang: string; inventory_id: string };
-}) {
+export default function PageCreateBasicProduct({ params }: { params: { lang: string; inventory_id: string } }) {
   const url_back = `/${params.lang}/inventory/${params.inventory_id}/create_product`;
   return (
     <div className="w-full flex py-5 flex-col items-center">
@@ -21,7 +17,7 @@ export default function PageCreateBasicProduct({
             <ArrowLeft className="icon relative right-0 group-hover:right-1 transition-all" />
             <span className="text-sm">Select Other Product</span>
           </Link>
-          <H2 className="border-b">Create Basic Product</H2>
+          <TypographyH2 className="border-b">Create Basic Product</TypographyH2>
         </section>
         <section className="flex max-md:flex-col items-start justify-between gap-5 w-full">
           <SelectImagen />
