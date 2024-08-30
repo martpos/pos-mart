@@ -5,4 +5,3 @@ export * from './folder';
 export * from './inventory';
 export * from './search';
 export * from './session';
-export * from './theme-cookie';
