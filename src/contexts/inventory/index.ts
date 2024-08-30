@@ -1,4 +1,4 @@
-export * from './inventory';
-export * from './inventory-actions';
 export * from './inventories';
+export * from './inventory-actions';
+export * from './inventory';
 export * from './search-inventory';

@@ -7,8 +7,6 @@ export * from './split-view-layout';
 export * from './texts';
 export * from './typography';
 export * from './ui';
-export * from './button-loader';
-export * from './data-card';
 export * from './logo-mart';
 export * from './message';
 export * from './not-fount';
