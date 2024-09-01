@@ -13,3 +13,4 @@ export const ENDPOINT_INVENTORY = mre(BASE_URL_INVENTORY_POS, 'inventory');
 export const ENDPOINT_FOLDER = mre(BASE_URL_INVENTORY_POS, 'folder');
 export const ENDPOINT_BASIC_PRODUCT = mre(BASE_URL_INVENTORY_POS, 'basicProduct');
 export const ENDPOINT_CASH_REGISTER = mre(BASE_URL_CASH_REGISTER_POS, 'cash-registers');
+export const ENDPOINT_CASH_CLOSING = mre(BASE_URL_CASH_REGISTER_POS, 'cash-closings');

@@ -11,7 +11,7 @@ import {
 } from '@/components/compounds/split-view';
 import { getACashRegisterService } from '@/services';
 import { NotFount } from './not-fount';
-import { Configurations } from './components/taps';
+import { CashClosings, Configurations } from './components/taps';
 import { AssignedInventories } from './components/taps/assigned-inventories';
 import { Box } from './components/taps/box';
 import { NoContentessage } from './components';
@@ -45,7 +45,7 @@ export default async function PageMangeBox({ params }: { params: { cash_register
         <SplitViewTrigger value="configurations">Configurations</SplitViewTrigger>
       </SplitViewSideBar>
       <SplitViewContent value="cash-closings">
-        <NoContentessage>There are still no reports of cash closings</NoContentessage>
+        <CashClosings mid={aCashRegister.mid} />
       </SplitViewContent>
       <SplitViewContent value="invoices">
         <NoContentessage>No invoices have been generated in this inventory</NoContentessage>
