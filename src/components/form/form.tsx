@@ -88,7 +88,6 @@ export function Form({
       </Render>
       <div className="flex gap-3 w-full justify-between">
         <Button
-          size="sm"
           disabled={isSubmit}
           variant={button_submit.variant}
           className={clsx('flex items-center gap-1', button_submit.cn)}

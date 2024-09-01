@@ -2,14 +2,15 @@
 
 import { Button, Form, H3 } from '@/components';
 import { useDictionary } from '@/contexts';
-import { useCashRegisters } from '@/contexts/cash-registers/cash-registers';
-import { DeleteCashRegisterService, UpdateCashRegisterService } from '@/services';
+import { useBoxesStore, useBoxStore } from '@/store';
+import { Loader } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 export function Configurations({ aCashRegister }: { aCashRegister: any }) {
   const { refresh, push } = useRouter();
   const { lang } = useDictionary();
-  const { refreshBoxes } = useCashRegisters();
+  const { refreshBoxes } = useBoxesStore();
+  const { deleteBox, isDeletingBox, updateBox } = useBoxStore();
 
   return (
     <article className="pb-10 flex flex-col gap-5 w-full">
@@ -18,7 +19,7 @@ export function Configurations({ aCashRegister }: { aCashRegister: any }) {
         <div className="w-full max-w-[500px]">
           <Form
             fnSubmit={async (data) => {
-              await UpdateCashRegisterService(aCashRegister?.uuid, data.name);
+              await updateBox(aCashRegister?.uuid, data.name);
               refresh();
               refreshBoxes();
             }}
@@ -61,15 +62,16 @@ export function Configurations({ aCashRegister }: { aCashRegister: any }) {
             invoice history, products sold and the link to assigned inventories will be permanently deleted.
           </p>
           <Button
+            disabled={isDeletingBox}
             onClick={async () => {
-              await DeleteCashRegisterService(aCashRegister?.uuid);
+              await deleteBox(aCashRegister?.uuid);
               refreshBoxes();
               push(`/${lang}/box?tap=boxes`);
             }}
-            size="sm"
-            className="w-fit"
+            className="w-fit flex gap-1"
             variant="destructive"
           >
+            {isDeletingBox && <Loader className="icon animate-spin" />}
             Delete This Cash Register
           </Button>
         </div>

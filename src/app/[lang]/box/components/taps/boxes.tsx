@@ -1,13 +1,15 @@
-"use client"
+'use client';
 
 import { Button, InputSearch } from '@/components';
-import { ModalCreateBox } from '../modal-create-box';
-import { Loader2, Plus } from 'lucide-react';
+import { useBoxesStore } from '@/store/boxes/boxes-store';
+import { Loader, Loader2, Plus } from 'lucide-react';
 import { CardCashRegister } from '../card-cash-register';
-import { useCashRegisters } from '@/contexts/cash-registers/cash-registers';
+import { ModalCreateBox } from '../modal-create-box';
+import { useBoxStore } from '@/store';
 
 export function Boxes() {
-  const { boxes, dataBoxex } = useCashRegisters();
+  const { boxes, dataBoxes, isLoadingBoxes } = useBoxesStore();
+  const { isCreatingBox } = useBoxStore();
 
   return (
     <div className="flex flex-col gap-3 w-full">
@@ -15,7 +17,7 @@ export function Boxes() {
         <InputSearch />
         <ModalCreateBox>
           <Button className="flex items-center gap-1">
-            <Plus className="icon" />
+            {isCreatingBox ? <Loader className="icon animate-spin" /> : <Plus className="icon" />}
             <span>New Box</span>
           </Button>
         </ModalCreateBox>
@@ -32,14 +34,14 @@ export function Boxes() {
             />
           );
         })}
-        {dataBoxex === undefined && (
+        {isLoadingBoxes && (
           <div className="w-full text-muted-foreground gap-1 flex-col h-[400px] flex justify-center items-center">
             <Loader2 className="animate-spin w-4 h-4" />
           </div>
         )}
-        {dataBoxex?.code === 404 && (
+        {dataBoxes?.code === 404 && (
           <div className="w-full text-muted-foreground gap-1 flex-col h-[400px] flex justify-center items-center">
-            <p className="text-sm">{dataBoxex.message}</p>
+            <p className="text-sm">{dataBoxes.message}</p>
           </div>
         )}
       </div>

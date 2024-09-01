@@ -18,6 +18,7 @@ import { NoContentessage } from './components';
 
 export default async function PageMangeBox({ params }: { params: { cash_register_id: string } }) {
   const data = await getACashRegisterService(params.cash_register_id);
+
   const aCashRegister = data?.cash_register;
 
   if (data?.code === 404) {

@@ -1,7 +1,7 @@
 import { Button, DialogForm } from '@/components';
-import { useCashRegisters } from '@/contexts/cash-registers/cash-registers';
 import { cn } from '@/models';
-import { createCashRegistersService } from '@/services';
+import { useBoxStore } from '@/store';
+import { useBoxesStore } from '@/store/boxes/boxes-store';
 
 export function ModalCreateBox({
   children = (
@@ -10,7 +10,8 @@ export function ModalCreateBox({
     </Button>
   ),
 }: cn) {
-  const { refreshBoxes } = useCashRegisters();
+  const { refreshBoxes } = useBoxesStore();
+  const { createBox } = useBoxStore();
 
   return (
     <DialogForm
@@ -42,7 +43,7 @@ export function ModalCreateBox({
           },
         ],
         async handleSubmit(data) {
-          createCashRegistersService(data.name);
+          createBox(data.name);
           refreshBoxes();
         },
       }}

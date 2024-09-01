@@ -27,6 +27,7 @@ export const getACashRegisterService = async (uuid: string) => {
 export const UpdateCashRegisterService = async (uuid: string, name: string) => {
   try {
     const res = await cashRegister.put(`/edit/${uuid}`, { name });
+    console.log(res.data);
     toast.success(res.data?.message);
     return res?.data;
   } catch (error: any) {
