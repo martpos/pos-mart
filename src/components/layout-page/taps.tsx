@@ -121,7 +121,7 @@ const Tab = ({
           setHoveredTab(null);
         }}
         className={clsx(
-          'relative z-10 flex tracking-tight items-center h-9 cursor-pointer transition-colors px-2.5 text-sm',
+          'relative z-10 whitespace-nowrap text-nowrap flex tracking-tight items-center h-9 cursor-pointer transition-colors px-2.5 text-sm',
           {
             'text-current': activeTab === name || hoveredTab === name,
             'text-[#888]': activeTab !== name && hoveredTab !== name,
