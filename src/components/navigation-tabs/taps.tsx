@@ -141,7 +141,7 @@ const Cursor = ({ position }: { position: Position }) => {
       animate={{
         ...position,
       }}
-      className="absolute z-0 h-9 rounded-md bg-accent"
+      className="absolute z-0 h-9 rounded-md md:bg-accent"
     />
   );
 };
