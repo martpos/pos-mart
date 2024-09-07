@@ -17,7 +17,7 @@ export function LayoutPage({ children }: Props) {
             <DropdownUser />
           </div>
         </header>
-        <div className="w-full px-4 md:px-[24px] border-b">
+        <div className="w-full bg-card px-4 md:px-[24px] border-b">
           <ScrollArea className="w-full flex items-start">
             <SlideTabs />
             <ScrollBar className="opacity-0" orientation="horizontal" />
