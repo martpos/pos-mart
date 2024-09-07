@@ -13,12 +13,12 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { useMartSession } from '@/contexts';
 import { Check, Languages, LogOut, Moon, Sun, SunMoon } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useParams, usePathname, useRouter } from 'next/navigation';
-import { Button, LogoMart } from '..';
+import { LogoMart } from '..';
 import { Avatar, AvatarImage } from '../ui/avatar';
-import { useMartSession } from '@/contexts';
 
 export function DropdownUser() {
   const { session, leaveApp } = useMartSession();
@@ -34,11 +34,9 @@ export function DropdownUser() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="focus:outline-none" asChild>
-        <Button variant="secondary" className="h-10 px-1 border flex items-center gap-3 ml-3 rounded-full">
-          <Avatar className="h-8 w-8 drop-shadow-2xl outline-neutral-500">
-            <AvatarImage src={session?.image} alt="@martpos" />
-          </Avatar>
-        </Button>
+        <Avatar className="h-[35px] w-[35px] cursor-pointer outline-neutral-500">
+          <AvatarImage src={session?.image} alt="@martpos" />
+        </Avatar>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-[250px]" align="end">
         <DropdownMenuLabel className="font-normal text-ellipsis overflow-hidden">

@@ -1,29 +1,26 @@
 import { LogoMart } from '..';
 import { DropdownUser } from './dropdown-user';
-import { SideBar } from './side-bar';
+import { SlideTabs } from './taps';
 import { ValidatePath } from './validate-path';
 
 interface Props {
   children?: React.ReactNode;
 }
 
-const buttons_bar = [
-  { name: 'Sell', href: 'sell' },
-  { name: 'Dashboard', href: 'dashboard' },
-  { name: 'Inventories', href: 'inventory' },
-  { name: 'Cash Register', href: 'box?tap=' },
-];
-
 export function LayoutPage({ children }: Props) {
   return (
     <ValidatePath invalid={children}>
       <div className="flex flex-col items-center h-screen overflow-hidden w-full">
-        <header className="flex max-w-[1800px] w-full justify-between bg-card/50 z-50 sticky top-0 items-center min-h-16 border-b px-4 lg:px-20">
-          <LogoMart />
-          <SideBar buttons={buttons_bar} />
-          <DropdownUser />
+        <header className="bg-card flex flex-col w-full justify-between z-50 sticky top-0 items-center border-b px-[24px]">
+          <div className="w-full px-1 pt-3 pb-1 flex justify-between">
+            <LogoMart size={35} />
+            <DropdownUser />
+          </div>
+          <div className="w-full">
+            <SlideTabs />
+          </div>
         </header>
-        <main className="flex max-w-[1800px] h-full overflow-scroll w-full gap-4 px-4 lg:px-20">{children}</main>
+        <main className="flex h-full overflow-scroll w-full gap-4 px-[24px]">{children}</main>
       </div>
     </ValidatePath>
   );

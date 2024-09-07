@@ -1,12 +1,14 @@
-'use client';
-
-import { useCounterStore } from '@/store/counter-store';
+import { Alert, AlertDescription, AlertTitle } from '@/components';
+import { Info } from 'lucide-react';
 
 export default function Page() {
-  const { count, decrement } = useCounterStore();
   return (
-    <div>
-      dashboard {count} <button onClick={decrement}>minus</button>
+    <div className="w-full h-full flex items-center justify-center">
+      <Alert className="max-w-[400px]">
+        <Info className="h-4 w-4" />
+        <AlertTitle>Working on it</AlertTitle>
+        <AlertDescription>This section will be ready soon</AlertDescription>
+      </Alert>
     </div>
   );
 }
