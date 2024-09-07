@@ -61,7 +61,7 @@ export const SlideTabs = ({ tabs: tabsArray }: SlideTabsProps) => {
         }));
         setHoveredTab(null);
       }}
-      className="relative mx-auto flex w-full"
+      className="relative mx-auto max-md:px-3 flex w-full"
     >
       {tabs.map((tab) => (
         <Tab
