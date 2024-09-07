@@ -1,8 +1,9 @@
 export * from './compounds';
 export * from './dialog-form';
 export * from './form';
+export * from './header-account';
 export * from './input-search';
-export * from './layout-page';
+export * from './navigation-tabs';
 export * from './split-view-layout';
 export * from './texts';
 export * from './typography';
@@ -13,3 +14,4 @@ export * from './not-fount';
 export * from './render';
 export * from './theme-provider';
 export * from './time-ago';
+export * from './validate-path';

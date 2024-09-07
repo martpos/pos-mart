@@ -6,7 +6,16 @@ import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
 import { Dispatch, SetStateAction, useEffect, useMemo, useRef, useState } from 'react';
 
-export const SlideTabs = () => {
+export interface Tab {
+  name: string;
+  href: string;
+}
+
+interface SlideTabsProps {
+  tabs: Tab[];
+}
+
+export const SlideTabs = ({ tabs: tabsArray }: SlideTabsProps) => {
   const [position, setPosition] = useState<Position>({
     left: 0,
     width: 0,
@@ -22,15 +31,7 @@ export const SlideTabs = () => {
   const pathname = usePathname();
   const { lang } = useParams();
 
-  const tabs = useMemo(
-    () => [
-      { name: 'POS', href: '/pos' },
-      { name: 'Dashboard', href: '/dashboard' },
-      { name: 'Inventories', href: '/inventory' },
-      { name: 'Cash Registers', href: '/box' },
-    ],
-    [],
-  );
+  const tabs = useMemo(() => tabsArray, [tabsArray]);
 
   useEffect(() => {
     const activeTab = tabs.find((tab) => `/${lang}${tab.href}` === pathname)?.name || null;
