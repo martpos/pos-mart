@@ -17,7 +17,5 @@ export default function LayoutCashRegister({
     { name: 'Configurations', href: `/box/${params.cash_register_id}?tap=configurations` },
   ];
 
-  console.log(params);
-
   return <NavigationTabs tabs={tabs}>{children}</NavigationTabs>;
 }

@@ -122,7 +122,7 @@ const Tab = ({
           setHoveredTab(null);
         }}
         className={clsx(
-          'relative z-10 whitespace-nowrap text-nowrap flex tracking-tight items-center h-9 cursor-pointer transition-colors px-2.5 text-sm',
+          'relative z-10 whitespace-nowrap text-nowrap flex tracking-tight items-center h-[47px] cursor-pointer transition-colors px-3 text-sm',
           {
             'text-current': activeTab === name || hoveredTab === name,
             'text-[#888]': activeTab !== name && hoveredTab !== name,
@@ -141,7 +141,7 @@ const Cursor = ({ position }: { position: Position }) => {
       animate={{
         ...position,
       }}
-      className="absolute z-0 h-9 rounded-md md:bg-accent"
+      className="absolute z-0 h-[32px] bottom-2 rounded-md md:bg-accent"
     />
   );
 };
@@ -154,7 +154,7 @@ const Border = ({ position }: { position: Position }) => {
         width: position.width,
         opacity: position.opacity,
       }}
-      className="absolute bottom-0 h-[1px] bg-current"
+      className="absolute bottom-0 h-[1.5px] bg-current"
     />
   );
 };
