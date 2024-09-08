@@ -18,7 +18,7 @@ export default function LayoutSystemPOS({
   ];
 
   return (
-    <div>
+    <div className="min-h-screen w-full">
       <HeaderAccount />
       <ValidatePath
         routes={['/box', '/dashboard', '/pos', '/inventory', `/inventory/${params.inventory_id}`]}

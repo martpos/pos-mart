@@ -14,7 +14,7 @@ export function HeaderInventories() {
   const { searchInventory, setSearchValueInventory, clearSearchInventory, isSearchInventory } = useSearchInventory();
 
   return (
-    <div className={`flex flex-col z-10 py-3 gap-3 bg-background w-full sticky top-0`}>
+    <div className={`flex flex-col z-10 py-3 gap-3 bg-background w-full`}>
       <div className={`flex gap-1 items-center`}>
         <TypographyH2>Inventories</TypographyH2>
         <span className={`text-base transition-all`}>

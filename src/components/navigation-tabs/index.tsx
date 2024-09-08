@@ -1,9 +1,10 @@
 'use client';
 
+import { motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { LogoMart, ScrollArea, ScrollBar } from '..';
+import { FooterPage } from '../vercel-footer-columns';
 import { SlideTabs, Tab } from './taps';
-import { motion } from 'framer-motion';
 
 interface Props {
   children?: React.ReactNode;
@@ -47,6 +48,7 @@ export function NavigationTabs({ children, tabs }: Props) {
         </ScrollArea>
       </motion.div>
       <main className="flex h-full min-h-screen w-full gap-4 px-4 md:px-[24px]">{children}</main>
+      <FooterPage />
     </>
   );
 }

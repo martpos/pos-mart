@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import logo_dark from '../../public/logo-mart-dark.svg';
 import logo_light from '../../public/logo-mart-ligth.svg';
+import martposdark from '../../public/mart-pos-logotipo-dark.svg';
+import martposligth from '../../public/mart-pos-logotipo-ligth.svg';
 import { Avatar } from './ui';
 
 interface Props {
@@ -36,4 +38,17 @@ export function LogoMart(props: Props) {
       />
     </Avatar>
   );
+}
+export function MARTPOS(props: Props) {
+  const { size = 25 } = props;
+  const { theme } = useTheme();
+  const [logo, setLogo] = useState(martposligth);
+
+  useEffect(() => {
+    let isInverse = props.inverse ? 'light' : 'dark';
+    const condition_logo = theme === isInverse;
+    setLogo(condition_logo ? martposligth : martposdark);
+  }, [props.inverse, theme]);
+
+  return <Image className={`h-[${size}px] ${props.className}`} src={logo} priority height={size} alt="Logo Mart" />;
 }
