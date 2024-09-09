@@ -35,7 +35,7 @@ export function NavigationTabs({ children, tabs }: Props) {
       <motion.div
         layout
         ref={refTabs}
-        className="w-full flex items-center bg-card sticky top-0 z-20 md:px-[24px] border-b"
+        className="w-full flex items-center dark:bg-card bg-background sticky top-0 z-20 md:px-[24px] border-b"
       >
         {isAtTop && (
           <motion.div className="max-md:hidden" initial={{ x: -30, opacity: 0 }} animate={{ x: 0, opacity: 1 }}>
@@ -47,7 +47,7 @@ export function NavigationTabs({ children, tabs }: Props) {
           <ScrollBar className="opacity-0" orientation="horizontal" />
         </ScrollArea>
       </motion.div>
-      <main className="flex h-full min-h-screen w-full gap-4 px-4 md:px-[24px]">{children}</main>
+      <main className="h-full min-h-screen w-full">{children}</main>
       <FooterPage />
     </>
   );

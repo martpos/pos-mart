@@ -12,7 +12,7 @@ export default function LayoutSystemPOS({
   const tabs = [
     { name: 'POS', href: '/pos' },
     { name: 'Dashboard', href: '/dashboard' },
-    { name: 'Inventories', href: '/inventory' },
+    { name: 'Inventories', href: '/inventories' },
     { name: 'Cash Registers', href: '/box' },
     { name: 'My business', href: '/box' },
   ];
@@ -21,7 +21,7 @@ export default function LayoutSystemPOS({
     <div className="min-h-screen w-full">
       <HeaderAccount />
       <ValidatePath
-        routes={['/box', '/dashboard', '/pos', '/inventory', `/inventory/${params.inventory_id}`]}
+        routes={['/box', '/dashboard', '/pos', '/inventories', `/inventory/${params.inventory_id}`]}
         invalid={children}
       >
         <NavigationTabs tabs={tabs}>{children}</NavigationTabs>
