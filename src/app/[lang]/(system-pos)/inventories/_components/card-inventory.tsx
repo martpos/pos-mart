@@ -1,5 +1,7 @@
 import { TimeAgo, Skeleton } from '@/components';
+import { useDictionary } from '@/contexts';
 import { Box } from 'lucide-react';
+import Link from 'next/link';
 
 interface Props {
   name: string;
@@ -8,8 +10,12 @@ interface Props {
 }
 
 export function CardInventory({ name, uuid, createdAt }: Props) {
+  const { lang } = useDictionary();
   return (
-    <div className="flex max-xl:w-full bg-accent w-[386px] cursor-pointer flex-col dark:bg-card border-[1.5px] border-foreground/10 shadow-sm max-md:active:border-foreground/20 md:hover:border-foreground/20 transition-colors overflow-hidden rounded-lg">
+    <Link
+      href={`/${lang}/inventories/${uuid}`}
+      className="flex max-xl:w-full bg-accent w-[386px] cursor-pointer flex-col dark:bg-card border-[1.5px] border-foreground/10 shadow-sm max-md:active:border-foreground/20 md:hover:border-foreground/20 transition-colors overflow-hidden rounded-lg"
+    >
       <div className="flex flex-col gap-3 text-sm justify-between w-full p-4">
         <div className="flex gap-2 items-center">
           <div className="w-8 h-8 bg-blue-500/20 border-blue-500/80 rounded-md flex items-center justify-center border-2">
@@ -30,7 +36,7 @@ export function CardInventory({ name, uuid, createdAt }: Props) {
           </span>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
 

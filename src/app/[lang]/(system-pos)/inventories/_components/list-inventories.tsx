@@ -1,6 +1,7 @@
 'use client';
 
 import { Card, CardContent } from '@/components';
+import { useSearchInventory } from '@/contexts';
 import { useInventories, useNetworkStatus } from '@/hooks';
 import { WifiOff } from 'lucide-react';
 import { CardInventory, CardLoading } from './card-inventory';
@@ -8,6 +9,8 @@ import { CardInventory, CardLoading } from './card-inventory';
 export function ListInventories() {
   const { inventories } = useInventories();
   const { isOnline } = useNetworkStatus();
+  const { resultsInventory, isSearchInventory } = useSearchInventory();
+  const inventoriesRender = isSearchInventory ? [] : (resultsInventory ?? inventories?.docs);
 
   if (!isOnline && inventories === undefined) {
     return (
@@ -17,7 +20,7 @@ export function ListInventories() {
     );
   }
 
-  if (inventories === undefined) {
+  if (isSearchInventory || inventories === undefined) {
     return (
       <div className="flex flex-wrap gap-6">
         {!isOnline && (
@@ -35,6 +38,14 @@ export function ListInventories() {
     );
   }
 
+  if (resultsInventory?.length === 0) {
+    return (
+      <div className="w-full h-[300px] flex items-center justify-center">
+        <p className="text-[#888] text-sm">Without results</p>
+      </div>
+    );
+  }
+
   if (inventories?.docs?.length === 0) {
     return (
       <div className="w-full h-[300px] flex items-center justify-center">
@@ -46,15 +57,15 @@ export function ListInventories() {
   return (
     <div className="flex flex-wrap gap-6">
       {!isOnline && (
-        <Card className="w-full flex items-center justify-center h-fit shadow-sm p-6">
-          <CardContent className="flex h-full items-center justify-center gap-4">
+        <Card className="w-full rounded-lg flex items-center justify-center h-[150px] shadow-sm p-6">
+          <CardContent className="flex w-full h-full items-center justify-center gap-4">
             <WifiOff className="w-7 h-7 text-muted-foreground" />
             <div className="text-muted-foreground">Check your network connection</div>
           </CardContent>
         </Card>
       )}
-      {inventories &&
-        inventories.docs?.map(({ uuid, name, createdAt }) => {
+      {inventoriesRender &&
+        inventoriesRender?.map(({ uuid, name, createdAt }) => {
           return <CardInventory key={uuid} name={name} uuid={uuid} createdAt={createdAt} />;
         })}
     </div>

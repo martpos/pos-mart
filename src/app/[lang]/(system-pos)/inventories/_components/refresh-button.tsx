@@ -15,12 +15,12 @@ export function RefreshButton() {
         toastNetwork();
       }}
       variant="outline"
-      className="w-10 text-[#888888] min-w-10 h-10 px-0"
+      className="w-10 dark:bg-card bg-accent text-[#888888] min-w-10 h-10 px-0"
     >
       {isRefreshingInventories ? (
-        <Loader className="w-4 h-4 stroke-[1.5px] animate-spin" />
+        <Loader className="w-5 h-5 stroke-[1.5px] animate-spin" />
       ) : (
-        <RefreshCw className="w-4 h-4 stroke-[1.5px]" />
+        <RefreshCw className="w-5 h-5 stroke-[1.5px]" />
       )}
     </Button>
   );

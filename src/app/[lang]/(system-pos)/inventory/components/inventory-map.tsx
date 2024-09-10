@@ -11,8 +11,7 @@ import { NoInventoriesCreated } from './no-inventories';
 export function InventoryMap() {
   const { inventories, inventoriesData, hasMoreInventoriesToLoad, noInventoriesCreated } = useInventories();
   const { resultsInventory, isSearchInventory } = useSearchInventory();
-
-  const inventoriesRender = isSearchInventory ? [] : resultsInventory ?? inventories?.docs;
+  const inventoriesRender = isSearchInventory ? [] : (resultsInventory ?? inventories?.docs);
 
   return (
     <div className="w-full flex flex-col pb-5">

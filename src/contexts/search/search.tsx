@@ -1,37 +1,36 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-"use client";
+'use client';
 
-import { createContext, useContext, useEffect, useState } from "react";
-import { useLocalStorage as useLS } from "usehooks-ts";
-import { PropsSearchProvider, ValuesContext } from "./types";
+import { createContext, useContext, useEffect, useState } from 'react';
+import { PropsSearchProvider, ValuesContext } from './types';
 
 const Context = createContext<ValuesContext<any> | null>(null);
 
 function SearchProvider<ResultsType>(props: PropsSearchProvider<ResultsType>) {
-  const { children, funcSearch, localStorageName = "searchValue" } = props;
+  const { children, funcSearch } = props;
   const [results, setResults] = useState<ResultsType | null>(null);
-  const [searchValue, setSearchValue] = useLS<string>(localStorageName, "");
+  const [searchValue, setSearchValue] = useState<string>('');
   const [isSearch, setIsSearch] = useState(false);
 
   function clearSearch() {
     setResults(null);
-    setSearchValue("");
+    setSearchValue('');
   }
 
   async function startSearch() {
     setResults(null);
-    if (searchValue !== "") {
-      setIsSearch(true);
+    setIsSearch(true);
+    if (searchValue !== '') {
       if (funcSearch) {
         const data = await funcSearch(searchValue);
         setResults(data);
       }
-      setIsSearch(false);
     }
+    setIsSearch(false);
   }
 
   useEffect(() => {
-    if (searchValue === "") {
+    if (searchValue === '') {
       clearSearch();
     }
   }, [searchValue]);
@@ -54,7 +53,7 @@ function SearchProvider<ResultsType>(props: PropsSearchProvider<ResultsType>) {
 
 function useSearch<ResultsType>() {
   const context = useContext(Context);
-  if (!context) throw new Error("useValues must be used within a Provider");
+  if (!context) throw new Error('useValues must be used within a Provider');
   return context as ValuesContext<ResultsType>;
 }
 

@@ -2,7 +2,7 @@
 
 import { Button, Render } from '@/components';
 import { Search, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDebounceCallback } from 'usehooks-ts';
 interface Props {
   name?: string;
@@ -19,14 +19,23 @@ export function InputSearch(props: Props) {
   const [searchInputValue, setSearchInputValue] = useState(value);
 
   const handleSubmitBounce = useDebounceCallback((search: string) => {
-    onSubmit && onSubmit(search);
-  }, 500);
+    if (search !== '') {
+      onSubmit && onSubmit(search);
+    }
+  }, 0);
+
+  useEffect(() => {
+    if (searchInputValue === '') {
+      clear && clear();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchInputValue]);
 
   return (
-    <div className="flex group items-center h-10 w-full rounded-md border border-input bg-transparent text-sm overflow-hidden transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium group-focus-visible:outline-none group-focus-visible:ring-1 group-focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50">
+    <div className="flex group items-center dark:bg-card bg-accent h-10 w-full rounded-md border border-input text-sm overflow-hidden transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium group-focus-visible:outline-none group-focus-visible:ring-1 group-focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50">
       <Button
         variant="ghost"
-        className="px-2 pl-3 focus-visible:ring-0 focus:text-current dark:bg-card bg-accent dark:hover:bg-card hover:bg-accent text-neutral-500 group-hover:text-current"
+        className="px-2 cursor-auto hover:text-neutral-500 pl-3 bg-transparent hover:bg-transparent text-neutral-500 "
       >
         <Search className="w-5 h-5 stroke-[1.5px]" />
       </Button>
@@ -38,7 +47,7 @@ export function InputSearch(props: Props) {
         }}
         value={searchInputValue}
         placeholder={placeholder}
-        className="w-full h-full dark:bg-card placeholder:text-[#888888] focus:outline-none"
+        className="w-full h-full bg-transparent placeholder:text-[#888888] focus:outline-none"
       />
       <Render condition={searchInputValue !== ''}>
         <Button
