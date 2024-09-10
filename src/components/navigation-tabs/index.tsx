@@ -50,12 +50,12 @@ export function NavigationTabs({ children, tabs }: Props) {
             <LogoMart size={30} />
           </motion.div>
         )}
-        <motion.div layout>
-          <ScrollArea className="w-full flex items-start">
+        <ScrollArea className="w-full flex items-start">
+          <motion.div className="w-full" layout>
             <SlideTabs tabs={tabs} />
             <ScrollBar className="opacity-0" orientation="horizontal" />
-          </ScrollArea>
-        </motion.div>
+          </motion.div>
+        </ScrollArea>
       </motion.div>
       <main className="h-full min-h-screen w-full">{children}</main>
       <FooterPage />
