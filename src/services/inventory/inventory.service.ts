@@ -27,7 +27,11 @@ export const searchInventories = async (search: string): Promise<InventoryType[]
     const res = await inventory.get(`/searchInventories${query}`);
     return res.data;
   } catch (error: any) {
-    return error.response.data;
+    console.log(error);
+    return {
+      ...error.response.data,
+      error: true,
+    };
   }
 };
 
@@ -42,7 +46,11 @@ export const getInventoriesService = async (querys?: query[] | undefined): Promi
     const res = await inventory.get(`/inventories${query}`);
     return res.data;
   } catch (error: any) {
-    return error?.response?.data;
+    console.log(error);
+    return {
+      ...error.response.data,
+      error: true,
+    };
   }
 };
 

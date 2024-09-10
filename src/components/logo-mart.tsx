@@ -7,7 +7,6 @@ import logo_dark from '../../public/logo-mart-dark.svg';
 import logo_light from '../../public/logo-mart-ligth.svg';
 import martposdark from '../../public/mart-pos-logotipo-dark.svg';
 import martposligth from '../../public/mart-pos-logotipo-ligth.svg';
-import { Avatar } from './ui';
 
 interface Props {
   size?: number;
@@ -16,28 +15,19 @@ interface Props {
 }
 
 export function LogoMart(props: Props) {
-  const { size = 40 } = props;
+  const { size = 10 } = props;
   const { theme } = useTheme();
-  const [logo, setLogo] = useState(logo_light);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    let isInverse = props.inverse ? 'light' : 'dark';
-    const condition_logo = theme === isInverse;
-    setLogo(condition_logo ? logo_light : logo_dark);
-  }, [props.inverse, theme]);
+    setMounted(true);
+  }, []);
 
-  return (
-    <Avatar className={`w-[${size}px] h-[${size}px]`}>
-      <Image
-        className={`rounded-md aspect-auto w-[${size}px] h-[${size}px] overflow-hidden ${props.className}`}
-        src={logo}
-        priority
-        height={size}
-        width={size}
-        alt="Logo Mart"
-      />
-    </Avatar>
-  );
+  if (!mounted) {
+    return null;
+  }
+
+  return <Image src={theme === 'dark' ? logo_light : logo_dark} width={size} height={size} alt="Logo Mart" />;
 }
 export function MARTPOS(props: Props) {
   const { size = 25 } = props;

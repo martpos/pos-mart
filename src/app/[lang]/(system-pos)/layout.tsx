@@ -2,13 +2,7 @@ import { NavigationTabs } from '@/components';
 import { HeaderAccount } from '@/components/header-account';
 import { ValidatePath } from '@/components/validate-path';
 
-export default function LayoutSystemPOS({
-  children,
-  params,
-}: {
-  children: React.ReactNode;
-  params: { inventory_id: string };
-}) {
+export default function LayoutSystemPOS({ children }: { children: React.ReactNode }) {
   const tabs = [
     { name: 'POS', href: '/pos' },
     { name: 'Dashboard', href: '/dashboard' },
@@ -20,10 +14,7 @@ export default function LayoutSystemPOS({
   return (
     <div className="min-h-screen w-full">
       <HeaderAccount />
-      <ValidatePath
-        routes={['/box', '/dashboard', '/pos', '/inventories', `/inventory/${params.inventory_id}`]}
-        invalid={children}
-      >
+      <ValidatePath routes={['/box', '/dashboard', '/pos', '/inventories', '/inventory']} invalid={children}>
         <NavigationTabs tabs={tabs}>{children}</NavigationTabs>
       </ValidatePath>
     </div>

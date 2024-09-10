@@ -38,14 +38,24 @@ export function NavigationTabs({ children, tabs }: Props) {
         className="w-full flex items-center dark:bg-card bg-background sticky top-0 z-20 md:px-[24px] border-b"
       >
         {isAtTop && (
-          <motion.div className="max-md:hidden" initial={{ x: -30, opacity: 0 }} animate={{ x: 0, opacity: 1 }}>
+          <motion.div
+            className="max-md:hidden"
+            transition={{
+              ease: 'anticipate',
+            }}
+            initial={{ x: -30, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: -30, opacity: 0 }}
+          >
             <LogoMart size={30} />
           </motion.div>
         )}
-        <ScrollArea className="w-full flex items-start">
-          <SlideTabs tabs={tabs} />
-          <ScrollBar className="opacity-0" orientation="horizontal" />
-        </ScrollArea>
+        <motion.div layout>
+          <ScrollArea className="w-full flex items-start">
+            <SlideTabs tabs={tabs} />
+            <ScrollBar className="opacity-0" orientation="horizontal" />
+          </ScrollArea>
+        </motion.div>
       </motion.div>
       <main className="h-full min-h-screen w-full">{children}</main>
       <FooterPage />

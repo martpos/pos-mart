@@ -4,7 +4,6 @@ import { Button, Render } from '@/components';
 import { Search, X } from 'lucide-react';
 import { useState } from 'react';
 import { useDebounceCallback } from 'usehooks-ts';
-
 interface Props {
   name?: string;
   placeholder?: string;
@@ -24,12 +23,12 @@ export function InputSearch(props: Props) {
   }, 500);
 
   return (
-    <div className="flex h-9 w-full rounded-md border border-input bg-transparent text-sm overflow-hidden transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50">
+    <div className="flex group items-center h-10 w-full rounded-md border border-input bg-transparent text-sm overflow-hidden transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium group-focus-visible:outline-none group-focus-visible:ring-1 group-focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50">
       <Button
         variant="ghost"
-        className="px-2 focus-visible:ring-0 focus:text-current bg-card hover:bg-card text-neutral-500 hover:text-current"
+        className="px-2 pl-3 focus-visible:ring-0 focus:text-current dark:bg-card bg-accent dark:hover:bg-card hover:bg-accent text-neutral-500 group-hover:text-current"
       >
-        <Search className="w-4 h-4 stroke-[1.5px]" />
+        <Search className="w-5 h-5 stroke-[1.5px]" />
       </Button>
       <input
         onChange={({ target: { value } }) => {
@@ -39,7 +38,7 @@ export function InputSearch(props: Props) {
         }}
         value={searchInputValue}
         placeholder={placeholder}
-        className="w-full h-full bg-card placeholder:text-[#888888] focus:outline-none"
+        className="w-full h-full dark:bg-card placeholder:text-[#888888] focus:outline-none"
       />
       <Render condition={searchInputValue !== ''}>
         <Button
@@ -49,9 +48,9 @@ export function InputSearch(props: Props) {
           }}
           type="button"
           variant="ghost"
-          className="px-2 focus-visible:ring-0 focus:text-current bg-card hover:bg-card text-neutral-500 hover:text-current"
+          className="min-w-7 w-7 px-0 mr-2 h-7 focus-visible:ring-0 focus:text-current focus:bg-card dark:bg-card bg-accent hover:bg-card text-neutral-500 hover:text-current"
         >
-          <X className="w-5 h-5 stroke-[1.5px]" />
+          <X className="w-4 h-4 stroke-[1.5px]" />
         </Button>
       </Render>
     </div>

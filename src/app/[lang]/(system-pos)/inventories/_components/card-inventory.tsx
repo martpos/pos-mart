@@ -1,4 +1,4 @@
-import { TimeAgo } from '@/components';
+import { TimeAgo, Skeleton } from '@/components';
 import { Box } from 'lucide-react';
 
 interface Props {
@@ -9,25 +9,50 @@ interface Props {
 
 export function CardInventory({ name, uuid, createdAt }: Props) {
   return (
-    <div className="flex max-xl:w-full w-[386px] cursor-pointer flex-col dark:bg-card bg-accent border-[1.5px] max-md:active:border-foreground/30 md:hover:border-foreground/30 transition-colors overflow-hidden rounded-md">
-      <div className="flex flex-col gap-3 bg-background text-sm justify-between w-full p-4">
+    <div className="flex max-xl:w-full bg-accent w-[386px] cursor-pointer flex-col dark:bg-card border-[1.5px] border-foreground/10 shadow-sm max-md:active:border-foreground/20 md:hover:border-foreground/20 transition-colors overflow-hidden rounded-lg">
+      <div className="flex flex-col gap-3 text-sm justify-between w-full p-4">
         <div className="flex gap-2 items-center">
-          <div className="w-10 h-10 rounded-md flex items-center justify-center border dark:bg-card bg-accent">
-            <Box className="w-4 h-4 stroke-1" />
+          <div className="w-8 h-8 bg-blue-500/20 border-blue-500/80 rounded-md flex items-center justify-center border-2">
+            <Box className="w-4 h-4 text-blue-500/80" />
           </div>
-          <div>
+          <div className="flex flex-col">
             <p className="font-bold text-current">{name}</p>
-            <span className="text-[#888]/90">Inventory</span>
+            <span className="text-[#888]">Inventory</span>
           </div>
         </div>
         <div>
           <p className="font-semibold text-[#888]">ID</p>
-          <span className="text-[#888]/90">{uuid}</span>
+          <span className="text-[#888]">{uuid}</span>
         </div>
         <div>
-          <span className="text-[#888]/90">
+          <span className="text-[#888]">
             Created <TimeAgo dateString={createdAt} /> ago
           </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function CardLoading() {
+  return (
+    <div className="flex max-xl:w-full bg-accent w-[386px] cursor-pointer flex-col dark:bg-card border-[1.5px] border-foreground/10 shadow-sm max-md:active:border-foreground/20 md:hover:border-foreground/20 transition-colors overflow-hidden rounded-lg">
+      <div className="flex flex-col gap-3 text-sm justify-between w-full p-4">
+        <div className="flex gap-2 items-center">
+          <div className="w-8 h-8 bg-blue-500/20 border-blue-500/80 rounded-md flex items-center justify-center border-2 animate-pulse">
+            <div className="w-4 h-4 bg-blue-500/80 rounded"></div>
+          </div>
+          <div className="flex flex-col">
+            <Skeleton className="h-4 w-24 rounded" />
+            <Skeleton className="h-3 w-16 rounded mt-1" />
+          </div>
+        </div>
+        <div>
+          <Skeleton className="h-3 w-8 rounded mb-1" />
+          <Skeleton className="h-3 w-32 rounded" />
+        </div>
+        <div>
+          <Skeleton className="h-3 w-40 rounded" />
         </div>
       </div>
     </div>
