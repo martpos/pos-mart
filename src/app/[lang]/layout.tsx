@@ -12,7 +12,7 @@ interface Props {
 export default function RootLang({ children, params }: Readonly<Props>) {
   return (
     <html lang={params.lang ?? defaultLocale}>
-      <body className={GeistSans.className}>
+      <body id="t" className={GeistSans.className}>
         <Provider lang={params.lang}>{children}</Provider>
       </body>
     </html>
