@@ -8,7 +8,7 @@ import { toast } from 'sonner';
 
 interface FolderActionsContextValues {
   updateFolder(data: UpdateFolder): void;
-  createFolder(name: string, inventoryId: string, description?: string): void;
+  createFolder(name: string, inventoryId: string, description?: string): Promise<void>;
   deleteFolder(folderId: string, callback?: () => void): void;
 }
 
@@ -50,7 +50,7 @@ export const FolderActionsProvider = ({ children }: { children: ReactNode }) => 
     });
   }
 
-  function createFolder(name: string, inventoryId: string, description?: string) {
+  async function createFolder(name: string, inventoryId: string, description?: string) {
     if (isCreatingFolder) {
       toast.info('Please wait while the folder is being created.');
       return;

@@ -1,0 +1,34 @@
+import { Skeleton, TimeAgo } from '@/components';
+import { Folder } from 'lucide-react';
+
+export function FolderSkeleton() {
+  return (
+    <div className="flex rounded-md p-2 w-full justify-between h-[55px] items-center">
+      <div className="flex gap-1 items-center">
+        <Skeleton className="w-10 h-10 rounded-md" />
+        <div className="space-y-2">
+          <Skeleton className="h-4 w-24" />
+          <Skeleton className="h-3 w-32" />
+        </div>
+      </div>
+      <Skeleton className="h-4 w-20" />
+    </div>
+  );
+}
+
+export function CardFolder({ name, createdAt, uuid }: { name: string; uuid: string; createdAt: string }) {
+  return (
+    <div className="flex rounded-md cursor-pointer hover:dark:bg-card hover:bg-accent p-2 w-full justify-between h-[55px] items-center">
+      <div className="flex gap-1 items-center">
+        <Folder className="w-10 stroke-1 fill-yellow-500/90 text-yellow-500 h-10" />
+        <div className="text-sm">
+          <p className="font-medium">{name}</p>
+          <span className="text-muted-foreground">{uuid}</span>
+        </div>
+      </div>
+      <span className="text-sm">
+        <TimeAgo dateString={createdAt} /> ago
+      </span>
+    </div>
+  );
+}

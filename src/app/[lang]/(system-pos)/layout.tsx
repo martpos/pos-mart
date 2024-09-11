@@ -2,7 +2,7 @@ import { NavigationTabs } from '@/components';
 import { HeaderAccount } from '@/components/header-account';
 import { ValidatePath } from '@/components/validate-path';
 
-export default function LayoutSystemPOS({ children }: { children: React.ReactNode }) {
+export default function LayoutSystemPOS({ children, params }: { children: React.ReactNode; params: any }) {
   const tabs = [
     { name: 'POS', href: '/pos' },
     { name: 'Dashboard', href: '/dashboard' },
@@ -10,6 +10,8 @@ export default function LayoutSystemPOS({ children }: { children: React.ReactNod
     { name: 'Cash Registers', href: '/box' },
     { name: 'My business', href: '/box' },
   ];
+
+  console.log(params);
 
   return (
     <div className="min-h-screen w-full">

@@ -1,0 +1,13 @@
+export default function PageSettingsInventory() {
+  return (
+    <div className="flex-col w-full flex gap-7">
+      <div className="flex flex-col gap-1">
+        <h2 className="text-2xl font-medium">Settings</h2>
+        <p className="text-sm">Edit and configure this inventory</p>
+      </div>
+      <div className="h-[200px] text-muted-foreground border rounded-md w-full text-sm dark:bg-card bg-accent items-center justify-center flex">
+        Comming soon
+      </div>
+    </div>
+  );
+}
