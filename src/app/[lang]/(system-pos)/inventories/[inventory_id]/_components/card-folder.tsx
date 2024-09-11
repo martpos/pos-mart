@@ -18,15 +18,15 @@ export function FolderSkeleton() {
 
 export function CardFolder({ name, createdAt, uuid }: { name: string; uuid: string; createdAt: string }) {
   return (
-    <div className="flex rounded-md cursor-pointer hover:dark:bg-card hover:bg-accent p-2 w-full justify-between h-[55px] items-center">
+    <div className="flex rounded-md cursor-pointer hover:dark:bg-card hover:bg-accent p-2 w-full overflow-hidden text-ellipsis justify-between h-[55px] items-center">
       <div className="flex gap-1 items-center">
         <Folder className="w-10 stroke-1 fill-yellow-500/90 text-yellow-500 h-10" />
         <div className="text-sm">
           <p className="font-medium">{name}</p>
-          <span className="text-muted-foreground">{uuid}</span>
+          <span className="text-muted-foreground whitespace-nowrap text-ellipsis w-full overflow-hidden">{uuid}</span>
         </div>
       </div>
-      <span className="text-sm">
+      <span className="max-sm:hidden text-sm">
         <TimeAgo dateString={createdAt} /> ago
       </span>
     </div>

@@ -19,7 +19,7 @@ export async function Header({ uuid, lang }: { uuid: string; lang: string }) {
 
   return (
     <div className="w-full border-b dark:bg-card bg-accent">
-      <div className="container flex flex-col gap-7 mx-auto py-7 px-4 lg:px-24">
+      <div className="container w-full flex flex-col gap-7 mx-auto py-7 px-4 lg:px-24">
         <header className="border-b w-full pb-7 flex items-center justify-between">
           <div className="flex w-full flex-col space-y-[-5px] justify-start">
             <Button asChild className="flex w-fit py-0 px-0 items-center transition-all" variant="link">
@@ -49,8 +49,8 @@ export async function Header({ uuid, lang }: { uuid: string; lang: string }) {
             </div>
           </div>
         </header>
-        <div className="flex text-sm max-md:flex-col gap-10 w-full justify-between">
-          <div className="flex gap-12">
+        <div className="flex text-sm max-md:flex-col gap-5 sm:gap-10 w-full justify-between">
+          <div className="flex w-full max-sm:flex-col gap-5 sm:gap-12">
             <div>
               <p className="font-medium text-[#888]">Assignments</p>
               <span className="flex items-center gap-1">
@@ -58,7 +58,7 @@ export async function Header({ uuid, lang }: { uuid: string; lang: string }) {
                 Active
               </span>
             </div>
-            <div>
+            <div className="w-full">
               <p className="font-medium text-[#888]">ID</p>
               <TooltipProvider delayDuration={100} disableHoverableContent>
                 <Tooltip>
@@ -72,7 +72,7 @@ export async function Header({ uuid, lang }: { uuid: string; lang: string }) {
               </TooltipProvider>
             </div>
           </div>
-          <div className="flex gap-12">
+          <div className="flex gap-5 sm:gap-12">
             <TooltipProvider delayDuration={100} disableHoverableContent>
               <Tooltip>
                 <TooltipTrigger>

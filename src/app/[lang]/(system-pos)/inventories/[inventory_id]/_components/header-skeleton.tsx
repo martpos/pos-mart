@@ -4,7 +4,7 @@ import { ArrowLeft, Circle } from 'lucide-react';
 export function HeaderSkeleton() {
   return (
     <div className="w-full border-b dark:bg-card bg-accent">
-      <div className="container flex flex-col gap-7 mx-auto py-7 px-4 md:px-24">
+      <div className="container flex flex-col gap-7 mx-auto py-7 px-4 lg:px-24">
         <header className="border-b w-full pb-7 flex items-center justify-between">
           <div className="flex w-full flex-col space-y-[-5px] justify-start">
             <Button className="flex w-fit py-0 px-0 items-center transition-all" variant="link">
@@ -29,7 +29,7 @@ export function HeaderSkeleton() {
           </div>
         </header>
         <div className="flex text-sm max-md:flex-col gap-10 w-full justify-between">
-          <div className="flex gap-12">
+          <div className="flex max-sm:flex-col gap-5 sm:gap-12">
             <div>
               <Skeleton className="h-4 w-24 mb-1" />
               <div className="flex items-center gap-1">

@@ -27,13 +27,16 @@ export function CopyID({ id }: { id: string }) {
   }, [isCopy]);
 
   return (
-    <span onClick={handleCopy(id)} className="flex transition-all group cursor-pointer items-center gap-1">
-      {id}
+    <div
+      onClick={handleCopy(id)}
+      className="flex transition-all w-full overflow-hidden group cursor-pointer items-center gap-1"
+    >
+      <span className="whitespace-nowrap text-ellipsis overflow-hidden max-sm:w-[200px] md:w-full">{id}</span>
       {isCopy ? (
-        <Check className="w-[14px] text-green-500 h-[14px] stroke-1" />
+        <Check className="min-w-[14px] w-[14px] text-green-500 h-[14px] stroke-1" />
       ) : (
-        <Copy className="w-[14px] group-hover:text-current h-[14px] text-muted-foreground stroke-1" />
+        <Copy className="min-w-[14px] w-[14px] group-hover:text-current h-[14px] text-muted-foreground stroke-1" />
       )}
-    </span>
+    </div>
   );
 }
