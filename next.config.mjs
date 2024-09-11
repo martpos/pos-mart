@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 
 const nextConfig = {
+  experimental: {
+    optimizePackageImports: ['lucide-react', 'zustand', 'framer-motion'],
+  },
   images: {
     remotePatterns: [
       {
@@ -20,7 +23,6 @@ const nextConfig = {
     SERVER_POS_CASH_REGISTER: process.env.SERVER_POS_CASH_REGISTER,
     DEVELOMENT: process.env.DEVELOMENT,
     MART_SECRET_KEY: process.env.MART_SECRET_KEY,
-
   },
   poweredByHeader: false,
   async headers() {
