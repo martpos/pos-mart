@@ -2,7 +2,7 @@ import { getAInventoryService } from '@/services';
 import { cache } from 'react';
 import 'server-only';
 
-export const preload = (id: string) => {
+export const preloadInventory = (id: string) => {
   void getInventory(id);
 };
 

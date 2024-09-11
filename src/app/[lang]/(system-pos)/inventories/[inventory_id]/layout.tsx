@@ -3,7 +3,8 @@ import { DEFAULT_TAPS } from '@/data';
 import { ArrowLeft, PackageSearch } from 'lucide-react';
 import Link from 'next/link';
 import { Header, HeaderSkeleton, SidebarSection } from './_components';
-import { getInventory, preload } from './_utils';
+import { getInventory, preloadInventory } from './_utils/get-inventory';
+import { preloadFolders } from './_utils/get-folders';
 
 interface Props {
   children: React.ReactNode;
@@ -11,7 +12,8 @@ interface Props {
 }
 
 export default async function LayoutInventoryID({ children, params: { inventory_id, lang } }: Props) {
-  preload(inventory_id);
+  preloadInventory(inventory_id);
+  preloadFolders(inventory_id);
   const dataInventory = await getInventory(inventory_id);
 
   if (dataInventory === undefined) {

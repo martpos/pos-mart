@@ -1,6 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { FormEditInventory } from './form-edit-inventory';
-import { getInventory } from '../../_utils';
+import { getInventory } from '../../_utils/get-inventory';
 import { Skeleton } from '@/components';
 
 export async function CardEditInventory({ inventory_id }: { inventory_id: string }) {

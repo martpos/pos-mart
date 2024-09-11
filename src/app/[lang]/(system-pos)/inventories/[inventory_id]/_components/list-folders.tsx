@@ -1,9 +1,9 @@
-import { getInventoryFoldersService } from '@/services';
-import { CardFolder, FolderSkeleton } from './card-folder';
 import clsx from 'clsx';
+import { getFolders } from '../_utils/get-folders';
+import { CardFolder, FolderSkeleton } from './card-folder';
 
 export async function ListFolders({ inventory_id }: { inventory_id: string }) {
-  const folders = await getInventoryFoldersService(inventory_id);
+  const folders = await getFolders(inventory_id);
 
   if (!folders) {
     return [0, 1, 2, 3].map((k) => {
