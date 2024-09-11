@@ -13,7 +13,7 @@ export function CardInventory({ name, uuid, createdAt }: Props) {
   const { lang } = useDictionary();
   return (
     <Link
-      href={`/${lang}/inventories/${uuid}`}
+      href={`/${lang}/inventories/${uuid}/#`}
       className="flex max-xl:w-full bg-accent w-[386px] cursor-pointer flex-col dark:bg-card border-[1.5px] border-foreground/10 shadow-sm max-md:active:border-foreground/20 md:hover:border-foreground/20 transition-colors overflow-hidden rounded-lg"
     >
       <div className="flex flex-col gap-3 text-sm justify-between w-full p-4">

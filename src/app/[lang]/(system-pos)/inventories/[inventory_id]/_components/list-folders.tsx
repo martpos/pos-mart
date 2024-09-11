@@ -1,5 +1,6 @@
 import { getInventoryFoldersService } from '@/services';
 import { CardFolder, FolderSkeleton } from './card-folder';
+import clsx from 'clsx';
 
 export async function ListFolders({ inventory_id }: { inventory_id: string }) {
   const folders = await getInventoryFoldersService(inventory_id);
@@ -19,9 +20,19 @@ export async function ListFolders({ inventory_id }: { inventory_id: string }) {
   }
 
   return (
-    <div className="flex flex-col">
-      {folders?.folders.docs?.map(({ uuid, name, createdAt }) => {
-        return <CardFolder key={uuid} uuid={uuid} name={name} createdAt={createdAt} />;
+    <div className="flex flex-col rounded-md border overflow-hidden">
+      {folders?.folders.docs?.map(({ uuid, name, createdAt }, i, array) => {
+        return (
+          <CardFolder
+            className={clsx('', {
+              'border-b': i !== array.length - 1,
+            })}
+            key={uuid}
+            uuid={uuid}
+            name={name}
+            createdAt={createdAt}
+          />
+        );
       })}
     </div>
   );

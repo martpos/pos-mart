@@ -1,15 +1,18 @@
 import { Button, Skeleton } from '@/components';
 import { ArrowLeft, Circle } from 'lucide-react';
+import Link from 'next/link';
 
-export function HeaderSkeleton() {
+export function HeaderSkeleton({ lang }: { lang: string }) {
   return (
     <div className="w-full border-b dark:bg-card bg-accent">
       <div className="container flex flex-col gap-7 mx-auto py-7 px-4 lg:px-24">
         <header className="border-b w-full pb-7 flex items-center justify-between">
           <div className="flex w-full flex-col space-y-[-5px] justify-start">
-            <Button className="flex w-fit py-0 px-0 items-center transition-all" variant="link">
-              <ArrowLeft className="stroke-[1.5px] w-4 h-4" />
-              All Inventories
+            <Button asChild className="flex w-fit py-0 px-0 items-center transition-all" variant="link">
+              <Link href={`/${lang}/inventories`}>
+                <ArrowLeft className="stroke-[1.5px] w-4 h-4" />
+                All Inventories
+              </Link>
             </Button>
             <div className="flex flex-col w-full gap-1 items-start">
               <div className="flex w-full justify-between items-center">

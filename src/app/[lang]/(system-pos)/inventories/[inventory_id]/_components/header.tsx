@@ -1,27 +1,35 @@
 import { Button, TimeAgo } from '@/components';
-import { getAInventoryService, getInventoryFoldersService } from '@/services';
+import { getAInventoryReturn } from '@/models';
+import { getInventoryFoldersService } from '@/services';
 import { Skeleton, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/ui';
 import { ArrowLeft, Box, Circle, Info } from 'lucide-react';
 import Link from 'next/link';
 import { CopyID } from './copy-id';
 import { HeaderSkeleton } from './header-skeleton';
 
-export async function Header({ uuid, lang }: { uuid: string; lang: string }) {
-  const data = await getAInventoryService(uuid);
+export async function Header({
+  uuid,
+  lang,
+  dataInventory,
+}: {
+  uuid: string;
+  lang: string;
+  dataInventory: getAInventoryReturn;
+}) {
   const folders = await getInventoryFoldersService(uuid);
   const folders_count = folders?.folders.totalDocs;
   const max_folders = 15;
-  const inventory = data?.inventory;
+  const inventory = dataInventory?.inventory;
 
   if (!inventory) {
-    return <HeaderSkeleton />;
+    return <HeaderSkeleton lang={lang} />;
   }
 
   return (
     <div className="w-full border-b dark:bg-card bg-accent">
-      <div className="container w-full flex flex-col gap-7 mx-auto py-7 px-4 lg:px-24">
-        <header className="border-b w-full pb-7 flex items-center justify-between">
-          <div className="flex w-full flex-col space-y-[-5px] justify-start">
+      <div className="container w-full flex flex-col gap-3 mx-auto py-7 px-4 lg:px-24">
+        <header className="w-full pb-7 flex items-center justify-between">
+          <div className="flex w-full flex-col justify-start">
             <Button asChild className="flex w-fit py-0 px-0 items-center transition-all" variant="link">
               <Link href={`/${lang}/inventories`}>
                 <ArrowLeft className="stroke-[1.5px] w-4 h-4" />

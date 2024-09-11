@@ -1,4 +1,5 @@
 import { Skeleton, TimeAgo } from '@/components';
+import clsx from 'clsx';
 import { Folder } from 'lucide-react';
 
 export function FolderSkeleton() {
@@ -16,14 +17,31 @@ export function FolderSkeleton() {
   );
 }
 
-export function CardFolder({ name, createdAt, uuid }: { name: string; uuid: string; createdAt: string }) {
+export function CardFolder({
+  name,
+  createdAt,
+  uuid,
+  className,
+}: {
+  name: string;
+  uuid: string;
+  createdAt: string;
+  className?: string;
+}) {
   return (
-    <div className="flex rounded-md cursor-pointer hover:dark:bg-card hover:bg-accent p-2 w-full overflow-hidden text-ellipsis justify-between h-[55px] items-center">
-      <div className="flex gap-1 items-center">
-        <Folder className="w-10 stroke-1 fill-yellow-500/90 text-yellow-500 h-10" />
-        <div className="text-sm">
+    <div
+      className={clsx(
+        'flex cursor-pointer hover:dark:bg-card hover:bg-accent px-3 p-2 w-full overflow-hidden text-ellipsis justify-between h-[55px] items-center',
+        className,
+      )}
+    >
+      <div className="flex gap-2 items-center">
+        <Folder className="w-7 h-7 stroke-1 fill-yellow-500/90 text-yellow-500 " />
+        <div className="text-sm flex flex-col gap-[-4px]">
           <p className="font-medium">{name}</p>
-          <span className="text-muted-foreground whitespace-nowrap text-ellipsis w-full overflow-hidden">{uuid}</span>
+          <span className="text-muted-foreground text-xs whitespace-nowrap text-ellipsis w-full overflow-hidden">
+            {uuid}
+          </span>
         </div>
       </div>
       <span className="max-sm:hidden text-sm">
