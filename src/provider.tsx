@@ -1,5 +1,3 @@
-'use client';
-
 import { Toaster } from 'sonner';
 import { ThemeProvider } from './components';
 import { MartSessionProvider } from './contexts/session';
