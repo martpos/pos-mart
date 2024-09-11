@@ -38,7 +38,7 @@ export async function Header({ uuid, lang }: { uuid: string; lang: string }) {
                 </div>
                 <div className="text-sm max-md:hidden">
                   <span className="font-medium text-[#888]">Created</span>
-                  <p>
+                  <p className="whitespace-nowrap">
                     <TimeAgo dateString={inventory.createdAt} /> ago
                   </p>
                 </div>
