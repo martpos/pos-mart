@@ -31,11 +31,11 @@ export function CardFolder({
   return (
     <div
       className={clsx(
-        'flex cursor-pointer hover:dark:bg-card hover:bg-accent px-3 p-2 w-full overflow-hidden text-ellipsis justify-between h-[55px] items-center',
+        'flex cursor-pointer dark:bg-card bg-accent group px-3 p-2 w-full overflow-hidden text-ellipsis justify-between h-[55px] items-center',
         className,
       )}
     >
-      <div className="flex gap-2 items-center">
+      <div className="flex relative left-0 delay-300 md:group-hover:left-2 transition-all gap-2 items-center">
         <Folder className="w-7 h-7 stroke-1 fill-yellow-500/90 text-yellow-500 " />
         <div className="text-sm flex flex-col gap-[-4px]">
           <p className="font-medium">{name}</p>
