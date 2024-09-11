@@ -1,55 +1,18 @@
 import { Button, NavigationTabs } from '@/components';
-import { Sidebar } from '@/components/sidebar';
 import { DEFAULT_TAPS } from '@/data';
-import { getAInventoryService } from '@/services';
 import { ArrowLeft, PackageSearch } from 'lucide-react';
 import Link from 'next/link';
-import { Header, HeaderSkeleton } from './_components';
+import { Header, HeaderSkeleton, SidebarSection } from './_components';
+import { getInventory, preload } from './_utils';
 
-export function SidebarSection({
-  children,
-  inventory_id,
-  lang,
-}: {
-  children: React.ReactNode;
-  lang: string;
-  inventory_id: string;
-}) {
-  return (
-    <div className="container flex flex-col gap-7 mx-auto py-7 px-4 lg:px-24">
-      <div className="flex max-md:flex-col gap-7 md:gap-12 w-full">
-        <div className="w-full md:min-w-[150px] md:max-w-[240px]">
-          <Sidebar
-            links={[
-              {
-                label: 'Folders',
-                href: `/${lang}/inventories/${inventory_id}`,
-              },
-              {
-                label: 'Products',
-                href: `/${lang}/inventories/${inventory_id}/products`,
-              },
-              {
-                label: 'Settings',
-                href: `/${lang}/inventories/${inventory_id}/settings`,
-              },
-            ]}
-          />
-        </div>
-        <section className="w-full">{children}</section>
-      </div>
-    </div>
-  );
-}
-
-export default async function LayoutInventoryID({
-  children,
-  params: { inventory_id, lang },
-}: {
+interface Props {
   children: React.ReactNode;
   params: { inventory_id: string; lang: string };
-}) {
-  const dataInventory = await getAInventoryService(inventory_id);
+}
+
+export default async function LayoutInventoryID({ children, params: { inventory_id, lang } }: Props) {
+  preload(inventory_id);
+  const dataInventory = await getInventory(inventory_id);
 
   if (dataInventory === undefined) {
     return (
