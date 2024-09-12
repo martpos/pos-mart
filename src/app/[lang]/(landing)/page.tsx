@@ -10,7 +10,7 @@ export default function Page({}: { params: { lang: string } }) {
       <Spotlight className="-top-40 left-0 md:left-60 md:-top-20 fill-black dark:fill-white" />
       <ContainerScroll
         titleComponent={
-          <div className="h-[350px] md:h-[600px] gap-6 flex flex-col items-center justify-center">
+          <div className="h-[450px] md:h-[600px] gap-6 flex flex-col items-center justify-center">
             <h1 className="text-5xl md:text-5xl lg:text-7xl xl:text-8xl font-semibold max-w-6xl mx-auto text-center mt-6 relative z-20 px-10 pt-6 bg-clip-text text-transparent bg-gradient-to-b from-neutral-800 via-neutral-700 to-neutral-700 dark:from-neutral-800 dark:via-white dark:to-white">
               Take full control of your business instantly
             </h1>
