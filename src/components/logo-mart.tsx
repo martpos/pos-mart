@@ -17,15 +17,6 @@ interface Props {
 export function LogoMart(props: Props) {
   const { size = 10 } = props;
   const { theme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    return null;
-  }
 
   return <Image src={theme === 'dark' ? logo_light : logo_dark} width={size} height={size} alt="Logo Mart" />;
 }

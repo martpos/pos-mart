@@ -1,15 +1,9 @@
-import { Button, LogoMart } from '@/components';
-import Link from 'next/link';
-
-export default function Page({ params: { lang } }: { params: { lang: string } }) {
+export default function Page({}: { params: { lang: string } }) {
   return (
-    <div className="flex w-full h-screen items-center justify-center">
-      <Button asChild>
-        <Link href={`/${lang}/dashboard`}>
-          <LogoMart inverse size={24} />
-          Enter
-        </Link>
-      </Button>
+    <div className="min-h-screen">
+      Lorem ipsum dolor sit, amet consectetur adipisicing elit. Optio, doloribus itaque aperiam mollitia tempora magni
+      commodi perferendis accusantium maxime deserunt illum id atque voluptatum, animi amet soluta iusto eligendi
+      veritatis!
     </div>
   );
 }

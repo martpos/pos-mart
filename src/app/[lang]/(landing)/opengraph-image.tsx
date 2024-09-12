@@ -9,6 +9,20 @@ export const size = {
   height: 630,
 };
 
+export const metadata = {
+  metadataBase: new URL('https://localhost:3001'),
+  alternates: {
+    canonical: '/',
+    languages: {
+      'en-US': '/en-US',
+      'de-DE': '/de-DE',
+    },
+  },
+  openGraph: {
+    images: '/og-image.png',
+  },
+};
+
 export const contentType = 'image/png';
 
 // Image generation
