@@ -12,15 +12,15 @@ export default function Page({}: { params: { lang: string } }) {
         titleComponent={
           <div className="h-[450px] md:h-[600px] gap-6 flex flex-col items-center justify-center">
             <h1 className="text-5xl md:text-5xl lg:text-7xl xl:text-8xl font-semibold max-w-6xl mx-auto text-center mt-6 relative z-20 px-10 pt-6 bg-clip-text text-transparent bg-gradient-to-b from-neutral-800 via-neutral-700 to-neutral-700 dark:from-neutral-800 dark:via-white dark:to-white">
-              Take full control of your business instantly
+              Tome el control total de su negocio al instante
             </h1>
             <h2 className="font-normal text-center text-base md:text-xl text-muted-foreground dark:text-muted-dark px-10 max-w-2xl mx-auto relative z-10">
               <span className="inline-block align-top">
-                Manage every aspect of your business quickly and accurately, from inventory to reporting, all in an
-                instant.
+                Gestione todos los aspectos de su negocio de forma rápida y precisa, desde el inventario hasta los
+                informes, todo en un instante.
               </span>
             </h2>
-            <Button size="lg">Start your Free Trial</Button>
+            <Button size="lg">Comienze ahora</Button>
             <div className="md:h-[50px]"></div>
           </div>
         }
