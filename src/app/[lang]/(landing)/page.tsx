@@ -8,6 +8,13 @@ import { PlansAndPrices } from './_components/plans-and-prices';
 import { WobbleCards } from './_components/scroll-reveal';
 import { Testimonies } from './_components/testimonies';
 import { CTAFinal } from './_components/cta-final';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Mart POS: Tome el control total de su negocio al instante',
+  description:
+    'Gestione todos los aspectos de su negocio de forma rápida y precisa, desde el inventario hasta los informes, todo en un instante.',
+};
 
 export default function Page({}: { params: { lang: string } }) {
   return (
