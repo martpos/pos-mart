@@ -21,8 +21,8 @@ export default function PagePricing() {
         </div>
       </div>
 
-      <div className="flex flex-col pt-10 px-10 gap-14">
-        <div className="flex flex-col gap-5">
+      <div className="flex flex-col pt-10 gap-14">
+        <div className="flex flex-col gap-5 px-10">
           <h2 className="max-w-5xl text-transparent bg-gradient-to-b from-neutral-800 via-neutral-600 to-neutral-900 dark:from-neutral-800 dark:via-white dark:to-white px-8 mx-auto text-center tracking-tight font-medium bg-clip-text text-4xl md:text-5xl md:leading-tight pt-4">
             Lo Que Dicen Nuestros Clientes
           </h2>
