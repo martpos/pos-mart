@@ -35,7 +35,7 @@ export function MobileMenu({ lang, isAuthenticated }: { lang: string; isAuthenti
               <Link href={`/${lang}`} className="text-xl font-medium" onClick={() => setMobileMenuOpen(false)}>
                 Home
               </Link>
-              <Link href={`${lang}/pricing`} className="text-xl font-medium" onClick={() => setMobileMenuOpen(false)}>
+              <Link href={`/${lang}/pricing`} className="text-xl font-medium" onClick={() => setMobileMenuOpen(false)}>
                 Pricing
               </Link>
               {isAuthenticated ? (
