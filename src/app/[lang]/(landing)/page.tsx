@@ -1,26 +1,33 @@
 import { Button } from '@/components';
-import { Spotlight } from '@/components/ui/spotlight';
-import { BenefitsFeatures } from './_components/benefits-cards';
 import { ContainerScroll } from '@/components/ui/container-scroll-animation';
+import { Spotlight } from '@/components/ui/spotlight';
 import Image from 'next/image';
+import { BenefitsFeatures } from './_components/benefits-cards';
+import { FAQ } from './_components/faq';
+import { PlansAndPrices } from './_components/plans-and-prices';
+import { WobbleCards } from './_components/scroll-reveal';
+import { Testimonies } from './_components/testimonies';
+import { CTAFinal } from './_components/cta-final';
 
 export default function Page({}: { params: { lang: string } }) {
   return (
-    <div className="flex flex-col gap-10 md:pt-5 pb-5">
+    <div className="flex flex-col gap-10 md:pt-5">
       <Spotlight className="-top-40 left-0 md:left-60 md:-top-20 fill-black dark:fill-white" />
       <ContainerScroll
         titleComponent={
           <div className="h-[450px] md:h-[600px] gap-6 flex flex-col items-center justify-center">
-            <h1 className="text-5xl md:text-5xl lg:text-7xl xl:text-8xl font-semibold max-w-6xl mx-auto text-center mt-6 relative z-20 px-10 pt-6 bg-clip-text text-transparent bg-gradient-to-b from-neutral-800 via-neutral-700 to-neutral-700 dark:from-neutral-800 dark:via-white dark:to-white">
+            <h1 className="text-5xl md:text-5xl lg:text-7xl xl:text-8xl font-semibold max-w-6xl mx-auto text-center mt-6 relative z-20 px-10 pt-6 bg-clip-text text-transparent bg-gradient-to-b from-neutral-800 via-neutral-600 to-neutral-900 dark:from-neutral-800 dark:via-white dark:to-white">
               Tome el control total de su negocio al instante
             </h1>
-            <h2 className="font-normal text-center text-base md:text-xl text-muted-foreground dark:text-muted-dark px-10 max-w-2xl mx-auto relative z-10">
+            <h2 className="font-normal text-muted-foreground text-center text-base md:text-xl dark:text-muted-dark px-10 max-w-2xl mx-auto relative z-10">
               <span className="inline-block align-top">
                 Gestione todos los aspectos de su negocio de forma rápida y precisa, desde el inventario hasta los
                 informes, todo en un instante.
               </span>
             </h2>
-            <Button size="lg">Comienze ahora</Button>
+            <Button className="min-h-10" size="lg">
+              Empieze Gratis
+            </Button>
             <div className="md:h-[50px]"></div>
           </div>
         }
@@ -34,12 +41,62 @@ export default function Page({}: { params: { lang: string } }) {
           draggable={false}
         />
       </ContainerScroll>
+
       <div className="flex flex-col md:mt-10 px-10 gap-3 md:gap-6">
-        <h2 className="max-w-5xl px-8 mx-auto text-center tracking-tight font-normal bg-clip-text text-3xl md:text-5xl md:leading-tight pt-4">
-          Gestiona tu negocio de manera eficiente
+        <h2 className="max-w-5xl text-transparent bg-gradient-to-b from-neutral-800 via-neutral-600 to-neutral-900 dark:from-neutral-800 dark:via-white dark:to-white px-8 mx-auto text-center tracking-tight font-medium bg-clip-text text-4xl md:text-5xl md:leading-tight pt-4">
+          Gestiona tu negocio de manera eficiente y rapida
         </h2>
         <BenefitsFeatures />
       </div>
+
+      <div className="flex flex-col px-10 gap-14">
+        <div className="flex flex-col gap-5">
+          <h2 className="max-w-5xl text-transparent bg-gradient-to-b from-neutral-800 via-neutral-600 to-neutral-900 dark:from-neutral-800 dark:via-white dark:to-white px-8 mx-auto text-center tracking-tight font-medium bg-clip-text text-4xl md:text-5xl md:leading-tight pt-4">
+            Un mundo lleno de posibilidades
+          </h2>
+          <p className="font-normal text-muted-foreground text-center text-base md:text-xl dark:text-muted-dark px-10 max-w-2xl mx-auto relative z-10">
+            <span className="inline-block align-top">
+              Explora todo lo que Mart POS tiene para ofrecerte. Con funcionalidades avanzadas y fáciles de usar
+            </span>
+          </p>
+        </div>
+        <WobbleCards />
+      </div>
+
+      <div className="w-full dark:bg-black bg-white  dark:bg-grid-white/[0.08] bg-grid-black/[0.1] relative flex items-center justify-center">
+        <div className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
+        <div className="flex w-full relative z-30 flex-col md:mt-10 px-10 gap-3 md:gap-6">
+          <h2 className="max-w-5xl px-8 mx-auto text-center tracking-tight font-mediumtext-4xl md:text-5xl pb-10 md:leading-tight">
+            Elige el Plan Perfecto para tu Negocio
+          </h2>
+          <PlansAndPrices />
+        </div>
+      </div>
+
+      <div className="flex flex-col pt-10 px-10 gap-14">
+        <div className="flex flex-col gap-5">
+          <h2 className="max-w-5xl text-transparent bg-gradient-to-b from-neutral-800 via-neutral-600 to-neutral-900 dark:from-neutral-800 dark:via-white dark:to-white px-8 mx-auto text-center tracking-tight font-medium bg-clip-text text-4xl md:text-5xl md:leading-tight pt-4">
+            Lo Que Dicen Nuestros Clientes
+          </h2>
+          <p className="font-normal text-muted-foreground text-center text-base md:text-xl dark:text-muted-dark px-10 max-w-2xl mx-auto relative z-10">
+            <span className="inline-block align-top">
+              Descubre cómo nuestro sistema pos ha ayudado a negocios como el tuyo a crecer.
+            </span>
+          </p>
+        </div>
+        <Testimonies />
+      </div>
+
+      <div className="flex flex-col items-center pt-8 px-10 gap-8">
+        <div className="flex flex-col gap-5">
+          <h2 className="max-w-5xl font-medium text-transparent bg-gradient-to-b from-neutral-800 via-neutral-600 to-neutral-900 dark:from-neutral-800 dark:via-white dark:to-white px-8 mx-auto text-center tracking-tight bg-clip-text text-4xl md:text-5xl md:leading-tight pt-4">
+            Preguntas Frecuentes (FAQ)
+          </h2>
+        </div>
+        <FAQ />
+      </div>
+
+      <CTAFinal />
     </div>
   );
 }

@@ -1,86 +1,17 @@
 'use client';
 
-import { BentoGrid, BentoGridItem } from '@/components/ui/bento-grid';
 import {
   IconBox,
+  IconBuildingStore,
   IconBuildingWarehouse,
-  IconCash,
+  IconChartPie,
   IconClipboardList,
-  IconFileInvoice,
   IconFolder,
   IconLock,
   IconReceipt,
-  IconShoppingCart,
 } from '@tabler/icons-react';
 
-export function BenefitsBentoGrid() {
-  return (
-    <BentoGrid className="max-w-4xl max-md:auto-rows-auto md:auto-rows-auto space-y-0">
-      {items.map((item, i) => (
-        <BentoGridItem
-          key={i}
-          title={item.title}
-          description={item.description}
-          header={item.header}
-          className={item.className}
-          icon={item.icon}
-        />
-      ))}
-    </BentoGrid>
-  );
-}
-
-const items = [
-  {
-    title: 'Gestión de Inventarios',
-    description: 'Organiza y controla tus productos en tiempo real con facilidad.',
-    header: null,
-    className: 'md:col-span-1 pb-5 md:h-[200px] space-y-1',
-    icon: <IconBuildingWarehouse className="h-4 w-4 text-neutral-500" />,
-  },
-  {
-    title: 'Sistema de Carpetas para Inventarios',
-    description: 'Clasifica y organiza tus productos en carpetas para una gestión más eficiente.',
-    header: null,
-
-    className: 'md:col-span-1 pb-5 md:h-[200px] space-y-1',
-    icon: <IconFolder className="h-4 w-4 text-neutral-500" />,
-  },
-  {
-    title: 'Gestión de Cajas Registradoras',
-    description: 'Asigna y gestiona cajas registradoras, controlando ventas en cada una.',
-    header: null,
-
-    className: 'md:col-span-1 pb-5 md:h-[200px] space-y-1',
-    icon: <IconBox className="h-4 w-4 text-neutral-500" />,
-  },
-  {
-    title: 'Reportes Detallados',
-    description: 'Obtén reportes claros de ventas, inventarios y ganancias en segundos.',
-    header: null,
-
-    className: 'md:col-span-1 pb-5 md:h-[200px] space-y-1',
-    icon: <IconReceipt className="h-4 w-4 text-neutral-500" />,
-  },
-  {
-    title: 'Cobro Rápido y Seguro',
-    description: 'Facilita pagos rápidos y seguros para una mejor experiencia de cliente.',
-    header: null,
-
-    className: 'md:col-span-1 pb-5 md:h-[200px] space-y-1',
-    icon: <IconCash className="h-4 w-4 text-neutral-500" />,
-  },
-  {
-    title: 'Control de Ventas',
-    description: 'Monitorea tus ventas y mejora la eficiencia de tu negocio.',
-    header: null,
-    className: 'md:col-span-1 pb-5 md:h-[200px] space-y-1',
-    icon: <IconShoppingCart className="h-4 w-4 text-neutral-500" />,
-  },
-];
-
 import { cn } from '@/lib/utils';
-import { LightningBoltIcon } from '@radix-ui/react-icons';
 
 export function BenefitsFeatures() {
   const features = [
@@ -111,9 +42,9 @@ export function BenefitsFeatures() {
       icon: <IconReceipt className="h-4 w-4 text-neutral-500" />,
     },
     {
-      title: 'Sistema de Facturación Completo',
-      description: 'Emitir facturas es sencillo y cumple con todas las normativas fiscales.',
-      icon: <IconFileInvoice className="h-4 w-4 text-neutral-500" />,
+      title: 'Gestión de Sucursales y Bodegas',
+      description: 'Asigna bodegas e inventarios a tus sucursales para mejorar la logística y el control de stock.',
+      icon: <IconBuildingStore className="h-4 w-4 text-neutral-500" />,
     },
     {
       title: 'Seguridad en Inventarios y Cajas',
@@ -121,9 +52,9 @@ export function BenefitsFeatures() {
       icon: <IconLock className="h-4 w-4 text-neutral-500" />,
     },
     {
-      title: 'Fácil, Rápido e Intuitivo',
-      description: 'Diseñado para ser fácil de usar, rápido y altamente intuitivo, ideal para todo tipo de usuarios.',
-      icon: <LightningBoltIcon className="h-4 w-4 text-neutral-500" />,
+      title: 'Dashboard con Métricas Profesionales',
+      description: 'Monitorea el rendimiento de tu negocio en tiempo real con métricas avanzadas.',
+      icon: <IconChartPie className="h-4 w-4 text-neutral-500" />,
     },
   ];
 
