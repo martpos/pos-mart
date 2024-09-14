@@ -1,12 +1,7 @@
-'use client';
-
 import { LogoMart, MARTPOS } from '@/components';
-import { useDictionary } from '@/contexts';
 import Link from 'next/link';
 
-export function Footer() {
-  const { lang } = useDictionary();
-
+export function Footer({ lang }: { lang: string }) {
   return (
     <footer className="border-t bg-card">
       <div className="mx-auto max-w-[820px] overflow-hidden px-6 py-5">
