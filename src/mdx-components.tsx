@@ -3,10 +3,8 @@ import Image from 'next/image';
 import { ReactNode } from 'react';
 import { Link } from 'lucide-react';
 
-// Function to create a slug from the heading text
 const slugify = (text: string) => text.toLowerCase().replace(/[^\w]+/g, '-'); // Replace spaces and special chars with hyphens
 
-// Anchor link for the headings
 const HeadingLink = ({ id, children }: { id: string; children: ReactNode }) => (
   <a href={`#${id}`} id={id} className="group hover:text-blue-500 flex items-center gap-1">
     {children}
@@ -19,7 +17,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     h1: ({ children }) => {
       const id = slugify(String(children));
       return (
-        <h1 id={id} className="text-4xl font-semibold mx-auto text-center relative z-20 scroll-mt-[80px]">
+        <h1 id={id} className="text-4xl font-semibold mx-auto relative z-20 scroll-mt-[80px]">
           <HeadingLink id={id}>{children}</HeadingLink>
         </h1>
       );
