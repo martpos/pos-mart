@@ -29,9 +29,9 @@ function intlMiddleware(request: NextRequest) {
   const allowedPaths = [
     `/${locale}`,
     `/${locale}/pricing`,
-    `/${locale}/terms-and-conditions`,
+    `/${locale}/terms`,
     `/${locale}/home`,
-    `/${locale}/policies-and-privacy`,
+    `/${locale}/privacy`,
   ];
 
   if (allowedPaths.includes(request.nextUrl.pathname)) {
