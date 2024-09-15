@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
+import nextMDX from '@next/mdx';
+
+const withMDX = nextMDX();
 
 const nextConfig = {
+  pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx'],
   experimental: {
     optimizePackageImports: ['lucide-react', 'zustand', 'framer-motion'],
   },
@@ -52,4 +56,4 @@ const nextConfig = {
   },
 };
 
-export default nextConfig;
+export default withMDX(nextConfig);
