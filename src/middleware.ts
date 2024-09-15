@@ -26,10 +26,17 @@ function intlMiddleware(request: NextRequest) {
     return NextResponse.redirect(request.nextUrl);
   }
 
-  if (request.nextUrl.pathname === `/${locale}`) {
+  const allowedPaths = [
+    `/${locale}`,
+    `/${locale}/pricing`,
+    `/${locale}/terms-and-conditions`,
+    `/${locale}/home`,
+    `/${locale}/policies-and-privacy`,
+  ];
+
+  if (allowedPaths.includes(request.nextUrl.pathname)) {
     return;
   }
-
   if (!secureToken?.value || !token?.value) {
     const query = `?callback=${encodeURIComponent(callback)}`;
     let urlLocal = `http://localhost:3000/${locale}/login${query}`;
