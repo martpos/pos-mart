@@ -71,6 +71,7 @@
 * {
   letter-spacing: -0.02sem;
   scrollbar-width: none;
+  scroll-behavior: smooth;
 }
 
 .icon {
