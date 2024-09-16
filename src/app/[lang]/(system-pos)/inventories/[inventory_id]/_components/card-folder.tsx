@@ -1,6 +1,7 @@
 import { Skeleton, TimeAgo } from '@/components';
 import clsx from 'clsx';
 import { Folder } from 'lucide-react';
+import Link from 'next/link';
 
 export function FolderSkeleton() {
   return (
@@ -22,14 +23,19 @@ export function CardFolder({
   createdAt,
   uuid,
   className,
+  lang,
+  inventory_id,
 }: {
   name: string;
   uuid: string;
   createdAt: string;
   className?: string;
+  lang: string;
+  inventory_id: string;
 }) {
   return (
-    <div
+    <Link
+      href={`/${lang}/inventories/${inventory_id}/${uuid}#tap`}
       className={clsx(
         'flex cursor-pointer dark:bg-card bg-accent group px-3 p-2 w-full overflow-hidden text-ellipsis justify-between h-[55px] items-center',
         className,
@@ -47,6 +53,6 @@ export function CardFolder({
       <span className="max-sm:hidden text-sm">
         <TimeAgo dateString={createdAt} /> ago
       </span>
-    </div>
+    </Link>
   );
 }

@@ -2,7 +2,7 @@ import clsx from 'clsx';
 import { getFolders } from '../_utils/get-folders';
 import { CardFolder, FolderSkeleton } from './card-folder';
 
-export async function ListFolders({ inventory_id }: { inventory_id: string }) {
+export async function ListFolders({ inventory_id, lang }: { inventory_id: string; lang: string }) {
   const folders = await getFolders(inventory_id);
 
   if (!folders) {
@@ -30,6 +30,8 @@ export async function ListFolders({ inventory_id }: { inventory_id: string }) {
             key={uuid}
             uuid={uuid}
             name={name}
+            lang={lang}
+            inventory_id={inventory_id}
             createdAt={createdAt}
           />
         );

@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { CreateInventoryButton, ListInventories, RefreshButton, SearchInput } from './_components';
+import { CreateInventoryButton, ListInventories, SearchInput } from './_components';
 
 export const metadata: Metadata = {
   title: 'Inventories',

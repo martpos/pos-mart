@@ -2,7 +2,11 @@ import { InputSearch } from '@/components';
 import { Suspense } from 'react';
 import { ButtonCreateFolder, FolderSkeleton, ListFolders } from './_components';
 
-export default function PageInventoryId({ params: { inventory_id } }: { params: { inventory_id: string } }) {
+export default function PageInventoryId({
+  params: { inventory_id, lang },
+}: {
+  params: { inventory_id: string; lang: string };
+}) {
   return (
     <div className="flex-col w-full flex gap-7">
       <div className="flex flex-col gap-1">
@@ -19,7 +23,7 @@ export default function PageInventoryId({ params: { inventory_id } }: { params: 
             return <FolderSkeleton key={k} />;
           })}
         >
-          <ListFolders inventory_id={inventory_id} />
+          <ListFolders lang={lang} inventory_id={inventory_id} />
         </Suspense>
       </div>
     </div>
