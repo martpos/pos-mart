@@ -17,6 +17,7 @@ import { query, queryString } from '@/utilities';
 import { deleteInventoryFolderService } from '../folder/folder.service';
 import { inventoryInstance as inventory } from './inventory.instance';
 import { removeAssingInventoryFromAllCashRegister } from '../cash-register';
+import { cache } from 'react';
 
 inventory.interceptors.request.use(setTokenInterceptor);
 inventory.interceptors.response.use((response) => response, handleAuthErrors);
@@ -35,7 +36,7 @@ export const searchInventories = async (search: string): Promise<InventoryType[]
   }
 };
 
-export const getInventoriesService = async (querys?: query[] | undefined): Promise<GetInventoriesResponse> => {
+export const getInventoriesService = cache(async (querys?: query[] | undefined): Promise<GetInventoriesResponse> => {
   try {
     const query = queryString(
       querys ?? [
@@ -52,7 +53,7 @@ export const getInventoriesService = async (querys?: query[] | undefined): Promi
       error: true,
     };
   }
-};
+});
 
 export const getMultipleInventories = async (ids: string[]): Promise<GetMultipleInventoriesResponse> => {
   try {

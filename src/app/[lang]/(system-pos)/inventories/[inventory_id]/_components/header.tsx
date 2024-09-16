@@ -42,7 +42,7 @@ export async function Header({
                   <div className="min-w-8 w-8 h-8 bg-blue-500/20 border-blue-500/80 rounded-md flex items-center justify-center border-2">
                     <Box className="min-w-4 w-4 h-4 text-blue-500/80" />
                   </div>
-                  <h1 className="w-full text-ellipsis overflow-hidden whitespace-nowrap">{inventory.name}</h1>
+                  <h2 className="w-full text-ellipsis overflow-hidden whitespace-nowrap">{inventory.name}</h2>
                 </div>
                 <div className="text-sm max-md:hidden">
                   <span className="font-medium text-[#888]">Created</span>

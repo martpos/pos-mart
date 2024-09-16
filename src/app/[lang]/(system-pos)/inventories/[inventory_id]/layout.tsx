@@ -11,6 +11,30 @@ interface Props {
   params: { inventory_id: string; lang: string };
 }
 
+export async function generateMetadata({
+  params: { inventory_id },
+}: {
+  params: { inventory_id: string; lang: string };
+}) {
+  const dataInventory = await getInventory(inventory_id);
+
+  if (dataInventory === undefined) {
+    return {
+      title: 'Inventory - Mart POS',
+    };
+  }
+
+  if (dataInventory && dataInventory.code !== 200) {
+    return {
+      title: '404 Inventory not found - Mart POS',
+    };
+  }
+
+  return {
+    title: dataInventory.inventory.name + ' - Mart POS',
+  };
+}
+
 export default async function LayoutInventoryID({ children, params: { inventory_id, lang } }: Props) {
   preloadInventory(inventory_id);
   preloadFolders(inventory_id);

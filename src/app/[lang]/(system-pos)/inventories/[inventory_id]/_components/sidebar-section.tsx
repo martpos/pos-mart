@@ -18,19 +18,24 @@ export function SidebarSection({
               {
                 label: 'Folders',
                 href: `/${lang}/inventories/${inventory_id}`,
+                scroll_id: '#tap',
               },
               {
                 label: 'Products',
                 href: `/${lang}/inventories/${inventory_id}/products`,
+                scroll_id: '#tap',
               },
               {
                 label: 'Settings',
                 href: `/${lang}/inventories/${inventory_id}/settings`,
+                scroll_id: '#tap',
               },
             ]}
           />
         </div>
-        <section className="w-full">{children}</section>
+        <section id="tap" className="w-full scroll-mt-16">
+          {children}
+        </section>
       </div>
     </div>
   );

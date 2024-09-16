@@ -22,7 +22,7 @@ export function CardInventory({ name, uuid, createdAt }: Props) {
             <Box className="w-4 h-4 text-blue-500/80" />
           </div>
           <div className="flex flex-col">
-            <p className="font-bold text-current">{name}</p>
+            <p className="font-medium text-current">{name}</p>
             <span className="text-[#888]">Inventory</span>
           </div>
         </div>

@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 interface LinkType {
   href: string;
   label: string;
+  scroll_id?: string;
 }
 
 export function Sidebar({ links }: { links?: LinkType[] }) {
@@ -17,10 +18,10 @@ export function Sidebar({ links }: { links?: LinkType[] }) {
         links.map((link) => (
           <Link
             key={link.href}
-            href={link.href}
-            className={`block px-3 py-2 text-sm font-medium rounded-md transition-colors duration-100 ${
+            href={link.href + link.scroll_id ?? ''}
+            className={`block px-3 py-2 text-sm rounded-md transition-colors duration-100 ${
               pathname === link.href
-                ? 'text-current md:hover:bg-secondary'
+                ? 'text-current dark:text-primary md:hover:bg-secondary'
                 : 'text-muted-foreground md:hover:bg-secondary'
             }`}
           >

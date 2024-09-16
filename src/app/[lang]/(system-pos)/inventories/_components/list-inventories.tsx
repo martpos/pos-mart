@@ -2,17 +2,18 @@
 
 import { Card, CardContent } from '@/components';
 import { useSearchInventory } from '@/contexts';
-import { useInventories, useNetworkStatus } from '@/hooks';
+import { useNetworkStatus } from '@/hooks';
+import { useInventoriesStore } from '@/store';
 import { WifiOff } from 'lucide-react';
 import { CardInventory, CardLoading } from './card-inventory';
 
 export function ListInventories() {
-  const { inventories } = useInventories();
+  const { inventories, isLoadingInventories } = useInventoriesStore();
   const { isOnline } = useNetworkStatus();
   const { resultsInventory, isSearchInventory } = useSearchInventory();
-  const inventoriesRender = isSearchInventory ? [] : (resultsInventory ?? inventories?.docs);
+  const inventoriesRender = isSearchInventory ? [] : (resultsInventory ?? inventories);
 
-  if (!isOnline && inventories === undefined) {
+  if (!isOnline && isLoadingInventories) {
     return (
       <div className="w-full h-[300px] flex items-center justify-center">
         <p className="text-[#888] text-sm">You are not connected to a network</p>
@@ -20,7 +21,7 @@ export function ListInventories() {
     );
   }
 
-  if (isSearchInventory || inventories === undefined) {
+  if (isSearchInventory || isLoadingInventories) {
     return (
       <div className="flex flex-wrap gap-6">
         {!isOnline && (
@@ -46,7 +47,7 @@ export function ListInventories() {
     );
   }
 
-  if (inventories?.docs?.length === 0) {
+  if (inventories?.length === 0) {
     return (
       <div className="w-full h-[300px] flex items-center justify-center">
         <p className="text-[#888] text-sm">No inventories found.</p>

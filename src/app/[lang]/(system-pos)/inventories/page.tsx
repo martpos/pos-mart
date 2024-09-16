@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 export default function PageInventories() {
   return (
     <div className="flex flex-col pb-7 gap-7 w-full h-full">
-      <header className="border-b dark:bg-card bg-background py-10">
+      <header className="border-b dark:bg-card bg-accent py-10">
         <div className="container mx-auto px-4 lg:px-24">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-10">
             <div className="flex flex-col gap-4 flex-grow w-full sm:w-auto">
@@ -22,7 +22,6 @@ export default function PageInventories() {
       </header>
       <div className="container flex flex-col gap-7 mx-auto px-4 lg:px-24">
         <div className="flex gap-3">
-          <RefreshButton />
           <SearchInput />
         </div>
         <ListInventories />
