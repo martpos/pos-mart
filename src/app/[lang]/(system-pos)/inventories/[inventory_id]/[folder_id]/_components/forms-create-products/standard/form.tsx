@@ -59,6 +59,8 @@ export function FormStandardProduct() {
   const formWatch = form.watch();
 
   async function onSubmit(values: yup.InferType<typeof formStandardSchema>) {
+    console.log('Submitting form data:');
+
     const temporary_discount = {
       discount_amount: values.discount_amount ?? 0,
       expiration_date: expirationDate ?? new Date(),
@@ -169,7 +171,7 @@ export function FormStandardProduct() {
             <Label htmlFor="main_image">Main Image</Label>
             <AlertDialog>
               <AlertDialogTrigger asChild>
-                <Button className="text-blue-500 p-0 h-fit" variant="link">
+                <Button type="button" className="text-blue-500 p-0 h-fit" variant="link">
                   Clear all
                 </Button>
               </AlertDialogTrigger>
@@ -263,7 +265,7 @@ export function FormStandardProduct() {
               <FormItem>
                 <FormLabel>Initial Price</FormLabel>
                 <FormControl>
-                  <Input type="number" min={0} step="0.01" placeholder="0" {...field} />
+                  <Input type="number" min={0} step="0.01" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -281,9 +283,7 @@ export function FormStandardProduct() {
                       value: 'Percent',
                     }}
                     type="number"
-                    max={100}
                     min={0}
-                    placeholder="0"
                     {...field}
                   />
                 </FormControl>
@@ -298,7 +298,7 @@ export function FormStandardProduct() {
               <FormItem>
                 <FormLabel>Final Price + IVA</FormLabel>
                 <FormControl>
-                  <Input type="number" min={0} step="0.01" placeholder="0" {...field} />
+                  <Input type="number" min={0} step="0.01" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -311,7 +311,7 @@ export function FormStandardProduct() {
               <FormItem>
                 <FormLabel>Available Quantity</FormLabel>
                 <FormControl>
-                  <Input type="number" min={0} placeholder="1" {...field} />
+                  <Input type="number" min={0} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -324,7 +324,7 @@ export function FormStandardProduct() {
               <FormItem>
                 <FormLabel>Low Stock Threshold</FormLabel>
                 <FormControl>
-                  <Input type="number" min={0} placeholder="1" {...field} />
+                  <Input type="number" min={0} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -340,7 +340,6 @@ export function FormStandardProduct() {
                   <Input
                     min={0}
                     type="number"
-                    placeholder="Scan Code"
                     icon={{
                       value: 'ScanBarcode',
                     }}
@@ -385,7 +384,7 @@ export function FormStandardProduct() {
                   <FormItem>
                     <FormLabel>Amount</FormLabel>
                     <FormControl>
-                      <Input type="number" min={0} step="0.01" defaultValue="0" {...field} />
+                      <Input type="number" min={0} step="0.01" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -457,7 +456,7 @@ export function FormStandardProduct() {
         </div>
 
         <div className="flex gap-3 items-center">
-          <Button variant="outline" className="w-full">
+          <Button type="button" variant="outline" className="w-full">
             Preview
           </Button>
           <Button type="submit" className="w-full">
