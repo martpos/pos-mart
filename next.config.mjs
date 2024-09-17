@@ -15,6 +15,7 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ['lucide-react', 'zustand', 'framer-motion'],
   },
+  transpilePackages: ['lucide-react'],
   typescript: {
     ignoreBuildErrors: false,
   },

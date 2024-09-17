@@ -89,7 +89,7 @@ export function NormalProductForm() {
           )}
         </div>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 min-[320px]:grid-cols-2 gap-4">
         <div className="space-y-2">
           <Label htmlFor="name">Name</Label>
           <Input id="name" placeholder="Whole Milk" />
@@ -100,23 +100,26 @@ export function NormalProductForm() {
         </div>
         <div className="space-y-2">
           <Label htmlFor="initial_price">Initial Price</Label>
-          <Input id="initial_price" type="number" step="0.01" placeholder="0.70" />
+          <Input id="initial_price" type="number" step="0.01" placeholder="70" />
         </div>
         <div className="space-y-2">
           <Label htmlFor="vat">IVA</Label>
           <Input
             icon={{
               value: 'Percent',
+              className: 'w-3 h-3',
             }}
             id="vat"
             type="number"
             step="0.01"
-            placeholder="19"
+            max={100}
+            min={0}
+            placeholder="0"
           />
         </div>
         <div className="space-y-2">
           <Label htmlFor="final_price">Final Price + IVA</Label>
-          <Input id="final_price" type="number" step="0.01" placeholder="1.00" />
+          <Input id="final_price" type="number" step="0.01" placeholder="70" />
         </div>
         <div className="space-y-2">
           <Label htmlFor="available_quantity">Available Quantity</Label>
@@ -128,7 +131,13 @@ export function NormalProductForm() {
         </div>
         <div className="space-y-2">
           <Label htmlFor="barcode">Barcode</Label>
-          <Input id="barcode" placeholder="012345678901" />
+          <Input
+            id="barcode"
+            placeholder="Scan Code"
+            icon={{
+              value: 'ScanBarcode',
+            }}
+          />
         </div>
       </div>
 

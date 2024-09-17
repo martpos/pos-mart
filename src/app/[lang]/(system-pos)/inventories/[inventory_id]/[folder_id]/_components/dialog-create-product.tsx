@@ -44,18 +44,18 @@ export function DialogCreateProduct() {
           <div className="space-y-3">
             <DialogClose
               onClick={handleClickSheetNormalProduct}
-              className="w-full cursor-pointer bg-blue-500/5 hover:bg-blue-500/20 transition-colors border flex gap-3 items-center rounded-2xl border-blue-500/50 p-3"
+              className="w-full cursor-pointer bg-blue-500/5 hover:bg-blue-500/20 transition-colors border flex gap-3 items-center rounded-lg border-blue-500/50 p-3"
             >
-              <Layers className="w-5 h-5 text-blue-500" />
-              <span className="font-medium">Normal Product</span>
+              <Layers className="w-4 h-4 text-blue-500" />
+              <span className="text-sm">Normal Product</span>
             </DialogClose>
-            <div className="w-full cursor-not-allowed bg-neutral-500/5 transition-colors border border-muted flex gap-3 items-center rounded-2xl p-3">
-              <PackageOpen className="w-5 h-5 text-neutral-500" />
-              <span className="font-medium">Unit/Box Product</span>
+            <div className="w-full cursor-not-allowed bg-neutral-500/5 transition-colors border border-muted flex gap-3 items-center rounded-lg p-3">
+              <PackageOpen className="w-4 h-4 text-neutral-500" />
+              <span className="text-sm">Unit/Box Product</span>
             </div>
-            <div className="w-full cursor-not-allowed bg-neutral-500/5 transition-colors border border-muted flex gap-3 items-center rounded-2xl p-3">
-              <Weight className="w-5 h-5 text-neutral-500" />
-              <span className="font-medium">Bulk Product</span>
+            <div className="w-full cursor-not-allowed bg-neutral-500/5 transition-colors border border-muted flex gap-3 items-center rounded-lg p-3">
+              <Weight className="w-4 h-4 text-neutral-500" />
+              <span className="text-sm">Bulk Product</span>
             </div>
           </div>
         </DialogContent>
@@ -64,9 +64,9 @@ export function DialogCreateProduct() {
         <SheetTrigger ref={refSheetNormalProduct} className="hidden" />
         <SheetContent side={side}>
           <SheetHeader>
-            <SheetTitle>Create Normal Producto</SheetTitle>
+            <SheetTitle>Create Normal Product</SheetTitle>
             <SheetDescription>
-              Create basic products quickly and easily. Ideal for adding common items and managing inventory without
+              Basic products quickly and easily. Ideal for adding common items and managing inventory without
               complications.
             </SheetDescription>
           </SheetHeader>

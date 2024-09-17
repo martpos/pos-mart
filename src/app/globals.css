@@ -80,6 +80,10 @@
   stroke-width: 1.5px;
 }
 
+.lucide {
+  stroke-width: 1px;
+}
+
 h1 {
   font-size: 2.25rem /* 36px */;
   line-height: 2.5rem /* 40px */;
