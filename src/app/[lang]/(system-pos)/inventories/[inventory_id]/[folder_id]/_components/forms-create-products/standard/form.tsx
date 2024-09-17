@@ -189,7 +189,7 @@ export function FormStandardProduct() {
               </AlertDialogContent>
             </AlertDialog>
           </div>
-          <div className="mt-2 flex items-center justify-center border-2 border-dashed border-muted rounded-lg p-6">
+          <div className="mt-2 flex items-center justify-center border-2 border-dashed dark:border-muted/50 rounded-lg p-6">
             {mainImage ? (
               <div className="relative">
                 <Image
@@ -439,7 +439,7 @@ export function FormStandardProduct() {
             ))}
             {additionalImages.length <= 5 && (
               <div
-                className="aspect-square flex items-center justify-center border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-primary transition-colors"
+                className="aspect-square flex items-center justify-center border-2 border-dashed dark:border-muted/50 rounded-lg cursor-pointer hover:border-primary transition-colors"
                 onClick={() => document.getElementById('additional_images')?.click()}
               >
                 <Plus className="w-8 h-8 text-muted-foreground" />

@@ -25,7 +25,7 @@ export async function Header({
   }
 
   return (
-    <div className="w-full border-b dark:bg-card bg-accent">
+    <div className="w-full border-b dark:border-muted/50 dark:bg-card bg-accent">
       <div className="container w-full flex flex-col gap-3 mx-auto py-7 px-4 lg:px-24">
         <header className="w-full pb-7 flex items-center justify-between">
           <div className="flex w-full flex-col justify-start">

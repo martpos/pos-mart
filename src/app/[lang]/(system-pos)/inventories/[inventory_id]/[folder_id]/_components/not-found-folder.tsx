@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 export function NotFoundFolder({ lang, inventory_id }: { lang: string; inventory_id: string }) {
   return (
-    <div className="flex flex-col items-center justify-center w-full dark:bg-card bg-accent border rounded-lg min-h-[50vh] gap-6">
+    <div className="flex flex-col items-center justify-center w-full dark:bg-card bg-accent border dark:border-muted/50 rounded-lg min-h-[50vh] gap-6">
       <div className="flex flex-col items-center justify-center w-full gap-3">
         <div className="relative">
           <Folder className="w-20 h-20 stroke-1 fill-yellow-500/90 text-yellow-500" />

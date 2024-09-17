@@ -5,7 +5,7 @@ import { LogoMart, MARTPOS } from './logo-mart';
 
 export function FooterPage() {
   return (
-    <footer className="border-t bg-card">
+    <footer className="border-t dark:border-muted/50 bg-card">
       <div className="mx-auto max-w-[820px] overflow-hidden px-6 py-5">
         <div className="flex mb-6">
           <Link href="#" className="flex items-center space-x-2">

@@ -4,9 +4,9 @@ import Link from 'next/link';
 
 export function HeaderSkeleton({ lang }: { lang: string }) {
   return (
-    <div className="w-full border-b dark:bg-card bg-accent">
+    <div className="w-full border-b dark:border-muted/50 dark:bg-card bg-accent">
       <div className="container flex flex-col gap-7 mx-auto py-7 px-4 lg:px-24">
-        <header className="border-b w-full pb-7 flex items-center justify-between">
+        <header className="border-b dark:border-muted/50 w-full pb-7 flex items-center justify-between">
           <div className="flex w-full flex-col space-y-[-5px] justify-start">
             <Button asChild className="flex w-fit py-0 px-0 items-center transition-all" variant="link">
               <Link href={`/${lang}/inventories`}>
@@ -17,7 +17,7 @@ export function HeaderSkeleton({ lang }: { lang: string }) {
             <div className="flex flex-col w-full gap-1 items-start">
               <div className="flex w-full justify-between items-center">
                 <div className="flex w-full gap-1 items-center">
-                  <div className="w-8 h-8 bg-blue-500/20 border-blue-500/80 rounded-md flex items-center justify-center border-2 animate-pulse">
+                  <div className="w-8 h-8 bg-blue-500/20 rounded-md flex items-center justify-center animate-pulse">
                     <div className="w-4 h-4 bg-blue-500/80 rounded"></div>
                   </div>
                   <Skeleton className="h-6 w-40" />
