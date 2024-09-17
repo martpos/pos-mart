@@ -44,7 +44,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
         </h3>
       );
     },
-    p: ({ children }) => <p className="font-normal text-primary/90 text-base mx-auto my-4">{children}</p>,
+    p: ({ children }) => <p className="font-normal text-justify text-primary/90 text-base my-4">{children}</p>,
     ul: ({ children }) => (
       <ul className="list-disc list-inside my-4 space-y-2 pl-4 md:pl-6 text-muted-foreground dark:text-neutral-400">
         {children}
