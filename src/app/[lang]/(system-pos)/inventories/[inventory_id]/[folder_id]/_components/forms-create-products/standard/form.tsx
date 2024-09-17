@@ -1,0 +1,437 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+'use client';
+
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+import { Button } from '@/components/ui/button';
+import { Calendar } from '@/components/ui/calendar';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Textarea } from '@/components/ui/textarea';
+import { cn } from '@/lib/utils';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { format } from 'date-fns';
+import { CalendarIcon, Image as ImageIcon, Plus, X } from 'lucide-react';
+import Image from 'next/image';
+import { useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { useLocalStorage } from 'usehooks-ts';
+import { z } from 'zod';
+import { defaultStandardProduct, formStandardSchema, StandardProductType } from './models';
+
+const storageName = 'form-standard-product';
+
+export function FormStandardProduct() {
+  const [data, _] = useLocalStorage<StandardProductType>(storageName, defaultStandardProduct);
+  const [mainImage, setMainImage] = useState<string | null>(data.main_image);
+  const [additionalImages, setAdditionalImages] = useState<string[]>(data.additional_images);
+  const [expirationDate, setExpirationDate] = useState<Date | undefined>(new Date('2024-10-01'));
+  const [hasDiscount, setHasDiscount] = useState(false);
+
+  const form = useForm<z.infer<typeof formStandardSchema>>({
+    resolver: zodResolver(formStandardSchema),
+    defaultValues: {
+      name: data.name,
+      category: data.category,
+      initial_price: data.initial_price,
+      iva: data.iva,
+      final_price: data.final_price,
+      available_quantity: data.available_quantity,
+      low_stock_threshold: data.low_stock_threshold,
+      barcode: data.barcode,
+      discount_amount: data.temporary_discount?.discount_amount,
+      description: data.description,
+    },
+  });
+
+  const formWatch = form.watch();
+
+  async function onSubmit(_values: z.infer<typeof formStandardSchema>) {
+    console.log('Submitting form data:', data);
+  }
+
+  const handleMainImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setMainImage(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleAdditionalImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setAdditionalImages([...additionalImages, reader.result as string]);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleClearForm = () => {
+    if (typeof window !== 'undefined') {
+      window.localStorage.removeItem(storageName);
+    }
+
+    setHasDiscount(false);
+    setExpirationDate(new Date('2024-10-01'));
+    setAdditionalImages([]);
+    setMainImage(null);
+
+    form.reset(defaultStandardProduct);
+  };
+
+  const removeAdditionalImage = (index: number) => {
+    setAdditionalImages(additionalImages.filter((_, i) => i !== index));
+  };
+
+  useEffect(() => {
+    const temporary_discount = {
+      discount_amount: formWatch.discount_amount ?? 0,
+      expiration_date: expirationDate ?? new Date(),
+    };
+
+    const standardProductData: StandardProductType = {
+      name: formWatch.name,
+      category: formWatch.category,
+      initial_price: formWatch.initial_price,
+      iva: formWatch.iva,
+      final_price: formWatch.final_price,
+      available_quantity: formWatch.available_quantity,
+      low_stock_threshold: formWatch.low_stock_threshold,
+      barcode: formWatch.barcode || undefined,
+      description: formWatch.description || undefined,
+      temporary_discount: hasDiscount ? temporary_discount : null,
+      main_image: mainImage,
+      additional_images: additionalImages,
+    };
+
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(storageName, JSON.stringify(standardProductData));
+    }
+  }, [additionalImages.length, expirationDate, formWatch, hasDiscount, mainImage]);
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8 max-w-2xl px-1 mx-auto py-5 rounded-lg">
+        {/* Main Image */}
+        <div className="space-y-2">
+          <div className="flex justify-between w-full">
+            <Label htmlFor="main_image">Main Image</Label>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button className="text-blue-500 p-0 h-fit" variant="link">
+                  Clear all
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>{"You're sure?"}</AlertDialogTitle>
+                  <AlertDialogDescription>This action will clear the form to start again.</AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel className="w-full sm:w-fit">Cancel</AlertDialogCancel>
+                  <AlertDialogAction className="w-full sm:w-fit" onClick={handleClearForm}>
+                    Clear all
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </div>
+          <div className="mt-2 flex items-center justify-center border-2 border-dashed border-muted rounded-lg p-6">
+            {mainImage ? (
+              <div className="relative">
+                <Image
+                  width={192}
+                  height={192}
+                  src={mainImage}
+                  alt="Main product"
+                  className="max-h-48 rounded aspect-square overflow-hidden object-cover"
+                />
+                <Button
+                  size="icon"
+                  variant="destructive"
+                  className="absolute -top-2 -right-2 w-6 h-6"
+                  onClick={() => setMainImage(null)}
+                >
+                  <X className="w-4 h-4" />
+                </Button>
+              </div>
+            ) : (
+              <label htmlFor="main_image" className="text-center cursor-pointer">
+                <ImageIcon className="mx-auto h-12 w-12 text-muted-foreground" />
+                <div className="mt-4 flex text-sm leading-6 text-muted-foreground">
+                  <div className="relative cursor-pointer rounded-md font-semibold text-primary hover:text-primary-dark">
+                    <span>Upload a file</span>
+                    <input
+                      id="main_image"
+                      type="file"
+                      accept="image/*"
+                      className="sr-only focus:outline-none focus:ring-0 focus:border-none"
+                      onChange={handleMainImageUpload}
+                    />
+                  </div>
+                  <p className="pl-1">or drag and drop</p>
+                </div>
+                <div className="text-xs leading-5 text-muted-foreground">PNG, JPG, GIF up to 10MB</div>
+              </label>
+            )}
+          </div>
+        </div>
+
+        {/* Inputs */}
+        <div className="grid grid-cols-1 min-[320px]:grid-cols-2 gap-4">
+          <FormField
+            control={form.control}
+            name="name"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Name</FormLabel>
+                <FormControl>
+                  <Input {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="category"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Category</FormLabel>
+                <FormControl>
+                  <Input {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="initial_price"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Initial Price</FormLabel>
+                <FormControl>
+                  <Input type="number" min={0} step="0.01" placeholder="0" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="iva"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>IVA</FormLabel>
+                <FormControl>
+                  <Input
+                    icon={{
+                      value: 'Percent',
+                    }}
+                    type="number"
+                    max={100}
+                    min={0}
+                    placeholder="0"
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="final_price"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Final Price + IVA</FormLabel>
+                <FormControl>
+                  <Input type="number" min={0} step="0.01" placeholder="0" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="available_quantity"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Available Quantity</FormLabel>
+                <FormControl>
+                  <Input type="number" min={0} placeholder="1" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="low_stock_threshold"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Low Stock Threshold</FormLabel>
+                <FormControl>
+                  <Input type="number" min={0} placeholder="1" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="barcode"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Barcode</FormLabel>
+                <FormControl>
+                  <Input
+                    min={0}
+                    type="number"
+                    placeholder="Scan Code"
+                    icon={{
+                      value: 'ScanBarcode',
+                    }}
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+
+        <FormField
+          control={form.control}
+          name="description"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Description</FormLabel>
+              <FormControl>
+                <Textarea {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <div className="space-y-4">
+          <div className="flex items-center space-x-2">
+            <Checkbox
+              id="hasDiscount"
+              checked={hasDiscount}
+              onCheckedChange={(checked) => setHasDiscount(checked as boolean)}
+            />
+            <Label htmlFor="hasDiscount">Apply Discount Temporary</Label>
+          </div>
+          {hasDiscount && (
+            <div className="flex flex-col space-y-4">
+              <FormField
+                control={form.control}
+                name="discount_amount"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Amount</FormLabel>
+                    <FormControl>
+                      <Input type="number" min={0} step="0.01" defaultValue="0" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <div className="w-full">
+                <Label>Expiration Date</Label>
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button
+                      variant={'outline'}
+                      className={cn(
+                        'w-full justify-start text-left font-normal',
+                        !expirationDate && 'text-muted-foreground',
+                      )}
+                    >
+                      <CalendarIcon className="mr-2 h-4 w-4" />
+                      {expirationDate ? format(expirationDate, 'PPP') : <span>Pick a date</span>}
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent align="end" className="w-auto p-0">
+                    <Calendar mode="single" selected={expirationDate} onSelect={setExpirationDate} initialFocus />
+                  </PopoverContent>
+                </Popover>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Aditionals Images */}
+        <div className="space-y-4">
+          <Label>Additional Images</Label>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+            {additionalImages.map((img, index) => (
+              <div key={index} className="relative aspect-square">
+                <Image
+                  width={50}
+                  height={50}
+                  src={img}
+                  alt={`Additional ${index + 1}`}
+                  className="w-full h-full object-cover rounded-lg"
+                />
+                <Button
+                  size="icon"
+                  variant="destructive"
+                  className="absolute -top-2 -right-2 w-6 h-6"
+                  onClick={() => removeAdditionalImage(index)}
+                >
+                  <X className="w-4 h-4" />
+                </Button>
+              </div>
+            ))}
+            {additionalImages.length <= 5 && (
+              <div
+                className="aspect-square flex items-center justify-center border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-primary transition-colors"
+                onClick={() => document.getElementById('additional_images')?.click()}
+              >
+                <Plus className="w-8 h-8 text-muted-foreground" />
+              </div>
+            )}
+          </div>
+          <Input
+            id="additional_images"
+            type="file"
+            accept="image/*"
+            className="hidden"
+            onChange={handleAdditionalImageUpload}
+          />
+        </div>
+
+        <div className="flex gap-3 items-center">
+          <Button variant="outline" className="w-full">
+            Preview
+          </Button>
+          <Button type="submit" className="w-full">
+            Create Product
+          </Button>
+        </div>
+      </form>
+    </Form>
+  );
+}

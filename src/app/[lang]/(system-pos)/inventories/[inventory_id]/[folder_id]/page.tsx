@@ -31,7 +31,7 @@ export default async function PageFolder({ params: { inventory_id, lang, folder_
       <div className="flex justify-between w-full items-center gap-1">
         <div className="flex items-center gap-1">
           <FolderOpen className="w-7 h-7 stroke-1 fill-yellow-500/90 text-yellow-500 " />
-          <p className="text-lg">{dataFolder.folder.name}</p>
+          <h2 className="text-2xl font-medium">{dataFolder.folder.name}</h2>
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>

@@ -13,7 +13,7 @@ import {
 import { Layers, PackageOpen, Weight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useWindowSize } from 'usehooks-ts';
-import { NormalProductForm } from './form-create-producto-normal';
+import { FormStandardProduct } from './forms-create-products';
 
 export function DialogCreateProduct() {
   const { width } = useWindowSize();
@@ -47,15 +47,15 @@ export function DialogCreateProduct() {
               className="w-full cursor-pointer bg-blue-500/5 hover:bg-blue-500/20 transition-colors border flex gap-3 items-center rounded-lg border-blue-500/50 p-3"
             >
               <Layers className="w-4 h-4 text-blue-500" />
-              <span className="text-sm">Normal Product</span>
+              <span className="text-sm">Standard</span>
             </DialogClose>
             <div className="w-full cursor-not-allowed bg-neutral-500/5 transition-colors border border-muted flex gap-3 items-center rounded-lg p-3">
               <PackageOpen className="w-4 h-4 text-neutral-500" />
-              <span className="text-sm">Unit/Box Product</span>
+              <span className="text-sm">Unit/Box</span>
             </div>
             <div className="w-full cursor-not-allowed bg-neutral-500/5 transition-colors border border-muted flex gap-3 items-center rounded-lg p-3">
               <Weight className="w-4 h-4 text-neutral-500" />
-              <span className="text-sm">Bulk Product</span>
+              <span className="text-sm">Bulk</span>
             </div>
           </div>
         </DialogContent>
@@ -64,13 +64,13 @@ export function DialogCreateProduct() {
         <SheetTrigger ref={refSheetNormalProduct} className="hidden" />
         <SheetContent side={side}>
           <SheetHeader>
-            <SheetTitle>Create Normal Product</SheetTitle>
+            <SheetTitle>Create Standard Product</SheetTitle>
             <SheetDescription>
-              Basic products quickly and easily. Ideal for adding common items and managing inventory without
+              Create Standard products quickly and easily. Ideal for adding common items and managing inventory without
               complications.
             </SheetDescription>
           </SheetHeader>
-          <NormalProductForm />
+          <FormStandardProduct />
         </SheetContent>
       </Sheet>
     </>
