@@ -1,16 +1,18 @@
 'use client';
 
 import { generateTOC } from '@/utilities/generate-TOC';
+import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 export const TableOfContents = () => {
   const [toc, setToc] = useState<{ id: string; text: string; level: number }[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     const generatedToc = generateTOC();
     setToc(generatedToc);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     const handleScroll = () => {
