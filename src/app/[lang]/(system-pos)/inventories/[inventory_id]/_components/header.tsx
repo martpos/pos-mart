@@ -1,10 +1,9 @@
-import { Button, TimeAgo } from '@/components';
+import { TimeAgo } from '@/components';
 import { getAInventoryReturn } from '@/models';
 import { getInventoryFoldersService } from '@/services';
 import { Skeleton, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/ui';
 import { ArrowLeft, Box, Circle, Info } from 'lucide-react';
 import Link from 'next/link';
-import { CopyID } from './copy-id';
 import { HeaderSkeleton } from './header-skeleton';
 
 export async function Header({
@@ -30,16 +29,17 @@ export async function Header({
       <div className="container w-full flex flex-col gap-3 mx-auto py-7 px-4 lg:px-24">
         <header className="w-full pb-7 flex items-center justify-between">
           <div className="flex w-full flex-col justify-start">
-            <Button asChild className="flex w-fit py-0 px-0 items-center transition-all" variant="link">
-              <Link href={`/${lang}/inventories`}>
-                <ArrowLeft className="stroke-[1.5px] w-4 h-4" />
-                All Inventories
-              </Link>
-            </Button>
+            <Link
+              className="flex text-sm text-muted-foreground hover:text-current w-fit py-0 px-0 items-center transition-all"
+              href={`/${lang}/inventories`}
+            >
+              <ArrowLeft className="stroke-[1.5px] w-4 h-4" />
+              All Inventories
+            </Link>
             <div className="flex flex-col w-full gap-1 items-start">
               <div className="flex w-full justify-between items-center">
                 <div className="flex w-full gap-1 items-center">
-                  <div className="min-w-8 w-8 h-8 bg-blue-500/20 border-blue-500/80 rounded-md flex items-center justify-center border-2">
+                  <div className="min-w-8 w-8 h-8 bg-blue-500/20 border-blue-500/80 rounded-md flex items-center justify-center">
                     <Box className="min-w-4 w-4 h-4 text-blue-500/80" />
                   </div>
                   <h2 className="w-full text-ellipsis overflow-hidden whitespace-nowrap">{inventory.name}</h2>
@@ -65,19 +65,6 @@ export async function Header({
                 <Circle className="w-2 h-2 stroke-none fill-green-500" />
                 Active
               </span>
-            </div>
-            <div className="w-full">
-              <p className="font-medium text-[#888]">ID</p>
-              <TooltipProvider delayDuration={100} disableHoverableContent>
-                <Tooltip>
-                  <TooltipTrigger>
-                    <CopyID id={inventory.uuid} />
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    <p>ID {inventory.uuid}</p>
-                  </TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
             </div>
           </div>
           <div className="flex gap-5 sm:gap-12">
