@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     'Gestione todos los aspectos de su negocio de forma rápida y precisa, desde el inventario hasta los informes, todo en un instante.',
 };
 
-export default function Page({}: { params: { lang: string } }) {
+export default function Page() {
   return (
     <div className="flex flex-col gap-10 md:pt-5">
       <Spotlight className="-top-40 left-0 md:left-60 md:-top-20 fill-black dark:fill-white" />

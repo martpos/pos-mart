@@ -1,12 +1,22 @@
 /** @type {import('next').NextConfig} */
 import nextMDX from '@next/mdx';
+import withBundleAnalyzer from '@next/bundle-analyzer';
 
-const withMDX = nextMDX();
+const withAnalyzer = withBundleAnalyzer({
+  enabled: process.env.ANALYZE === 'true',
+});
+
+const withMDX = nextMDX({
+  extension: /\.mdx?$/,
+});
 
 const nextConfig = {
   pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx'],
   experimental: {
     optimizePackageImports: ['lucide-react', 'zustand', 'framer-motion'],
+  },
+  typescript: {
+    ignoreBuildErrors: false,
   },
   images: {
     remotePatterns: [
@@ -56,4 +66,4 @@ const nextConfig = {
   },
 };
 
-export default withMDX(nextConfig);
+export default withAnalyzer(withMDX(nextConfig));
