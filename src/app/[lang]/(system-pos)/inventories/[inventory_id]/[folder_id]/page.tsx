@@ -7,28 +7,31 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { getAFolderService } from '@/services';
-import { ChevronLeft, Folder, MoreVertical, Pen, Trash } from 'lucide-react';
+import { FolderOpen, MoreVertical, Trash } from 'lucide-react';
+import { NotFoundFolder, SkeletonFolder } from './_components';
+import { ButtonEditFolder } from './_components/button-edit-folder';
+import { DialogCreateProduct } from './_components/dialog-create-product';
 
-import Link from 'next/link';
-
-export default async function PageFolder({
-  params: { inventory_id, lang, folder_id },
-}: {
+interface Props {
   params: { inventory_id: string; folder_id: string; lang: string };
-}) {
+}
+export default async function PageFolder({ params: { inventory_id, lang, folder_id } }: Props) {
   const dataFolder = await getAFolderService(folder_id);
 
+  if (dataFolder === undefined) {
+    return <SkeletonFolder />;
+  }
+
+  if (dataFolder?.code === 404) {
+    return <NotFoundFolder inventory_id={inventory_id} lang={lang} />;
+  }
+
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-3">
       <div className="flex justify-between w-full items-center gap-1">
         <div className="flex items-center gap-1">
-          <Button size="icon" variant="ghost" asChild>
-            <Link href={`/${lang}/inventories/${inventory_id}#tap`}>
-              <ChevronLeft className="w-4 h-4" />
-            </Link>
-          </Button>
-          <Folder className="w-7 h-7 stroke-1 fill-yellow-500/90 text-yellow-500 " />
-          <p>{dataFolder?.folder?.name}</p>
+          <FolderOpen className="w-7 h-7 stroke-1 fill-yellow-500/90 text-yellow-500 " />
+          <p className="text-lg">{dataFolder.folder.name}</p>
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -36,34 +39,38 @@ export default async function PageFolder({
               <MoreVertical className="w-4 h-4" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent>
-            <DropdownMenuItem className="flex items-center gap-1">
-              <Pen className="w-4" />
-              Edit Folder
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem asChild className="flex items-center gap-1">
+              <ButtonEditFolder
+                name_folder={dataFolder.folder.name}
+                inventory_id={inventory_id}
+                folder_id={folder_id}
+              />
             </DropdownMenuItem>
-            <DropdownMenuItem className="flex items-center gap-1">
+            <DropdownMenuItem className="flex text-red-500 focus:text-red-500 items-center gap-1">
               <Trash className="w-4" />
               Delete Folder
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      <div className="flex max-md:flex-col gap-3 md:items-center">
-        <div className="text-sm w-full p-3 rounded-lg border dark:bg-card bg-accent">
-          <span className="text-muted-foreground">All Products</span>
-          <p className="font-semibold text-base">0</p>
+
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="dark:bg-card bg-accent border rounded-lg p-4 flex flex-col items-center justify-center gap-2">
+          <h3 className="text-xl font-bold">120</h3>
+          <p className="text-muted-foreground text-sm">Normal Products</p>
         </div>
-        <div className="text-sm w-full p-3 rounded-lg border dark:bg-card bg-accent">
-          <span className="text-muted-foreground">Normal Products</span>
-          <p className="font-semibold text-base">0</p>
+        <div className="dark:bg-card bg-accent border rounded-lg p-4 flex flex-col items-center justify-center gap-2">
+          <h3 className="text-xl font-bold">45</h3>
+          <p className="text-muted-foreground text-sm">Unit/Box Products</p>
         </div>
-        <div className="text-sm w-full p-3 rounded-lg border dark:bg-card bg-accent">
-          <span className="text-muted-foreground">Unit/Box Products</span>
-          <p className="font-semibold text-base">0</p>
+        <div className="dark:bg-card bg-accent border rounded-lg p-4 flex flex-col items-center justify-center gap-2">
+          <h3 className="text-xl font-bold">18</h3>
+          <p className="text-muted-foreground text-sm">Bulk Products</p>
         </div>
-        <div className="text-sm w-full p-3 rounded-lg border dark:bg-card bg-accent">
-          <span className="text-muted-foreground">Bulk Products</span>
-          <p className="font-semibold text-base">0</p>
+        <div className="dark:bg-card bg-accent border rounded-lg p-4 flex flex-col items-center justify-center gap-2">
+          <h3 className="text-xl font-bold">183</h3>
+          <p className="text-muted-foreground text-sm">Total Products</p>
         </div>
       </div>
       <div className="flex gap-3 items-center">
@@ -79,7 +86,8 @@ export default async function PageFolder({
             <SelectItem value="bulk">Sort by Bulk</SelectItem>
           </SelectContent>
         </Select>
-        <Button size="lg">Create Product</Button>
+
+        <DialogCreateProduct />
       </div>
       <div className="h-[200px] text-muted-foreground border rounded-md w-full text-sm dark:bg-card bg-accent items-center justify-center flex">
         No products

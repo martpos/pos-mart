@@ -38,9 +38,9 @@ export const getInventoryFoldersService = async (
 export const getAFolderService = cache(async (folder_id: string): Promise<returnFolder> => {
   try {
     const res = await folder.get(`/${folder_id}`);
-    return res.data;
+    return res?.data;
   } catch (error: any) {
-    return error.response.data;
+    return error.response?.data;
   }
 });
 
@@ -60,8 +60,13 @@ export const createFolderService = async (data: CreateFolder): Promise<resFolder
 };
 
 export const updateFolderService = async (data: UpdateFolder): Promise<resFolderCud> => {
-  const res = await folder.put('', data);
-  return res.data;
+  try {
+    const res = await folder.put('', data);
+    console.log(res);
+    return res?.data;
+  } catch (error: any) {
+    return error.response?.data;
+  }
 };
 
 export const deleteFolderService = async (folder_id: string): Promise<resDeleteFolder> => {
