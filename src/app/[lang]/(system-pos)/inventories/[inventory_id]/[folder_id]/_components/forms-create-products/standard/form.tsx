@@ -21,45 +21,65 @@ import { Label } from '@/components/ui/label';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
-import { zodResolver } from '@hookform/resolvers/zod';
+import { yupResolver } from '@hookform/resolvers/yup';
 import { format } from 'date-fns';
 import { CalendarIcon, Image as ImageIcon, Plus, X } from 'lucide-react';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useLocalStorage } from 'usehooks-ts';
-import { z } from 'zod';
+import * as yup from 'yup';
 import { defaultStandardProduct, formStandardSchema, StandardProductType } from './models';
 
 const storageName = 'form-standard-product';
 
 export function FormStandardProduct() {
-  const [data, _] = useLocalStorage<StandardProductType>(storageName, defaultStandardProduct);
-  const [mainImage, setMainImage] = useState<string | null>(data.main_image);
-  const [additionalImages, setAdditionalImages] = useState<string[]>(data.additional_images);
+  const [data, setData] = useLocalStorage<StandardProductType>(storageName, defaultStandardProduct);
+  const [mainImage, setMainImage] = useState<string | null>(data.main_image ?? null);
+  const [additionalImages, setAdditionalImages] = useState<string[]>(data.additional_images ?? []);
   const [expirationDate, setExpirationDate] = useState<Date | undefined>(new Date('2024-10-01'));
   const [hasDiscount, setHasDiscount] = useState(false);
 
-  const form = useForm<z.infer<typeof formStandardSchema>>({
-    resolver: zodResolver(formStandardSchema),
+  const form = useForm<yup.InferType<typeof formStandardSchema>>({
+    resolver: yupResolver(formStandardSchema),
     defaultValues: {
-      name: data.name,
-      category: data.category,
-      initial_price: data.initial_price,
-      iva: data.iva,
-      final_price: data.final_price,
-      available_quantity: data.available_quantity,
-      low_stock_threshold: data.low_stock_threshold,
-      barcode: data.barcode,
-      discount_amount: data.temporary_discount?.discount_amount,
-      description: data.description,
+      name: data.name ?? '',
+      category: data.category ?? '',
+      initial_price: data.initial_price ?? 0,
+      iva: data.iva ?? 0,
+      final_price: data.final_price ?? 0,
+      available_quantity: data.available_quantity ?? 0,
+      low_stock_threshold: data.low_stock_threshold ?? 0,
+      barcode: data.barcode ?? '',
+      discount_amount: data.temporary_discount?.discount_amount ?? 0,
+      description: data.description ?? '',
     },
   });
 
   const formWatch = form.watch();
 
-  async function onSubmit(_values: z.infer<typeof formStandardSchema>) {
-    console.log('Submitting form data:', data);
+  async function onSubmit(values: yup.InferType<typeof formStandardSchema>) {
+    const temporary_discount = {
+      discount_amount: values.discount_amount ?? 0,
+      expiration_date: expirationDate ?? new Date(),
+    };
+
+    const standardProductData: StandardProductType = {
+      name: values.name,
+      category: values.category,
+      initial_price: values.initial_price,
+      iva: values.iva,
+      final_price: values.final_price,
+      available_quantity: values.available_quantity,
+      low_stock_threshold: values.low_stock_threshold,
+      barcode: values.barcode || '',
+      description: values.description || '',
+      temporary_discount: hasDiscount ? temporary_discount : null,
+      main_image: mainImage,
+      additional_images: additionalImages,
+    };
+
+    console.log('Submitting form data:', standardProductData);
   }
 
   const handleMainImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -85,16 +105,29 @@ export function FormStandardProduct() {
   };
 
   const handleClearForm = () => {
-    if (typeof window !== 'undefined') {
-      window.localStorage.removeItem(storageName);
-    }
-
     setHasDiscount(false);
     setExpirationDate(new Date('2024-10-01'));
     setAdditionalImages([]);
     setMainImage(null);
 
-    form.reset(defaultStandardProduct);
+    form.reset({
+      name: '',
+      category: '',
+      initial_price: 0,
+      iva: 0,
+      final_price: 0,
+      available_quantity: 0,
+      low_stock_threshold: 0,
+      barcode: '',
+      discount_amount: 0,
+      description: '',
+    });
+
+    if (typeof window !== 'undefined') {
+      window.localStorage.removeItem(storageName);
+    }
+
+    setData({});
   };
 
   const removeAdditionalImage = (index: number) => {
@@ -115,8 +148,8 @@ export function FormStandardProduct() {
       final_price: formWatch.final_price,
       available_quantity: formWatch.available_quantity,
       low_stock_threshold: formWatch.low_stock_threshold,
-      barcode: formWatch.barcode || undefined,
-      description: formWatch.description || undefined,
+      barcode: formWatch.barcode || '',
+      description: formWatch.description || '',
       temporary_discount: hasDiscount ? temporary_discount : null,
       main_image: mainImage,
       additional_images: additionalImages,
