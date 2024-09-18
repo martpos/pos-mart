@@ -13,19 +13,19 @@ export async function ListFolders({ inventory_id, lang }: { inventory_id: string
 
   if (folders && folders.folders.docs?.length === 0) {
     return (
-      <div className="h-[200px] text-muted-foreground border dark:border-muted/50 border-muted rounded-md w-full text-sm dark:bg-card bg-accent items-center justify-center flex">
+      <div className="h-[200px] text-muted-foreground border dark:border-muted/50 rounded-md w-full text-sm dark:bg-card bg-accent items-center justify-center flex">
         Without folders
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col rounded-md border dark:border-muted/50 border-muted overflow-hidden">
+    <div className="flex flex-col rounded-md border dark:border-muted/50 overflow-hidden">
       {folders?.folders.docs?.map(({ uuid, name, createdAt }, i, array) => {
         return (
           <CardFolder
             className={clsx('', {
-              'border-b dark:border-muted/50 border-muted': i !== array.length - 1,
+              'border-b dark:border-muted/50': i !== array.length - 1,
             })}
             key={uuid}
             uuid={uuid}

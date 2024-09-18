@@ -395,7 +395,7 @@ export function FormStandardProduct() {
                     <Button
                       variant={'secondary'}
                       className={cn(
-                        'w-full justify-start dark:bg-card border dark:border-muted/50 border-muted bg-accent text-left font-normal',
+                        'w-full justify-start dark:bg-card border dark:border-muted/50 bg-accent text-left font-normal',
                         !expirationDate && 'text-muted-foreground',
                       )}
                     >

@@ -14,7 +14,7 @@ export function CardInventory({ name, uuid, createdAt }: Props) {
   return (
     <Link
       href={`/${lang}/inventories/${uuid}#t`}
-      className="flex max-xl:w-full bg-accent w-[386px] cursor-pointer flex-col dark:bg-card border dark:border-muted/50 border-muted shadow-sm max-md:active:border-foreground/20 md:hover:border-foreground/20 transition-colors overflow-hidden rounded-lg"
+      className="flex max-xl:w-full bg-accent w-[386px] cursor-pointer flex-col dark:bg-card border dark:border-muted/50 max-md:active:border-foreground/20 md:hover:border-foreground/20 transition-colors overflow-hidden rounded-lg"
     >
       <div className="flex flex-col gap-3 text-sm justify-between w-full p-4">
         <div className="flex gap-2 items-center">
@@ -42,7 +42,7 @@ export function CardInventory({ name, uuid, createdAt }: Props) {
 
 export function CardLoading() {
   return (
-    <div className="flex max-xl:w-full bg-accent w-[386px] cursor-pointer flex-col dark:bg-card shadow-sm max-md:active:border-foreground/20 md:hover:border-foreground/20 transition-colors overflow-hidden rounded-lg">
+    <div className="flex max-xl:w-full bg-accent w-[386px] cursor-pointer flex-col dark:bg-card max-md:active:border-foreground/20 md:hover:border-foreground/20 transition-colors overflow-hidden rounded-lg">
       <div className="flex flex-col gap-3 text-sm justify-between w-full p-4">
         <div className="flex gap-2 items-center">
           <div className="w-8 h-8 bg-blue-500/20 border-blue-500/80 rounded-md flex items-center justify-center border-2 animate-pulse">

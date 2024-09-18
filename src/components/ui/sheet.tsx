@@ -38,11 +38,11 @@ const sheetVariants = cva(
         top: 'inset-x-0 top-0 border-b data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top',
 
         bottom:
-          'fixed inset-x-1 inset-r-0 bottom-0 z-50 overflow-y-scroll max-h-[90dvh] mt-24 flex h-auto flex-col rounded-t-[10px] bg-background bottom-0 border dark:border-muted/50 border-muted data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom',
+          'fixed inset-x-1 inset-r-0 bottom-0 z-50 overflow-y-scroll max-h-[90dvh] mt-24 flex h-auto flex-col rounded-t-[10px] bg-background bottom-0 border dark:border-muted/50 data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom',
 
         left: 'inset-y-0 left-0 h-full w-3/4 border-r data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left sm:max-w-sm',
         right:
-          'inset-y-4 right-3 scroll-y-auto rounded-lg h-[96%] w-3/4 md:w-[550px] border dark:border-muted/50 border-muted data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right',
+          'inset-y-4 right-3 scroll-y-auto rounded-lg h-[96%] w-3/4 md:w-[550px] border dark:border-muted/50 data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right',
       },
     },
     defaultVariants: {
