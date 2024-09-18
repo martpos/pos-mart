@@ -2,8 +2,7 @@ import { TimeAgo } from '@/components';
 import { getAInventoryReturn } from '@/models';
 import { getInventoryFoldersService } from '@/services';
 import { Skeleton, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/ui';
-import { ArrowLeft, Box, Circle, Info } from 'lucide-react';
-import Link from 'next/link';
+import { Box, Circle, Info } from 'lucide-react';
 import { HeaderSkeleton } from './header-skeleton';
 
 export async function Header({
@@ -28,33 +27,22 @@ export async function Header({
     <div className="w-full border-b dark:border-muted/50 dark:bg-card bg-accent">
       <div className="container w-full flex flex-col gap-3 mx-auto py-7 px-4 lg:px-24">
         <header className="w-full pb-7 flex items-center justify-between">
-          <div className="flex w-full flex-col justify-start">
-            <Link
-              className="flex text-sm text-muted-foreground hover:text-current w-fit py-0 px-0 items-center transition-all"
-              href={`/${lang}/inventories`}
-            >
-              <ArrowLeft className="stroke-[1.5px] w-4 h-4" />
-              All Inventories
-            </Link>
-            <div className="flex flex-col w-full gap-1 items-start">
-              <div className="flex w-full justify-between items-center">
-                <div className="flex w-full gap-1 items-center">
-                  <div className="min-w-8 w-8 h-8 bg-blue-500/20 border-blue-500/80 rounded-md flex items-center justify-center">
-                    <Box className="min-w-4 w-4 h-4 text-blue-500/80" />
-                  </div>
-                  <h2 className="w-full text-ellipsis overflow-hidden whitespace-nowrap">{inventory.name}</h2>
+          <div className="flex flex-col w-full gap-1 items-start">
+            <div className="flex w-full justify-between items-center">
+              <div className="flex w-full gap-1 items-center">
+                <div className="min-w-8 w-8 h-8 bg-blue-500/20 border-blue-500/80 rounded-md flex items-center justify-center">
+                  <Box className="min-w-4 w-4 h-4 text-blue-500/80" />
                 </div>
-                <div className="text-sm max-md:hidden">
-                  <span className="font-medium text-[#888]">Created</span>
-                  <p className="whitespace-nowrap">
-                    <TimeAgo dateString={inventory.createdAt} /> ago
-                  </p>
-                </div>
+                <h2 className="w-full text-ellipsis overflow-hidden whitespace-nowrap">{inventory.name}</h2>
               </div>
-              <p className="text-sm w-full md:max-w-[700px] text-balance">
-                {inventory.description ?? 'No description'}
-              </p>
+              <div className="text-sm max-md:hidden">
+                <span className="font-medium text-[#888]">Created</span>
+                <p className="whitespace-nowrap">
+                  <TimeAgo dateString={inventory.createdAt} /> ago
+                </p>
+              </div>
             </div>
+            <p className="text-sm w-full md:max-w-[700px] text-balance">{inventory.description ?? 'No description'}</p>
           </div>
         </header>
         <div className="flex text-sm max-md:flex-col gap-5 sm:gap-10 w-full justify-between">

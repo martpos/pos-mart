@@ -1,11 +1,12 @@
 'use client';
 
 import { Button, DialogForm } from '@/components';
-import { useInventories, useInventoryActions } from '@/hooks';
+import { useInventoryActions } from '@/hooks';
+import { useInventoriesStore } from '@/store';
 
 export function CreateInventoryButton() {
   const { createInventory } = useInventoryActions();
-  const { refreshInventories } = useInventories();
+  const { refreshInventories } = useInventoriesStore();
 
   return (
     <DialogForm

@@ -32,9 +32,11 @@ export function ListInventories() {
             </CardContent>
           </Card>
         )}
-        {[1, 2, 3, 4, 5].map(() => {
-          return <CardLoading key={Math.random()} />;
-        })}
+        <div className="grid w-full gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {[1, 2, 3, 4, 5].map(() => {
+            return <CardLoading key={Math.random()} />;
+          })}
+        </div>
       </div>
     );
   }
@@ -65,10 +67,12 @@ export function ListInventories() {
           </CardContent>
         </Card>
       )}
-      {inventoriesRender &&
-        inventoriesRender?.map(({ uuid, name, createdAt }) => {
-          return <CardInventory key={uuid} name={name} uuid={uuid} createdAt={createdAt} />;
-        })}
+      <div className="grid w-full gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {inventoriesRender &&
+          inventoriesRender?.map(({ uuid, name, createdAt }) => {
+            return <CardInventory key={uuid} name={name} uuid={uuid} createdAt={createdAt} />;
+          })}
+      </div>
     </div>
   );
 }

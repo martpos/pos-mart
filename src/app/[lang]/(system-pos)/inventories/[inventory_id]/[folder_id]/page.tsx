@@ -5,7 +5,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { getAFolderService } from '@/services';
 import { FolderOpen, MoreVertical, Trash } from 'lucide-react';
 import { NotFoundFolder, SkeletonFolder } from './_components';
@@ -75,18 +74,6 @@ export default async function PageFolder({ params: { inventory_id, lang, folder_
       </div>
       <div className="flex gap-3 items-center">
         <InputSearch placeholder="Search product" />
-        <Select>
-          <SelectTrigger className="w-fit shadow-none dark:bg-card bg-accent h-10">
-            <SelectValue placeholder="Sort by All" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">Sort by All</SelectItem>
-            <SelectItem value="normal">Sort by Normal</SelectItem>
-            <SelectItem value="unit-box">Sort by Unit/Box</SelectItem>
-            <SelectItem value="bulk">Sort by Bulk</SelectItem>
-          </SelectContent>
-        </Select>
-
         <DialogCreateProduct />
       </div>
       <div className="h-[200px] text-muted-foreground border dark:border-muted/50 rounded-md w-full text-sm dark:bg-card bg-accent items-center justify-center flex">
