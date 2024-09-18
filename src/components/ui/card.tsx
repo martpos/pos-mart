@@ -5,7 +5,10 @@ import { cn } from '@/lib/utils';
 const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn('rounded-md border dark:border-muted/50 dark:bg-card bg-accent text-card-foreground', className)}
+    className={cn(
+      'rounded-md border dark:border-muted/50 border-muted dark:bg-card bg-accent text-card-foreground',
+      className,
+    )}
     {...props}
   />
 ));

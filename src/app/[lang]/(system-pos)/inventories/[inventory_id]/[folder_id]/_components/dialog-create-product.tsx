@@ -49,11 +49,11 @@ export function DialogCreateProduct() {
               <Layers className="w-4 h-4 text-blue-500" />
               <span className="text-sm">Standard</span>
             </DialogClose>
-            <div className="w-full cursor-not-allowed bg-neutral-500/5 transition-colors border dark:border-muted/50 flex gap-3 items-center rounded-lg p-3">
+            <div className="w-full cursor-not-allowed bg-neutral-500/5 transition-colors border dark:border-muted/50 border-muted flex gap-3 items-center rounded-lg p-3">
               <PackageOpen className="w-4 h-4 text-neutral-500" />
               <span className="text-sm">Unit/Box</span>
             </div>
-            <div className="w-full cursor-not-allowed bg-neutral-500/5 transition-colors border dark:border-muted/50 flex gap-3 items-center rounded-lg p-3">
+            <div className="w-full cursor-not-allowed bg-neutral-500/5 transition-colors border dark:border-muted/50 border-muted flex gap-3 items-center rounded-lg p-3">
               <Weight className="w-4 h-4 text-neutral-500" />
               <span className="text-sm">Bulk</span>
             </div>

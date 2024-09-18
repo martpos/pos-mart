@@ -59,8 +59,6 @@ export function FormStandardProduct() {
   const formWatch = form.watch();
 
   async function onSubmit(values: yup.InferType<typeof formStandardSchema>) {
-    console.log('Submitting form data:');
-
     const temporary_discount = {
       discount_amount: values.discount_amount ?? 0,
       expiration_date: expirationDate ?? new Date(),
@@ -189,7 +187,7 @@ export function FormStandardProduct() {
               </AlertDialogContent>
             </AlertDialog>
           </div>
-          <div className="mt-2 flex items-center justify-center border-2 border-dashed dark:border-muted/50 rounded-lg p-6">
+          <div className="mt-2 flex items-center justify-center border-2 border-dashed dark:bg-card bg-accent rounded-lg p-6">
             {mainImage ? (
               <div className="relative">
                 <Image
@@ -395,9 +393,9 @@ export function FormStandardProduct() {
                 <Popover>
                   <PopoverTrigger asChild>
                     <Button
-                      variant={'outline'}
+                      variant={'secondary'}
                       className={cn(
-                        'w-full justify-start text-left font-normal',
+                        'w-full justify-start dark:bg-card border dark:border-muted/50 border-muted bg-accent text-left font-normal',
                         !expirationDate && 'text-muted-foreground',
                       )}
                     >
@@ -439,7 +437,7 @@ export function FormStandardProduct() {
             ))}
             {additionalImages.length <= 5 && (
               <div
-                className="aspect-square flex items-center justify-center border-2 border-dashed dark:border-muted/50 rounded-lg cursor-pointer hover:border-primary transition-colors"
+                className="aspect-square dark:bg-card bg-accent flex items-center justify-center border-2 border-dashed rounded-lg cursor-pointer hover:border-primary/55 transition-colors"
                 onClick={() => document.getElementById('additional_images')?.click()}
               >
                 <Plus className="w-8 h-8 text-muted-foreground" />

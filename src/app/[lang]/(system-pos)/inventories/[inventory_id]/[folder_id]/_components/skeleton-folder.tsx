@@ -12,7 +12,10 @@ export function SkeletonFolder() {
       </div>
       <div className="flex max-md:flex-col gap-3 md:items-center">
         {[...Array(4)].map((_, index) => (
-          <div key={index} className="text-sm w-full p-3 rounded-lg border dark:border-muted/50 dark:bg-card bg-accent">
+          <div
+            key={index}
+            className="text-sm w-full p-3 rounded-lg border dark:border-muted/50 border-muted dark:bg-card bg-accent"
+          >
             <Skeleton className="h-4 w-24 mb-2" />
             <Skeleton className="h-6 w-16" />
           </div>
@@ -23,7 +26,7 @@ export function SkeletonFolder() {
         <Skeleton className="h-10 w-32" />
         <Skeleton className="h-10 w-36" />
       </div>
-      <div className="h-[200px] border dark:border-muted/50 rounded-md w-full dark:bg-card bg-accent flex items-center justify-center">
+      <div className="h-[200px] border dark:border-muted/50 border-muted rounded-md w-full dark:bg-card bg-accent flex items-center justify-center">
         <Skeleton className="h-6 w-32" />
       </div>
     </div>

@@ -32,7 +32,7 @@ export function InputSearch(props: Props) {
   }, [searchInputValue]);
 
   return (
-    <div className="flex group items-center dark:bg-card bg-accent h-10 w-full rounded-md border dark:border-muted/50 text-sm overflow-hidden transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium group-focus-visible:outline-none group-focus-visible:ring-1 group-focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50">
+    <div className="flex group items-center dark:bg-card bg-accent h-10 w-full rounded-md border dark:border-muted/50 border-muted text-sm overflow-hidden transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium group-focus-visible:outline-none group-focus-visible:ring-1 group-focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50">
       <Button
         variant="ghost"
         className="px-2 cursor-auto hover:text-neutral-500 pl-3 bg-transparent hover:bg-transparent text-neutral-500 "

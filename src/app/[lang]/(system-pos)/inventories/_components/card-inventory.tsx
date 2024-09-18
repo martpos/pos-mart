@@ -14,7 +14,7 @@ export function CardInventory({ name, uuid, createdAt }: Props) {
   return (
     <Link
       href={`/${lang}/inventories/${uuid}#t`}
-      className="flex max-xl:w-full bg-accent w-[386px] cursor-pointer flex-col dark:bg-card border dark:border-muted/50 shadow-sm max-md:active:border-foreground/20 md:hover:border-foreground/20 transition-colors overflow-hidden rounded-lg"
+      className="flex max-xl:w-full bg-accent w-[386px] cursor-pointer flex-col dark:bg-card border dark:border-muted/50 border-muted shadow-sm max-md:active:border-foreground/20 md:hover:border-foreground/20 transition-colors overflow-hidden rounded-lg"
     >
       <div className="flex flex-col gap-3 text-sm justify-between w-full p-4">
         <div className="flex gap-2 items-center">
