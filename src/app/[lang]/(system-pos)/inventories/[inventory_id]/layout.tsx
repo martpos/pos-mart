@@ -5,35 +5,41 @@ import Link from 'next/link';
 import { Header, HeaderSkeleton, SidebarSection } from './_components';
 import { getInventory, preloadInventory } from './_utils/get-inventory';
 import { preloadFolders } from './_utils/get-folders';
+import { Metadata } from 'next';
 
 interface Props {
   children: React.ReactNode;
   params: { inventory_id: string; lang: string };
 }
 
-export async function generateMetadata({
-  params: { inventory_id },
-}: {
-  params: { inventory_id: string; lang: string };
-}) {
-  const dataInventory = await getInventory(inventory_id);
+export const metadata: Metadata = {
+  title: 'Inventory - Mart POS',
+  description: 'Manage inventory',
+};
 
-  if (dataInventory === undefined) {
-    return {
-      title: 'Inventory - Mart POS',
-    };
-  }
+// export async function generateMetadata({
+//   params: { inventory_id },
+// }: {
+//   params: { inventory_id: string; lang: string };
+// }) {
+//   const dataInventory = await getInventory(inventory_id);
 
-  if (dataInventory && dataInventory.code !== 200) {
-    return {
-      title: '404 Inventory not found - Mart POS',
-    };
-  }
+//   if (dataInventory === undefined) {
+//     return {
+//       title: 'Inventory - Mart POS',
+//     };
+//   }
 
-  return {
-    title: dataInventory.inventory.name + ' - Mart POS',
-  };
-}
+//   if (dataInventory && dataInventory.code !== 200) {
+//     return {
+//       title: '404 Inventory not found - Mart POS',
+//     };
+//   }
+
+//   return {
+//     title: dataInventory.inventory.name + ' - Mart POS',
+//   };
+// }
 
 export default async function LayoutInventoryID({ children, params: { inventory_id, lang } }: Props) {
   preloadInventory(inventory_id);
