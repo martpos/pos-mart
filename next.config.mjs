@@ -13,7 +13,7 @@ const withMDX = nextMDX({
 const nextConfig = {
   pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx'],
   experimental: {
-    optimizePackageImports: ['lucide-react', 'zustand', 'framer-motion'],
+    optimizePackageImports: ['lucide-react'],
   },
   transpilePackages: ['lucide-react'],
   typescript: {
