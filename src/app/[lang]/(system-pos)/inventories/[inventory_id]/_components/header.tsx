@@ -45,17 +45,15 @@ export async function Header({
             <p className="text-sm w-full md:max-w-[700px] text-balance">{inventory.description ?? 'No description'}</p>
           </div>
         </header>
-        <div className="flex text-sm max-md:flex-col gap-5 sm:gap-10 w-full justify-between">
-          <div className="flex w-full max-sm:flex-col gap-5 sm:gap-12">
+        <div className="flex text-sm max-md:flex-col gap-5 w-full justify-between">
+          <div className="flex md:hidden w-full max-sm:flex-col gap-5 md:gap-12">
             <div>
-              <p className="font-medium text-[#888]">Assignments</p>
-              <span className="flex items-center gap-1">
-                <Circle className="w-2 h-2 stroke-none fill-green-500" />
-                Active
-              </span>
+              <p className="font-medium text-[#888]">Created</p>
+              <TimeAgo dateString={inventory.createdAt} /> ago
             </div>
           </div>
-          <div className="flex gap-5 sm:gap-12">
+          {/* <div className="max-md:hidden" /> */}
+          <div className="flex gap-5 md:gap-12">
             <TooltipProvider delayDuration={100} disableHoverableContent>
               <Tooltip>
                 <TooltipTrigger>

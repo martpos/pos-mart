@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { CardEditInventory, CardEditInventorySkeleton } from './_components';
+import { CardDeleteInventory, CardEditInventory, CardEditInventorySkeleton } from './_components';
 
 export default async function PageSettingsInventory({
   params: { inventory_id },
@@ -15,6 +15,7 @@ export default async function PageSettingsInventory({
       <Suspense fallback={<CardEditInventorySkeleton />}>
         <CardEditInventory inventory_id={inventory_id} />
       </Suspense>
+      <CardDeleteInventory inventory_id={inventory_id} />
     </div>
   );
 }

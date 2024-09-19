@@ -17,7 +17,7 @@ export function Provider({ children, lang, dict }: { children?: React.ReactNode;
               </InventoryActionsProvider>
             </SearchInventoryProvider>
           </InventoriesProvider>
-          <Toaster position="top-center" />
+          <Toaster closeButton richColors position="top-center" />
         </ThemeProvider>
       </MartSessionProvider>
     </DictionaryProvider>

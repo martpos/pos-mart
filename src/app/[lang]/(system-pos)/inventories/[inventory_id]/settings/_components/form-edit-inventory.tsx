@@ -1,16 +1,16 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { editInventoryService } from '@/services';
+import { useInventoriesStore } from '@/store';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Loader } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { Loader } from 'lucide-react';
-import { useInventories } from '@/hooks';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
 
 const formSchema = z.object({
   name: z
@@ -34,7 +34,7 @@ export function FormEditInventory({
   inventory_id: string;
 }) {
   const { refresh } = useRouter();
-  const { refreshInventories } = useInventories();
+  const { refreshInventories } = useInventoriesStore();
   const [isLoading, setIsLoading] = useState(false);
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -53,8 +53,8 @@ export function FormEditInventory({
       },
       inventory_id,
     );
-    setIsLoading(false);
     refreshInventories();
+    setIsLoading(false);
     refresh();
   }
 

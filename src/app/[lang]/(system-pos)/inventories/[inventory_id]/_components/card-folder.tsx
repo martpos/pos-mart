@@ -41,18 +41,15 @@ export function CardFolder({
         className,
       )}
     >
-      <div className="flex relative left-0 delay-300 md:group-hover:left-2 transition-all gap-2 items-center">
+      <div className="flex relative left-0 delay-200 md:group-hover:left-2 transition-all gap-2 items-center">
         <Folder className="w-7 h-7 stroke-1 fill-yellow-500/90 text-yellow-500 " />
-        <div className="text-sm flex flex-col gap-[-4px]">
+        <div className="text-sm flex flex-col gap-[-10px]">
           <p className="font-medium">{name}</p>
           <span className="text-muted-foreground text-xs whitespace-nowrap text-ellipsis w-full overflow-hidden">
-            {uuid}
+            Created <TimeAgo dateString={createdAt} /> ago
           </span>
         </div>
       </div>
-      <span className="max-sm:hidden text-sm">
-        <TimeAgo dateString={createdAt} /> ago
-      </span>
     </Link>
   );
 }
