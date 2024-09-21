@@ -454,9 +454,6 @@ export function FormStandardProduct() {
         </div>
 
         <div className="flex gap-3 items-center">
-          <Button type="button" variant="outline" className="w-full">
-            Preview
-          </Button>
           <Button type="submit" className="w-full">
             Create Product
           </Button>
