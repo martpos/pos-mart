@@ -25,7 +25,7 @@ export function DialogForm(props: DialogFormProps) {
       title: 'Title',
       description: 'Description',
       trigger: <Button>Open</Button>,
-      buttons: { closed: 'Cancel', success: 'Submit' },
+      buttons: { closed: 'Cancel', success: 'Save' },
     },
     children,
   } = props;
@@ -95,6 +95,11 @@ export function DialogForm(props: DialogFormProps) {
           {children}
           <div className="flex gap-3 w-full md:justify-end max-md:justify-between">
             <DialogClose className="hidden" ref={closedButtonRef} />
+            <DialogClose asChild>
+              <Button variant="secondary" className="w-full flex items-center gap-1" type="button">
+                {dialog.buttons?.closed ?? 'Cancel'}
+              </Button>
+            </DialogClose>
             <Button className="w-full flex items-center gap-1" type="submit">
               {isSubmit ? <Loader className="w-5 h-5 animate-spin stroke-1" /> : dialog?.buttons?.success}
             </Button>

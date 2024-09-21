@@ -3,47 +3,38 @@ import { DEFAULT_TAPS } from '@/data';
 import { ArrowLeft, PackageSearch } from 'lucide-react';
 import Link from 'next/link';
 import { Header, HeaderSkeleton, SidebarSection } from './_components';
-import { getInventory, preloadInventory } from './_utils/get-inventory';
-import { preloadFolders } from './_utils/get-folders';
-import { Metadata } from 'next';
+import { getInventory } from './_utils/get-inventory';
 
 interface Props {
   children: React.ReactNode;
   params: { inventory_id: string; lang: string };
 }
 
-export const metadata: Metadata = {
-  title: 'Inventory - Mart POS',
-  description: 'Manage inventory',
-};
+export async function generateMetadata({
+  params: { inventory_id },
+}: {
+  params: { inventory_id: string; lang: string };
+}) {
+  const dataInventory = await getInventory(inventory_id);
 
-// export async function generateMetadata({
-//   params: { inventory_id },
-// }: {
-//   params: { inventory_id: string; lang: string };
-// }) {
-//   const dataInventory = await getInventory(inventory_id);
+  if (dataInventory === undefined) {
+    return {
+      title: 'Inventory',
+    };
+  }
 
-//   if (dataInventory === undefined) {
-//     return {
-//       title: 'Inventory - Mart POS',
-//     };
-//   }
+  if (dataInventory && dataInventory.code !== 200) {
+    return {
+      title: '404 Inventory not found',
+    };
+  }
 
-//   if (dataInventory && dataInventory.code !== 200) {
-//     return {
-//       title: '404 Inventory not found - Mart POS',
-//     };
-//   }
-
-//   return {
-//     title: dataInventory.inventory.name + ' - Mart POS',
-//   };
-// }
+  return {
+    title: dataInventory.inventory.name,
+  };
+}
 
 export default async function LayoutInventoryID({ children, params: { inventory_id, lang } }: Props) {
-  preloadInventory(inventory_id);
-  preloadFolders(inventory_id);
   const dataInventory = await getInventory(inventory_id);
 
   if (dataInventory === undefined) {

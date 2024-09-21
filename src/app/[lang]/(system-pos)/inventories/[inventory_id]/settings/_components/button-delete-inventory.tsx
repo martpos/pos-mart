@@ -49,6 +49,7 @@ export function ButtonDeleteInventory({ inventory_id }: { inventory_id: string }
       ),
       {
         duration: 60000,
+        position: 'bottom-center',
       },
     );
   };

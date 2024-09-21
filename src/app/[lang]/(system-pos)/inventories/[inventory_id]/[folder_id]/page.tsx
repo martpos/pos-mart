@@ -6,8 +6,9 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { getAFolderService } from '@/services';
-import { FolderOpen, MoreVertical, Trash } from 'lucide-react';
+import { FolderOpen, MoreVertical } from 'lucide-react';
 import { NotFoundFolder, SkeletonFolder } from './_components';
+import { ButtonDeleteFolder } from './_components/button-delete-form';
 import { ButtonEditFolder } from './_components/button-edit-folder';
 import { DialogCreateProduct } from './_components/dialog-create-product';
 
@@ -46,9 +47,8 @@ export default async function PageFolder({ params: { inventory_id, lang, folder_
                 folder_id={folder_id}
               />
             </DropdownMenuItem>
-            <DropdownMenuItem className="flex text-red-500 focus:text-red-500 items-center gap-1">
-              <Trash className="w-4" />
-              Delete Folder
+            <DropdownMenuItem asChild className="flex text-red-500 focus:text-red-500 items-center gap-1">
+              <ButtonDeleteFolder folder_id={folder_id} inventory_id={inventory_id} />
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
