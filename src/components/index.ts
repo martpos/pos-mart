@@ -17,4 +17,4 @@ export * from './table-of-contents-toc';
 export * from './theme-provider';
 export * from './time-ago';
 export * from './validate-path';
-export * from './vercel-footer-columns';
+export * from './footer-pos';

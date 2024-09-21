@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { LogoMart, ScrollArea, ScrollBar } from '..';
-import { FooterPage } from '../vercel-footer-columns';
+import { FooterPage, FooterPOS } from '../footer-pos';
 import { SlideTabs, Tab } from './taps';
 
 interface Props {
@@ -58,7 +58,7 @@ export function NavigationTabs({ children, tabs }: Props) {
         </ScrollArea>
       </motion.div>
       <main className="h-full min-h-screen w-full">{children}</main>
-      <FooterPage />
+      <FooterPOS />
     </>
   );
 }
