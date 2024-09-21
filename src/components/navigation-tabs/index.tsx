@@ -1,9 +1,10 @@
 'use client';
 
+import { useDictionary } from '@/contexts';
 import { motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { LogoMart, ScrollArea, ScrollBar } from '..';
-import { FooterPage, FooterPOS } from '../footer-pos';
+import { FooterPOS } from '../footer-pos';
 import { SlideTabs, Tab } from './taps';
 
 interface Props {
@@ -14,6 +15,7 @@ interface Props {
 export function NavigationTabs({ children, tabs }: Props) {
   const refTabs = useRef<HTMLDivElement | null>(null);
   const [isAtTop, setIsAtTop] = useState(false);
+  const { lang } = useDictionary();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -58,7 +60,7 @@ export function NavigationTabs({ children, tabs }: Props) {
         </ScrollArea>
       </motion.div>
       <main className="h-full min-h-screen w-full">{children}</main>
-      <FooterPOS />
+      <FooterPOS lang={lang} />
     </>
   );
 }
