@@ -27,14 +27,17 @@ export const formStandardSchema = yup.object().shape({
   category: yup.string().optional(),
   initial_price: yup
     .number()
+    .transform((value) => (isNaN(value) ? 0 : value))
     .min(0.01, 'Initial price must be greater than zero')
     .required('Initial price is required'),
   iva: yup
     .number()
+    .transform((value) => (isNaN(value) ? 0 : value))
     .min(0, 'IVA must be at least 0%')
     .max(100, 'IVA cannot exceed 100%'),
   final_price: yup
     .number()
+    .transform((value) => (isNaN(value) ? 0 : value))
     .min(0.01, 'Final price must be greater than zero')
     .required('Final price is required')
     .test('is-greater-than-initial', 'Final price must be greater than the initial price', function (value) {
@@ -43,20 +46,17 @@ export const formStandardSchema = yup.object().shape({
     }),
   available_quantity: yup
     .number()
+    .transform((value) => (isNaN(value) ? 0 : value))
     .min(1, 'Available quantity must be at least 1'),
   low_stock_threshold: yup
     .number()
+    .transform((value) => (isNaN(value) ? 0 : value))
     .min(0, 'Low stock threshold cannot be negative'),
   barcode: yup.string().optional(),
   description: yup.string().optional(),
-  temporary_discount: yup.object().shape({
-    discount_amount: yup
-      .number()
-      .min(0, 'Discount amount must be a positive value')
-      .optional(),
-    expiration_date: yup
-      .date()
-      .min(new Date(), 'Expiration date must be in the future')
-      .required('Expiration date is required'),
-  }).nullable(),
+  discount_amount: yup
+    .number()
+    .transform((value) => (isNaN(value) ? 0 : value))
+    .min(0, 'Discount amount must be a positive value')
+    .optional(),
 });
