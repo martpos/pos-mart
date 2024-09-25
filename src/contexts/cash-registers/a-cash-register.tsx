@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
-import { CashRegister, DataCashRegister } from '@/models/services/cash-register/data';
+import { CashRegister, DataCashRegister } from '@/models';
 import { getACashRegisterService } from '@/services';
 import { useParams } from 'next/navigation';
 import { ReactNode, createContext, useContext, useEffect, useState } from 'react';
