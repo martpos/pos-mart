@@ -1,4 +1,7 @@
+import { Input, Label } from "@/components";
+import { clsx } from "clsx";
 import { TextColor } from "mart-next";
+import { HTMLInputTypeAttribute, HTMLProps } from "react";
 import {
   FieldErrors,
   FieldValues,
@@ -6,11 +9,8 @@ import {
   UseFormRegister,
   ValidationRule,
 } from "react-hook-form";
-import { HTMLInputTypeAttribute } from "react";
-import { Input, Label } from "@/components";
-import { clsx } from "clsx";
 
-export interface InputProps {
+export interface InputPropsForm extends HTMLProps<HTMLInputElement> {
   label?: string;
   type?: HTMLInputTypeAttribute | undefined;
   name?: string;
@@ -43,13 +43,15 @@ export function InputForm({
   register,
   errors,
   classNameInput,
-}: InputProps) {
+  ...props
+}: InputPropsForm) {
   return (
     <div key={label} className="flex flex-col gap-1 w-full">
       <Label>
         {label} {required && TextColor("*", "red")}
       </Label>
       <Input
+        {...props}
         {...register!(name!, {
           required: options?.required,
           max: options?.max,

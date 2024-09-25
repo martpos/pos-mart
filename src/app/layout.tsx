@@ -1,5 +1,3 @@
-export default function RootApp({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootApp({ children }: Readonly<{ children: React.ReactNode }>) {
   return children;
 }

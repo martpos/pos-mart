@@ -1,14 +1,13 @@
-import { NextResponse, NextRequest } from "next/server";
-import { withAuth } from "next-auth/middleware";
+import { NextRequest, NextResponse } from 'next/server';
 
-let locales = ["es", "en"];
-export let defaultLocale = "es";
+let locales = ['es', 'en'];
+export let defaultLocale = 'es';
 
 function getLocale(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  const u = pathname.length >= 2 ? pathname[1] : "e";
-  const d = pathname.length >= 3 ? pathname[2] : "n";
+  const u = pathname.length >= 2 ? pathname[1] : 'e';
+  const d = pathname.length >= 3 ? pathname[2] : 'n';
   const split = u + d;
 
   const locale = locales.includes(split) ? split : defaultLocale;
@@ -16,28 +15,36 @@ function getLocale(request: NextRequest) {
 }
 
 function intlMiddleware(request: NextRequest) {
-  const token = request.cookies.get("next-auth.session-token");
+  const secureToken = request.cookies.get('_Secure-mart-auth.session.token');
+  const token = request.cookies.get('mart-auth.session-token');
   const locale = getLocale(request);
   const { pathname } = request.nextUrl;
+  const callback = request.url;
 
-  if (
-    request.nextUrl.pathname !== `/${locale}/auth/login` &&
-    request.nextUrl.pathname !== `/${locale}/auth/register`
-  ) {
-    if (token?.value === undefined) {
-      request.nextUrl.pathname = `/${locale}/auth/login`;
-      return NextResponse.redirect(request.nextUrl);
-    }
-  } else {
-    if (token?.value !== undefined) {
-      request.nextUrl.pathname = `/${locale}`;
-      return NextResponse.redirect(request.nextUrl);
-    }
+  if (request.nextUrl.pathname === `/`) {
+    request.nextUrl.pathname = `/${locale}`;
+    return NextResponse.redirect(request.nextUrl);
   }
 
-  const pathnameHasLocale = locales.some(
-    (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
-  );
+  const allowedPaths = [
+    `/${locale}`,
+    `/${locale}/pricing`,
+    `/${locale}/terms`,
+    `/${locale}/home`,
+    `/${locale}/privacy`,
+  ];
+
+  if (allowedPaths.includes(request.nextUrl.pathname)) {
+    return;
+  }
+  if (!secureToken?.value || !token?.value) {
+    const query = `?callback=${encodeURIComponent(callback)}`;
+    let urlLocal = `http://localhost:3000/${locale}/login${query}`;
+    let urlProduction = `https://accounts.mart.lat/${locale}/login${query}`;
+    return NextResponse.redirect(process.env.DEVELOMENT === 'true' ? urlLocal : urlProduction);
+  }
+
+  const pathnameHasLocale = locales.some((locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`);
 
   if (pathnameHasLocale) return;
 
@@ -45,31 +52,16 @@ function intlMiddleware(request: NextRequest) {
   return NextResponse.redirect(request.nextUrl);
 }
 
-const authMiddleware = withAuth(
-  function onSuccess(req) {
-    return intlMiddleware(req);
-  },
-  {
-    callbacks: {
-      authorized: ({ token }) => {
-        return token != null;
-      },
-    },
-  }
-);
-
 export default function middleware(req: NextRequest) {
-  const excludePattern = "^(/(" + locales.join("|") + "))?/admin/?.*?$";
-  const publicPathnameRegex = RegExp(excludePattern, "i");
+  const excludePattern = '^(/(' + locales.join('|') + '))?/admin/?.*?$';
+  const publicPathnameRegex = RegExp(excludePattern, 'i');
   const isPublicPage = !publicPathnameRegex.test(req.nextUrl.pathname);
 
   if (isPublicPage) {
     return intlMiddleware(req);
-  } else {
-    return (authMiddleware as any)(req);
   }
 }
 
 export const config = {
-  matcher: ["/((?!api|_next|.*\\..*).*)", "/es", "/en"],
+  matcher: ['/((?!api|_next|.*\\..*).*)', '/es', '/en'],
 };

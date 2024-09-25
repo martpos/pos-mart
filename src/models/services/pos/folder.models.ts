@@ -1,7 +1,14 @@
 export interface CreateFolder {
   name: string;
-  description: string;
+  description: string | null | undefined;
   inventory_id: string;
+}
+
+export interface UpdateFolder {
+  name: string;
+  description: string | null | undefined;
+  inventory_id: string;
+  folder_id: string;
 }
 
 interface responseStatus {
@@ -24,8 +31,8 @@ export interface docsFolder {
 }
 
 export interface folder {
-  _id: string;
   uuid: string;
+  mid: string;
   name: string;
   description: string;
   creation_date: string;
@@ -37,6 +44,10 @@ export interface folder {
 }
 
 export interface resFolderCud extends responseStatus {
+  folder: folder;
+}
+
+export interface resDeleteFolder extends responseStatus {
   folder: folder;
 }
 

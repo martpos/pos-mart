@@ -1,39 +1,39 @@
-import { Metadata } from "next";
-import { NotFoundPage } from "@/components";
-import "./[lang]/globals.css";
+import { Metadata } from 'next';
+import { NotFoundPage } from '@/components';
+import './globals.css';
 
 export const metadata: Metadata = {
-  title: "Page not found - Mart POS",
+  title: 'Page not found - Mart POS',
   description:
-    "Optimize your business with our POS system: fast, simple and easy to use. Increase your efficiency and improve the customer experience with our intuitive solution.",
+    'Optimize your business with our POS system: fast, simple and easy to use. Increase your efficiency and improve the customer experience with our intuitive solution.',
   icons: [
     {
-      rel: "icon",
-      type: "image/x-icon",
-      url: "/favicon.svg",
+      rel: 'icon',
+      type: 'image/x-icon',
+      url: '/favicon.svg',
     },
   ],
   keywords: [
-    "Point of Sale Software",
-    "Barcode Scanner",
-    "Cash Register",
-    "Inventory Management Software",
-    "POS",
-    "Point of Sale Software",
+    'Point of Sale Software',
+    'Barcode Scanner',
+    'Cash Register',
+    'Inventory Management Software',
+    'POS',
+    'Point of Sale Software',
   ],
-  category: "Software POS",
-  creator: "Mart",
-  authors: [{ name: "Jefferson Lopez" }],
-  publisher: "Jefferson Lopez",
+  category: 'Software POS',
+  creator: 'Mart',
+  authors: [{ name: 'Jefferson Lopez' }],
+  publisher: 'Jefferson Lopez',
   formatDetection: {
     email: true,
     address: false,
     telephone: false,
   },
   alternates: {
-    canonical: "/en",
+    canonical: '/en',
     languages: {
-      es: "/es",
+      es: '/es',
     },
   },
 };

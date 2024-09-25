@@ -1,20 +1,20 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-"use client";
+'use client';
 
-import { useForm } from "react-hook-form";
-import { useEffect, useState } from "react";
-import { Button, Render } from "@/components";
-import { PropsForm } from "./types";
-import { Loader2 } from "lucide-react";
-import { clsx } from "clsx";
-import { InputForm } from "./input-form";
+import { useForm } from 'react-hook-form';
+import { useEffect, useState } from 'react';
+import { Button, Render } from '@/components';
+import { PropsForm } from './types';
+import { Loader2 } from 'lucide-react';
+import { clsx } from 'clsx';
+import { InputForm } from './input-form';
 
 export function Form({
   fnSubmit,
   fnWatch,
   inputs,
   button_submit = {
-    text: "Submit",
+    text: 'Submit',
   },
   config = {
     reset_form_on_submission: false,
@@ -26,6 +26,7 @@ export function Form({
     watch,
     setValue,
     register,
+
     formState: { errors },
   } = useForm();
   const [isSubmit, setIsSubmit] = useState(false);
@@ -47,10 +48,10 @@ export function Form({
         }
         setIsSubmit(false);
       })}
-      className="flex flex-col gap-5"
+      className="flex w-full flex-col gap-5"
     >
       <Render condition={inputs !== undefined}>
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-5">
           {inputs &&
             inputs.map((input) => {
               const {
@@ -62,6 +63,7 @@ export function Form({
                 default_message,
                 type,
                 value,
+                disabled,
               } = input;
 
               return (
@@ -77,6 +79,8 @@ export function Form({
                   name={key}
                   register={register}
                   errors={errors}
+                  disabled={disabled}
+                  step="any"
                 />
               );
             })}
@@ -86,7 +90,7 @@ export function Form({
         <Button
           disabled={isSubmit}
           variant={button_submit.variant}
-          className={clsx("flex items-center gap-1", button_submit.cn)}
+          className={clsx('flex items-center gap-1', button_submit.cn)}
           type="submit"
         >
           <Render condition={isSubmit}>

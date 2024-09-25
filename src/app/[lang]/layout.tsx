@@ -1,65 +1,24 @@
-import { Metadata } from "next";
-import { LayoutPage, Providers } from "@/components";
-import { GeistSans } from "geist/font/sans";
-import { defaultLocale } from "@/middleware";
-import { getDictionary } from "@/utilities/dictionaries";
-import "./globals.css";
-import { DictionaryProvider, InventoriesProvider } from "@/contexts";
+export { metadata } from './metadata';
+import { defaultLocale } from '@/middleware';
+import { Provider } from '@/provider';
+import { getDictionary } from '@/utilities';
+import { GeistSans } from 'geist/font/sans';
+import '../globals.css';
 
 interface Props {
   children: React.ReactNode;
   params: { lang: string };
 }
 
-export const metadata: Metadata = {
-  title: "POS - Mart",
-  description:
-    "Optimize your business with our POS system: fast, simple and easy to use. Increase your efficiency and improve the customer experience with our intuitive solution.",
-  icons: [
-    {
-      rel: "icon",
-      type: "image/x-icon",
-      url: "/favicon.svg",
-    },
-  ],
-  keywords: [
-    "Point of Sale Software",
-    "Barcode Scanner",
-    "Cash Register",
-    "Inventory Management Software",
-    "POS",
-    "Point of Sale Software",
-  ],
-  category: "Software POS",
-  creator: "Mart",
-  authors: [{ name: "Jefferson Lopez" }],
-  publisher: "Jefferson Lopez",
-  formatDetection: {
-    email: true,
-    address: false,
-    telephone: false,
-  },
-  alternates: {
-    canonical: "/en",
-    languages: {
-      es: "/es",
-    },
-  },
-};
-
-export default async function RootLang({ children, params }: Readonly<Props>) {
-  const dict = await getDictionary(params.lang);
+export default async function RootLang({ children, params: { lang } }: Readonly<Props>) {
+  const dict = await getDictionary(lang);
 
   return (
-    <html lang={params.lang ?? defaultLocale}>
-      <body className={GeistSans.className}>
-        <DictionaryProvider lang={params.lang} dict={dict}>
-          <Providers>
-            <LayoutPage dict={dict} lang={params.lang}>
-              <InventoriesProvider>{children}</InventoriesProvider>
-            </LayoutPage>
-          </Providers>
-        </DictionaryProvider>
+    <html lang={lang ?? defaultLocale}>
+      <body id="t" className={GeistSans.className}>
+        <Provider dict={dict!} lang={lang}>
+          {children}
+        </Provider>
       </body>
     </html>
   );
