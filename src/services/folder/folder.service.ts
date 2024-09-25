@@ -11,7 +11,6 @@ import {
 } from '@/models';
 import { query, queryString } from '@/utilities';
 import { folderInstance as folder } from './folder.instance';
-import { deleteManyBasicProductsFromAnFolderService } from '@/services/basic-product';
 import { cache } from 'react';
 
 folder.interceptors.request.use(setTokenInterceptor);
@@ -70,7 +69,6 @@ export const updateFolderService = async (data: UpdateFolder): Promise<resFolder
 };
 
 export const deleteFolderService = async (folder_id: string): Promise<resDeleteFolder> => {
-  await deleteManyBasicProductsFromAnFolderService(folder_id);
   const res = await folder.delete(`/${folder_id}`);
   return res.data;
 };
