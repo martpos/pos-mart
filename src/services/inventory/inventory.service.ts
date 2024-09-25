@@ -12,7 +12,6 @@ import {
   resInventoryCud,
   GetMultipleInventoriesResponse,
 } from '@/models';
-import { deleteManyBasicProductsFromAnInventoryService } from '@/services/basic-product';
 import { query, queryString } from '@/utilities';
 import { deleteInventoryFolderService } from '../folder/folder.service';
 import { inventoryInstance as inventory } from './inventory.instance';
@@ -98,12 +97,9 @@ export const deleteInventory = async (inventory_id: string): Promise<resDeleteIn
 export const deleteInventoryContentService = async (
   inventory_id: string,
 ): Promise<resDeleteInventoryContentService> => {
-  const res = await Promise.all([
-    deleteInventoryFolderService(inventory_id),
-    deleteManyBasicProductsFromAnInventoryService(inventory_id),
-  ]);
+  const res = await Promise.all([deleteInventoryFolderService(inventory_id)]);
   const folders_count = res[0].folders.deletedCount;
-  const products_count = res[1].products.deletedCount ?? 0;
+  const products_count = 0;
   const message = `${folders_count} folders and ${products_count} products has been successfully deleted`;
 
   const data = {
@@ -120,11 +116,10 @@ export const deleteInventoryService = async (inventory_id: string): Promise<resD
     removeAssingInventoryFromAllCashRegister(inventory_id),
     deleteInventory(inventory_id),
     deleteInventoryFolderService(inventory_id),
-    deleteManyBasicProductsFromAnInventoryService(inventory_id),
   ]);
   const inventory_name = res[1].inventory.name;
   const folders_count = res[2].folders.deletedCount;
-  const products_count = res[3].products.deletedCount ?? 0;
+  const products_count = 0;
   const message = `${inventory_name} with ${folders_count} folders and ${products_count} products has been successfully deleted`;
 
   const data = {
