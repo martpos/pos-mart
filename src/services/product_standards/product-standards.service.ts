@@ -1,5 +1,11 @@
 import { handleAuthErrors, setTokenInterceptor } from '@/interceptors';
-import { CreateProductStandardType, OptionsDocumentResponse, productStandardDocumentResponse } from '@/models';
+import {
+  CreateProductStandardType,
+  OptionsDocumentResponse,
+  OptionsPaginationResponse,
+  productStandardDocumentResponse,
+  productStandardPaginationResponse,
+} from '@/models';
 import { queryString } from '@/utilities';
 import { toast } from 'sonner';
 import { productStandardInstance as instance } from './product-standards.instance';
@@ -13,18 +19,9 @@ export const createProductStandardService = async (
   callback?: (data: productStandardDocumentResponse) => void,
 ): Promise<void> => {
   const query = queryString([
-    {
-      name: 'select',
-      value: options?.select?.join(',') || '',
-    },
-    {
-      name: 'lang',
-      value: options?.language || 'en',
-    },
-    {
-      name: 'response_type',
-      value: options?.response_type || '',
-    },
+    { name: 'select', value: options?.select?.join(',') || undefined },
+    { name: 'lang', value: options?.language || 'en' },
+    { name: 'response_type', value: options?.response_type || undefined },
   ]);
 
   let form = new FormData();
@@ -82,6 +79,31 @@ export const createProductStandardService = async (
   });
 };
 
+export const getProductsStandardByFolderService = async (
+  folder_id: string,
+  options?: OptionsPaginationResponse,
+  callback?: (data: productStandardPaginationResponse) => void,
+): Promise<productStandardPaginationResponse> => {
+  const query = queryString([
+    { name: 'select', value: options?.select?.join(',') || undefined },
+    { name: 'lang', value: options?.language || 'en' },
+    { name: 'response_type', value: options?.response_type || undefined },
+    { name: 'search', value: options?.search || undefined },
+    { name: 'sort', value: options?.sort || undefined },
+    { name: 'limit', value: options?.limit || undefined },
+    { name: 'page', value: options?.page || undefined },
+  ]);
+
+  try {
+    const res = await instance.get<productStandardPaginationResponse>(`/folder/${folder_id}?${query}`);
+    callback && callback(res.data);
+    return res.data;
+  } catch (error: any) {
+    callback && callback(error.response.data);
+    return error.response.data;
+  }
+};
+
 // export const updateProductStandardService = async (): Promise<productStandardDocumentResponse> => {
 //   try {
 //   } catch (error) {}
@@ -93,11 +115,6 @@ export const createProductStandardService = async (
 // };
 
 // export const getProductStandardService = async (): Promise<productStandardDocumentResponse> => {
-//   try {
-//   } catch (error) {}
-// };
-
-// export const getProductsStandardByFolderService = async (): Promise<productStandardPaginationResponse> => {
 //   try {
 //   } catch (error) {}
 // };

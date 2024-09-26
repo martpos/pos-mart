@@ -5,11 +5,13 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { getAFolderService } from '@/services';
 import { FolderOpen, MoreVertical } from 'lucide-react';
-import { NotFoundFolder, SkeletonFolder } from './_components';
+import { NotFoundFolder, SkeletonFolder, TableProductsStandard } from './_components';
 import { ButtonDeleteFolder } from './_components/button-delete-form';
 import { ButtonEditFolder } from './_components/button-edit-folder';
+import { CardsMetris } from './_components/cards-metris';
 import { DialogCreateProduct } from './_components/dialog-create-product';
 
 interface Props {
@@ -27,7 +29,7 @@ export default async function PageFolder({ params: { inventory_id, lang, folder_
   }
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex overflow-x-auto p-1 w-full flex-col gap-3">
       <div className="flex justify-between w-full items-center gap-1">
         <div className="flex items-center gap-1">
           <FolderOpen className="w-7 h-7 stroke-1 fill-yellow-500/90 text-yellow-500 " />
@@ -54,30 +56,26 @@ export default async function PageFolder({ params: { inventory_id, lang, folder_
         </DropdownMenu>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="dark:bg-card bg-accent border dark:border-muted/50 rounded-lg p-4 flex flex-col items-center justify-center gap-2">
-          <h3 className="text-xl font-bold">0</h3>
-          <p className="text-muted-foreground text-sm">Normal Products</p>
-        </div>
-        <div className="dark:bg-card bg-accent border dark:border-muted/50 rounded-lg p-4 flex flex-col items-center justify-center gap-2">
-          <h3 className="text-xl font-bold">0</h3>
-          <p className="text-muted-foreground text-sm">Unit/Box Products</p>
-        </div>
-        <div className="dark:bg-card bg-accent border dark:border-muted/50 rounded-lg p-4 flex flex-col items-center justify-center gap-2">
-          <h3 className="text-xl font-bold">0</h3>
-          <p className="text-muted-foreground text-sm">Bulk Products</p>
-        </div>
-        <div className="dark:bg-card bg-accent border dark:border-muted/50 rounded-lg p-4 flex flex-col items-center justify-center gap-2">
-          <h3 className="text-xl font-bold">0</h3>
-          <p className="text-muted-foreground text-sm">Total Products</p>
-        </div>
-      </div>
+      <CardsMetris />
       <div className="flex gap-3 items-center">
         <InputSearch placeholder="Search product" />
         <DialogCreateProduct />
       </div>
-      <div className="h-[200px] text-muted-foreground border dark:border-muted/50 rounded-md w-full text-sm dark:bg-card bg-accent items-center justify-center flex">
-        No products
+      <div className="w-full">
+        <Tabs defaultValue="standard" className="space-y-3">
+          <TabsList>
+            <TabsTrigger value="standard">Standard</TabsTrigger>
+            <TabsTrigger disabled value="">
+              Unit Box
+            </TabsTrigger>
+            <TabsTrigger disabled value="">
+              Bulk
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="standard">
+            <TableProductsStandard />
+          </TabsContent>
+        </Tabs>
       </div>
     </div>
   );
