@@ -12,6 +12,8 @@ interface State {
   paginationProductsStandard: Pagination<DocumentPaginationProductStandardResponse> | undefined;
   productsStandard: DocumentPaginationProductStandardResponse[] | undefined;
   isLoadingProductsStandard: boolean;
+  nextPageProductsStandard: (folder_id: string) => Promise<void>;
+  prevPageProductsStandard: (folder_id: string) => Promise<void>;
   getProductsStandard: (
     folder_id: string,
     options?: OptionsPaginationResponse,
@@ -30,6 +32,26 @@ export const useProductsByFolderStore = create<State>((set, get) => ({
   paginationProductsStandard: undefined,
   productsStandard: undefined,
   isLoadingProductsStandard: true,
+  nextPageProductsStandard: async (folder_id: string) => {
+    const { getProductsStandard, paginationProductsStandard } = get();
+    if (paginationProductsStandard?.canNextPage) {
+      const { paginationProductsStandard } = get();
+      const currentPage = paginationProductsStandard?.current_page || 1;
+      await getProductsStandard(folder_id, {
+        page: currentPage + 1,
+      });
+    }
+  },
+  prevPageProductsStandard: async (folder_id: string) => {
+    const { getProductsStandard, paginationProductsStandard } = get();
+    if (paginationProductsStandard?.canPrevPage) {
+      const { paginationProductsStandard } = get();
+      const currentPage = paginationProductsStandard?.current_page || 1;
+      await getProductsStandard(folder_id, {
+        page: currentPage - 1,
+      });
+    }
+  },
   getProductsStandard: async (
     folder_id: string,
     options?: OptionsPaginationResponse,

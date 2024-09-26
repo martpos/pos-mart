@@ -113,6 +113,10 @@ export const columns: ColumnDef<DocumentPaginationProductStandardResponse>[] = [
   {
     accessorKey: 'iva',
     header: 'Iva',
+    cell: ({ row }) => {
+      const iva = Number(row.getValue('iva'));
+      return <div className="">{iva}%</div>;
+    },
   },
   {
     accessorKey: 'available_quantity',

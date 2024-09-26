@@ -7,3 +7,4 @@ export * from './dialog-create-product';
 export * from './list-products-standards';
 export * from './not-found-folder';
 export * from './skeleton-folder';
+export * from './table-skeleton';

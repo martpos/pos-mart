@@ -69,12 +69,12 @@ export const createProductStandardService = async (
   toast.promise(promise, {
     loading: 'Creating Product Standard',
     success: (res) => {
-      callback && callback(res.data);
-      return res.data.message;
+      callback && callback(res?.data);
+      return res?.data?.message;
     },
     error: (err) => {
-      callback && callback(err.response.data);
-      return err.response.data.message;
+      callback && callback(err?.response?.data);
+      return err?.response?.data?.message;
     },
   });
 };
@@ -96,11 +96,11 @@ export const getProductsStandardByFolderService = async (
 
   try {
     const res = await instance.get<productStandardPaginationResponse>(`/folder/${folder_id}?${query}`);
-    callback && callback(res.data);
-    return res.data;
+    callback && callback(res?.data);
+    return res?.data;
   } catch (error: any) {
-    callback && callback(error.response.data);
-    return error.response.data;
+    callback && callback(error.response?.data);
+    return error.response?.data;
   }
 };
 
