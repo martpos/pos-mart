@@ -22,7 +22,7 @@ export function InputSearch(props: Props) {
     if (search !== '') {
       onSubmit && onSubmit(search);
     }
-  }, 0);
+  }, 300);
 
   useEffect(() => {
     if (searchInputValue === '') {
@@ -52,8 +52,8 @@ export function InputSearch(props: Props) {
       <Render condition={searchInputValue !== ''}>
         <Button
           onClick={() => {
-            setSearchInputValue('');
             clear && clear();
+            setSearchInputValue('');
           }}
           type="button"
           variant="ghost"

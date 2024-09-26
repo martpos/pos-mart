@@ -1,4 +1,4 @@
-import { Button, InputSearch } from '@/components';
+import { Button } from '@/components';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,6 +13,7 @@ import { ButtonDeleteFolder } from './_components/button-delete-form';
 import { ButtonEditFolder } from './_components/button-edit-folder';
 import { CardsMetris } from './_components/cards-metris';
 import { DialogCreateProduct } from './_components/dialog-create-product';
+import { InputSearchProductStandard } from './_components/input-search-product-standard';
 
 interface Props {
   params: { inventory_id: string; folder_id: string; lang: string };
@@ -57,8 +58,9 @@ export default async function PageFolder({ params: { inventory_id, lang, folder_
       </div>
 
       <CardsMetris />
+
       <div className="flex gap-3 items-center">
-        <InputSearch placeholder="Search product" />
+        <InputSearchProductStandard />
         <DialogCreateProduct />
       </div>
       <div className="w-full">
