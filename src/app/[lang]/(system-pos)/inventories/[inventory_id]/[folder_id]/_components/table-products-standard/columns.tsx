@@ -101,11 +101,12 @@ export const columns: ColumnDef<DocumentPaginationProductStandardResponse>[] = [
       );
     },
     cell: ({ row }) => {
-      const amount = parseFloat(row.getValue('final_price'));
+      const final_price = Number(row.getValue('final_price'));
       const formatted = new Intl.NumberFormat('en-US', {
         style: 'currency',
         currency: 'USD',
-      }).format(amount);
+        maximumFractionDigits: 0,
+      }).format(final_price);
 
       return <div className="text-green-500">{formatted}</div>;
     },
@@ -115,7 +116,7 @@ export const columns: ColumnDef<DocumentPaginationProductStandardResponse>[] = [
     header: 'Iva',
     cell: ({ row }) => {
       const iva = Number(row.getValue('iva'));
-      return <div className="">{iva}%</div>;
+      return <div>{iva}%</div>;
     },
   },
   {

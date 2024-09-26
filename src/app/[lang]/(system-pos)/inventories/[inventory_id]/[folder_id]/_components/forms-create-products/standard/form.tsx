@@ -34,6 +34,7 @@ import { useLocalStorage } from 'usehooks-ts';
 import * as yup from 'yup';
 import { defaultStandardProduct, formStandardSchema, StandardProductType } from './models';
 import { base64ToFile } from '@/utilities';
+import { useProductsByFolderStore } from '@/store';
 
 const storageName = 'form-standard-product';
 
@@ -51,6 +52,7 @@ export function FormStandardProduct(props: Props) {
   const [hasDiscount, setHasDiscount] = useState(false);
   const { session } = useMartSession();
   const { folder_id, inventory_id, lang }: { folder_id: string; inventory_id: string; lang: string } = useParams();
+  const { refreshProductsStandard } = useProductsByFolderStore();
 
   const form = useForm<yup.InferType<typeof formStandardSchema>>({
     resolver: yupResolver(formStandardSchema),
@@ -97,6 +99,7 @@ export function FormStandardProduct(props: Props) {
       },
       { language: lang },
       () => {
+        refreshProductsStandard(folder_id);
         handleClearForm();
         props.closedModalFn();
       },
