@@ -1,6 +1,15 @@
 'use client';
 
-import { Button, Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components';
+import {
+  Button,
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+  SheetClose,
+} from '@/components';
 import {
   Dialog,
   DialogClose,
@@ -19,10 +28,17 @@ export function DialogCreateProduct() {
   const { width } = useWindowSize();
   const [side, setSide] = useState(width <= 500 ? 'bottom' : 'right');
   const refSheetNormalProduct = useRef<HTMLButtonElement | null>(null);
+  const refSheetCloseModalProductStandard = useRef<HTMLButtonElement | null>(null);
 
   const handleClickSheetNormalProduct = () => {
     if (refSheetNormalProduct.current) {
       refSheetNormalProduct.current.click();
+    }
+  };
+
+  const closeModalProductStandard = () => {
+    if (refSheetCloseModalProductStandard.current) {
+      refSheetCloseModalProductStandard.current.click();
     }
   };
 
@@ -70,7 +86,8 @@ export function DialogCreateProduct() {
               complications.
             </SheetDescription>
           </SheetHeader>
-          <FormStandardProduct />
+          <FormStandardProduct closedModalFn={closeModalProductStandard} />
+          <SheetClose ref={refSheetCloseModalProductStandard} className="hidden" />
         </SheetContent>
       </Sheet>
     </>

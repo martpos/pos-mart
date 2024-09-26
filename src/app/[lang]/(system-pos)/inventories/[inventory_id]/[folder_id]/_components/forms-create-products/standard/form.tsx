@@ -20,25 +20,37 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Textarea } from '@/components/ui/textarea';
+import { useMartSession } from '@/contexts';
 import { cn } from '@/lib/utils';
+import { createProductStandardService } from '@/services';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { format } from 'date-fns';
 import { CalendarIcon, Image as ImageIcon, Plus, X } from 'lucide-react';
 import Image from 'next/image';
+import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useLocalStorage } from 'usehooks-ts';
 import * as yup from 'yup';
 import { defaultStandardProduct, formStandardSchema, StandardProductType } from './models';
+import { base64ToFile } from '@/utilities';
 
 const storageName = 'form-standard-product';
 
-export function FormStandardProduct() {
+interface Props {
+  closedModalFn: () => void;
+}
+
+export function FormStandardProduct(props: Props) {
   const [data, setData] = useLocalStorage<StandardProductType>(storageName, defaultStandardProduct);
   const [mainImage, setMainImage] = useState<string | null>(data.main_image ?? null);
   const [additionalImages, setAdditionalImages] = useState<string[]>(data.additional_images ?? []);
+  const [mainImageFile, setMainImageFile] = useState<File | null>(null);
+  const [additionalImagesFile, setAdditionalImagesFile] = useState<File[] | null>(null);
   const [expirationDate, setExpirationDate] = useState<Date | undefined>(new Date('2024-10-01'));
   const [hasDiscount, setHasDiscount] = useState(false);
+  const { session } = useMartSession();
+  const { folder_id, inventory_id, lang }: { folder_id: string; inventory_id: string; lang: string } = useParams();
 
   const form = useForm<yup.InferType<typeof formStandardSchema>>({
     resolver: yupResolver(formStandardSchema),
@@ -64,26 +76,36 @@ export function FormStandardProduct() {
       expiration_date: expirationDate ?? new Date(),
     };
 
-    const standardProductData: StandardProductType = {
-      name: values.name,
-      category: values.category,
-      initial_price: values.initial_price,
-      iva: values.iva,
-      final_price: values.final_price,
-      available_quantity: values.available_quantity,
-      low_stock_threshold: values.low_stock_threshold,
-      barcode: values.barcode || '',
-      description: values.description || '',
-      temporary_discount: hasDiscount ? temporary_discount : null,
-      main_image: mainImage,
-      additional_images: additionalImages,
-    };
-
-    console.log('Submitting form data:', standardProductData);
+    await createProductStandardService(
+      {
+        name: values.name,
+        category: values.category,
+        initial_price: values.initial_price,
+        iva: values.iva!,
+        final_price: values.final_price,
+        available_quantity: values.available_quantity!,
+        low_stock_threshold: values.low_stock_threshold!,
+        barcode: values.barcode || '0',
+        description: values.description,
+        temporary_discount: hasDiscount ? temporary_discount : null,
+        account_id: session.id,
+        additional_fees: 0,
+        folder_id,
+        inventory_id,
+        main_image: mainImageFile,
+        additional_images: additionalImagesFile,
+      },
+      { language: lang },
+      () => {
+        handleClearForm();
+        props.closedModalFn();
+      },
+    );
   }
 
   const handleMainImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
+    setMainImageFile(file || null);
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => {
@@ -92,15 +114,23 @@ export function FormStandardProduct() {
       reader.readAsDataURL(file);
     }
   };
-
   const handleAdditionalImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setAdditionalImages([...additionalImages, reader.result as string]);
-      };
-      reader.readAsDataURL(file);
+    const files = event.target.files;
+
+    if (files) {
+      const newFilesArray = Array.from(files);
+
+      const currentFiles = additionalImagesFile || [];
+
+      setAdditionalImagesFile([...currentFiles, ...newFilesArray]);
+
+      newFilesArray.forEach((file) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          setAdditionalImages((prevImages) => [...prevImages, reader.result as string]);
+        };
+        reader.readAsDataURL(file);
+      });
     }
   };
 
@@ -109,6 +139,8 @@ export function FormStandardProduct() {
     setExpirationDate(new Date('2024-10-01'));
     setAdditionalImages([]);
     setMainImage(null);
+    setAdditionalImagesFile(null);
+    setMainImageFile(null);
 
     form.reset({
       name: '',
@@ -140,6 +172,18 @@ export function FormStandardProduct() {
       expiration_date: expirationDate ?? new Date(),
     };
 
+    if (!mainImageFile && data.main_image) {
+      const mainImageFile = base64ToFile(data.main_image, 'main-image.jpg', 'image/jpeg');
+      setMainImageFile(mainImageFile);
+    }
+
+    if (!additionalImagesFile && data.additional_images) {
+      const additionalImageFiles = data.additional_images.map((img, index) =>
+        base64ToFile(img, `additional-image-${index}.jpg`, 'image/jpeg'),
+      );
+      setAdditionalImagesFile(additionalImageFiles);
+    }
+
     const standardProductData: StandardProductType = {
       name: formWatch.name,
       category: formWatch.category,
@@ -158,7 +202,7 @@ export function FormStandardProduct() {
     if (typeof window !== 'undefined') {
       window.localStorage.setItem(storageName, JSON.stringify(standardProductData));
     }
-  }, [additionalImages.length, expirationDate, formWatch, hasDiscount, mainImage]);
+  }, [formWatch, expirationDate, hasDiscount]);
 
   return (
     <Form {...form}>
@@ -198,6 +242,7 @@ export function FormStandardProduct() {
                   className="max-h-48 rounded aspect-square overflow-hidden object-cover"
                 />
                 <Button
+                  type="button"
                   size="icon"
                   variant="destructive"
                   className="absolute -top-2 -right-2 w-6 h-6"
@@ -426,6 +471,7 @@ export function FormStandardProduct() {
                   className="w-full h-full object-cover rounded-lg"
                 />
                 <Button
+                  type="button"
                   size="icon"
                   variant="destructive"
                   className="absolute -top-2 -right-2 w-6 h-6"
@@ -435,7 +481,7 @@ export function FormStandardProduct() {
                 </Button>
               </div>
             ))}
-            {additionalImages.length <= 5 && (
+            {additionalImages.length <= 4 && (
               <div
                 className="aspect-square dark:bg-card bg-accent flex items-center justify-center border-2 border-dashed rounded-lg cursor-pointer hover:border-primary/55 transition-colors"
                 onClick={() => document.getElementById('additional_images')?.click()}
