@@ -1,10 +1,9 @@
 'use client';
 
 import { useProductsByFolderStore } from '@/store';
+import { useParams } from 'next/navigation';
 import { columns } from './columns';
 import { DataTable } from './data-table';
-import { useParams } from 'next/navigation';
-import { TableSkeleton } from '../table-skeleton';
 
 export function TableProductsStandard() {
   const {
@@ -16,30 +15,29 @@ export function TableProductsStandard() {
   } = useProductsByFolderStore();
   const { folder_id }: { folder_id: string } = useParams();
 
-  if (isLoadingProductsStandard) {
-    return <TableSkeleton />;
-  }
-
   return (
-    <div className="">
-      {productsStandard && (
-        <DataTable
-          columns={columns}
-          data={productsStandard}
-          pagination={{
-            currentPage: paginationProductsStandard?.current_page || 1,
-            totalPages: paginationProductsStandard?.total_page || 1,
-            canNextPage: paginationProductsStandard?.canNextPage || false,
-            canPrevPage: paginationProductsStandard?.canPrevPage || false,
-            nextPage: () => {
-              nextPageProductsStandard(folder_id);
-            },
-            prevPage: () => {
-              prevPageProductsStandard(folder_id);
-            },
-          }}
-        />
-      )}
+    <div className="flex-col w-full flex gap-3 py-5 min-h-[600px]">
+      <div className="flex flex-col gap-1">
+        <h2 className="text-xl font-medium">Products Standard</h2>
+        <p className="text-sm">Manage your products</p>
+      </div>
+      <DataTable
+        isLoadingData={isLoadingProductsStandard}
+        columns={columns}
+        data={productsStandard!}
+        pagination={{
+          currentPage: paginationProductsStandard?.current_page || 1,
+          totalPages: paginationProductsStandard?.total_page || 1,
+          canNextPage: paginationProductsStandard?.canNextPage || false,
+          canPrevPage: paginationProductsStandard?.canPrevPage || false,
+          nextPage: () => {
+            nextPageProductsStandard(folder_id);
+          },
+          prevPage: () => {
+            prevPageProductsStandard(folder_id);
+          },
+        }}
+      />
     </div>
   );
 }

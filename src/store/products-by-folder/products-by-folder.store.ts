@@ -24,16 +24,22 @@ interface State {
     folder_id: string,
     options?: OptionsPaginationResponse,
     callback?: (data: productStandardPaginationResponse) => void,
+    reset?: boolean,
   ) => void;
+  resetProductsStandardState: () => void;
 }
 
-export const useProductsByFolderStore = create<State>((set, get) => ({
-  //products standards store
+const initialState = {
   dataProductsStandard: undefined,
   paginationProductsStandard: undefined,
   productsStandard: undefined,
   isLoadingProductsStandard: true,
   isSearchProductsStandard: false,
+};
+
+export const useProductsByFolderStore = create<State>((set, get) => ({
+  //products standards store
+  ...initialState,
   nextPageProductsStandard: async (folder_id: string) => {
     const { getProductsStandard, paginationProductsStandard } = get();
     if (paginationProductsStandard?.canNextPage) {
@@ -79,5 +85,8 @@ export const useProductsByFolderStore = create<State>((set, get) => ({
   ) => {
     const { getProductsStandard } = get();
     getProductsStandard(folder_id, options, callback);
+  },
+  resetProductsStandardState: () => {
+    set(initialState);
   },
 }));

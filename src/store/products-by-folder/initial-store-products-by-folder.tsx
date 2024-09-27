@@ -6,8 +6,12 @@ import { useParams } from 'next/navigation';
 import { useEffect } from 'react';
 
 export function InitialStoreProductsByFolder({ children }: { children?: React.ReactNode }) {
-  const { dataProductsStandard, getProductsStandard } = useProductsByFolderStore();
+  const { dataProductsStandard, getProductsStandard, resetProductsStandardState } = useProductsByFolderStore();
   const { folder_id }: { folder_id: string } = useParams();
+
+  useEffect(() => {
+    resetProductsStandardState();
+  }, []);
 
   useEffect(() => {
     if (dataProductsStandard === undefined) {

@@ -10,7 +10,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Badge } from '@/components';
+import { Badge, TimeAgo } from '@/components';
 import Image from 'next/image';
 
 export type PaginationProductStandard = DocumentPaginationProductStandardResponse;
@@ -136,6 +136,28 @@ export const columns: ColumnDef<DocumentPaginationProductStandardResponse>[] = [
   {
     accessorKey: 'low_stock_threshold',
     header: 'Low Stock',
+  },
+  {
+    accessorKey: 'created_at',
+    cell: ({ row }) => {
+      const created_at = String(row.getValue('created_at'));
+      return (
+        <>
+          <TimeAgo dateString={created_at} /> ago
+        </>
+      );
+    },
+    header: ({ column }) => {
+      return (
+        <div
+          className="flex cursor-pointer hover:text-foreground"
+          onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
+        >
+          Create At
+          <ArrowUpDown className="ml-2 h-4 w-4" />
+        </div>
+      );
+    },
   },
   {
     id: 'actions',
