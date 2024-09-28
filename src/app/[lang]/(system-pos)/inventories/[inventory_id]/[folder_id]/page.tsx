@@ -58,8 +58,8 @@ export default async function PageFolder({ params: { inventory_id, lang, folder_
       <CardsMetris />
       <div className="w-full">
         <Tabs defaultValue="standard" className="space-y-3">
-          <div className="flex justify-between gap-3 w-full">
-            <TabsList>
+          <div className="flex max-md:flex-col-reverse justify-between gap-3 w-full">
+            <TabsList className="w-fit">
               <TabsTrigger value="standard">Standard</TabsTrigger>
               <TabsTrigger disabled value="">
                 Unit Box

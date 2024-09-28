@@ -16,10 +16,10 @@ export function TableProductsStandard() {
   const { folder_id }: { folder_id: string } = useParams();
 
   return (
-    <div className="flex-col w-full flex gap-3 py-5 min-h-[600px]">
+    <div className="flex-col w-full flex gap-3 min-h-[600px]">
       <div className="flex flex-col gap-1">
         <h2 className="text-xl font-medium">Products Standard</h2>
-        <p className="text-sm">Manage your products</p>
+        <p className="text-sm text-muted-foreground">Manage your products</p>
       </div>
       <DataTable
         isLoadingData={isLoadingProductsStandard}
