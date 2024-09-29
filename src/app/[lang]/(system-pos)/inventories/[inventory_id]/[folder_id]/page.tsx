@@ -9,7 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { getAFolderService } from '@/services';
 import { FolderOpen, MoreVertical } from 'lucide-react';
 import { NotFoundFolder, SkeletonFolder, TableProductsStandard } from './_components';
-import { ButtonDeleteFolder } from './_components/button-delete-form';
+import { ButtonDeleteFolder } from './_components/button-delete-folder';
 import { ButtonEditFolder } from './_components/button-edit-folder';
 import { CardsMetris } from './_components/cards-metris';
 import { DialogCreateProduct } from './_components/dialog-create-product';

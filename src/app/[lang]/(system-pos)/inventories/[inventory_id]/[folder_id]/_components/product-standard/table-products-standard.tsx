@@ -2,8 +2,8 @@
 
 import { useProductsByFolderStore } from '@/store';
 import { useParams } from 'next/navigation';
-import { columns } from './columns';
-import { DataTable } from './data-table';
+import { columns } from './table-columns-product-standard';
+import { DataTable } from './data-table-products-standard';
 
 export function TableProductsStandard() {
   const {

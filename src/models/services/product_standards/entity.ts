@@ -57,7 +57,23 @@ export interface CreateProductStandardType {
   additional_images?: File[] | null;
 }
 
-export interface EditProductStandardType {}
+export interface EditProductStandardType {
+  name: string;
+  description: string;
+  initial_price: number;
+  final_price: number;
+  iva: number;
+  available_quantity: number;
+  low_stock_threshold: number;
+  barcode: string;
+  temporary_discount: ProductStandardTemporaryDiscount | null;
+  additional_fees: number;
+  category: string;
+  main_image: ProductStandardImage | null;
+  additional_images: ProductStandardImage[] | null;
+  image_id?: string;
+  images_id_change?: string[];
+}
 
 export type DocumentProductStandardResponse = ProductStandardEntity;
 

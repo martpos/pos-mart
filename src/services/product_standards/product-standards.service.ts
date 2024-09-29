@@ -1,6 +1,7 @@
 import { handleAuthErrors, setTokenInterceptor } from '@/interceptors';
 import {
   CreateProductStandardType,
+  EditProductStandardType,
   OptionsDocumentResponse,
   OptionsPaginationResponse,
   productStandardDocumentResponse,
@@ -99,27 +100,112 @@ export const getProductsStandardByFolderService = async (
     callback && callback(res?.data);
     return res?.data;
   } catch (error: any) {
-    callback && callback(error.response?.data);
-    return error.response?.data;
+    callback && callback(error?.response?.data);
+    return error?.response?.data;
   }
 };
 
-// export const updateProductStandardService = async (): Promise<productStandardDocumentResponse> => {
-//   try {
-//   } catch (error) {}
-// };
+export const updateProductStandardService = async (
+  product_id: string,
+  product: EditProductStandardType,
+  files?: {
+    main_image_file?: File;
+    additional_images_files?: File[];
+  },
+  options?: OptionsDocumentResponse,
+  callback?: (data: productStandardDocumentResponse) => void,
+): Promise<void> => {
+  const query = queryString([
+    { name: 'select', value: options?.select?.join(',') || undefined },
+    { name: 'lang', value: options?.language || 'en' },
+    { name: 'response_type', value: options?.response_type || undefined },
+  ]);
+
+  const form = new FormData();
+
+  form.append('name', product.name);
+  form.append('description', product.description);
+  form.append('initial_price', product.initial_price.toString());
+  form.append('final_price', product.final_price.toString());
+  form.append('iva', product.iva.toString());
+  form.append('available_quantity', product.available_quantity.toString());
+  form.append('low_stock_threshold', product.low_stock_threshold.toString());
+  form.append('barcode', product.barcode);
+  form.append('additional_fees', product.additional_fees.toString());
+  form.append('category', product.category);
+  form.append('main_image', JSON.stringify(product.main_image));
+  form.append('additional_images', JSON.stringify(product.additional_images));
+
+  if (product.temporary_discount) {
+    form.append('temporary_discount[discount_amount]', product.temporary_discount.discount_amount.toString());
+    form.append('temporary_discount[expiration_date]', product.temporary_discount.expiration_date.toString());
+  }
+
+  if (files && files.main_image_file) {
+    form.append('main_image_file', files.main_image_file);
+  }
+
+  if (files && files.additional_images_files) {
+    files.additional_images_files.forEach((file) => {
+      form.append('additional_images_files', file);
+    });
+  }
+
+  if (product.images_id_change && product.images_id_change.length > 0) {
+    form.append('images_id_change', product.images_id_change.join(','));
+  }
+
+  if (product.image_id) {
+    form.append('image_id', product.image_id);
+  }
+
+  const promise = instance.put<productStandardDocumentResponse>(`/${product_id}${query}`, form, {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+  });
+
+  toast.promise(promise, {
+    loading: 'Updating Product Standard',
+    success: (res) => {
+      callback && callback(res?.data);
+      return res?.data?.message;
+    },
+    error: (err) => {
+      callback && callback(err?.response?.data);
+      return err?.response?.data?.message;
+    },
+  });
+};
 
 // export const deleteProductStandardService = async (): Promise<productStandardDocumentResponse> => {
 //   try {
-//   } catch (error) {}
+//   } catch (error: any) {
+//     return error.response.data;
+//   }
 // };
 
-// export const getProductStandardService = async (): Promise<productStandardDocumentResponse> => {
-//   try {
-//   } catch (error) {}
-// };
+export const getProductStandardService = async (
+  product_id: string,
+  options?: OptionsDocumentResponse,
+): Promise<productStandardDocumentResponse> => {
+  const query = queryString([
+    { name: 'select', value: options?.select?.join(',') || undefined },
+    { name: 'lang', value: options?.language || 'en' },
+    { name: 'response_type', value: options?.response_type || undefined },
+  ]);
+
+  try {
+    const res = await instance.get<productStandardDocumentResponse>(`/${product_id}${query}`);
+    return res.data;
+  } catch (error: any) {
+    return error.response.data;
+  }
+};
 
 // export const getProductsStandardByInventoryService = async (): Promise<productStandardPaginationResponse> => {
 //   try {
-//   } catch (error) {}
+//   } catch (error: any) {
+//     return error.response.data;
+//   }
 // };

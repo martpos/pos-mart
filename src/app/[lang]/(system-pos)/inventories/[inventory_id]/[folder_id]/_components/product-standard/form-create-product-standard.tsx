@@ -42,7 +42,7 @@ interface Props {
   closedModalFn: () => void;
 }
 
-export function FormStandardProduct(props: Props) {
+export function FormCreateStandardProduct(props: Props) {
   const [data, setData] = useLocalStorage<StandardProductType>(storageName, defaultStandardProduct);
   const [mainImage, setMainImage] = useState<string | null>(data.main_image ?? null);
   const [additionalImages, setAdditionalImages] = useState<string[]>(data.additional_images ?? []);
