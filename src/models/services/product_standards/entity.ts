@@ -57,6 +57,12 @@ export interface CreateProductStandardType {
   additional_images?: File[] | null;
 }
 
+export interface UpdatedMainImageProductStandard {
+  main_image_file: File | undefined;
+  main_image_id: string | undefined;
+  type_action_image: 'remove' | 'upload';
+}
+
 export interface EditProductStandardType {
   name: string;
   description: string;
@@ -69,10 +75,7 @@ export interface EditProductStandardType {
   temporary_discount: ProductStandardTemporaryDiscount | null;
   additional_fees: number;
   category: string;
-  main_image: ProductStandardImage | null;
-  additional_images: ProductStandardImage[] | null;
-  image_id?: string;
-  images_id_change?: string[];
+  main_image?: UpdatedMainImageProductStandard;
 }
 
 export type DocumentProductStandardResponse = ProductStandardEntity;

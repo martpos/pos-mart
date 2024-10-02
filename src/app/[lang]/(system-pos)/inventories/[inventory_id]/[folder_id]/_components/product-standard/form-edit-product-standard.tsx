@@ -10,7 +10,7 @@ import { Label } from '@/components/ui/label';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
-import { useProductStandardStore } from '@/store';
+import { useProductsByFolderStore, useProductStandardStore } from '@/store';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { format } from 'date-fns';
 import { CalendarIcon, Image as ImageIcon, Plus, X } from 'lucide-react';
@@ -19,28 +19,73 @@ import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
 import { formStandardSchema } from './models';
+import { updateProductStandardService } from '@/services';
+import { UpdatedMainImageProductStandard } from '@/models';
+import { useParams } from 'next/navigation';
+import { toast } from 'sonner';
 
 interface Props {
   closedModalFn: () => void;
   product_id: string;
 }
 
-export function FormEditStandardProduct({ product_id }: Props) {
+export function FormEditStandardProduct({ product_id, closedModalFn }: Props) {
   const [mainImage, setMainImage] = useState<string | null>(null);
   const [additionalImages, setAdditionalImages] = useState<string[]>([]);
-  const [_mainImageFile, setMainImageFile] = useState<File | null>(null);
+  const [mainImageFile, setMainImageFile] = useState<File | null>(null);
   const [additionalImagesFile, setAdditionalImagesFile] = useState<File[] | null>(null);
   const [expirationDate, setExpirationDate] = useState<Date | undefined>(new Date('2024-10-01'));
   const [hasDiscount, setHasDiscount] = useState(false);
-  const { getProductStandard, productStandard } = useProductStandardStore();
+  const { getProductStandard, productStandard, resetProductStandardState } = useProductStandardStore();
+  const { refreshProductsStandard } = useProductsByFolderStore();
+  const { folder_id }: { folder_id: string } = useParams();
 
   const form = useForm<yup.InferType<typeof formStandardSchema>>({
     resolver: yupResolver(formStandardSchema),
   });
 
   async function onSubmit(values: yup.InferType<typeof formStandardSchema>) {
-    // TODO: check that the values
-    console.log(values);
+    if (productStandard) {
+      const temporary_discount = {
+        discount_amount: values.discount_amount ?? 0,
+        expiration_date: expirationDate ?? new Date(),
+      };
+
+      const main_image_updated: UpdatedMainImageProductStandard = {
+        type_action_image: mainImage === null ? 'remove' : 'upload',
+        main_image_id: productStandard.main_image?.id,
+        main_image_file: mainImageFile ?? undefined,
+      };
+
+      const main_image = productStandard.main_image?.url !== mainImage ? main_image_updated : undefined;
+
+      await updateProductStandardService(
+        product_id,
+        {
+          name: values.name,
+          category: values.category || '',
+          initial_price: values.initial_price,
+          iva: values.iva!,
+          final_price: values.final_price,
+          available_quantity: values.available_quantity!,
+          low_stock_threshold: values.low_stock_threshold!,
+          barcode: values.barcode || '0',
+          description: values.description || '',
+          temporary_discount: hasDiscount ? temporary_discount : null,
+          additional_fees: 0,
+          main_image,
+        },
+        {},
+        (data) => {
+          if (data.code === 200) {
+            refreshProductsStandard(folder_id);
+            resetProductStandardState();
+            setMainImageFile(null);
+            closedModalFn();
+          }
+        },
+      );
+    }
   }
 
   const handleMainImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -93,7 +138,7 @@ export function FormEditStandardProduct({ product_id }: Props) {
         available_quantity: productStandard.available_quantity,
         barcode: productStandard.barcode,
         iva: productStandard.iva,
-        discount_amount: 1,
+        discount_amount: productStandard.temporary_discount ? productStandard.temporary_discount.discount_amount : 0,
         low_stock_threshold: productStandard.low_stock_threshold,
       };
 
@@ -104,8 +149,12 @@ export function FormEditStandardProduct({ product_id }: Props) {
         return i.url;
       });
       setAdditionalImages(AditionalsImages ?? []);
+      setHasDiscount(productStandard.temporary_discount !== null);
+      setExpirationDate(
+        productStandard.temporary_discount ? new Date(productStandard.temporary_discount.expiration_date) : undefined,
+      );
     }
-  }, [productStandard]); // Dependencia para actualizar cuando productStandard cambie
+  }, [productStandard]);
 
   return (
     <Form {...form}>
@@ -344,15 +393,17 @@ export function FormEditStandardProduct({ product_id }: Props) {
         {/* Aditionals Images */}
         <div className="space-y-4">
           <Label>Additional Images</Label>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-3 md:grid-cols-4 gap-4">
             {additionalImages.map((img, index) => (
               <div key={index} className="relative aspect-square">
                 <Image
                   width={50}
                   height={50}
                   src={img}
-                  alt={`Additional ${index + 1}`}
+                  alt={`Additional Image ${index + 1}`}
                   className="w-full h-full object-cover rounded-lg"
+                  quality={100}
+                  priority
                 />
                 <Button
                   type="button"
@@ -368,7 +419,7 @@ export function FormEditStandardProduct({ product_id }: Props) {
             {additionalImages.length <= 4 && (
               <div
                 className="aspect-square dark:bg-card bg-accent flex items-center justify-center border-2 border-dashed rounded-lg cursor-pointer hover:border-primary/55 transition-colors"
-                onClick={() => document.getElementById('additional_images')?.click()}
+                onClick={() => toast.info('This action will be available soon')}
               >
                 <Plus className="w-8 h-8 text-muted-foreground" />
               </div>
@@ -384,7 +435,15 @@ export function FormEditStandardProduct({ product_id }: Props) {
         </div>
 
         <div className="flex gap-3 items-center">
-          <Button type="button" variant="outline" className="w-full">
+          <Button
+            onClick={() => {
+              setMainImageFile(null);
+              closedModalFn();
+            }}
+            type="button"
+            variant="outline"
+            className="w-full"
+          >
             Cancel
           </Button>
           <Button type="submit" className="w-full">

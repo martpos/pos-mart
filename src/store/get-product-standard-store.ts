@@ -22,6 +22,10 @@ export const useProductStandardStore = create<State>((set, _get) => ({
     set({ isLoadingProductStandard: true });
     const data = await getProductStandardService(product_id, options);
     set({ isLoadingProductStandard: false, dataProductStandard: data, productStandard: data.data.document });
+    if (data.data) {
+      set({ dataProductStandard: data, productStandard: data.data.document });
+    }
+    set({ isLoadingProductStandard: false });
   },
   resetProductStandardState: () => {
     set(initialState);

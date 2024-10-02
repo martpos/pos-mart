@@ -42,9 +42,15 @@ export const createProductStandardService = async (
   if (product.description !== undefined && product.description !== null) {
     form.append('description', product.description);
   }
-  if (product.temporary_discount) {
-    form.append('temporary_discount[discount_amount]', product.temporary_discount.discount_amount.toString());
-    form.append('temporary_discount[expiration_date]', product.temporary_discount.expiration_date.toString());
+
+  const temporary_discount = product.temporary_discount
+    ? {
+        discount_amount: product.temporary_discount.discount_amount,
+        expiration_date: product.temporary_discount.expiration_date,
+      }
+    : null;
+  if (temporary_discount) {
+    form.append('temporary_discount', JSON.stringify(temporary_discount));
   }
   if (product.category !== undefined && product.category !== null) {
     form.append('category', product.category);
@@ -61,7 +67,7 @@ export const createProductStandardService = async (
     });
   }
 
-  const promise = instance.post<productStandardDocumentResponse>(`/?${query}`, form, {
+  const promise = instance.post<productStandardDocumentResponse>(`/${query}`, form, {
     headers: {
       'Content-Type': 'multipart/form-data',
     },
@@ -75,6 +81,7 @@ export const createProductStandardService = async (
     },
     error: (err) => {
       callback && callback(err?.response?.data);
+      console.log(err);
       return err?.response?.data?.message;
     },
   });
@@ -108,10 +115,7 @@ export const getProductsStandardByFolderService = async (
 export const updateProductStandardService = async (
   product_id: string,
   product: EditProductStandardType,
-  files?: {
-    main_image_file?: File;
-    additional_images_files?: File[];
-  },
+
   options?: OptionsDocumentResponse,
   callback?: (data: productStandardDocumentResponse) => void,
 ): Promise<void> => {
@@ -133,30 +137,28 @@ export const updateProductStandardService = async (
   form.append('barcode', product.barcode);
   form.append('additional_fees', product.additional_fees.toString());
   form.append('category', product.category);
-  form.append('main_image', JSON.stringify(product.main_image));
-  form.append('additional_images', JSON.stringify(product.additional_images));
 
-  if (product.temporary_discount) {
-    form.append('temporary_discount[discount_amount]', product.temporary_discount.discount_amount.toString());
-    form.append('temporary_discount[expiration_date]', product.temporary_discount.expiration_date.toString());
+  if (product.main_image) {
+    const main_image = {
+      main_image_id: product.main_image.main_image_id,
+      type_action_image: product.main_image.type_action_image,
+    };
+
+    form.append('main_image', JSON.stringify(main_image));
+
+    if (product.main_image.main_image_file) {
+      form.append('main_image_file', product.main_image.main_image_file);
+    }
   }
 
-  if (files && files.main_image_file) {
-    form.append('main_image_file', files.main_image_file);
-  }
-
-  if (files && files.additional_images_files) {
-    files.additional_images_files.forEach((file) => {
-      form.append('additional_images_files', file);
-    });
-  }
-
-  if (product.images_id_change && product.images_id_change.length > 0) {
-    form.append('images_id_change', product.images_id_change.join(','));
-  }
-
-  if (product.image_id) {
-    form.append('image_id', product.image_id);
+  const temporary_discount = product.temporary_discount
+    ? {
+        discount_amount: product.temporary_discount.discount_amount,
+        expiration_date: product.temporary_discount.expiration_date,
+      }
+    : null;
+  if (temporary_discount) {
+    form.append('temporary_discount', JSON.stringify(temporary_discount));
   }
 
   const promise = instance.put<productStandardDocumentResponse>(`/${product_id}${query}`, form, {

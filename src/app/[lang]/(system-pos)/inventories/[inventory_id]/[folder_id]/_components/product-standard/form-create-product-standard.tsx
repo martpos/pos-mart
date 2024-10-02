@@ -35,6 +35,7 @@ import * as yup from 'yup';
 import { defaultStandardProduct, formStandardSchema, StandardProductType } from './models';
 import { base64ToFile } from '@/utilities';
 import { useProductsByFolderStore } from '@/store';
+import { toast } from 'sonner';
 
 const storageName = 'form-standard-product';
 
@@ -95,13 +96,15 @@ export function FormCreateStandardProduct(props: Props) {
         folder_id,
         inventory_id,
         main_image: mainImageFile,
-        additional_images: additionalImagesFile,
+        additional_images: null,
       },
       { language: lang },
-      () => {
-        refreshProductsStandard(folder_id);
-        handleClearForm();
-        props.closedModalFn();
+      (data) => {
+        if (data.code === 201) {
+          refreshProductsStandard(folder_id);
+          handleClearForm();
+          props.closedModalFn();
+        }
       },
     );
   }
@@ -487,7 +490,7 @@ export function FormCreateStandardProduct(props: Props) {
             {additionalImages.length <= 4 && (
               <div
                 className="aspect-square dark:bg-card bg-accent flex items-center justify-center border-2 border-dashed rounded-lg cursor-pointer hover:border-primary/55 transition-colors"
-                onClick={() => document.getElementById('additional_images')?.click()}
+                onClick={() => toast.info('This action will be available soon')}
               >
                 <Plus className="w-8 h-8 text-muted-foreground" />
               </div>
