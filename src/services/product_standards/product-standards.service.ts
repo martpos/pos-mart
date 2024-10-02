@@ -180,12 +180,28 @@ export const updateProductStandardService = async (
   });
 };
 
-// export const deleteProductStandardService = async (): Promise<productStandardDocumentResponse> => {
-//   try {
-//   } catch (error: any) {
-//     return error.response.data;
-//   }
-// };
+export const deleteProductStandardService = async (
+  product_id: string,
+  options?: OptionsDocumentResponse,
+  callback?: (data: productStandardDocumentResponse) => void,
+): Promise<void> => {
+  const query = queryString([
+    { name: 'select', value: options?.select?.join(',') || undefined },
+    { name: 'lang', value: options?.language || 'en' },
+    { name: 'response_type', value: options?.response_type || 'message' },
+  ]);
+  toast.promise(instance.delete<productStandardDocumentResponse>(`/${product_id}${query}`), {
+    loading: 'Deleting Product, Please Wait...',
+    success(res) {
+      callback && callback(res.data);
+      return res.data.message;
+    },
+    error(res) {
+      callback && callback(res.data);
+      return res.data.message;
+    },
+  });
+};
 
 export const getProductStandardService = async (
   product_id: string,

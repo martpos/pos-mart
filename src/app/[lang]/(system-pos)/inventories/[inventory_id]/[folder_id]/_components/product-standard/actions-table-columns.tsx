@@ -23,19 +23,41 @@ import { MoreHorizontal } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useWindowSize } from 'usehooks-ts';
 import { FormEditStandardProduct } from './form-edit-product-standard';
-import { useProductStandardStore } from '@/store';
+import { useProductsByFolderStore, useProductStandardStore } from '@/store';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+import { deleteProductStandardService } from '@/services';
+import { useParams } from 'next/navigation';
 
 export function Actions({ product }: { product: DocumentPaginationProductStandardResponse }) {
   const { width } = useWindowSize();
   const [side, setSide] = useState(width <= 500 ? 'bottom' : 'right');
   const refSheetProductStandard = useRef<HTMLButtonElement | null>(null);
+  const refAlertDialogDeleteProductStandard = useRef<HTMLButtonElement | null>(null);
   const refSheetCloseModalProductStandard = useRef<HTMLButtonElement | null>(null);
   const { resetProductStandardState } = useProductStandardStore();
+  const { refreshProductsStandard } = useProductsByFolderStore();
+  const { folder_id }: { folder_id: string } = useParams();
 
   const handleClickSheetProductStandard = () => {
     resetProductStandardState();
     if (refSheetProductStandard.current) {
       refSheetProductStandard.current.click();
+    }
+  };
+  const handleClickDeleteProductStandard = () => {
+    resetProductStandardState();
+    if (refAlertDialogDeleteProductStandard.current) {
+      refAlertDialogDeleteProductStandard.current.click();
     }
   };
 
@@ -66,6 +88,8 @@ export function Actions({ product }: { product: DocumentPaginationProductStandar
           <DropdownMenuSeparator />
           <DropdownMenuItem>View Product</DropdownMenuItem>
           <DropdownMenuItem onClick={handleClickSheetProductStandard}>Edit Product</DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onClick={handleClickDeleteProductStandard}>Delete Product</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
       <Sheet>
@@ -79,6 +103,29 @@ export function Actions({ product }: { product: DocumentPaginationProductStandar
           <SheetClose ref={refSheetCloseModalProductStandard} className="hidden" />
         </SheetContent>
       </Sheet>
+      <AlertDialog>
+        <AlertDialogTrigger ref={refAlertDialogDeleteProductStandard} className="hidden" />
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete Product</AlertDialogTitle>
+            <AlertDialogDescription>
+              This action cannot be undone. Once deleted, you will not be able to recover this product.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={async () => {
+                await deleteProductStandardService(product.mmid, undefined, () => {
+                  refreshProductsStandard(folder_id);
+                });
+              }}
+            >
+              Delete Product
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
