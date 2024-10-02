@@ -1,17 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -21,69 +10,87 @@ import { Label } from '@/components/ui/label';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
+import { useProductsByFolderStore, useProductStandardStore } from '@/store';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { format } from 'date-fns';
 import { CalendarIcon, Image as ImageIcon, Plus, X } from 'lucide-react';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useLocalStorage } from 'usehooks-ts';
 import * as yup from 'yup';
-import { defaultStandardProduct, formStandardSchema, StandardProductType } from './models';
+import { formStandardSchema } from './models';
+import { updateProductStandardService } from '@/services';
+import { UpdatedMainImageProductStandard } from '@/models';
+import { useParams } from 'next/navigation';
+import { toast } from 'sonner';
 
-const storageName = 'form-standard-product';
+interface Props {
+  closedModalFn: () => void;
+  product_id: string;
+}
 
-export function FormStandardProduct() {
-  const [data, setData] = useLocalStorage<StandardProductType>(storageName, defaultStandardProduct);
-  const [mainImage, setMainImage] = useState<string | null>(data.main_image ?? null);
-  const [additionalImages, setAdditionalImages] = useState<string[]>(data.additional_images ?? []);
+export function FormEditStandardProduct({ product_id, closedModalFn }: Props) {
+  const [mainImage, setMainImage] = useState<string | null>(null);
+  const [additionalImages, setAdditionalImages] = useState<string[]>([]);
+  const [mainImageFile, setMainImageFile] = useState<File | null>(null);
+  const [additionalImagesFile, setAdditionalImagesFile] = useState<File[] | null>(null);
   const [expirationDate, setExpirationDate] = useState<Date | undefined>(new Date('2024-10-01'));
   const [hasDiscount, setHasDiscount] = useState(false);
+  const { getProductStandard, productStandard, resetProductStandardState } = useProductStandardStore();
+  const { refreshProductsStandard } = useProductsByFolderStore();
+  const { folder_id }: { folder_id: string } = useParams();
 
   const form = useForm<yup.InferType<typeof formStandardSchema>>({
     resolver: yupResolver(formStandardSchema),
-    defaultValues: {
-      name: data.name ?? '',
-      category: data.category ?? '',
-      initial_price: data.initial_price ?? 0,
-      iva: data.iva ?? 0,
-      final_price: data.final_price ?? 0,
-      available_quantity: data.available_quantity ?? 0,
-      low_stock_threshold: data.low_stock_threshold ?? 0,
-      barcode: data.barcode ?? '',
-      discount_amount: data.temporary_discount?.discount_amount ?? 0,
-      description: data.description ?? '',
-    },
   });
 
-  const formWatch = form.watch();
-
   async function onSubmit(values: yup.InferType<typeof formStandardSchema>) {
-    const temporary_discount = {
-      discount_amount: values.discount_amount ?? 0,
-      expiration_date: expirationDate ?? new Date(),
-    };
+    if (productStandard) {
+      const temporary_discount = {
+        discount_amount: values.discount_amount ?? 0,
+        expiration_date: expirationDate ?? new Date(),
+      };
 
-    const standardProductData: StandardProductType = {
-      name: values.name,
-      category: values.category,
-      initial_price: values.initial_price,
-      iva: values.iva,
-      final_price: values.final_price,
-      available_quantity: values.available_quantity,
-      low_stock_threshold: values.low_stock_threshold,
-      barcode: values.barcode || '',
-      description: values.description || '',
-      temporary_discount: hasDiscount ? temporary_discount : null,
-      main_image: mainImage,
-      additional_images: additionalImages,
-    };
+      const main_image_updated: UpdatedMainImageProductStandard = {
+        type_action_image: mainImage === null ? 'remove' : 'upload',
+        main_image_id: productStandard.main_image?.id,
+        main_image_file: mainImageFile ?? undefined,
+      };
 
-    console.log('Submitting form data:', standardProductData);
+      const main_image = productStandard.main_image?.url !== mainImage ? main_image_updated : undefined;
+
+      await updateProductStandardService(
+        product_id,
+        {
+          name: values.name,
+          category: values.category || '',
+          initial_price: values.initial_price,
+          iva: values.iva!,
+          final_price: values.final_price,
+          available_quantity: values.available_quantity!,
+          low_stock_threshold: values.low_stock_threshold!,
+          barcode: values.barcode || '0',
+          description: values.description || '',
+          temporary_discount: hasDiscount ? temporary_discount : null,
+          additional_fees: 0,
+          main_image,
+        },
+        {},
+        (data) => {
+          if (data.code === 200) {
+            refreshProductsStandard(folder_id);
+            resetProductStandardState();
+            setMainImageFile(null);
+            closedModalFn();
+          }
+        },
+      );
+    }
   }
 
   const handleMainImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
+    setMainImageFile(file || null);
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => {
@@ -92,42 +99,24 @@ export function FormStandardProduct() {
       reader.readAsDataURL(file);
     }
   };
-
   const handleAdditionalImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setAdditionalImages([...additionalImages, reader.result as string]);
-      };
-      reader.readAsDataURL(file);
+    const files = event.target.files;
+
+    if (files) {
+      const newFilesArray = Array.from(files);
+
+      const currentFiles = additionalImagesFile || [];
+
+      setAdditionalImagesFile([...currentFiles, ...newFilesArray]);
+
+      newFilesArray.forEach((file) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          setAdditionalImages((prevImages) => [...prevImages, reader.result as string]);
+        };
+        reader.readAsDataURL(file);
+      });
     }
-  };
-
-  const handleClearForm = () => {
-    setHasDiscount(false);
-    setExpirationDate(new Date('2024-10-01'));
-    setAdditionalImages([]);
-    setMainImage(null);
-
-    form.reset({
-      name: '',
-      category: '',
-      initial_price: 0,
-      iva: 0,
-      final_price: 0,
-      available_quantity: 0,
-      low_stock_threshold: 0,
-      barcode: '',
-      discount_amount: 0,
-      description: '',
-    });
-
-    if (typeof window !== 'undefined') {
-      window.localStorage.removeItem(storageName);
-    }
-
-    setData({});
   };
 
   const removeAdditionalImage = (index: number) => {
@@ -135,30 +124,37 @@ export function FormStandardProduct() {
   };
 
   useEffect(() => {
-    const temporary_discount = {
-      discount_amount: formWatch.discount_amount ?? 0,
-      expiration_date: expirationDate ?? new Date(),
-    };
+    getProductStandard(product_id);
+  }, []);
 
-    const standardProductData: StandardProductType = {
-      name: formWatch.name,
-      category: formWatch.category,
-      initial_price: formWatch.initial_price,
-      iva: formWatch.iva,
-      final_price: formWatch.final_price,
-      available_quantity: formWatch.available_quantity,
-      low_stock_threshold: formWatch.low_stock_threshold,
-      barcode: formWatch.barcode || '',
-      description: formWatch.description || '',
-      temporary_discount: hasDiscount ? temporary_discount : null,
-      main_image: mainImage,
-      additional_images: additionalImages,
-    };
+  useEffect(() => {
+    if (productStandard) {
+      const newDefaultValues = {
+        name: productStandard.name,
+        category: productStandard.category ?? undefined,
+        description: productStandard.description ?? undefined,
+        final_price: productStandard.final_price,
+        initial_price: productStandard.initial_price,
+        available_quantity: productStandard.available_quantity,
+        barcode: productStandard.barcode,
+        iva: productStandard.iva,
+        discount_amount: productStandard.temporary_discount ? productStandard.temporary_discount.discount_amount : 0,
+        low_stock_threshold: productStandard.low_stock_threshold,
+      };
 
-    if (typeof window !== 'undefined') {
-      window.localStorage.setItem(storageName, JSON.stringify(standardProductData));
+      form.reset(newDefaultValues);
+
+      setMainImage(productStandard.main_image?.url!);
+      const AditionalsImages = productStandard.additional_images?.map((i) => {
+        return i.url;
+      });
+      setAdditionalImages(AditionalsImages ?? []);
+      setHasDiscount(productStandard.temporary_discount !== null);
+      setExpirationDate(
+        productStandard.temporary_discount ? new Date(productStandard.temporary_discount.expiration_date) : undefined,
+      );
     }
-  }, [additionalImages.length, expirationDate, formWatch, hasDiscount, mainImage]);
+  }, [productStandard]);
 
   return (
     <Form {...form}>
@@ -167,25 +163,6 @@ export function FormStandardProduct() {
         <div className="space-y-2">
           <div className="flex justify-between w-full">
             <Label htmlFor="main_image">Main Image</Label>
-            <AlertDialog>
-              <AlertDialogTrigger asChild>
-                <Button type="button" className="text-blue-500 p-0 h-fit" variant="link">
-                  Clear all
-                </Button>
-              </AlertDialogTrigger>
-              <AlertDialogContent>
-                <AlertDialogHeader>
-                  <AlertDialogTitle>{"You're sure?"}</AlertDialogTitle>
-                  <AlertDialogDescription>This action will clear the form to start again.</AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                  <AlertDialogCancel className="w-full sm:w-fit">Cancel</AlertDialogCancel>
-                  <AlertDialogAction className="w-full sm:w-fit" onClick={handleClearForm}>
-                    Clear all
-                  </AlertDialogAction>
-                </AlertDialogFooter>
-              </AlertDialogContent>
-            </AlertDialog>
           </div>
           <div className="mt-2 flex items-center justify-center border-2 border-dashed dark:bg-card bg-accent rounded-lg p-6">
             {mainImage ? (
@@ -198,6 +175,7 @@ export function FormStandardProduct() {
                   className="max-h-48 rounded aspect-square overflow-hidden object-cover"
                 />
                 <Button
+                  type="button"
                   size="icon"
                   variant="destructive"
                   className="absolute -top-2 -right-2 w-6 h-6"
@@ -237,7 +215,7 @@ export function FormStandardProduct() {
               <FormItem>
                 <FormLabel>Name</FormLabel>
                 <FormControl>
-                  <Input {...field} />
+                  <Input autoFocus {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -415,17 +393,20 @@ export function FormStandardProduct() {
         {/* Aditionals Images */}
         <div className="space-y-4">
           <Label>Additional Images</Label>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-3 md:grid-cols-4 gap-4">
             {additionalImages.map((img, index) => (
               <div key={index} className="relative aspect-square">
                 <Image
                   width={50}
                   height={50}
                   src={img}
-                  alt={`Additional ${index + 1}`}
+                  alt={`Additional Image ${index + 1}`}
                   className="w-full h-full object-cover rounded-lg"
+                  quality={100}
+                  priority
                 />
                 <Button
+                  type="button"
                   size="icon"
                   variant="destructive"
                   className="absolute -top-2 -right-2 w-6 h-6"
@@ -435,10 +416,10 @@ export function FormStandardProduct() {
                 </Button>
               </div>
             ))}
-            {additionalImages.length <= 5 && (
+            {additionalImages.length <= 4 && (
               <div
                 className="aspect-square dark:bg-card bg-accent flex items-center justify-center border-2 border-dashed rounded-lg cursor-pointer hover:border-primary/55 transition-colors"
-                onClick={() => document.getElementById('additional_images')?.click()}
+                onClick={() => toast.info('This action will be available soon')}
               >
                 <Plus className="w-8 h-8 text-muted-foreground" />
               </div>
@@ -454,8 +435,19 @@ export function FormStandardProduct() {
         </div>
 
         <div className="flex gap-3 items-center">
+          <Button
+            onClick={() => {
+              setMainImageFile(null);
+              closedModalFn();
+            }}
+            type="button"
+            variant="outline"
+            className="w-full"
+          >
+            Cancel
+          </Button>
           <Button type="submit" className="w-full">
-            Create Product
+            Save Changes
           </Button>
         </div>
       </form>

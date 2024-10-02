@@ -10,7 +10,7 @@ export function SidebarSection({
   inventory_id: string;
 }) {
   return (
-    <div className="container flex flex-col gap-7 mx-auto py-7 px-4 lg:px-24">
+    <div className="container flex flex-col w-full gap-7 mx-auto py-7 px-4 lg:px-24">
       <div className="flex max-md:flex-col gap-7 md:gap-12 w-full">
         <div className="w-full md:min-w-[150px] md:max-w-[240px]">
           <Sidebar
@@ -33,7 +33,7 @@ export function SidebarSection({
             ]}
           />
         </div>
-        <section id="tap" className="w-full scroll-mt-16">
+        <section id="tap" className="w-full overflow-x-auto scroll-mt-16">
           {children}
         </section>
       </div>

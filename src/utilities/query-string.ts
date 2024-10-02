@@ -3,7 +3,8 @@
  */
 export interface query {
   name: string;
-  value: number | string;
+  value: number | string | undefined;
+  render?: boolean;
 }
 
 /**
@@ -23,6 +24,9 @@ export interface query {
  * console.log(result); // Output: "?search=openai&page=1&sort=desc"
  */
 export function queryString(querys: query[]): string {
-  const query = querys.map((query) => `${query.name}=${query.value}`).join("&");
-  return "?" + query;
+  const query = querys
+    .map(({ name, value, render = true }) => (render && value !== undefined && value !== '' ? `${name}=${value}` : ''))
+    .filter(Boolean)
+    .join('&');
+  return '?' + query;
 }

@@ -1,6 +1,15 @@
 'use client';
 
-import { Button, Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components';
+import {
+  Button,
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components';
 import {
   Dialog,
   DialogClose,
@@ -13,16 +22,23 @@ import {
 import { Layers, PackageOpen, Weight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useWindowSize } from 'usehooks-ts';
-import { FormStandardProduct } from './forms-create-products';
+import { FormCreateStandardProduct } from './product-standard';
 
 export function DialogCreateProduct() {
   const { width } = useWindowSize();
   const [side, setSide] = useState(width <= 500 ? 'bottom' : 'right');
-  const refSheetNormalProduct = useRef<HTMLButtonElement | null>(null);
+  const refSheetProductStandard = useRef<HTMLButtonElement | null>(null);
+  const refSheetCloseModalProductStandard = useRef<HTMLButtonElement | null>(null);
 
-  const handleClickSheetNormalProduct = () => {
-    if (refSheetNormalProduct.current) {
-      refSheetNormalProduct.current.click();
+  const handleClickSheetProductStandard = () => {
+    if (refSheetProductStandard.current) {
+      refSheetProductStandard.current.click();
+    }
+  };
+
+  const closeModalProductStandard = () => {
+    if (refSheetCloseModalProductStandard.current) {
+      refSheetCloseModalProductStandard.current.click();
     }
   };
 
@@ -43,7 +59,7 @@ export function DialogCreateProduct() {
           </DialogHeader>
           <div className="space-y-3">
             <DialogClose
-              onClick={handleClickSheetNormalProduct}
+              onClick={handleClickSheetProductStandard}
               className="w-full cursor-pointer bg-blue-500/5 hover:bg-blue-500/20 transition-colors border flex gap-3 items-center rounded-lg border-blue-500/50 p-3"
             >
               <Layers className="w-4 h-4 text-blue-500" />
@@ -61,7 +77,7 @@ export function DialogCreateProduct() {
         </DialogContent>
       </Dialog>
       <Sheet>
-        <SheetTrigger ref={refSheetNormalProduct} className="hidden" />
+        <SheetTrigger ref={refSheetProductStandard} className="hidden" />
         <SheetContent side={side}>
           <SheetHeader>
             <SheetTitle>Create Standard Product</SheetTitle>
@@ -70,7 +86,8 @@ export function DialogCreateProduct() {
               complications.
             </SheetDescription>
           </SheetHeader>
-          <FormStandardProduct />
+          <FormCreateStandardProduct closedModalFn={closeModalProductStandard} />
+          <SheetClose ref={refSheetCloseModalProductStandard} className="hidden" />
         </SheetContent>
       </Sheet>
     </>

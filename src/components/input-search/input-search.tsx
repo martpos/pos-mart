@@ -2,7 +2,7 @@
 
 import { Button, Render } from '@/components';
 import { Search, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useDebounceCallback } from 'usehooks-ts';
 interface Props {
   name?: string;
@@ -19,17 +19,8 @@ export function InputSearch(props: Props) {
   const [searchInputValue, setSearchInputValue] = useState(value);
 
   const handleSubmitBounce = useDebounceCallback((search: string) => {
-    if (search !== '') {
-      onSubmit && onSubmit(search);
-    }
-  }, 0);
-
-  useEffect(() => {
-    if (searchInputValue === '') {
-      clear && clear();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchInputValue]);
+    onSubmit && onSubmit(search);
+  }, 300);
 
   return (
     <div className="flex group items-center dark:bg-card bg-accent h-10 w-full rounded-md border dark:border-muted/50 text-sm overflow-hidden transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium group-focus-visible:outline-none group-focus-visible:ring-1 group-focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50">
@@ -52,8 +43,8 @@ export function InputSearch(props: Props) {
       <Render condition={searchInputValue !== ''}>
         <Button
           onClick={() => {
-            setSearchInputValue('');
             clear && clear();
+            setSearchInputValue('');
           }}
           type="button"
           variant="ghost"
