@@ -2,7 +2,7 @@ import { TimeAgo } from '@/components';
 import { getAInventoryReturn } from '@/models';
 import { getInventoryFoldersService } from '@/services';
 import { Skeleton, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/ui';
-import { Box, Circle, Info } from 'lucide-react';
+import { Box, Info } from 'lucide-react';
 import { HeaderSkeleton } from './header-skeleton';
 
 export async function Header({
@@ -42,7 +42,9 @@ export async function Header({
                 </p>
               </div>
             </div>
-            <p className="text-sm w-full md:max-w-[700px] text-balance">{inventory.description ?? 'No description'}</p>
+            <p className="w-full text-sm text-muted-foreground md:max-w-[700px] text-balance">
+              {inventory.description ?? 'No description'}
+            </p>
           </div>
         </header>
         <div className="flex text-sm max-md:flex-col gap-5 w-full justify-between">
@@ -58,18 +60,17 @@ export async function Header({
               <Tooltip>
                 <TooltipTrigger>
                   {folders?.folders ? (
-                    <div className="flex flex-col md:items-end">
+                    <div className="flex flex-col">
                       <p className="font-medium flex items-center text-[#888]">
                         Folders
                         <Info className="w-4 h-4 fill-neutral-500/70 text-background" />
                       </p>
                       <span className="flex gap-1 items-center">
                         {folders_count}/{max_folders}
-                        <Circle className="w-4 h-4 stroke-1" />
                       </span>
                     </div>
                   ) : (
-                    <div className="flex flex-col md:items-end">
+                    <div className="flex flex-col">
                       <Skeleton className="h-4 w-20 mb-1" />
                       <Skeleton className="h-4 w-16" />
                     </div>
@@ -88,15 +89,12 @@ export async function Header({
             <TooltipProvider delayDuration={100} disableHoverableContent>
               <Tooltip>
                 <TooltipTrigger>
-                  <div className="flex flex-col md:items-end">
+                  <div className="flex flex-col">
                     <p className="font-medium flex items-center text-[#888]">
                       Products
                       <Info className="w-4 h-4 fill-neutral-500/70 text-background" />
                     </p>
-                    <span className="flex gap-1 items-center">
-                      0/200
-                      <Circle className="w-4 h-4 stroke-1" />
-                    </span>
+                    <span className="flex gap-1 items-center">0/200</span>
                   </div>
                 </TooltipTrigger>
                 <TooltipContent>

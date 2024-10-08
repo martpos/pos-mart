@@ -99,7 +99,29 @@ export const columns: ColumnDef<DocumentPaginationProductStandardResponse>[] = [
       const formatted = new Intl.NumberFormat('en-US', {
         style: 'currency',
         currency: 'USD',
-        maximumFractionDigits: 0,
+      }).format(final_price);
+
+      return formatted;
+    },
+  },
+  {
+    accessorKey: 'final_price_plus_iva',
+    header: ({ column }) => {
+      return (
+        <div
+          className="flex cursor-pointer hover:text-foreground"
+          onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
+        >
+          Final Price + IVA
+          <ArrowUpDown className="ml-2 h-4 w-4" />
+        </div>
+      );
+    },
+    cell: ({ row }) => {
+      const final_price = Number(row.getValue('final_price_plus_iva'));
+      const formatted = new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
       }).format(final_price);
 
       return <div className="text-green-500">{formatted}</div>;

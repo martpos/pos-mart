@@ -57,6 +57,7 @@ export function DataTable<TData, TValue>({ columns, data, pagination, isLoadingD
     category: false,
     low_stock_threshold: false,
     initial_price: false,
+    final_price: false,
   });
 
   const table = useReactTable({
@@ -156,9 +157,9 @@ export function DataTable<TData, TValue>({ columns, data, pagination, isLoadingD
       </div>
       {isLoadingData && <TableSkeleton />}
       {!isLoadingData && (
-        <div className="rounded-md border">
+        <div className="rounded-md overflow-hidden border">
           <Table>
-            <TableHeader>
+            <TableHeader className="dark:bg-card bg-accent">
               {table.getHeaderGroups().map((headerGroup) => (
                 <TableRow key={headerGroup.id}>
                   {headerGroup.headers.map((header) => {

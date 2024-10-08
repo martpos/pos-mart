@@ -22,6 +22,7 @@ export interface ProductStandardEntity {
   initial_price: number;
   iva: number;
   final_price: number;
+  final_price_plus_iva: number;
   available_quantity: number;
   low_stock_threshold: number;
   barcode: string;
@@ -87,6 +88,7 @@ export type DocumentPaginationProductStandardResponse = Pick<
   | 'available_quantity'
   | 'barcode'
   | 'final_price'
+  | 'final_price_plus_iva'
   | 'iva'
   | 'created_at'
   | 'mmid'
