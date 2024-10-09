@@ -5,7 +5,7 @@ import Link from 'next/link';
 export function HeaderSkeleton({ lang }: { lang: string }) {
   return (
     <div className="w-full border-b dark:border-muted/50 dark:bg-card bg-accent">
-      <div className="container flex flex-col gap-7 mx-auto py-7 px-4 lg:px-24">
+      <div className="container flex flex-col gap-7 mx-auto py-7 px-4 lg:px-20">
         <header className="border-b dark:border-muted/50 w-full pb-7 flex items-center justify-between">
           <div className="flex w-full flex-col space-y-[-5px] justify-start">
             <Button asChild className="flex w-fit py-0 px-0 items-center transition-all" variant="link">

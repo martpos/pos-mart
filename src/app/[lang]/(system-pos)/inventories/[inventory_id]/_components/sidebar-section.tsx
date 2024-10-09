@@ -10,7 +10,7 @@ export function SidebarSection({
   inventory_id: string;
 }) {
   return (
-    <div className="container flex flex-col w-full gap-7 mx-auto py-7 px-4 lg:px-24">
+    <div className="container flex flex-col w-full gap-7 mx-auto py-7 px-4 lg:px-20">
       <div className="flex max-md:flex-col gap-7 md:gap-12 w-full">
         <div className="w-full md:min-w-[150px] md:max-w-[240px]">
           <Sidebar
