@@ -2,10 +2,6 @@
 import nextMDX from '@next/mdx';
 import withBundleAnalyzer from '@next/bundle-analyzer';
 
-const withAnalyzer = withBundleAnalyzer({
-  enabled: process.env.ANALYZE === 'true',
-});
-
 const withMDX = nextMDX({
   extension: /\.mdx?$/,
 });
@@ -69,4 +65,4 @@ const nextConfig = {
   },
 };
 
-export default withAnalyzer(withMDX(nextConfig));
+export default withMDX(nextConfig);
