@@ -45,10 +45,17 @@ export const getInventoriesService = cache(async (querys?: query[] | undefined):
     );
     const res = await inventory.get(`/inventories${query}`);
     return res.data;
-  } catch (error: any) {
-    console.log(error);
+  } catch (err: any) {
+    if (err?.code === 'ERR_NETWORK') {
+      return {
+        code: 500,
+        message: 'Error getting inventories',
+        inventory: null,
+      };
+    }
+
     return {
-      ...error.response?.data,
+      ...err.response?.data,
       error: true,
     };
   }
@@ -112,23 +119,23 @@ export const deleteInventoryContentService = async (
   return data;
 };
 export const deleteInventoryService = async (inventory_id: string): Promise<resDeleteInventoryService> => {
-  const res = await Promise.all([
-    removeAssingInventoryFromAllCashRegister(inventory_id),
-    deleteInventory(inventory_id),
-    deleteInventoryFolderService(inventory_id),
-  ]);
-  const inventory_name = res[1].inventory.name;
-  const folders_count = res[2].folders.deletedCount;
-  const products_count = 0;
-  const message = `${inventory_name} with ${folders_count} folders and ${products_count} products has been successfully deleted`;
-
-  const data = {
-    message,
-    code: 200,
-    data: {
-      inventory: res[1].inventory,
-      folders: res[2].folders,
-    },
-  };
-  return data;
+  try {
+    const res = await Promise.all([
+      removeAssingInventoryFromAllCashRegister(inventory_id),
+      deleteInventory(inventory_id),
+      deleteInventoryFolderService(inventory_id),
+    ]);
+    const message = `Inventory deleted successfully`;
+    const data = {
+      message,
+      code: 200,
+      data: {
+        inventory: res[1].inventory,
+        folders: res[2].folders,
+      },
+    };
+    return data;
+  } catch (error: any) {
+    return error.response.data;
+  }
 };

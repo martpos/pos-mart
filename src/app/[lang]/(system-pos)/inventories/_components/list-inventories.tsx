@@ -8,7 +8,7 @@ import { WifiOff } from 'lucide-react';
 import { CardInventory, CardLoading } from './card-inventory';
 
 export function ListInventories() {
-  const { inventories, isLoadingInventories } = useInventoriesStore();
+  const { inventories, isLoadingInventories, dataInventories } = useInventoriesStore();
   const { isOnline } = useNetworkStatus();
   const { resultsInventory, isSearchInventory } = useSearchInventory();
   const inventoriesRender = isSearchInventory ? [] : (resultsInventory ?? inventories);
@@ -53,6 +53,14 @@ export function ListInventories() {
     return (
       <div className="w-full h-[300px] flex items-center justify-center">
         <p className="text-[#888] text-sm">No inventories found.</p>
+      </div>
+    );
+  }
+
+  if (dataInventories && dataInventories.code !== 204) {
+    return (
+      <div className="w-full h-[300px] flex items-center justify-center">
+        <p className="text-red-500/80 text-sm">{dataInventories.message || 'Unexpected error'}</p>
       </div>
     );
   }

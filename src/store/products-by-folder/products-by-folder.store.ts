@@ -72,8 +72,8 @@ export const useProductsByFolderStore = create<State>((set, get) => ({
     const productsStandard = await getProductsStandardByFolderService(folder_id, options, callback);
     set({
       dataProductsStandard: productsStandard,
-      paginationProductsStandard: productsStandard.data.pagination,
-      productsStandard: productsStandard.data.pagination.docs,
+      paginationProductsStandard: productsStandard?.data?.pagination,
+      productsStandard: productsStandard?.data?.pagination?.docs,
       isSearchProductsStandard: false,
       isLoadingProductsStandard: false,
     });
