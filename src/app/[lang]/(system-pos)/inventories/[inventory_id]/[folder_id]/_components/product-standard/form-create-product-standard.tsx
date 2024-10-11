@@ -22,10 +22,9 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Textarea } from '@/components/ui/textarea';
 import { useMartSession } from '@/contexts';
 import { cn } from '@/lib/utils';
-import { createProductStandardService } from '@/services';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { format } from 'date-fns';
-import { CalendarIcon, Image as ImageIcon, Plus, X } from 'lucide-react';
+import { CalendarIcon, Image as ImageIcon, Loader, Plus, X } from 'lucide-react';
 import Image from 'next/image';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -36,6 +35,7 @@ import { defaultStandardProduct, formStandardSchema, StandardProductType } from 
 import { base64ToFile } from '@/utilities';
 import { useProductsByFolderStore } from '@/store';
 import { toast } from 'sonner';
+import { useCreateProductStandardStore } from '@/store/products-standard/create-product-standard-store';
 
 const storageName = 'form-standard-product';
 
@@ -54,6 +54,11 @@ export function FormCreateStandardProduct(props: Props) {
   const { session } = useMartSession();
   const { folder_id, inventory_id, lang }: { folder_id: string; inventory_id: string; lang: string } = useParams();
   const { refreshProductsStandard } = useProductsByFolderStore();
+  const { createProductStandard, isCreatingProductStandard } = useCreateProductStandardStore();
+
+  useEffect(() => {
+    console.log(isCreatingProductStandard);
+  }, [isCreatingProductStandard]);
 
   const form = useForm<yup.InferType<typeof formStandardSchema>>({
     resolver: yupResolver(formStandardSchema),
@@ -79,7 +84,7 @@ export function FormCreateStandardProduct(props: Props) {
       expiration_date: expirationDate ?? new Date(),
     };
 
-    await createProductStandardService(
+    await createProductStandard(
       {
         name: values.name,
         category: values.category,
@@ -506,7 +511,8 @@ export function FormCreateStandardProduct(props: Props) {
         </div>
 
         <div className="flex gap-3 items-center">
-          <Button type="submit" className="w-full">
+          <Button disabled={isCreatingProductStandard} type="submit" className="w-full flex gap-1">
+            {isCreatingProductStandard && <Loader className="w-4 h-4 stroke-1 animate-spin" />}
             Create Product
           </Button>
         </div>

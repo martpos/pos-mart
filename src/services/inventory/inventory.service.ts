@@ -123,7 +123,6 @@ export const deleteInventoryService = async (inventory_id: string): Promise<resD
     const res = await Promise.all([
       removeAssingInventoryFromAllCashRegister(inventory_id),
       deleteInventory(inventory_id),
-      deleteInventoryFolderService(inventory_id),
     ]);
     const message = `Inventory deleted successfully`;
     const data = {
@@ -131,7 +130,6 @@ export const deleteInventoryService = async (inventory_id: string): Promise<resD
       code: 200,
       data: {
         inventory: res[1].inventory,
-        folders: res[2].folders,
       },
     };
     return data;

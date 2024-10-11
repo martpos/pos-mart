@@ -32,10 +32,6 @@ export function ButtonCreateFolder({ inventory_id }: { inventory_id: string }) {
                 value: true,
                 message: 'Name is required',
               },
-              minLength: {
-                value: 5,
-                message: `The min character is 5`,
-              },
               maxLength: {
                 value: 25,
                 message: `The maximum character is 25`,
