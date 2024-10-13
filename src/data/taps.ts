@@ -3,6 +3,6 @@ export const DEFAULT_TAPS = [
   { name: 'Dashboard', href: '/dashboard' },
   { name: 'Inventories', href: '/inventories' },
   { name: 'Cash Registers', href: '/box' },
-  { name: 'Usage', href: '/box' },
-  { name: 'Business', href: '/box' },
+  { name: 'Plan Usage', href: '/box' },
+  { name: 'My Business', href: '/box' },
 ];
