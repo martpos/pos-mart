@@ -2,7 +2,6 @@
 
 import { Skeleton, TimeAgo } from '@/components';
 import { useDictionary } from '@/contexts';
-import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 export function CashRegisterIcon() {
@@ -39,11 +38,11 @@ interface Props {
   created_at: string;
 }
 
-export function CardCashRegister({ inventories, created_at, name }: Props) {
+export function CardCashRegister({ inventories, created_at, name, cash_register_id }: Props) {
   const { lang } = useDictionary();
   return (
     <Link
-      href={`/${lang}/pos`}
+      href={`/${lang}/pos/${cash_register_id}`}
       className="border group cursor-pointer dark:border-muted/50 w-full dark:bg-card bg-accent flex flex-col gap-3 p-4 rounded-md"
     >
       <div className="flex w-full items-center gap-1 overflow-hidden justify-between">
@@ -52,9 +51,6 @@ export function CardCashRegister({ inventories, created_at, name }: Props) {
             <CashRegisterIcon />
           </span>
           <p className="whitespace-nowrap w-full text-ellipsis overflow-hidden">{name}</p>
-          <span className="w-9 h-10 flex items-center justify-center">
-            <ArrowRight className="w-4 h-4 relative left-0 transition-all md:group-hover:left-2 md:group-hover:text-blue-500 group-active:left-2 group-active:text-blue-500" />
-          </span>
         </div>
       </div>
       <div className="text-sm flex flex-col">
