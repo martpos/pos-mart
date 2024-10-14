@@ -37,7 +37,7 @@ export function NavigationTabs({ children, tabs }: Props) {
       <motion.div
         layout
         ref={refTabs}
-        className="w-full flex items-center dark:bg-card bg-background sticky top-0 z-20 md:px-[24px] border-b dark:border-muted/50"
+        className="w-full flex items-center dark:bg-card bg-accent sticky top-0 z-20 md:px-[24px] border-b dark:border-muted/50"
       >
         {isAtTop && (
           <motion.div
