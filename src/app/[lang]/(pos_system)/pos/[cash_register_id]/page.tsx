@@ -68,7 +68,7 @@ export default function Page() {
           </div>
         </ScrollArea>
       </div>
-      <div className="w-full border-l md:w-[450px] md:min-w-[450px] flex flex-col">
+      <div className="w-full md:border-l md:w-[450px] md:min-w-[450px] flex flex-col">
         <h2 className="text-xl font-bold p-4 border-b">Sales invoice</h2>
         <ScrollArea className="flex-1 w-full">
           <div className="p-4 w-full">
