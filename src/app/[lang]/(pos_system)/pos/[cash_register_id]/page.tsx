@@ -55,7 +55,7 @@ export default function Page() {
   const total = subtotal + taxes;
 
   return (
-    <div className="flex h-[calc(100vh-64px)]">
+    <div className="flex h-[calc(100dvh-64px)]">
       {/* Asumiendo que el header tiene 64px de alto */}
       <div className="flex-1 max-md:hidden flex flex-col">
         <h2 className="text-xl font-bold p-4">Products and Barcode</h2>
