@@ -1,5 +1,5 @@
 import { Badge, Button, InputSearch, ScrollArea } from '@/components';
-import { Tag, Trash2, Plus, Minus, ScanBarcode, Trash } from 'lucide-react';
+import { Tag, Trash2, Plus, Minus, ScanBarcode, Trash, Printer } from 'lucide-react';
 
 // Componente para el producto en el invoice
 
@@ -13,8 +13,8 @@ interface PropsProductCard {
 const ProductCard = ({ name, barcode, price }: PropsProductCard) => {
   return (
     <div className="p-4 cursor-pointer dark:bg-card bg-accent overflow-hidden flex items-center gap-3 rounded-md">
-      <span className="w-[65px] min-w-[65px] h-[65px] overflow-hidden flex items-center justify-center border dark:bg-accent bg-border dark:border-muted/50 rounded-md">
-        <Tag className="w-4 h-4" />
+      <span className="w-[65px] min-w-[65px] h-[65px] overflow-hidden flex items-center justify-center rounded-md">
+        <Tag className="w-5 h-5" />
       </span>
       <div className="flex w-full flex-col">
         <p className="w-full text-sm line-clamp-1">{name}</p>
@@ -34,19 +34,19 @@ interface PropsInvoiceProducts {
 const InvoiceProduct = ({ name, price, quantity }: PropsInvoiceProducts) => (
   <div className="py-2 dark:border-muted/50 w-full flex flex-col gap-3">
     <div className="flex gap-3 w-full items-start">
-      <span className="w-[72px] h-[72px] min-w-[72px] flex items-center justify-center border dark:bg-accent bg-border dark:border-muted/50 rounded-md">
+      <span className="w-[72px] h-[72px] min-w-[72px] flex items-center justify-center bg-accent dark:bg-card rounded-md">
         <Tag className="w-4 h-4" />
       </span>
       <div className="flex w-full flex-col">
         <p className="text-sm w-full line-clamp-1">{name}</p>
-        <p className="w-full line-clamp-1">${price.toFixed(2)}</p>
+        <p className="w-full text-sm line-clamp-1">${price.toFixed(2)}</p>
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2">
-            <Button variant="secondary" size="icon" className="h-6 w-6">
+          <div className="flex min-w-8 items-center gap-2">
+            <Button variant="ghost" size="icon" className="h-6 w-6">
               <Minus className="h-3 w-3" />
             </Button>
             <span className="min-w-4 w-8 text-center">{quantity}</span>
-            <Button variant="secondary" size="icon" className="h-6 w-6">
+            <Button variant="ghost" size="icon" className="h-6 w-6">
               <Plus className="h-3 w-3" />
             </Button>
           </div>
@@ -203,7 +203,7 @@ export default function Page() {
   const total = subtotal + taxes;
 
   return (
-    <div className="flex h-[calc(100dvh-64px)] pl-4 md:pl-[24px]">
+    <div className="flex h-[calc(100dvh-64px)] md:pl-[24px]">
       {/* Asumiendo que el header tiene 64px de alto */}
       <div className="flex-1 max-md:hidden flex flex-col gap-4 pt-4 md:pr-4">
         <h2 className="text-xl flex items-center gap-2">
@@ -224,12 +224,16 @@ export default function Page() {
         </ScrollArea>
       </div>
       <div className="w-full md:border-l dark:border-muted/80 md:w-[450px] md:min-w-[450px] flex flex-col">
-        <div className="flex justify-between p-4 border-b items-center w-full">
+        <div className="flex justify-between gap-3 p-4 border-b items-center w-full">
           <h2 className="text-xl font-semibold">Sales invoice</h2>
-          <Button variant="secondary" className="flex md:hidden gap-2 items-center">
-            <ScanBarcode className="w-5 h-5" />
-            Add Product
-          </Button>
+          <div className="flex items-center gap-3">
+            <Button variant="ghost" size="icon" className="">
+              <Printer className="w-5 h-5" />
+            </Button>
+            <Button variant="ghost" size="icon" className="md:hidden">
+              <ScanBarcode className="w-5 h-5" />
+            </Button>
+          </div>
         </div>
         <ScrollArea className="flex-1 w-full">
           <div className="p-4 w-full">
@@ -240,6 +244,10 @@ export default function Page() {
         </ScrollArea>
         <div className="border-t dark:border-muted/80 p-4">
           <ul className="space-y-2 dark:bg-card bg-accent rounded-md p-3">
+            <li className="flex text-sm justify-between items-center">
+              <p className="text-muted-foreground">Products</p>
+              <span>{productsinvoice.length}</span>
+            </li>
             <li className="flex text-sm justify-between items-center">
               <p className="text-muted-foreground">Subtotal</p>
               <span>${subtotal.toFixed(2)}</span>
