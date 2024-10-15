@@ -6,19 +6,19 @@ const content = [
     title: 'Gestión de Proveedores',
     description:
       'Agrega y organiza a tus proveedores de manera eficiente. Mantén un seguimiento detallado de tus relaciones comerciales y gestiona tus compras con facilidad.',
-    image: '/linear.webp',
+    image: '/martpos.webp',
   },
   {
     title: 'Catálogo de Productos para Clientes',
     description:
       'Crea y publica un catálogo personalizado de productos para que tus clientes puedan verlos fácilmente. Mejora la visibilidad de tus productos y potencia tus ventas.',
-    image: '/linear.webp',
+    image: '/martpos.webp',
   },
   {
     title: 'Gestión de Clientes y Empleados',
     description:
       'Mantén un registro detallado de tus clientes y empleados. Administra la información de tus empleados y clientes para ofrecer una experiencia personalizada.',
-    image: '/linear.webp',
+    image: '/martpos.webp',
   },
 ];
 
@@ -67,7 +67,7 @@ export function WobbleCards() {
           </p>
         </div>
         <Image
-          src="/linear.webp"
+          src="/martpos.webp"
           width={500}
           height={500}
           alt="linear demo image"
@@ -94,7 +94,7 @@ export function WobbleCards() {
           </p>
         </div>
         <Image
-          src="/linear.webp"
+          src="/martpos.webp"
           width={500}
           height={500}
           alt="linear demo image"

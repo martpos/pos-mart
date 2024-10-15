@@ -1,7 +1,29 @@
-import { Button, ScrollArea } from '@/components';
-import { Tag, Trash2, Plus, Minus } from 'lucide-react';
+import { Badge, Button, InputSearch, ScrollArea } from '@/components';
+import { Tag, Trash2, Plus, Minus, ScanBarcode, Trash } from 'lucide-react';
 
 // Componente para el producto en el invoice
+
+interface PropsProductCard {
+  name: string;
+  price: number;
+  barcode: string;
+  image_url?: string | null;
+}
+
+const ProductCard = ({ name, barcode, price }: PropsProductCard) => {
+  return (
+    <div className="p-4 cursor-pointer dark:bg-card bg-accent overflow-hidden flex items-center gap-3 rounded-md">
+      <span className="w-[65px] min-w-[65px] h-[65px] overflow-hidden flex items-center justify-center border dark:bg-accent bg-border dark:border-muted/50 rounded-md">
+        <Tag className="w-4 h-4" />
+      </span>
+      <div className="flex w-full flex-col">
+        <p className="w-full text-sm line-clamp-1">{name}</p>
+        <p className="text-sm text-muted-foreground line-clamp-1">{barcode}</p>
+        <p className="font-semibold line-clamp-1">${price}</p>
+      </div>
+    </div>
+  );
+};
 
 interface PropsInvoiceProducts {
   name: string;
@@ -10,12 +32,12 @@ interface PropsInvoiceProducts {
 }
 
 const InvoiceProduct = ({ name, price, quantity }: PropsInvoiceProducts) => (
-  <div className="border-b last:border-b-0 dark:border-muted/50 w-full flex flex-col gap-3 p-2">
+  <div className="py-2 dark:border-muted/50 w-full flex flex-col gap-3">
     <div className="flex gap-3 w-full items-start">
       <span className="w-[72px] h-[72px] min-w-[72px] flex items-center justify-center border dark:bg-accent bg-border dark:border-muted/50 rounded-md">
         <Tag className="w-4 h-4" />
       </span>
-      <div className="flex flex-col">
+      <div className="flex w-full flex-col">
         <p className="text-sm w-full line-clamp-1">{name}</p>
         <p className="w-full line-clamp-1">${price.toFixed(2)}</p>
         <div className="flex items-center gap-3">
@@ -23,7 +45,7 @@ const InvoiceProduct = ({ name, price, quantity }: PropsInvoiceProducts) => (
             <Button variant="secondary" size="icon" className="h-6 w-6">
               <Minus className="h-3 w-3" />
             </Button>
-            <span className="min-w-8 text-center">{quantity}</span>
+            <span className="min-w-4 w-8 text-center">{quantity}</span>
             <Button variant="secondary" size="icon" className="h-6 w-6">
               <Plus className="h-3 w-3" />
             </Button>
@@ -39,45 +61,184 @@ const InvoiceProduct = ({ name, price, quantity }: PropsInvoiceProducts) => (
   </div>
 );
 
+const products = [
+  {
+    name: 'Tech Widget',
+    price: 10.99,
+    barcode: '1234567890123',
+  },
+  {
+    name: 'Gizmo Pro',
+    price: 5.49,
+    barcode: '2345678901234',
+  },
+  {
+    name: 'Quantum Gadget',
+    price: 15.99,
+    barcode: '3456789012345',
+  },
+  {
+    name: 'Nano Device',
+    price: 8.99,
+    barcode: '4567890123456',
+  },
+  {
+    name: 'Smart Gear',
+    price: 12.49,
+    barcode: '5678901234567',
+  },
+  {
+    name: 'Fusion Pad',
+    price: 6.99,
+    barcode: '6789012345678',
+  },
+  {
+    name: 'Mega Drive',
+    price: 18.99,
+    barcode: '7890123456789',
+  },
+  {
+    name: 'Hyper Tool',
+    price: 9.49,
+    barcode: '8901234567890',
+  },
+  {
+    name: 'Ultra Connector',
+    price: 14.99,
+    barcode: '9012345678901',
+  },
+  {
+    name: 'Flex Charger',
+    price: 7.99,
+    barcode: '0123456789012',
+  },
+  {
+    name: 'Power Hub',
+    price: 11.49,
+    barcode: '1234567890124',
+  },
+  {
+    name: 'Stream Box',
+    price: 17.99,
+    barcode: '2345678901235',
+  },
+  {
+    name: 'Control Stick',
+    price: 13.99,
+    barcode: '3456789012346',
+  },
+  {
+    name: 'Bolt Switch',
+    price: 19.49,
+    barcode: '4567890123457',
+  },
+  {
+    name: 'Speed Module',
+    price: 20.99,
+    barcode: '5678901234568',
+  },
+  {
+    name: 'Wave Sensor',
+    price: 22.49,
+    barcode: '6789012345679',
+  },
+  {
+    name: 'Sonic Router',
+    price: 23.99,
+    barcode: '7890123456780',
+  },
+  {
+    name: 'Volt Transmitter',
+    price: 24.99,
+    barcode: '8901234567891',
+  },
+  {
+    name: 'Data Booster',
+    price: 25.49,
+    barcode: '9012345678902',
+  },
+  {
+    name: 'Energy Shield',
+    price: 26.99,
+    barcode: '0123456789013',
+  },
+];
+
 export default function Page() {
-  const products = [
+  const productsinvoice = [
     {
-      name: 'T-Shirt asd asd asd asd asd asd as d qwe qwe qwe qwe qwe qwe qwe qwe qwe qwe qwe ewqwwwwwwwwwwwwwwwwwwwwwww',
-      price: 10,
+      name: 'Smart Gear',
+      price: 12.49,
+      quantity: 2,
+    },
+    {
+      name: 'Fusion Pad',
+      price: 6.99,
       quantity: 1,
     },
-    { name: 'Jeans', price: 49.99, quantity: 1000 },
-    { name: 'Sneakers', price: 79.99, quantity: 1 },
+    {
+      name: 'Mega Drive',
+      price: 18.99,
+      quantity: 5,
+    },
+    {
+      name: 'Hyper Tool',
+      price: 9.49,
+      quantity: 1,
+    },
+    {
+      name: 'Data Booster',
+      price: 25.49,
+      quantity: 1,
+    },
+    {
+      name: 'Energy Shield',
+      price: 26.99,
+      quantity: 1,
+    },
   ];
 
-  const subtotal = products.reduce((sum, product) => sum + product.price * product.quantity, 0);
+  const subtotal = productsinvoice.reduce((sum, product) => sum + product.price * product.quantity, 0);
   const taxes = subtotal * (19 / 100); // Asumiendo un 10% de impuestos
   const total = subtotal + taxes;
 
   return (
-    <div className="flex h-[calc(100dvh-64px)]">
+    <div className="flex h-[calc(100dvh-64px)] pl-4 md:pl-[24px]">
       {/* Asumiendo que el header tiene 64px de alto */}
-      <div className="flex-1 max-md:hidden flex flex-col">
-        <h2 className="text-xl font-bold p-4">Products and Barcode</h2>
+      <div className="flex-1 max-md:hidden flex flex-col gap-4 pt-4 md:pr-4">
+        <h2 className="text-xl flex items-center gap-2">
+          <span className="font-semibold">Products</span>{' '}
+          <Badge className="font-medium" variant="secondary">
+            Box #001
+          </Badge>
+        </h2>
+        <div>
+          <InputSearch placeholder="Search or scan a product" />
+        </div>
         <ScrollArea className="flex-1">
-          <div className="p-4">
-            {/* Contenido de productos y código de barras */}
-            <p>Product list goes here</p>
-            <p>Barcode scanner interface goes here</p>
-            <InvoiceProduct name="asdasdasda asd asd a asd asd " price={123} quantity={123} />
+          <div className="w-full grid gap-4 pb-4 max-[1150px]:grid-cols-1 max-[1250px]:grid-cols-2 grid-cols-3">
+            {products.map((product, i) => {
+              return <ProductCard key={i} {...product} />;
+            })}
           </div>
         </ScrollArea>
       </div>
-      <div className="w-full md:border-l md:w-[450px] md:min-w-[450px] flex flex-col">
-        <h2 className="text-xl font-bold p-4 border-b">Sales invoice</h2>
+      <div className="w-full md:border-l dark:border-muted/80 md:w-[450px] md:min-w-[450px] flex flex-col">
+        <div className="flex justify-between p-4 border-b items-center w-full">
+          <h2 className="text-xl font-semibold">Sales invoice</h2>
+          <Button variant="secondary" className="flex md:hidden gap-2 items-center">
+            <ScanBarcode className="w-5 h-5" />
+            Add Product
+          </Button>
+        </div>
         <ScrollArea className="flex-1 w-full">
           <div className="p-4 w-full">
-            {products.map((product, index) => (
+            {productsinvoice.map((product, index) => (
               <InvoiceProduct key={index} {...product} />
             ))}
           </div>
         </ScrollArea>
-        <div className="border-t p-4">
+        <div className="border-t dark:border-muted/80 p-4">
           <ul className="space-y-2 dark:bg-card bg-accent rounded-md p-3">
             <li className="flex text-sm justify-between items-center">
               <p className="text-muted-foreground">Subtotal</p>
@@ -88,14 +249,19 @@ export default function Page() {
               <span>${taxes.toFixed(2)}</span>
             </li>
             <div className="border-b border-dashed" />
-            <li className="flex text-lg font-semibold justify-between items-center">
+            <li className="flex text-xl font-semibold justify-between items-center">
               <p>Total</p>
               <span>${total.toFixed(2)}</span>
             </li>
           </ul>
-          <Button size="lg" className="w-full mt-3">
-            To Sell
-          </Button>
+          <div className="mt-3 flex justify-between gap-3">
+            <Button size="icon" variant="destructive" className="min-w-10 w-10 h-10">
+              <Trash className="w-4 h-5" />
+            </Button>
+            <Button size="lg" className="w-full">
+              To Sell
+            </Button>
+          </div>
         </div>
       </div>
     </div>

@@ -31,7 +31,7 @@ export function HeaderAccount({ className, children, button_manage_system = fals
             <Button asChild variant="ghost" className="flex pl-2 gap-1 text-muted-foreground">
               <Link href={`/${lang}/pos`}>
                 <ChevronLeft className="w-4 h-4 stroke-2" />
-                Manage system
+                <span className="max-[300px]:hidden">Manage system</span>
               </Link>
             </Button>
           )}

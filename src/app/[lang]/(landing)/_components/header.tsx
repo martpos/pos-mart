@@ -13,7 +13,7 @@ export function Header() {
   const { isAuthenticated } = useMartSession();
 
   return (
-    <header className="sticky top-0 z-50 w-full">
+    <header className="sticky h-[64px] top-0 z-50 w-full">
       <div className="flex items-center justify-between px-4 lg:px-28 py-4 bg-background/50 backdrop-blur-sm border-b">
         <div className="flex items-center gap-3 space-x-4">
           <Link href="/" className="flex gap-1">

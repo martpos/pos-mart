@@ -1,4 +1,3 @@
-import { Badge } from '@/components';
 import { HeaderAccount } from '@/components/header-account';
 import { Slash } from 'lucide-react';
 
@@ -8,7 +7,7 @@ export default function LayoutPosSystem({ children }: { children: React.ReactNod
       <HeaderAccount button_manage_system className="border-b bg-accent h-[64px] pb-2 dark:border-muted/80">
         <div className="flex items-center gap-1">
           <Slash className="w-4 h-4 text-muted-foreground/50 -rotate-12" />
-          <Badge variant="secondary">Box #001</Badge>
+          <span>POS</span>
         </div>
       </HeaderAccount>
       <div className="w-full h-full">{children}</div>
