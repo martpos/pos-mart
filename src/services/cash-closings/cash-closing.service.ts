@@ -1,5 +1,6 @@
 import { handleAuthErrors, setTokenInterceptor } from '@/interceptors';
 import cashClosing from './cash-closing.instance';
+import { cache } from 'react';
 
 cashClosing.interceptors.response.use((response) => response, handleAuthErrors);
 cashClosing.interceptors.request.use(setTokenInterceptor);
@@ -22,14 +23,14 @@ export const getCashClosingById = async (cash_register_m_id: string) => {
   }
 };
 
-export const getOpenCashRegister = async (cash_register_m_id: string) => {
+export const getOpenCashRegister = cache(async (cash_register_m_id: string) => {
   try {
     const res = await cashClosing.get(`/openCashRegister/${cash_register_m_id}`);
     return res.data;
   } catch (error: any) {
     return error.response.data;
   }
-};
+});
 
 export const openCashRegister = async (cash_register_m_id: string) => {
   try {

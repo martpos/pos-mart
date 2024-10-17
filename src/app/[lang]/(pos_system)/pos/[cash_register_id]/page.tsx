@@ -1,65 +1,8 @@
-import { Badge, Button, InputSearch, ScrollArea } from '@/components';
+import { Button, InputSearch, ScrollArea } from '@/components';
 import { Tag, Trash2, Plus, Minus, ScanBarcode, Trash, Printer } from 'lucide-react';
+import { ProductsHeader } from './_components/products-header';
 
 // Componente para el producto en el invoice
-
-interface PropsProductCard {
-  name: string;
-  price: number;
-  barcode: string;
-  image_url?: string | null;
-}
-
-const ProductCard = ({ name, barcode, price }: PropsProductCard) => {
-  return (
-    <div className="p-4 cursor-pointer dark:bg-card bg-accent overflow-hidden flex items-center gap-3 rounded-md">
-      <span className="w-[65px] min-w-[65px] h-[65px] overflow-hidden flex items-center justify-center rounded-md">
-        <Tag className="w-5 h-5" />
-      </span>
-      <div className="flex w-full flex-col">
-        <p className="w-full text-sm line-clamp-1">{name}</p>
-        <p className="text-sm text-muted-foreground line-clamp-1">{barcode}</p>
-        <p className="font-semibold line-clamp-1">${price}</p>
-      </div>
-    </div>
-  );
-};
-
-interface PropsInvoiceProducts {
-  name: string;
-  price: number;
-  quantity: number;
-}
-
-const InvoiceProduct = ({ name, price, quantity }: PropsInvoiceProducts) => (
-  <div className="py-2 dark:border-muted/50 w-full flex flex-col gap-3">
-    <div className="flex gap-3 w-full items-start">
-      <span className="w-[72px] h-[72px] min-w-[72px] flex items-center justify-center bg-accent dark:bg-card rounded-md">
-        <Tag className="w-4 h-4" />
-      </span>
-      <div className="flex w-full flex-col">
-        <p className="text-sm w-full line-clamp-1">{name}</p>
-        <p className="w-full text-sm line-clamp-1">${price.toFixed(2)}</p>
-        <div className="flex items-center gap-3">
-          <div className="flex min-w-8 items-center gap-2">
-            <Button variant="ghost" size="icon" className="h-6 w-6">
-              <Minus className="h-3 w-3" />
-            </Button>
-            <span className="min-w-4 w-8 text-center">{quantity}</span>
-            <Button variant="ghost" size="icon" className="h-6 w-6">
-              <Plus className="h-3 w-3" />
-            </Button>
-          </div>
-          <div className="flex items-center space-x-1">
-            <Button variant="ghost" size="icon" className="h-8 w-8">
-              <Trash2 className="h-4 w-4 text-red-500 hover:text-red-500" />
-            </Button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-);
 
 const products = [
   {
@@ -164,41 +107,104 @@ const products = [
   },
 ];
 
-export default function Page() {
-  const productsinvoice = [
-    {
-      name: 'Smart Gear',
-      price: 12.49,
-      quantity: 2,
-    },
-    {
-      name: 'Fusion Pad',
-      price: 6.99,
-      quantity: 1,
-    },
-    {
-      name: 'Mega Drive',
-      price: 18.99,
-      quantity: 5,
-    },
-    {
-      name: 'Hyper Tool',
-      price: 9.49,
-      quantity: 1,
-    },
-    {
-      name: 'Data Booster',
-      price: 25.49,
-      quantity: 1,
-    },
-    {
-      name: 'Energy Shield',
-      price: 26.99,
-      quantity: 1,
-    },
-  ];
+const productsinvoice = [
+  {
+    name: 'Smart Gear',
+    price: 12.49,
+    quantity: 2,
+  },
+  {
+    name: 'Fusion Pad',
+    price: 6.99,
+    quantity: 1,
+  },
+  {
+    name: 'Mega Drive',
+    price: 18.99,
+    quantity: 5,
+  },
+  {
+    name: 'Hyper Tool',
+    price: 9.49,
+    quantity: 1,
+  },
+  {
+    name: 'Data Booster',
+    price: 25.49,
+    quantity: 1,
+  },
+  {
+    name: 'Energy Shield',
+    price: 26.99,
+    quantity: 1,
+  },
+];
 
-  const subtotal = productsinvoice.reduce((sum, product) => sum + product.price * product.quantity, 0);
+interface PropsProductCard {
+  name: string;
+  price: number;
+  barcode: string;
+  image_url?: string | null;
+}
+
+const ProductCard = ({ name, barcode, price }: PropsProductCard) => {
+  return (
+    <div className="p-4 cursor-pointer dark:bg-card bg-accent overflow-hidden flex items-center gap-3 rounded-md">
+      <span className="w-[65px] min-w-[65px] h-[65px] overflow-hidden flex items-center justify-center rounded-md">
+        <Tag className="w-5 h-5" />
+      </span>
+      <div className="flex w-full flex-col">
+        <p className="w-full text-sm line-clamp-1">{name}</p>
+        <p className="text-sm text-muted-foreground line-clamp-1">{barcode}</p>
+        <p className="font-semibold line-clamp-1">${price}</p>
+      </div>
+    </div>
+  );
+};
+
+interface PropsInvoiceProducts {
+  name: string;
+  price: number;
+  quantity: number;
+}
+
+const InvoiceProduct = ({ name, price, quantity }: PropsInvoiceProducts) => (
+  <div className="py-2 dark:border-muted/50 w-full flex flex-col gap-3">
+    <div className="flex gap-3 w-full items-start">
+      <span className="w-[72px] h-[72px] min-w-[72px] flex items-center justify-center bg-accent dark:bg-card rounded-md">
+        <Tag className="w-4 h-4" />
+      </span>
+      <div className="flex w-full flex-col">
+        <p className="text-sm w-full line-clamp-1">{name}</p>
+        <p className="w-full text-sm line-clamp-1">${price.toFixed(2)}</p>
+        <div className="flex items-center gap-3">
+          <div className="flex min-w-8 items-center gap-2">
+            <Button variant="ghost" size="icon" className="h-6 w-6">
+              <Minus className="h-3 w-3" />
+            </Button>
+            <span className="min-w-4 w-8 text-center">{quantity}</span>
+            <Button variant="ghost" size="icon" className="h-6 w-6">
+              <Plus className="h-3 w-3" />
+            </Button>
+          </div>
+          <div className="flex items-center space-x-1">
+            <Button variant="ghost" size="icon" className="h-8 w-8">
+              <Trash2 className="h-4 w-4 text-red-500 hover:text-red-500" />
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
+
+export default function Page() {
+
+  const subtotal = productsinvoice.reduce(
+    (sum, product) => sum + product.price * product.quantity,
+    0,
+  );
   const taxes = subtotal * (19 / 100); // Asumiendo un 10% de impuestos
   const total = subtotal + taxes;
 
@@ -206,12 +212,7 @@ export default function Page() {
     <div className="flex h-[calc(100dvh-64px)] md:pl-[24px]">
       {/* Asumiendo que el header tiene 64px de alto */}
       <div className="flex-1 max-md:hidden flex flex-col gap-4 pt-4 md:pr-4">
-        <h2 className="text-xl flex items-center gap-2">
-          <span className="font-semibold">Products</span>{' '}
-          <Badge className="font-medium" variant="secondary">
-            Box #001
-          </Badge>
-        </h2>
+        <ProductsHeader />
         <div>
           <InputSearch placeholder="Search or scan a product" />
         </div>

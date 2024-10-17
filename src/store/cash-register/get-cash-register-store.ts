@@ -1,12 +1,19 @@
-import { getACashRegisterService, getOpenCashRegister } from '@/services';
+import {
+  getACashRegisterService,
+  getOpenCashRegister,
+  openCashRegister as openCashRegisterService,
+} from '@/services';
+import { CashRegister, DataCashRegister } from '@/models';
 import { create } from 'zustand';
 
 export interface Store {
-  cashRegister: any;
-  dataCashRegister: any;
-  isOpenCashRegister: any;
-  isLoadingCashRegister: any;
+  cashRegister: CashRegister | null | undefined;
+  dataCashRegister: DataCashRegister | null | undefined;
+  isOpenCashRegister: boolean | undefined;
+  isLoadingCashRegister: boolean;
+  isLoadingOpenCashRegister: boolean;
   getCashRegister: (cash_register_id: string) => Promise<void>;
+  openCashRegister: (cash_register_mid: string) => Promise<void>;
   refreshCashRegister: () => void;
 }
 
@@ -15,20 +22,35 @@ const initialState = {
   dataCashRegister: undefined,
   isOpenCashRegister: undefined,
   isLoadingCashRegister: true,
+  isLoadingOpenCashRegister: false,
 };
 
-export const useCashRegister = create<Store>((set) => ({
+export const useCashRegisterStore = create<Store>((set) => ({
   ...initialState,
   getCashRegister: async (cash_register_id: string) => {
     set({ isLoadingCashRegister: true });
     const data = await getACashRegisterService(cash_register_id);
-    const cashClosing = await getOpenCashRegister(cash_register_id);
-    const isOpen = !cashClosing.is_error && cashClosing.data.document.is_open;
+
+    if (data.cash_register) {
+      const cashClosing = await getOpenCashRegister(data.cash_register.mid);
+      const isOpen = cashClosing.data.document.is_open;
+      set({ isOpenCashRegister: isOpen });
+    } else {
+      set({ isOpenCashRegister: false });
+    }
+
     set({
       dataCashRegister: data,
       cashRegister: data?.cash_register,
-      isOpenCashRegister: isOpen,
       isLoadingCashRegister: false,
+    });
+  },
+  openCashRegister: async (cash_register_mid: string) => {
+    set({ isLoadingOpenCashRegister: true });
+    const openCashRegisterData = await openCashRegisterService(cash_register_mid);
+    set({
+      isLoadingOpenCashRegister: false,
+      isOpenCashRegister: openCashRegisterData.data.document.is_open,
     });
   },
   refreshCashRegister: () => {

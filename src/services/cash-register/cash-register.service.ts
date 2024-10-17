@@ -2,6 +2,7 @@ import cashRegister from './cash-register.instance';
 import { setTokenInterceptor } from '@/interceptors';
 import { handleAuthErrors } from '@/interceptors/handle-auth-errors';
 import { toast } from 'sonner';
+import { cache } from 'react';
 
 cashRegister.interceptors.request.use(setTokenInterceptor);
 cashRegister.interceptors.response.use((response) => response, handleAuthErrors);
@@ -15,14 +16,14 @@ export const getCashRegistersService = async () => {
   }
 };
 
-export const getACashRegisterService = async (uuid: string) => {
+export const getACashRegisterService = cache(async (uuid: string) => {
   try {
     const res = await cashRegister.get(`/${uuid}`);
     return res.data;
   } catch (error: any) {
     return error?.response?.data;
   }
-};
+});
 
 export const UpdateCashRegisterService = async (uuid: string, name: string) => {
   try {
@@ -47,7 +48,10 @@ export const AssignedInventoryCashRegisterService = async (uuid: string, invento
   }
 };
 
-export const DeleteAssignedInventoryCashRegisterService = async (uuid: string, inventory_id: string) => {
+export const DeleteAssignedInventoryCashRegisterService = async (
+  uuid: string,
+  inventory_id: string,
+) => {
   try {
     const res = await cashRegister.put(`/deleteAssignedInventory/${uuid}`, { inventory_id });
     toast.success(res.data?.message);
@@ -60,7 +64,9 @@ export const DeleteAssignedInventoryCashRegisterService = async (uuid: string, i
 
 export const removeAssingInventoryFromAllCashRegister = async (inventory_id: string) => {
   try {
-    const res = await cashRegister.put(`/removeAssingInventoryFromAllCashRegister`, { inventory_id });
+    const res = await cashRegister.put(`/removeAssingInventoryFromAllCashRegister`, {
+      inventory_id,
+    });
     return res?.data;
   } catch (error: any) {
     return error?.response?.data;
