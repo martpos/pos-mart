@@ -1,27 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
-import Negotiator from 'negotiator';
-import { match } from '@formatjs/intl-localematcher';
-
-export let locales = ['es', 'en'];
-export let defaultLocale = 'es';
-
-function getLocale(request: NextRequest) {
-  const { pathname } = request.nextUrl;
-  let headers = { 'accept-language': request.headers.get('accept-language') || 'en-US,en;q=0.5' };
-  let languages = new Negotiator({
-    headers,
-  }).languages();
-  const matchDefaultLocale = match(languages, locales, defaultLocale);
-  const pathLocale = pathname.slice(1, 3);
-  const locale = locales.includes(pathLocale) ? pathLocale : matchDefaultLocale;
-  return locale;
-}
+import { getLanguage, locales } from './utilities';
 
 function intlMiddleware(request: NextRequest) {
   const secureToken = request.cookies.get('_Secure-mart-auth.session.token');
   const token = request.cookies.get('mart-auth.session-token');
-  const locale = getLocale(request);
   const { pathname } = request.nextUrl;
+  const { langDefault: locale } = getLanguage(
+    request.headers.get('accept-language') || 'en-US,en;q=0.5',
+    pathname,
+  );
   const callback = request.url;
 
   if (request.nextUrl.pathname === `/`) {
