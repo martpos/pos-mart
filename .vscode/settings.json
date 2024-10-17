@@ -8,7 +8,7 @@
   "workbench.sideBar.location": "right",
   "editor.minimap.enabled": false,
   "editor.fontLigatures": true,
-  "editor.rulers": [120],
+  "editor.rulers": [100],
   "workbench.editor.customLabels.patterns": {
     "*/src/**/*": "${dirname} - ${filename} (${extname}) ",
     "*/*.*": "${filename} (${extname})",
