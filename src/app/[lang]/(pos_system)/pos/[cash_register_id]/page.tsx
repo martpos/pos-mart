@@ -150,9 +150,9 @@ interface PropsProductCard {
 const ProductCard = ({ name, barcode, price }: PropsProductCard) => {
   return (
     <div className="p-4 cursor-pointer dark:bg-card bg-accent overflow-hidden flex items-center gap-3 rounded-md">
-      <span className="w-[65px] min-w-[65px] h-[65px] overflow-hidden flex items-center justify-center rounded-md">
+      {/* <span className="w-[65px] min-w-[65px] h-[65px] overflow-hidden flex items-center justify-center rounded-md">
         <Tag className="w-5 h-5" />
-      </span>
+      </span> */}
       <div className="flex w-full flex-col">
         <p className="w-full text-sm line-clamp-1">{name}</p>
         <p className="text-sm text-muted-foreground line-clamp-1">{barcode}</p>
@@ -198,9 +198,7 @@ const InvoiceProduct = ({ name, price, quantity }: PropsInvoiceProducts) => (
   </div>
 );
 
-
 export default function Page() {
-
   const subtotal = productsinvoice.reduce(
     (sum, product) => sum + product.price * product.quantity,
     0,
@@ -214,7 +212,12 @@ export default function Page() {
       <div className="flex-1 max-md:hidden flex flex-col gap-4 pt-4 md:pr-4">
         <ProductsHeader />
         <div>
-          <InputSearch placeholder="Search or scan a product" />
+          <InputSearch
+            className="ring-0 ring-ring/0 outline-none"
+            icon="ScanBarcode"
+            placeholder="Search or scan a product"
+            autoFocus
+          />
         </div>
         <ScrollArea className="flex-1">
           <div className="w-full grid gap-4 pb-4 max-[1150px]:grid-cols-1 max-[1250px]:grid-cols-2 grid-cols-3">

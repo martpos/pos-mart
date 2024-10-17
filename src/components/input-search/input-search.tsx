@@ -1,9 +1,13 @@
 'use client';
 
-import { Button, Render } from '@/components';
-import { Search, X } from 'lucide-react';
-import { useState } from 'react';
+import { Button } from '@/components';
+import { X } from 'lucide-react';
+import { useState, forwardRef } from 'react';
 import { useDebounceCallback } from 'usehooks-ts';
+import * as Icon from 'lucide-react';
+import useFocus from '@/hooks/use-focus';
+import clsx from 'clsx';
+
 interface Props {
   name?: string;
   placeholder?: string;
@@ -12,25 +16,60 @@ interface Props {
   onChange?(search: string): void;
   clear?(): void;
   isSearch?: boolean;
+  autoFocus?: boolean;
+  disabled?: boolean;
+  className?: string;
+  debounceDelay?: number;
+  icon?: keyof typeof Icon | undefined;
 }
 
-export function InputSearch(props: Props) {
-  const { onSubmit, onChange, clear, placeholder = 'Search', value = '' } = props;
-  const [searchInputValue, setSearchInputValue] = useState(value);
+const InputSearch = forwardRef<HTMLInputElement, Props>((props, ref) => {
+  const {
+    onSubmit,
+    onChange,
+    clear,
+    placeholder = 'Search',
+    value = '',
+    icon = 'Search',
+    debounceDelay = 300,
+    autoFocus,
+    disabled,
+    className,
+  } = props;
 
+  const [searchInputValue, setSearchInputValue] = useState(value);
   const handleSubmitBounce = useDebounceCallback((search: string) => {
     onSubmit && onSubmit(search);
-  }, 300);
+  }, debounceDelay);
+
+  const IconComponent = Icon[icon || 'Search'] as React.ElementType;
+  const { ref: focusRef, isFocused } = useFocus<HTMLInputElement>();
 
   return (
-    <div className="flex group items-center dark:bg-card bg-accent h-10 w-full rounded-md border dark:border-muted/50 text-sm overflow-hidden transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium group-focus-visible:outline-none group-focus-visible:ring-1 group-focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50">
+    <div
+      className={clsx(
+        'flex group items-center dark:bg-card bg-accent h-10 w-full rounded-md border dark:border-muted/50 text-sm overflow-hidden transition-all file:border-0 file:bg-transparent file:text-sm file:font-medium',
+        {
+          'ring-1 ring-ring/50 outline-none': isFocused,
+          'cursor-not-allowed opacity-50': disabled,
+        },
+        className,
+      )}
+    >
       <Button
         variant="ghost"
         className="px-2 cursor-auto hover:text-neutral-500 pl-3 bg-transparent hover:bg-transparent text-neutral-500 "
       >
-        <Search className="w-5 h-5 stroke-[1.5px]" />
+        <IconComponent
+          className={clsx('w-5 h-5 stroke-[1.5px] text-neutral-500', {
+            'text-primary': isFocused,
+          })}
+        />
       </Button>
       <input
+        disabled={disabled}
+        ref={ref || focusRef}
+        autoFocus={autoFocus}
         onChange={({ target: { value } }) => {
           setSearchInputValue(value);
           handleSubmitBounce(value);
@@ -40,7 +79,7 @@ export function InputSearch(props: Props) {
         placeholder={placeholder}
         className="w-full h-full bg-transparent placeholder:text-[#888888] focus:outline-none"
       />
-      <Render condition={searchInputValue !== ''}>
+      {searchInputValue !== '' && (
         <Button
           onClick={() => {
             clear && clear();
@@ -52,7 +91,11 @@ export function InputSearch(props: Props) {
         >
           <X className="w-4 h-4 stroke-[1.5px]" />
         </Button>
-      </Render>
+      )}
     </div>
   );
-}
+});
+
+InputSearch.displayName = 'InputSearch';
+
+export { InputSearch };
