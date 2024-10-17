@@ -7,7 +7,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { getAFolderService } from '@/services';
-import { FolderOpen, MoreVertical } from 'lucide-react';
+import { Folder, MoreVertical } from 'lucide-react';
 import { NotFoundFolder, SkeletonFolder, TableProductsStandard } from './_components';
 import { ButtonDeleteFolder } from './_components/button-delete-folder';
 import { ButtonEditFolder } from './_components/button-edit-folder';
@@ -29,11 +29,11 @@ export default async function PageFolder({ params: { inventory_id, lang, folder_
   }
 
   return (
-    <div className="flex overflow-x-auto p-1 w-full flex-col gap-3">
+    <div className="flex overflow-x-auto p-1 w-full flex-col space-y-2 gap-3">
       <div className="flex justify-between w-full items-center gap-1">
         <div className="flex items-center gap-1">
-          <FolderOpen className="w-7 h-7 stroke-1 fill-yellow-500/90 text-yellow-500 " />
-          <h2 className="text-2xl font-medium">{dataFolder.folder.name}</h2>
+          <Folder className="w-7 h-7 stroke-1 fill-yellow-500/90 text-yellow-500 " />
+          <h2 className="font-normal text-2xl">{dataFolder.folder.name}</h2>
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -49,7 +49,10 @@ export default async function PageFolder({ params: { inventory_id, lang, folder_
                 folder_id={folder_id}
               />
             </DropdownMenuItem>
-            <DropdownMenuItem asChild className="flex text-red-500 focus:text-red-500 items-center gap-1">
+            <DropdownMenuItem
+              asChild
+              className="flex text-red-500 focus:text-red-500 items-center gap-1"
+            >
               <ButtonDeleteFolder folder_id={folder_id} inventory_id={inventory_id} />
             </DropdownMenuItem>
           </DropdownMenuContent>
