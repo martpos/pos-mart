@@ -81,7 +81,6 @@ export const createProductStandardService = async (
     },
     error: (err) => {
       callback && callback(err?.response?.data);
-      console.log(err);
       return err?.response?.data?.message;
     },
   });
@@ -103,7 +102,9 @@ export const getProductsStandardByFolderService = async (
   ]);
 
   try {
-    const res = await instance.get<productStandardPaginationResponse>(`/folder/${folder_id}?${query}`);
+    const res = await instance.get<productStandardPaginationResponse>(
+      `/folder/${folder_id}?${query}`,
+    );
     callback && callback(res?.data);
     return res?.data;
   } catch (error: any) {

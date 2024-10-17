@@ -15,7 +15,14 @@ import {
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -52,13 +59,13 @@ export function FormCreateStandardProduct(props: Props) {
   const [expirationDate, setExpirationDate] = useState<Date | undefined>(new Date('2024-10-01'));
   const [hasDiscount, setHasDiscount] = useState(false);
   const { session } = useMartSession();
-  const { folder_id, inventory_id, lang }: { folder_id: string; inventory_id: string; lang: string } = useParams();
+  const {
+    folder_id,
+    inventory_id,
+    lang,
+  }: { folder_id: string; inventory_id: string; lang: string } = useParams();
   const { refreshProductsStandard } = useProductsByFolderStore();
   const { createProductStandard, isCreatingProductStandard } = useCreateProductStandardStore();
-
-  useEffect(() => {
-    console.log(isCreatingProductStandard);
-  }, [isCreatingProductStandard]);
 
   const form = useForm<yup.InferType<typeof formStandardSchema>>({
     resolver: yupResolver(formStandardSchema),
@@ -217,7 +224,10 @@ export function FormCreateStandardProduct(props: Props) {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8 max-w-2xl px-1 mx-auto py-5 rounded-lg">
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="space-y-8 max-w-2xl px-1 mx-auto py-5 rounded-lg"
+      >
         {/* Main Image */}
         <div className="space-y-2">
           <div className="flex justify-between w-full">
@@ -231,7 +241,9 @@ export function FormCreateStandardProduct(props: Props) {
               <AlertDialogContent>
                 <AlertDialogHeader>
                   <AlertDialogTitle>{"You're sure?"}</AlertDialogTitle>
-                  <AlertDialogDescription>This action will clear the form to start again.</AlertDialogDescription>
+                  <AlertDialogDescription>
+                    This action will clear the form to start again.
+                  </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                   <AlertDialogCancel className="w-full sm:w-fit">Cancel</AlertDialogCancel>
@@ -278,7 +290,9 @@ export function FormCreateStandardProduct(props: Props) {
                   </div>
                   <p className="pl-1">or drag and drop</p>
                 </div>
-                <div className="text-xs leading-5 text-muted-foreground">PNG, JPG, GIF up to 10MB</div>
+                <div className="text-xs leading-5 text-muted-foreground">
+                  PNG, JPG, GIF up to 10MB
+                </div>
               </label>
             )}
           </div>
@@ -460,7 +474,12 @@ export function FormCreateStandardProduct(props: Props) {
                     </Button>
                   </PopoverTrigger>
                   <PopoverContent align="end" className="w-auto p-0">
-                    <Calendar mode="single" selected={expirationDate} onSelect={setExpirationDate} initialFocus />
+                    <Calendar
+                      mode="single"
+                      selected={expirationDate}
+                      onSelect={setExpirationDate}
+                      initialFocus
+                    />
                   </PopoverContent>
                 </Popover>
               </div>

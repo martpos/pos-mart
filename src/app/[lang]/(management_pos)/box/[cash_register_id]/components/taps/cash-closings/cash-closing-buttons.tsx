@@ -9,8 +9,7 @@ export function CashClosingButtons({ isOpen, mid }: { isOpen: boolean; mid: stri
   return isOpen ? (
     <Button
       onClick={async () => {
-        const data = await closeCashClosing(mid);
-        console.log(data);
+        await closeCashClosing(mid);
         refresh();
       }}
       className="bg-red-500 text-white hover:bg-red-600"
@@ -20,8 +19,7 @@ export function CashClosingButtons({ isOpen, mid }: { isOpen: boolean; mid: stri
   ) : (
     <Button
       onClick={async () => {
-        const data = await openCashRegister(mid);
-        console.log(data);
+        await openCashRegister(mid);
         refresh();
       }}
       className="bg-green-500 text-white hover:bg-green-600"

@@ -61,7 +61,6 @@ export const createFolderService = async (data: CreateFolder): Promise<resFolder
 export const updateFolderService = async (data: UpdateFolder): Promise<resFolderCud> => {
   try {
     const res = await folder.put('', data);
-    console.log(res);
     return res?.data;
   } catch (error: any) {
     return error.response?.data;
@@ -73,7 +72,9 @@ export const deleteFolderService = async (folder_id: string): Promise<resDeleteF
   return res.data;
 };
 
-export const deleteInventoryFolderService = async (inventory_id: string): Promise<resDeleteInventoryFolder> => {
+export const deleteInventoryFolderService = async (
+  inventory_id: string,
+): Promise<resDeleteInventoryFolder> => {
   const res = await folder.delete(`/inventoryFolder/${inventory_id}`);
   return res.data;
 };

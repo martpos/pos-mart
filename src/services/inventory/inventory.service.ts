@@ -27,7 +27,6 @@ export const searchInventories = async (search: string): Promise<InventoryType[]
     const res = await inventory.get(`/searchInventories${query}`);
     return res.data;
   } catch (error: any) {
-    console.log(error);
     return {
       ...error.response?.data,
       error: true,
@@ -35,33 +34,37 @@ export const searchInventories = async (search: string): Promise<InventoryType[]
   }
 };
 
-export const getInventoriesService = cache(async (querys?: query[] | undefined): Promise<GetInventoriesResponse> => {
-  try {
-    const query = queryString(
-      querys ?? [
-        { name: 'page', value: 1 },
-        { name: 'limit', value: 20 },
-      ],
-    );
-    const res = await inventory.get(`/inventories${query}`);
-    return res.data;
-  } catch (err: any) {
-    if (err?.code === 'ERR_NETWORK') {
+export const getInventoriesService = cache(
+  async (querys?: query[] | undefined): Promise<GetInventoriesResponse> => {
+    try {
+      const query = queryString(
+        querys ?? [
+          { name: 'page', value: 1 },
+          { name: 'limit', value: 20 },
+        ],
+      );
+      const res = await inventory.get(`/inventories${query}`);
+      return res.data;
+    } catch (err: any) {
+      if (err?.code === 'ERR_NETWORK') {
+        return {
+          code: 500,
+          message: 'Error getting inventories',
+          inventory: null,
+        };
+      }
+
       return {
-        code: 500,
-        message: 'Error getting inventories',
-        inventory: null,
+        ...err.response?.data,
+        error: true,
       };
     }
+  },
+);
 
-    return {
-      ...err.response?.data,
-      error: true,
-    };
-  }
-});
-
-export const getMultipleInventories = async (ids: string[]): Promise<GetMultipleInventoriesResponse> => {
+export const getMultipleInventories = async (
+  ids: string[],
+): Promise<GetMultipleInventoriesResponse> => {
   try {
     const res = await inventory.post(`/getMultipleInventories`, { ids });
     return res.data;
@@ -79,7 +82,9 @@ export const getAInventoryService = async (id: string): Promise<getAInventoryRet
   }
 };
 
-export const createInventoryService = async (create: createInventoryProps): Promise<resInventoryCud> => {
+export const createInventoryService = async (
+  create: createInventoryProps,
+): Promise<resInventoryCud> => {
   try {
     const res = await inventory.post('/', create);
     return res.data;
@@ -118,7 +123,9 @@ export const deleteInventoryContentService = async (
   };
   return data;
 };
-export const deleteInventoryService = async (inventory_id: string): Promise<resDeleteInventoryService> => {
+export const deleteInventoryService = async (
+  inventory_id: string,
+): Promise<resDeleteInventoryService> => {
   try {
     const res = await Promise.all([
       removeAssingInventoryFromAllCashRegister(inventory_id),

@@ -5,8 +5,6 @@ export async function CashClosings({ mid }: { mid: string }) {
   const cashClosings = await getCashClosingsByRegister(mid);
   const checkOpenCashRegister = await getOpenCashRegister(mid);
 
-  console.log(cashClosings, checkOpenCashRegister);
-
   const isOpen = !checkOpenCashRegister.is_error && checkOpenCashRegister.data.document.is_open;
 
   return (

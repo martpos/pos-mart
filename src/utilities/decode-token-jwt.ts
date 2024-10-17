@@ -23,7 +23,6 @@ export function decodeToken(): Session | null {
     }
     return null;
   } catch (error) {
-    console.log(error);
     return null;
   }
 }
