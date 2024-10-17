@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import Negotiator from 'negotiator';
 import { match } from '@formatjs/intl-localematcher';
 
-let locales = ['es', 'en'];
+export let locales = ['es', 'en'];
 export let defaultLocale = 'es';
 
 function getLocale(request: NextRequest) {
@@ -11,11 +11,9 @@ function getLocale(request: NextRequest) {
   let languages = new Negotiator({
     headers,
   }).languages();
-  const u = pathname.length >= 2 ? pathname[1] : 'e';
-  const d = pathname.length >= 3 ? pathname[2] : 'n';
-  const split = u + d;
   const matchDefaultLocale = match(languages, locales, defaultLocale);
-  const locale = locales.includes(split) ? split : matchDefaultLocale;
+  const pathLocale = pathname.slice(1, 3);
+  const locale = locales.includes(pathLocale) ? pathLocale : matchDefaultLocale;
   return locale;
 }
 
