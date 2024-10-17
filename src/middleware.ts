@@ -1,16 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server';
+import Negotiator from 'negotiator';
+import { match } from '@formatjs/intl-localematcher';
 
 let locales = ['es', 'en'];
 export let defaultLocale = 'es';
 
 function getLocale(request: NextRequest) {
   const { pathname } = request.nextUrl;
-
+  let headers = { 'accept-language': request.headers.get('accept-language') || 'en-US,en;q=0.5' };
+  let languages = new Negotiator({
+    headers,
+  }).languages();
   const u = pathname.length >= 2 ? pathname[1] : 'e';
   const d = pathname.length >= 3 ? pathname[2] : 'n';
   const split = u + d;
-
-  const locale = locales.includes(split) ? split : defaultLocale;
+  const matchDefaultLocale = match(languages, locales, defaultLocale);
+  const locale = locales.includes(split) ? split : matchDefaultLocale;
   return locale;
 }
 
@@ -44,7 +49,9 @@ function intlMiddleware(request: NextRequest) {
     return NextResponse.redirect(process.env.DEVELOMENT === 'true' ? urlLocal : urlProduction);
   }
 
-  const pathnameHasLocale = locales.some((locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`);
+  const pathnameHasLocale = locales.some(
+    (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`,
+  );
 
   if (pathnameHasLocale) return;
 
