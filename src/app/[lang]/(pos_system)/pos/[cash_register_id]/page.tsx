@@ -1,5 +1,6 @@
 import { Button, InputSearch, ScrollArea } from '@/components';
-import { Tag, Trash2, Plus, Minus, ScanBarcode, Trash, Printer } from 'lucide-react';
+import { Minus, Plus, Printer, ScanBarcode, ShoppingCart, Tag, Trash, Trash2 } from 'lucide-react';
+import { InvoiceForm } from './_components';
 import { ProductsHeader } from './_components/products-header';
 
 // Componente para el producto en el invoice
@@ -207,75 +208,79 @@ export default function Page() {
   const total = subtotal + taxes;
 
   return (
-    <div className="flex h-[calc(100dvh-64px)] md:pl-[24px]">
-      {/* Asumiendo que el header tiene 64px de alto */}
-      <div className="flex-1 max-md:hidden flex flex-col gap-4 pt-4 md:pr-4">
-        <ProductsHeader />
-        <div>
-          <InputSearch
-            className="ring-0 ring-ring/0 outline-none"
-            icon="ScanBarcode"
-            placeholder="Search or scan a product"
-            autoFocus
-          />
-        </div>
-        <ScrollArea className="flex-1">
-          <div className="w-full grid gap-4 pb-4 max-[1150px]:grid-cols-1 max-[1250px]:grid-cols-2 grid-cols-3">
-            {products.map((product, i) => {
-              return <ProductCard key={i} {...product} />;
-            })}
+    <>
+      <div className="flex h-[calc(100dvh-110px)] md:pl-[24px]">
+        {/* Asumiendo que el header tiene 64px de alto */}
+        <div className="flex-1 max-md:hidden flex flex-col gap-4 pt-4 md:pr-4">
+          <ProductsHeader />
+          <div>
+            <InputSearch
+              className="ring-0 ring-ring/0 outline-none"
+              icon="ScanBarcode"
+              placeholder="Search or scan a product"
+              autoFocus
+              focusStyles={false}
+            />
           </div>
-        </ScrollArea>
+          <ScrollArea className="flex-1">
+            <div className="w-full grid gap-4 pb-4 max-[1150px]:grid-cols-1 max-[1250px]:grid-cols-2 grid-cols-3">
+              {products.map((product, i) => {
+                return <ProductCard key={i} {...product} />;
+              })}
+            </div>
+          </ScrollArea>
+        </div>
+        <div className="w-full md:border-l dark:border-muted/80 md:w-[450px] md:min-w-[450px] flex flex-col">
+          <div className="flex justify-between gap-3 p-4 border-b items-center w-full">
+            <h2 className="text-xl font-semibold">Sales invoice</h2>
+            <div className="flex items-center gap-3">
+              <Button variant="ghost" size="icon" className="">
+                <Printer className="w-5 h-5" />
+              </Button>
+              <Button variant="ghost" size="icon" className="md:hidden">
+                <ScanBarcode className="w-5 h-5" />
+              </Button>
+            </div>
+          </div>
+          <ScrollArea className="flex-1 w-full">
+            <div className="p-4 w-full">
+              {productsinvoice.map((product, index) => (
+                <InvoiceProduct key={index} {...product} />
+              ))}
+            </div>
+          </ScrollArea>
+          <div className="border-t dark:border-muted/80 p-4">
+            <ul className="space-y-2 dark:bg-card bg-accent rounded-md p-3">
+              <li className="flex text-sm justify-between items-center">
+                <p className="text-muted-foreground">Products</p>
+                <span>{productsinvoice.length}</span>
+              </li>
+              <li className="flex text-sm justify-between items-center">
+                <p className="text-muted-foreground">Subtotal</p>
+                <span>${subtotal.toFixed(2)}</span>
+              </li>
+              <li className="flex text-sm justify-between items-center">
+                <p className="text-muted-foreground">Taxes</p>
+                <span>${taxes.toFixed(2)}</span>
+              </li>
+              <div className="border-b border-dashed" />
+              <li className="flex text-xl font-semibold justify-between items-center">
+                <p>Total</p>
+                <span>${total.toFixed(2)}</span>
+              </li>
+            </ul>
+            <div className="mt-3 flex justify-between gap-3">
+              <Button size="icon" variant="destructive" className="min-w-10 w-10 h-10">
+                <Trash className="w-4 h-5" />
+              </Button>
+              <InvoiceForm />
+            </div>
+          </div>
+        </div>
       </div>
-      <div className="w-full md:border-l dark:border-muted/80 md:w-[450px] md:min-w-[450px] flex flex-col">
-        <div className="flex justify-between gap-3 p-4 border-b items-center w-full">
-          <h2 className="text-xl font-semibold">Sales invoice</h2>
-          <div className="flex items-center gap-3">
-            <Button variant="ghost" size="icon" className="">
-              <Printer className="w-5 h-5" />
-            </Button>
-            <Button variant="ghost" size="icon" className="md:hidden">
-              <ScanBarcode className="w-5 h-5" />
-            </Button>
-          </div>
-        </div>
-        <ScrollArea className="flex-1 w-full">
-          <div className="p-4 w-full">
-            {productsinvoice.map((product, index) => (
-              <InvoiceProduct key={index} {...product} />
-            ))}
-          </div>
-        </ScrollArea>
-        <div className="border-t dark:border-muted/80 p-4">
-          <ul className="space-y-2 dark:bg-card bg-accent rounded-md p-3">
-            <li className="flex text-sm justify-between items-center">
-              <p className="text-muted-foreground">Products</p>
-              <span>{productsinvoice.length}</span>
-            </li>
-            <li className="flex text-sm justify-between items-center">
-              <p className="text-muted-foreground">Subtotal</p>
-              <span>${subtotal.toFixed(2)}</span>
-            </li>
-            <li className="flex text-sm justify-between items-center">
-              <p className="text-muted-foreground">Taxes</p>
-              <span>${taxes.toFixed(2)}</span>
-            </li>
-            <div className="border-b border-dashed" />
-            <li className="flex text-xl font-semibold justify-between items-center">
-              <p>Total</p>
-              <span>${total.toFixed(2)}</span>
-            </li>
-          </ul>
-          <div className="mt-3 flex justify-between gap-3">
-            <Button size="icon" variant="destructive" className="min-w-10 w-10 h-10">
-              <Trash className="w-4 h-5" />
-            </Button>
-            <Button size="lg" className="w-full">
-              To Sell
-            </Button>
-          </div>
-        </div>
+      <div className="h-[50px] px-4 md:pl-[24px] flex gap-2 items-center text-sm text-muted-foreground border-t dark:border-muted/80 dark:bg-card bg-accent w-full">
+        <ShoppingCart className="w-4 h-4" /> Main Sale
       </div>
-    </div>
+    </>
   );
 }

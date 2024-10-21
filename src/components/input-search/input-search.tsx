@@ -21,6 +21,7 @@ interface Props {
   className?: string;
   debounceDelay?: number;
   icon?: keyof typeof Icon | undefined;
+  focusStyles?: boolean;
 }
 
 const InputSearch = forwardRef<HTMLInputElement, Props>((props, ref) => {
@@ -35,6 +36,7 @@ const InputSearch = forwardRef<HTMLInputElement, Props>((props, ref) => {
     autoFocus,
     disabled,
     className,
+    focusStyles = true,
   } = props;
 
   const [searchInputValue, setSearchInputValue] = useState(value);
@@ -50,7 +52,7 @@ const InputSearch = forwardRef<HTMLInputElement, Props>((props, ref) => {
       className={clsx(
         'flex group items-center dark:bg-card bg-accent h-10 w-full rounded-md border dark:border-muted/50 text-sm overflow-hidden transition-all file:border-0 file:bg-transparent file:text-sm file:font-medium',
         {
-          'ring-1 ring-ring/50 outline-none': isFocused,
+          'ring-1 ring-ring/50 outline-none': isFocused && focusStyles,
           'cursor-not-allowed opacity-50': disabled,
         },
         className,

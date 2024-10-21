@@ -24,7 +24,7 @@ export async function Header({
   }
 
   return (
-    <div className="w-full border-b dark:border-muted/50 dark:bg-card bg-accent">
+    <div className="w-full border-b dark:border-muted/50">
       <div className="container w-full flex flex-col gap-3 mx-auto py-10 px-4 lg:px-20">
         <header className="w-full pb-7 flex items-center justify-between">
           <div className="flex flex-col w-full gap-1 items-start">
@@ -33,7 +33,9 @@ export async function Header({
                 <div className="min-w-8 w-8 h-8 bg-blue-500/20 border-blue-500/80 rounded-md flex items-center justify-center">
                   <Box className="min-w-4 w-4 h-4 text-blue-500/80" />
                 </div>
-                <h2 className="w-full text-ellipsis overflow-hidden whitespace-nowrap">{inventory.name}</h2>
+                <h2 className="w-full text-ellipsis overflow-hidden whitespace-nowrap">
+                  {inventory.name}
+                </h2>
               </div>
               <div className="text-sm max-md:hidden">
                 <span className="font-medium text-[#888]">Created</span>
