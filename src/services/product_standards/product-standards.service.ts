@@ -112,6 +112,33 @@ export const getProductsStandardByFolderService = async (
     return error?.response?.data;
   }
 };
+export const getProductsStandardFromMultipleInventories = async (
+  inventories_id: string[] | undefined,
+  options?: OptionsPaginationResponse,
+  callback?: (data: productStandardPaginationResponse) => void,
+): Promise<productStandardPaginationResponse> => {
+  const query = queryString([
+    { name: 'select', value: options?.select?.join(',') || undefined },
+    { name: 'lang', value: options?.language || 'en' },
+    { name: 'response_type', value: options?.response_type || undefined },
+    { name: 'search', value: options?.search || undefined },
+    { name: 'sort', value: options?.sort || undefined },
+    { name: 'limit', value: options?.limit || undefined },
+    { name: 'page', value: options?.page || undefined },
+    { name: 'inventories_id', value: inventories_id?.join(',') || undefined },
+  ]);
+
+  try {
+    const res = await instance.get<productStandardPaginationResponse>(
+      `/multipleInventories?${query}`,
+    );
+    callback && callback(res?.data);
+    return res?.data;
+  } catch (error: any) {
+    callback && callback(error?.response?.data);
+    return error?.response?.data;
+  }
+};
 
 export const updateProductStandardService = async (
   product_id: string,
