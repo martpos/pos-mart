@@ -1,4 +1,5 @@
 export * from './get-cash-register';
+export * from './input-search-products';
 export * from './invoice-form';
 export * from './list-products';
 export * from './product-card';

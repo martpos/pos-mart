@@ -1,6 +1,6 @@
-import { Button, InputSearch, ScrollArea } from '@/components';
+import { Button, ScrollArea } from '@/components';
 import { Minus, Plus, Printer, ScanBarcode, ShoppingCart, Tag, Trash, Trash2 } from 'lucide-react';
-import { InvoiceForm, ListProducts } from './_components';
+import { InputSearchProducts, InvoiceForm, ListProducts } from './_components';
 import { ProductsHeader } from './_components/products-header';
 
 const productsinvoice = [
@@ -86,15 +86,7 @@ export default function Page() {
         {/* Asumiendo que el header tiene 64px de alto */}
         <div className="flex-1 max-md:hidden flex flex-col gap-4 pt-4 md:pr-4">
           <ProductsHeader />
-          <div>
-            <InputSearch
-              className="ring-0 ring-ring/0 outline-none"
-              icon="ScanBarcode"
-              placeholder="Search or scan a product"
-              autoFocus
-              focusStyles={false}
-            />
-          </div>
+          <InputSearchProducts />
           <ListProducts />
         </div>
         <div className="w-full md:border-l dark:border-muted/80 md:w-[450px] md:min-w-[450px] flex flex-col">
