@@ -1,6 +1,29 @@
 import { Button, ScrollArea } from '@/components/ui';
 import { Printer, ScanBarcode, Trash } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+export function SkeletonProducts() {
+  return (
+    <ScrollArea className="flex-1">
+      <div className="w-full grid gap-4 pb-4 max-[1150px]:grid-cols-1 max-[1250px]:grid-cols-2 grid-cols-3">
+        {Array(12)
+          .fill(0)
+          .map((_, i) => (
+            <div
+              key={i}
+              className="p-4 cursor-pointer dark:bg-card bg-accent overflow-hidden flex items-center gap-3 rounded-md"
+            >
+              <Skeleton className="w-[65px] h-[65px] rounded-md" />
+              <div className="flex w-full flex-col gap-2">
+                <Skeleton className="h-4 w-3/4" />
+                <Skeleton className="h-4 w-1/2" />
+                <Skeleton className="h-4 w-1/4" />
+              </div>
+            </div>
+          ))}
+      </div>
+    </ScrollArea>
+  );
+}
 
 export function SkeletonPOS() {
   return (
@@ -11,25 +34,7 @@ export function SkeletonPOS() {
           <Skeleton className="h-6 w-16" />
         </h2>
         <Skeleton className="h-10 w-full" />
-        <ScrollArea className="flex-1">
-          <div className="w-full grid gap-4 pb-4 max-[1150px]:grid-cols-1 max-[1250px]:grid-cols-2 grid-cols-3">
-            {Array(12)
-              .fill(0)
-              .map((_, i) => (
-                <div
-                  key={i}
-                  className="p-4 cursor-pointer dark:bg-card bg-accent overflow-hidden flex items-center gap-3 rounded-md"
-                >
-                  <Skeleton className="w-[65px] h-[65px] rounded-md" />
-                  <div className="flex w-full flex-col gap-2">
-                    <Skeleton className="h-4 w-3/4" />
-                    <Skeleton className="h-4 w-1/2" />
-                    <Skeleton className="h-4 w-1/4" />
-                  </div>
-                </div>
-              ))}
-          </div>
-        </ScrollArea>
+        <SkeletonProducts />
       </div>
       <div className="w-full md:border-l dark:border-muted/80 md:w-[450px] md:min-w-[450px] flex flex-col">
         <div className="flex justify-between gap-3 p-4 border-b items-center w-full">

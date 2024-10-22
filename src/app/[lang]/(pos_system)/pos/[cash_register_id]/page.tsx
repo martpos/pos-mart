@@ -1,112 +1,7 @@
 import { Button, InputSearch, ScrollArea } from '@/components';
 import { Minus, Plus, Printer, ScanBarcode, ShoppingCart, Tag, Trash, Trash2 } from 'lucide-react';
-import { InvoiceForm } from './_components';
+import { InvoiceForm, ListProducts } from './_components';
 import { ProductsHeader } from './_components/products-header';
-
-// Componente para el producto en el invoice
-
-const products = [
-  {
-    name: 'Tech Widget',
-    price: 10.99,
-    barcode: '1234567890123',
-  },
-  {
-    name: 'Gizmo Pro',
-    price: 5.49,
-    barcode: '2345678901234',
-  },
-  {
-    name: 'Quantum Gadget',
-    price: 15.99,
-    barcode: '3456789012345',
-  },
-  {
-    name: 'Nano Device',
-    price: 8.99,
-    barcode: '4567890123456',
-  },
-  {
-    name: 'Smart Gear',
-    price: 12.49,
-    barcode: '5678901234567',
-  },
-  {
-    name: 'Fusion Pad',
-    price: 6.99,
-    barcode: '6789012345678',
-  },
-  {
-    name: 'Mega Drive',
-    price: 18.99,
-    barcode: '7890123456789',
-  },
-  {
-    name: 'Hyper Tool',
-    price: 9.49,
-    barcode: '8901234567890',
-  },
-  {
-    name: 'Ultra Connector',
-    price: 14.99,
-    barcode: '9012345678901',
-  },
-  {
-    name: 'Flex Charger',
-    price: 7.99,
-    barcode: '0123456789012',
-  },
-  {
-    name: 'Power Hub',
-    price: 11.49,
-    barcode: '1234567890124',
-  },
-  {
-    name: 'Stream Box',
-    price: 17.99,
-    barcode: '2345678901235',
-  },
-  {
-    name: 'Control Stick',
-    price: 13.99,
-    barcode: '3456789012346',
-  },
-  {
-    name: 'Bolt Switch',
-    price: 19.49,
-    barcode: '4567890123457',
-  },
-  {
-    name: 'Speed Module',
-    price: 20.99,
-    barcode: '5678901234568',
-  },
-  {
-    name: 'Wave Sensor',
-    price: 22.49,
-    barcode: '6789012345679',
-  },
-  {
-    name: 'Sonic Router',
-    price: 23.99,
-    barcode: '7890123456780',
-  },
-  {
-    name: 'Volt Transmitter',
-    price: 24.99,
-    barcode: '8901234567891',
-  },
-  {
-    name: 'Data Booster',
-    price: 25.49,
-    barcode: '9012345678902',
-  },
-  {
-    name: 'Energy Shield',
-    price: 26.99,
-    barcode: '0123456789013',
-  },
-];
 
 const productsinvoice = [
   {
@@ -140,28 +35,6 @@ const productsinvoice = [
     quantity: 1,
   },
 ];
-
-interface PropsProductCard {
-  name: string;
-  price: number;
-  barcode: string;
-  image_url?: string | null;
-}
-
-const ProductCard = ({ name, barcode, price }: PropsProductCard) => {
-  return (
-    <div className="p-4 cursor-pointer dark:bg-card bg-accent overflow-hidden flex items-center gap-3 rounded-md">
-      {/* <span className="w-[65px] min-w-[65px] h-[65px] overflow-hidden flex items-center justify-center rounded-md">
-        <Tag className="w-5 h-5" />
-      </span> */}
-      <div className="flex w-full flex-col">
-        <p className="w-full text-sm line-clamp-1">{name}</p>
-        <p className="text-sm text-muted-foreground line-clamp-1">{barcode}</p>
-        <p className="font-semibold line-clamp-1">${price}</p>
-      </div>
-    </div>
-  );
-};
 
 interface PropsInvoiceProducts {
   name: string;
@@ -222,13 +95,7 @@ export default function Page() {
               focusStyles={false}
             />
           </div>
-          <ScrollArea className="flex-1">
-            <div className="w-full grid gap-4 pb-4 max-[1150px]:grid-cols-1 max-[1250px]:grid-cols-2 grid-cols-3">
-              {products.map((product, i) => {
-                return <ProductCard key={i} {...product} />;
-              })}
-            </div>
-          </ScrollArea>
+          <ListProducts />
         </div>
         <div className="w-full md:border-l dark:border-muted/80 md:w-[450px] md:min-w-[450px] flex flex-col">
           <div className="flex justify-between gap-3 p-4 border-b items-center w-full">
