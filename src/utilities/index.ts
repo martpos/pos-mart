@@ -8,7 +8,6 @@ export * from './format-date-to-month-day-year';
 export * from './format-price';
 export * from './generate-TOC';
 export * from './get-currency';
-export * from './get-session';
 export * from './language';
 export * from './loading-text';
 export * from './mart-crypto';
