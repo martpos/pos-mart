@@ -1,5 +1,5 @@
 import { Button, ScrollArea } from '@/components/ui';
-import { Printer, ScanBarcode, Trash } from 'lucide-react';
+import {  Trash } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 export function SkeletonProducts() {
   return (
@@ -39,14 +39,6 @@ export function SkeletonPOS() {
       <div className="w-full md:border-l dark:border-muted/80 md:w-[450px] md:min-w-[450px] flex flex-col">
         <div className="flex justify-between gap-3 p-4 border-b items-center w-full">
           <Skeleton className="h-6 w-32" />
-          <div className="flex items-center gap-3">
-            <Button variant="ghost" size="icon" disabled>
-              <Printer className="w-5 h-5" />
-            </Button>
-            <Button variant="ghost" size="icon" className="md:hidden" disabled>
-              <ScanBarcode className="w-5 h-5" />
-            </Button>
-          </div>
         </div>
         <ScrollArea className="flex-1 w-full">
           <div className="p-4 w-full space-y-4">

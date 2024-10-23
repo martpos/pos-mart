@@ -6,6 +6,7 @@ import { InputSearchProducts, InvoiceForm, ListProducts, SimplifiedInvoice } fro
 import { ProductsHeader } from './_components/products-header';
 import { usePOSInvoiceStore, ProductsInvoice } from './store/invoice-store';
 import { FormatPrice } from '@/utilities';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
 const InvoiceProduct = (props: ProductsInvoice) => {
   const { name, price_final_plus_iva, quantity, mmid } = props;
@@ -68,7 +69,8 @@ const InvoiceProduct = (props: ProductsInvoice) => {
 };
 
 export default function Page() {
-  const { products, subtotal, taxes_amount, total_money, clearInvoice } = usePOSInvoiceStore();
+  const { products, subtotal, taxes_amount, total_money, clearInvoice, total_items } =
+    usePOSInvoiceStore();
 
   return (
     <>
@@ -80,19 +82,36 @@ export default function Page() {
           <ListProducts />
         </div>
         <div className="w-full md:border-l dark:border-muted/80 md:w-[450px] md:min-w-[450px] flex flex-col">
-          <div className="flex justify-between gap-3 p-4 border-b items-center w-full">
-            <h2 className="text-xl font-semibold">Sales invoice</h2>
-            <div className="flex items-center gap-3">
-              <SimplifiedInvoice />
-
-              <Button variant="ghost" size="icon" className="md:hidden">
-                <ScanBarcode className="w-5 h-5" />
-              </Button>
+          <div className="flex flex-col gap-3 p-4 border-b w-full">
+            <div className="flex justify-between gap-3 items-center w-full">
+              <h2 className="text-xl font-semibold">Sales invoice</h2>
+              <div className="flex max-md:hidden items-center gap-3">
+                <SimplifiedInvoice />
+              </div>
+            </div>
+            <div className="md:hidden">
+              <Sheet>
+                <SheetTrigger asChild>
+                  <Button
+                    className="w-full flex items-center justify-start gap-2"
+                    variant="secondary"
+                  >
+                    <ScanBarcode className="w-5 h-5" /> Search or scan a product
+                  </Button>
+                </SheetTrigger>
+                <SheetContent>
+                  <div className="flex-1 flex flex-col gap-4 pt-4 md:pr-4">
+                    <ProductsHeader />
+                    <InputSearchProducts />
+                    <ListProducts />
+                  </div>
+                </SheetContent>
+              </Sheet>
             </div>
           </div>
           <ScrollArea className="flex-1 w-full">
             {products.length === 0 ? (
-              <div className="w-full p-4 flex items-center justify-center text-sm text-muted-foreground">
+              <div className="w-full py-20 p-4 flex items-center justify-center text-sm text-muted-foreground">
                 No Products Added
               </div>
             ) : (
@@ -107,7 +126,7 @@ export default function Page() {
             <ul className="space-y-2 dark:bg-card bg-accent rounded-md p-3">
               <li className="flex text-sm justify-between items-center">
                 <p className="text-muted-foreground">Products</p>
-                <span>{products.length}</span>
+                <span>{total_items}</span>
               </li>
               <li className="flex text-sm justify-between items-center">
                 <p className="text-muted-foreground">Subtotal</p>

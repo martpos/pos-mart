@@ -18,8 +18,10 @@ export function ListProducts() {
   } = useProductsFromMultipleInventories();
 
   useEffect(() => {
-    getProductsStandard(cashRegister?.inventories);
-  }, [cashRegister?.inventories]);
+    if (dataProductsStandard === undefined) {
+      getProductsStandard(cashRegister?.inventories);
+    }
+  }, [cashRegister?.inventories, dataProductsStandard]);
 
   if (isLoadingProductsStandard) {
     return <SkeletonProducts />;

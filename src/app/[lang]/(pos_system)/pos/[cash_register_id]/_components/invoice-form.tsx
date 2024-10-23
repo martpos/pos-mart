@@ -4,14 +4,15 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-  DialogClose,
-} from '@/components/ui/dialog';
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -54,16 +55,16 @@ export function InvoiceForm() {
     setInvoiceStatus,
     setPaymentMethod,
     money_received,
+    total_items,
   } = usePOSInvoiceStore();
   const { cashRegister, dataCashClosing } = useCashRegisterStore();
 
   const totalPay = FormatPrice(total_money);
-  const totalItems = products.length;
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      moneyReceived: FormatPrice(5000),
+      moneyReceived: '0',
       invoiceStatus: invoice_status,
       paymentMethod: payment_method,
     },
@@ -110,17 +111,19 @@ export function InvoiceForm() {
   }
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger asChild>
+    <AlertDialog open={isOpen} onOpenChange={setIsOpen}>
+      <AlertDialogTrigger asChild>
         <Button disabled={total_money === 0} size="lg" className="w-full">
           To Sell
         </Button>
-      </DialogTrigger>
-      <DialogContent className="sm:max-w-[425px]">
-        <DialogHeader>
-          <DialogTitle>To Sell</DialogTitle>
-          <DialogDescription>Please review and confirm the invoice details.</DialogDescription>
-        </DialogHeader>
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Confirm Sell</AlertDialogTitle>
+          <AlertDialogDescription>
+            Please review and confirm the invoice details.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             <div className="flex w-full items-center justify-between gap-4">
@@ -198,7 +201,7 @@ export function InvoiceForm() {
             )}
             <div className="flex w-full justify-between items-center gap-4">
               <Label>Total Items</Label>
-              <div className="font-medium">{totalItems}</div>
+              <div className="font-medium">{total_items}</div>
             </div>
             <div className="flex w-full justify-between items-center gap-4">
               <Label>Change</Label>
@@ -215,18 +218,18 @@ export function InvoiceForm() {
               <div className="font-medium">{totalPay}</div>
             </div>
             <div className="flex items-center justify-between gap-4">
-              <DialogClose asChild>
+              <AlertDialogCancel asChild>
                 <Button type="button" variant="secondary" className="w-full">
                   Cancel
                 </Button>
-              </DialogClose>
+              </AlertDialogCancel>
               <Button disabled={money_received - total_money < 0} type="submit" className="w-full">
                 Confirm Sale
               </Button>
             </div>
           </form>
         </Form>
-      </DialogContent>
-    </Dialog>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }
