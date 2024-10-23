@@ -18,6 +18,7 @@ const Invoice = React.forwardRef<HTMLDivElement, { items: InvoiceItem[] }>((prop
 
   return (
     <div
+      id="invoice"
       ref={ref}
       className="max-w-[30cm] mx-auto p-8 bg-white"
       style={{ width: '100%', overflowX: 'auto' }}
