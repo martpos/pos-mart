@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -32,6 +33,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
 import { usePOSInvoiceStore } from '../store/invoice-store';
+import { FormatPrice } from '@/utilities';
+import clsx from 'clsx';
 
 const formSchema = z.object({
   moneyReceived: z.string().min(1, { message: 'Money received is required' }),
@@ -41,28 +44,41 @@ const formSchema = z.object({
 
 export function InvoiceForm() {
   const [isOpen, setIsOpen] = useState(false);
-  const { total_money, } = usePOSInvoiceStore();
+  const {
+    total_money,
+    products,
+    payment_method,
+    invoice_status,
+    setMoneyReceived,
+    setInvoiceStatus,
+    setPaymentMethod,
+    money_received,
+  } = usePOSInvoiceStore();
 
-  // These values would be calculated or provided by your business logic
-  const totalPay = '100.00';
-  const totalItems = '5';
+  const totalPay = FormatPrice(total_money);
+  const totalItems = products.length;
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      moneyReceived: totalPay,
-      invoiceStatus: 'pending',
-      paymentMethod: 'cash',
+      moneyReceived: '0',
+      invoiceStatus: invoice_status,
+      paymentMethod: payment_method,
     },
   });
 
   const watchPaymentMethod = form.watch('paymentMethod');
+  const watchmoneyReceived = form.watch('moneyReceived');
 
   useEffect(() => {
     if (watchPaymentMethod !== 'cash') {
-      form.setValue('moneyReceived', totalPay);
+      form.setValue('moneyReceived', String(total_money));
     }
   }, [watchPaymentMethod, form, totalPay]);
+
+  useEffect(() => {
+    setMoneyReceived(Number(watchmoneyReceived));
+  }, [watchmoneyReceived]);
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log('Invoice details confirmed', {
@@ -94,7 +110,13 @@ export function InvoiceForm() {
                 render={({ field }) => (
                   <FormItem className="w-full">
                     <FormLabel>Invoice Status</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select
+                      onValueChange={(value) => {
+                        field.onChange(value);
+                        setInvoiceStatus(value as any);
+                      }}
+                      defaultValue={field.value}
+                    >
                       <FormControl>
                         <SelectTrigger className="w-full">
                           <SelectValue placeholder="Select status" />
@@ -115,7 +137,13 @@ export function InvoiceForm() {
                 render={({ field }) => (
                   <FormItem className="w-full">
                     <FormLabel>Payment Method</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select
+                      onValueChange={(value) => {
+                        field.onChange(value);
+                        setPaymentMethod(value as any);
+                      }}
+                      defaultValue={field.value}
+                    >
                       <FormControl>
                         <SelectTrigger className="w-full">
                           <SelectValue placeholder="Select method" />
@@ -141,7 +169,7 @@ export function InvoiceForm() {
                   <FormItem>
                     <FormLabel>Money Received</FormLabel>
                     <FormControl>
-                      <Input {...field} />
+                      <Input autoFocus type="number" step="0.1" min={0} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -153,8 +181,18 @@ export function InvoiceForm() {
               <div className="font-medium">{totalItems}</div>
             </div>
             <div className="flex w-full justify-between items-center gap-4">
+              <Label>Change</Label>
+              <div
+                className={clsx('font-medium', {
+                  'text-red-500': money_received - total_money < 0,
+                })}
+              >
+                {money_received - total_money}
+              </div>
+            </div>
+            <div className="flex w-full justify-between items-center gap-4">
               <Label>Total to Pay</Label>
-              <div className="font-medium">${totalPay}</div>
+              <div className="font-medium">{totalPay}</div>
             </div>
             <div className="flex items-center justify-between gap-4">
               <DialogClose asChild>
@@ -162,7 +200,7 @@ export function InvoiceForm() {
                   Cancel
                 </Button>
               </DialogClose>
-              <Button type="submit" className="w-full">
+              <Button disabled={money_received - total_money < 0} type="submit" className="w-full">
                 Confirm Sale
               </Button>
             </div>

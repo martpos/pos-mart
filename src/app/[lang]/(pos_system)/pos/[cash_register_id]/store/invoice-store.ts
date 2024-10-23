@@ -5,6 +5,13 @@ export enum InvoiceStatus {
   Pending = 'pending',
 }
 
+export enum PaymentMethod {
+  Cash = 'cash',
+  CreditCard = 'credit card',
+  DebitCard = 'debit card',
+  BankTransfer = 'bank transfer',
+}
+
 export interface ProductsInvoice {
   name: string;
   price_final: number;
@@ -86,7 +93,7 @@ const initialState = {
   taxes_amount: 0,
   profit: 0,
   subtotal: 0,
-  payment_method: 'cash',
+  payment_method: PaymentMethod.Cash,
   invoice_status: InvoiceStatus.Paid,
   products: [] as ProductsInvoice[],
 };
@@ -100,6 +107,7 @@ interface Store extends InitialStoreType {
   calculateInvoice: () => void;
   removeProduct: (mmid: string) => void;
   decreaseProductQuantity: (mmid: string, amount: number) => void;
+  setPaymentMethod: (status: PaymentMethod) => void;
   clearInvoice: () => void;
 }
 
@@ -145,6 +153,7 @@ export const usePOSInvoiceStore = create<Store>((set, get) => ({
   },
   setMoneyReceived: (money_received: number) => set({ money_received }),
   setInvoiceStatus: (status: InvoiceStatus) => set({ invoice_status: status }),
+  setPaymentMethod: (status: PaymentMethod) => set({ payment_method: status }),
   calculateInvoice: () => {
     const state = get();
     const invoice = calculateInvoice(state.products, state.money_received, state.invoice_status);
