@@ -31,6 +31,7 @@ import {
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
+import { usePOSInvoiceStore } from '../store/invoice-store';
 
 const formSchema = z.object({
   moneyReceived: z.string().min(1, { message: 'Money received is required' }),
@@ -40,6 +41,7 @@ const formSchema = z.object({
 
 export function InvoiceForm() {
   const [isOpen, setIsOpen] = useState(false);
+  const { total_money, } = usePOSInvoiceStore();
 
   // These values would be calculated or provided by your business logic
   const totalPay = '100.00';
@@ -63,7 +65,6 @@ export function InvoiceForm() {
   }, [watchPaymentMethod, form, totalPay]);
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    // Add your logic here to process the sale
     console.log('Invoice details confirmed', {
       ...values,
       totalPay,
@@ -75,7 +76,7 @@ export function InvoiceForm() {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button size="lg" className="w-full">
+        <Button disabled={total_money === 0} size="lg" className="w-full">
           To Sell
         </Button>
       </DialogTrigger>

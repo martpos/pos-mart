@@ -38,8 +38,14 @@ export function ListProducts() {
               <ProductCard
                 key={product.mmid}
                 barcode={product.barcode}
-                final_price_plus_iva={product.final_price_plus_iva}
+                price_final_plus_iva={product.final_price_plus_iva}
                 name={product.name}
+                initial_price={product.initial_price}
+                iva={product.iva}
+                mmid={product.mmid}
+                price_final={product.final_price}
+                quantity={product.available_quantity}
+                avaliable_quantity={product.available_quantity}
               />
             );
           })}

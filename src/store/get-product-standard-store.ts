@@ -1,4 +1,8 @@
-import { OptionsDocumentResponse, productStandardDocumentResponse, ProductStandardEntity } from '@/models';
+import {
+  OptionsDocumentResponse,
+  productStandardDocumentResponse,
+  ProductStandardEntity,
+} from '@/models';
 import { getProductStandardService } from '@/services';
 import { create } from 'zustand';
 
@@ -21,9 +25,13 @@ export const useProductStandardStore = create<State>((set, _get) => ({
   getProductStandard: async (product_id: string, options?: OptionsDocumentResponse) => {
     set({ isLoadingProductStandard: true });
     const data = await getProductStandardService(product_id, options);
-    set({ isLoadingProductStandard: false, dataProductStandard: data, productStandard: data.data.document });
+    set({
+      isLoadingProductStandard: false,
+      dataProductStandard: data,
+      productStandard: data?.data?.document,
+    });
     if (data.data) {
-      set({ dataProductStandard: data, productStandard: data.data.document });
+      set({ dataProductStandard: data, productStandard: data?.data?.document });
     }
     set({ isLoadingProductStandard: false });
   },

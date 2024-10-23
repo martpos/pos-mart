@@ -1,16 +1,22 @@
-interface PropsProductCard {
-  name: string;
-  final_price_plus_iva: number;
-  barcode: string;
-}
+'use client';
 
-export const ProductCard = ({ name, barcode, final_price_plus_iva }: PropsProductCard) => {
+import { ProductsInvoice, usePOSInvoiceStore } from '../store/invoice-store';
+
+export const ProductCard = (props: ProductsInvoice) => {
+  const { name, barcode, price_final_plus_iva } = props;
+  const { setProduct, calculateInvoice } = usePOSInvoiceStore();
   return (
-    <div className="p-4 cursor-pointer dark:bg-card bg-accent overflow-hidden flex items-center gap-3 rounded-md">
+    <div
+      onClick={() => {
+        setProduct({ ...props, quantity: 1 });
+        calculateInvoice();
+      }}
+      className="p-4 cursor-pointer dark:bg-card bg-accent overflow-hidden flex items-center gap-3 rounded-md"
+    >
       <div className="flex w-full flex-col">
         <p className="w-full text-sm line-clamp-1">{name}</p>
         <p className="text-sm text-muted-foreground line-clamp-1">{barcode}</p>
-        <p className="font-semibold line-clamp-1">${final_price_plus_iva}</p>
+        <p className="font-semibold line-clamp-1">${price_final_plus_iva}</p>
       </div>
     </div>
   );
