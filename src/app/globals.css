@@ -114,3 +114,19 @@ h2 {
     line-height: 1;
   }
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #invoice {
+    visibility: visible;
+  }
+
+  #invoice {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+}
