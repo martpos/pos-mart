@@ -1,10 +1,19 @@
 'use client';
 
+import { Button } from '@/components';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { FormatPrice } from '@/utilities';
+import { Printer } from 'lucide-react';
 import React, { useRef } from 'react';
 import { useReactToPrint } from 'react-to-print';
 import { usePOSInvoiceStore } from '../store/invoice-store';
-import { Button } from '@/components';
-import { Printer } from 'lucide-react';
 
 interface InvoiceItem {
   description: string;
@@ -14,27 +23,54 @@ interface InvoiceItem {
 
 const Invoice = React.forwardRef<HTMLDivElement, { items: InvoiceItem[] }>((props, ref) => {
   const { items } = props;
-  const { subtotal, total_money, taxes_amount } = usePOSInvoiceStore();
+  const { subtotal, total_money, taxes_amount, payment_method } = usePOSInvoiceStore();
 
   return (
-    <div
-      ref={ref}
-      className="max-w-[30cm] mx-auto p-8 bg-white"
-      style={{ width: '100%', overflowX: 'auto' }}
-    >
+    <div ref={ref} className="max-w-[80mm] mx-auto p-8">
       <div className="flex justify-between items-start mb-8">
         <div>
-          <h1 className="text-2xl font-bold text-gray-800">INVOICE</h1>
-          <p className="text-gray-600">No: 001</p>
+          <h1 className="text-xl font-bold text-gray-800">INVOICE</h1>
+          <p className="text-gray-600 text-xs">No: Unknown</p>
         </div>
         <div className="text-right">
-          <h2 className="text-xl font-semibold text-gray-800">Your Company Ltd.</h2>
+          <h2 className="text-xl font-semibold text-gray-800">Mart POS</h2>
         </div>
       </div>
+      <div className="overflow-x-auto">
+        <Table className="w-full mb-8 border-collapse table-auto">
+          <TableHeader>
+            <TableRow>
+              <TableHead className="px-1 text-xs text-left">Description</TableHead>
+              <TableHead className="px-1 text-xs text-center">Price</TableHead>
+              <TableHead className="px-1 text-xs text-right">Total</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {items.map((item) => {
+              return (
+                <TableRow key={item.description}>
+                  <TableCell className="px-1 text-xs text-left">
+                    {`${item.description} × ${item.quantity}`}
+                  </TableCell>
+                  <TableCell className="px-1 text-xs text-center">
+                    {FormatPrice(item.price)}
+                  </TableCell>
+                  <TableCell className="px-1 text-xs text-right">
+                    {FormatPrice(item.quantity * item.price)}
+                  </TableCell>
+                </TableRow>
+              );
+            })}
+          </TableBody>
+        </Table>
+        {items.length === 0 && (
+          <div className="text-xs text-muted-foreground text-center pb-20 pt-10">No Products</div>
+        )}
+      </div>
 
-      <table className="w-full mb-8 border-collapse">
+      {/* <table className="w-full mb-8 border-collapse">
         <thead>
-          <tr className="border-b border-gray-300">
+          <tr className="border-b">
             <th className="text-left py-2">Description</th>
             <th className="text-right py-2">Quantity</th>
             <th className="text-right py-2">Price</th>
@@ -43,30 +79,32 @@ const Invoice = React.forwardRef<HTMLDivElement, { items: InvoiceItem[] }>((prop
         </thead>
         <tbody>
           {items.map((item, index) => (
-            <tr key={index} className="border-b border-gray-200">
+            <tr key={index} className="border-b">
               <td className="py-2">{item.description}</td>
               <td className="py-2 text-right">{item.quantity}</td>
-              <td className="py-2 text-right">${item.price.toFixed(2)}</td>
-              <td className="py-2 text-right">${(item.quantity * item.price).toFixed(2)}</td>
+              <td className="py-2 text-right">{FormatPrice(item.price)}</td>
+              <td className="py-2 text-right">{FormatPrice(item.quantity * item.price)}</td>
             </tr>
           ))}
         </tbody>
-      </table>
+      </table> */}
 
       <div className="flex justify-end mb-8">
         <div className="text-right">
-          <p className="text-lg font-semibold">Subtotal: ${subtotal.toFixed(2)}</p>
-          <p className="text-lg font-semibold">Taxes: ${taxes_amount.toFixed(2)}</p>
-          <p className="text-xl font-bold">Total: ${total_money.toFixed(2)}</p>
+          <p className="font-semibold">Subtotal: {FormatPrice(subtotal)}</p>
+          <p className="font-semibold">Taxes: {FormatPrice(taxes_amount)}</p>
+          <p className="text-xl font-bold">Total: {FormatPrice(total_money)}</p>
         </div>
       </div>
 
-      <div className="border-t border-gray-300 pt-4">
+      <div className="border-t text-xs pt-4">
         <p className="text-gray-600">Date of issue: {new Date().toLocaleDateString()}</p>
-        <p className="text-gray-600">Payment method: Cash</p>
+        <p className="text-gray-600">Payment method: {payment_method}</p>
       </div>
 
-      <div className="mt-8 text-center text-sm text-gray-500">Invoice generated by Mart POS</div>
+      <div className="mt-4 py-4 border-t text-center text-xs text-gray-500">
+        Invoice generated by Mart POS
+      </div>
     </div>
   );
 });
@@ -77,11 +115,10 @@ export function SimplifiedInvoice() {
   const componentRef = useRef<HTMLDivElement>(null);
   const { products } = usePOSInvoiceStore();
 
-  // Ejemplo de artículos de factura
   const items: InvoiceItem[] = products.map((p) => {
     return {
       description: p.name,
-      quantity: 1,
+      quantity: p.quantity,
       price: p.price_final_plus_iva,
     };
   });
