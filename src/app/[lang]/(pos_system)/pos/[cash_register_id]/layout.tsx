@@ -4,7 +4,7 @@ import { ProviderCashRegister } from './_components';
 
 export default function LayoutPosSystem({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-col h-[100vh] w-full">
+    <div className="flex flex-col h-[100vh] overflow-hidden w-full">
       <HeaderAccount
         button_manage_system
         className="border-b bg-accent h-[60px] pb-2 dark:border-muted/80"
