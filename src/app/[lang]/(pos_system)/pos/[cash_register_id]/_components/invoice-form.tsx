@@ -35,6 +35,7 @@ import * as z from 'zod';
 import { usePOSInvoiceStore } from '../store/invoice-store';
 import { FormatPrice } from '@/utilities';
 import clsx from 'clsx';
+import { useCashRegisterStore } from '@/store';
 
 const formSchema = z.object({
   moneyReceived: z.string().min(1, { message: 'Money received is required' }),
@@ -54,6 +55,7 @@ export function InvoiceForm() {
     setPaymentMethod,
     money_received,
   } = usePOSInvoiceStore();
+  const { cashRegister, dataCashClosing } = useCashRegisterStore();
 
   const totalPay = FormatPrice(total_money);
   const totalItems = products.length;
@@ -81,11 +83,29 @@ export function InvoiceForm() {
   }, [watchmoneyReceived]);
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log('Invoice details confirmed', {
-      ...values,
-      totalPay,
-      totalItems,
+    const products_sold = products.map((product) => {
+      return {
+        mmid: product.mmid,
+        name: product.name,
+        initial_price: product.initial_price,
+        price_final: product.price_final,
+        price_final_plus_iva: product.price_final_plus_iva,
+        quantity: product.quantity,
+        iva: product.iva,
+        barcode: product.barcode,
+      };
     });
+
+    const invoice = {
+      money_received,
+      invoice_status: values.invoiceStatus,
+      payment_method: values.paymentMethod,
+      products_sold,
+      cash_register_id: cashRegister?.uuid || '',
+      cash_closing_id: dataCashClosing?.mmid || '',
+    };
+
+    console.log('Invoice details confirmed', invoice);
     setIsOpen(false);
   }
 

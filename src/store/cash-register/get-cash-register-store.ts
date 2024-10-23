@@ -6,9 +6,16 @@ import {
 import { CashRegister, DataCashRegister } from '@/models';
 import { create } from 'zustand';
 
+interface CashClosing {
+  cash_register_mmid?: string;
+  mmid?: string;
+  is_open: boolean;
+}
+
 export interface Store {
   cashRegister: CashRegister | null | undefined;
   dataCashRegister: DataCashRegister | null | undefined;
+  dataCashClosing: undefined | CashClosing;
   isOpenCashRegister: boolean | undefined;
   isLoadingCashRegister: boolean;
   isLoadingOpenCashRegister: boolean;
@@ -20,6 +27,7 @@ export interface Store {
 const initialState = {
   cashRegister: undefined,
   dataCashRegister: undefined,
+  dataCashClosing: undefined,
   isOpenCashRegister: undefined,
   isLoadingCashRegister: true,
   isLoadingOpenCashRegister: false,
@@ -34,7 +42,14 @@ export const useCashRegisterStore = create<Store>((set) => ({
     if (data.cash_register) {
       const cashClosing = await getOpenCashRegister(data.cash_register.mid);
       const isOpen = cashClosing.data.document.is_open;
-      set({ isOpenCashRegister: isOpen });
+      set({
+        isOpenCashRegister: isOpen,
+        dataCashClosing: {
+          cash_register_mmid: cashClosing.data.document.cash_register_m_id,
+          mmid: cashClosing.data.document.m_id,
+          is_open: isOpen,
+        },
+      });
     } else {
       set({ isOpenCashRegister: false });
     }
