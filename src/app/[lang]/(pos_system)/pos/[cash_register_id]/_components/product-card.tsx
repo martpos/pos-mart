@@ -1,5 +1,6 @@
 'use client';
 
+import { FormatPrice } from '@/utilities';
 import { ProductsInvoice, usePOSInvoiceStore } from '../store/invoice-store';
 
 export const ProductCard = (props: ProductsInvoice) => {
@@ -16,7 +17,7 @@ export const ProductCard = (props: ProductsInvoice) => {
       <div className="flex w-full flex-col">
         <p className="w-full text-sm line-clamp-1">{name}</p>
         <p className="text-sm text-muted-foreground line-clamp-1">{barcode}</p>
-        <p className="font-semibold line-clamp-1">${price_final_plus_iva}</p>
+        <p className="font-semibold line-clamp-1">{FormatPrice(price_final_plus_iva)}</p>
       </div>
     </div>
   );

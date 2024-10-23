@@ -5,6 +5,7 @@ import { Minus, Plus, ScanBarcode, ShoppingCart, Tag, Trash, Trash2 } from 'luci
 import { InputSearchProducts, InvoiceForm, ListProducts, SimplifiedInvoice } from './_components';
 import { ProductsHeader } from './_components/products-header';
 import { usePOSInvoiceStore, ProductsInvoice } from './store/invoice-store';
+import { FormatPrice } from '@/utilities';
 
 const InvoiceProduct = (props: ProductsInvoice) => {
   const { name, price_final_plus_iva, quantity, mmid } = props;
@@ -19,7 +20,7 @@ const InvoiceProduct = (props: ProductsInvoice) => {
         </span>
         <div className="flex w-full flex-col">
           <p className="text-sm w-full line-clamp-1">{name}</p>
-          <p className="w-full text-sm line-clamp-1">${price_final_plus_iva.toFixed(2)}</p>
+          <p className="w-full text-sm line-clamp-1">{FormatPrice(price_final_plus_iva)}</p>
           <div className="flex items-center gap-3">
             <div className="flex min-w-8 items-center gap-2">
               <Button
@@ -110,16 +111,16 @@ export default function Page() {
               </li>
               <li className="flex text-sm justify-between items-center">
                 <p className="text-muted-foreground">Subtotal</p>
-                <span>${subtotal.toFixed(2)}</span>
+                <span>{FormatPrice(subtotal)}</span>
               </li>
               <li className="flex text-sm justify-between items-center">
                 <p className="text-muted-foreground">Taxes</p>
-                <span>${taxes_amount.toFixed(2)}</span>
+                <span>{FormatPrice(taxes_amount)}</span>
               </li>
               <div className="border-b border-dashed" />
               <li className="flex text-xl font-semibold justify-between items-center">
                 <p>Total</p>
-                <span>${total_money.toFixed(2)}</span>
+                <span>{FormatPrice(total_money)}</span>
               </li>
             </ul>
             <div className="mt-3 flex justify-between gap-3">

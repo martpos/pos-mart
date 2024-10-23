@@ -63,7 +63,7 @@ export function InvoiceForm() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      moneyReceived: '0',
+      moneyReceived: FormatPrice(5000),
       invoiceStatus: invoice_status,
       paymentMethod: payment_method,
     },
@@ -207,7 +207,7 @@ export function InvoiceForm() {
                   'text-red-500': money_received - total_money < 0,
                 })}
               >
-                {money_received - total_money}
+                {FormatPrice(money_received - total_money)}
               </div>
             </div>
             <div className="flex w-full justify-between items-center gap-4">
