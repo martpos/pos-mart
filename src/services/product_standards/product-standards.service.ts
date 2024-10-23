@@ -242,7 +242,9 @@ export const getProductStandardService = async (
   ]);
 
   try {
-    const res = await instance.get<productStandardDocumentResponse>(`/${product_id}${query}`);
+    const res = await instance.get<productStandardDocumentResponse>(
+      `/product/${product_id}${query}`,
+    );
     return res.data;
   } catch (error: any) {
     return error.response.data;
