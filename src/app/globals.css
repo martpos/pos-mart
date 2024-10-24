@@ -77,6 +77,29 @@
     @apply bg-background text-foreground;
   }
 }
+/* Estilo por defecto */
+
+::selection {
+  color: #333333; /* Gris oscuro para el texto */
+  background-color: #f0f0f0; /* Gris claro para el fondo */
+}
+
+::-moz-selection {
+  color: #333333;
+  background-color: #f0f0f0;
+}
+/* Modo oscuro */
+@media (prefers-color-scheme: dark) {
+  ::selection {
+    color: #f0f0f0; /* Gris claro para el texto */
+    background-color: #333333; /* Gris oscuro para el fondo */
+  }
+
+  ::-moz-selection {
+    color: #f0f0f0;
+    background-color: #333333;
+  }
+}
 
 * {
   letter-spacing: -0.02sem;
