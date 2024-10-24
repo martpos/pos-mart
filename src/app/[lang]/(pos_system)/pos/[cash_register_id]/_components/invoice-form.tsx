@@ -5,7 +5,6 @@ import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   AlertDialog,
-  AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogHeader,
@@ -213,18 +212,28 @@ export function InvoiceForm() {
                 {FormatPrice(money_received - total_money)}
               </div>
             </div>
+
             <div className="flex w-full justify-between items-center gap-4">
               <Label>Total to Pay</Label>
               <div className="font-medium">{totalPay}</div>
             </div>
-            <div className="flex items-center justify-between gap-4">
-              <AlertDialogCancel asChild>
-                <Button type="button" variant="secondary" className="w-full">
-                  Cancel
-                </Button>
-              </AlertDialogCancel>
+            <div className="flex w-full justify-between items-center gap-4">
+              <Label>Rounded Amount (Cash Payment)</Label>
+              <div className="font-medium">{FormatPrice(Math.round(total_money))}</div>
+            </div>
+            <div className="flex pt-5 items-center justify-between gap-4">
+              <Button
+                onClick={() => {
+                  setIsOpen(false);
+                }}
+                type="button"
+                variant="ghost"
+                className="w-full"
+              >
+                Cancel
+              </Button>
               <Button disabled={money_received - total_money < 0} type="submit" className="w-full">
-                Confirm Sale
+                Sell
               </Button>
             </div>
           </form>
