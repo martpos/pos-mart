@@ -14,7 +14,9 @@ export enum PaymentMethod {
 
 export interface ProductsInvoice {
   name: string;
+  imagen_url: string | null;
   price_final: number;
+  low_stock_threshold: number;
   initial_price: number;
   barcode: string;
   price_final_plus_iva: number;
@@ -116,6 +118,9 @@ export const usePOSInvoiceStore = create<Store>((set, get) => ({
   setProduct: (newProduct: ProductsInvoice) => {
     const { products } = get();
     const existingProductIndex = products.findIndex((product) => product.mmid === newProduct.mmid);
+    setTimeout(() => {
+      playBeepSound();
+    }, 100);
     if (existingProductIndex !== -1) {
       const updatedProducts = [...products];
       updatedProducts[existingProductIndex].quantity += newProduct.quantity;
@@ -160,3 +165,8 @@ export const usePOSInvoiceStore = create<Store>((set, get) => ({
     set({ ...invoice });
   },
 }));
+
+export const playBeepSound = () => {
+  const beep = new Audio('/beep.mp3');
+  beep.play();
+};

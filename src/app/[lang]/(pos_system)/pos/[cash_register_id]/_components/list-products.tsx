@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 import { SkeletonProducts } from './skeleton-pos';
 import { ScrollArea } from '@/components';
 import { ProductCard } from './product-card';
+import { Tag } from 'lucide-react';
 
 export function ListProducts() {
   const { cashRegister } = useCashRegisterStore();
@@ -28,7 +29,12 @@ export function ListProducts() {
   }
 
   if (dataProductsStandard?.code === 404) {
-    return <div>Prodcuts not found</div>;
+    return (
+      <div className="w-full h-full flex-1 select-none py-20 p-4 flex-col gap-2 flex items-center justify-center text-muted-foreground">
+        <Tag className="w-10 h-10" />
+        <p className="px-10 max-w-[300px] text-center">No products found</p>
+      </div>
+    );
   }
 
   return (
@@ -38,6 +44,8 @@ export function ListProducts() {
           paginationProductsStandard.docs.map((product) => {
             return (
               <ProductCard
+                low_stock_threshold={product.low_stock_threshold}
+                imagen_url={product.main_image?.url ?? null}
                 key={product.mmid}
                 barcode={product.barcode}
                 price_final_plus_iva={product.final_price_plus_iva}

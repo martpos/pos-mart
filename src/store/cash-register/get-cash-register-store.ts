@@ -39,7 +39,7 @@ export const useCashRegisterStore = create<Store>((set) => ({
     set({ isLoadingCashRegister: true });
     const data = await getACashRegisterService(cash_register_id);
 
-    if (data.cash_register) {
+    if (data?.cash_register) {
       const cashClosing = await getOpenCashRegister(data.cash_register.mid);
       const isOpen = cashClosing.data.document.is_open;
       set({
