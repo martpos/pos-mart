@@ -12,6 +12,7 @@ interface State {
   paginationProductsStandard: Pagination<DocumentPaginationProductStandardResponse> | undefined;
   productsStandard: DocumentPaginationProductStandardResponse[] | undefined;
   isLoadingProductsStandard: boolean;
+  hasRefreshedProductsStandard: boolean;
   isSearchProductsStandard: boolean;
   nextPageProductsStandard: (inventories_id: string[] | undefined) => Promise<void>;
   prevPageProductsStandard: (inventories_id: string[] | undefined) => Promise<void>;
@@ -35,6 +36,7 @@ const initialState = {
   productsStandard: undefined,
   isLoadingProductsStandard: true,
   isSearchProductsStandard: false,
+  hasRefreshedProductsStandard: false,
 };
 
 export const useProductsFromMultipleInventories = create<State>((set, get) => ({
@@ -87,7 +89,11 @@ export const useProductsFromMultipleInventories = create<State>((set, get) => ({
     callback?: (data: productStandardPaginationResponse) => void,
   ) => {
     const { getProductsStandard } = get();
-    getProductsStandard(inventories_id, options, callback);
+    set({ hasRefreshedProductsStandard: true });
+    getProductsStandard(inventories_id, options, (data) => {
+      callback && callback(data);
+      set({ hasRefreshedProductsStandard: false });
+    });
   },
   resetProductsStandardState: () => {
     set(initialState);

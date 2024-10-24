@@ -37,6 +37,7 @@ const InputSearch = forwardRef<HTMLInputElement, Props>((props, ref) => {
     disabled,
     className,
     focusStyles = true,
+    isSearch,
   } = props;
 
   const [searchInputValue, setSearchInputValue] = useState(value);
@@ -83,6 +84,7 @@ const InputSearch = forwardRef<HTMLInputElement, Props>((props, ref) => {
       />
       {searchInputValue !== '' && (
         <Button
+          disabled={isSearch}
           onClick={() => {
             clear && clear();
             setSearchInputValue('');
@@ -91,7 +93,11 @@ const InputSearch = forwardRef<HTMLInputElement, Props>((props, ref) => {
           variant="ghost"
           className="min-w-7 w-7 px-0 mr-2 h-7 focus-visible:ring-0 focus:text-current focus:bg-card dark:bg-card bg-accent hover:bg-card text-neutral-500 hover:text-current"
         >
-          <X className="w-4 h-4 stroke-[1.5px]" />
+          {isSearch ? (
+            <Icon.Loader className="w-4 h-4 animate-spin" />
+          ) : (
+            <X className="w-4 h-4 stroke-[1.5px]" />
+          )}
         </Button>
       )}
     </div>
