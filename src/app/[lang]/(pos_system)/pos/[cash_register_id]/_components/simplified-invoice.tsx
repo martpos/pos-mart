@@ -15,14 +15,17 @@ import React, { useRef } from 'react';
 import { useReactToPrint } from 'react-to-print';
 import { usePOSInvoiceStore } from '../store/invoice-store';
 
-interface InvoiceItem {
+export interface InvoiceItem {
   description: string;
   quantity: number;
   price: number;
 }
 
-const Invoice = React.forwardRef<HTMLDivElement, { items: InvoiceItem[] }>((props, ref) => {
-  const { items } = props;
+export const Invoice = React.forwardRef<
+  HTMLDivElement,
+  { items: InvoiceItem[]; invoice_number?: string }
+>((props, ref) => {
+  const { items, invoice_number } = props;
   const { subtotal, total_money, taxes_amount, payment_method } = usePOSInvoiceStore();
 
   return (
@@ -30,7 +33,7 @@ const Invoice = React.forwardRef<HTMLDivElement, { items: InvoiceItem[] }>((prop
       <div className="flex justify-between items-start mb-8">
         <div>
           <h1 className="text-xl font-bold text-gray-800">INVOICE</h1>
-          <p className="text-gray-600 text-xs">No: Unknown</p>
+          <p className="text-gray-600 text-xs">No: {invoice_number || 'Unknown'}</p>
         </div>
         <div className="text-right">
           <h2 className="text-xl font-semibold text-gray-800">Mart POS</h2>
@@ -114,7 +117,6 @@ Invoice.displayName = 'Invoice';
 export function SimplifiedInvoice() {
   const componentRef = useRef<HTMLDivElement>(null);
   const { products } = usePOSInvoiceStore();
-
   const items: InvoiceItem[] = products.map((p) => {
     return {
       description: p.name,

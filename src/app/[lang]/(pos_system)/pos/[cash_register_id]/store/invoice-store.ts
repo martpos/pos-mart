@@ -116,11 +116,9 @@ interface Store extends InitialStoreType {
 export const usePOSInvoiceStore = create<Store>((set, get) => ({
   ...initialState,
   setProduct: (newProduct: ProductsInvoice) => {
+    playBeepSound();
     const { products } = get();
     const existingProductIndex = products.findIndex((product) => product.mmid === newProduct.mmid);
-    setTimeout(() => {
-      playBeepSound();
-    }, 100);
     if (existingProductIndex !== -1) {
       const updatedProducts = [...products];
       updatedProducts[existingProductIndex].quantity += newProduct.quantity;
@@ -153,7 +151,12 @@ export const usePOSInvoiceStore = create<Store>((set, get) => ({
   },
   clearInvoice: () => {
     const { calculateInvoice } = get();
-    set({ products: [] });
+    set({
+      products: [],
+      money_received: 0,
+      payment_method: PaymentMethod.Cash,
+      invoice_status: InvoiceStatus.Paid,
+    });
     calculateInvoice();
   },
   setMoneyReceived: (money_received: number) => set({ money_received }),

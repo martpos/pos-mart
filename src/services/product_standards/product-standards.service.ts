@@ -189,11 +189,11 @@ export const updateProductStandardService = async (
     form.append('temporary_discount', JSON.stringify(temporary_discount));
   }
 
-  const promise = instance.put<productStandardDocumentResponse>(`/${product_id}${query}`, form, {
-    headers: {
-      'Content-Type': 'multipart/form-data',
-    },
-  });
+  const promise = instance.put<productStandardDocumentResponse>(
+    `/product/${product_id}${query}`,
+    form,
+    { headers: { 'Content-Type': 'multipart/form-data' } },
+  );
 
   toast.promise(promise, {
     loading: 'Updating Product Standard',
