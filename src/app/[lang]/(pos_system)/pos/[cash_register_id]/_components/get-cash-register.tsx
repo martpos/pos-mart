@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useEffect } from 'react';
 import { SkeletonPOS } from './skeleton-pos';
+import { useProductsFromMultipleInventories } from '@/store/products-standard/get-products-standard-from-multi-inventories-store';
 
 export function ProviderCashRegister({ children }: { children: React.ReactNode }) {
   const { cash_register_id, lang }: { cash_register_id: string; lang: string } = useParams();
@@ -20,8 +21,10 @@ export function ProviderCashRegister({ children }: { children: React.ReactNode }
     cashRegister,
     isLoadingOpenCashRegister,
   } = useCashRegisterStore();
+  const { resetProductsStandardState } = useProductsFromMultipleInventories();
 
   useEffect(() => {
+    resetProductsStandardState();
     getCashRegister(cash_register_id);
   }, []);
 

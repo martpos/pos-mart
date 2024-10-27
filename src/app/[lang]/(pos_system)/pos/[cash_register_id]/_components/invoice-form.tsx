@@ -132,7 +132,6 @@ export function InvoiceForm() {
     await createInvoiceService(invoice, products_sold, {}, (res) => {
       if (res?.code === 201) {
         setInvoiceNumber(res.data.document.invoice_number);
-        clearInvoice();
         refreshProductsStandard(cashRegister?.inventories);
         form.reset({
           moneyReceived: '',
@@ -159,6 +158,7 @@ export function InvoiceForm() {
     if (width > 768 && invoiceNumber !== undefined) {
       handlePrint();
       setInvoiceNumber(undefined);
+      clearInvoice();
     }
   }, [invoiceNumber, width]);
 
