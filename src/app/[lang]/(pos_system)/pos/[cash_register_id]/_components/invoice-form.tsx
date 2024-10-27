@@ -43,6 +43,7 @@ import { useProductsFromMultipleInventories } from '@/store/products-standard/ge
 import { Loader } from 'lucide-react';
 import { useReactToPrint } from 'react-to-print';
 import { Invoice, InvoiceItem } from './simplified-invoice';
+import { useWindowSize } from 'usehooks-ts';
 
 const formSchema = z.object({
   moneyReceived: z.string().min(1, { message: 'Money received is required' }),
@@ -69,6 +70,7 @@ export function InvoiceForm() {
   const [isCreatingInvoice, setIsCreatingInvoice] = useState(false);
   const [invoiceNumber, setInvoiceNumber] = useState<string | undefined>(undefined);
   const componentRef = useRef<HTMLDivElement>(null);
+  const { width } = useWindowSize();
 
   const items: InvoiceItem[] = products.map((p) => {
     return {
@@ -95,16 +97,6 @@ export function InvoiceForm() {
 
   const watchPaymentMethod = form.watch('paymentMethod');
   const watchmoneyReceived = form.watch('moneyReceived');
-
-  useEffect(() => {
-    if (watchPaymentMethod !== 'cash') {
-      form.setValue('moneyReceived', String(total_money));
-    }
-  }, [watchPaymentMethod, form, totalPay]);
-
-  useEffect(() => {
-    setMoneyReceived(Number(watchmoneyReceived));
-  }, [watchmoneyReceived]);
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     const products_sold: ProductSoldCreate[] = products.map((product) => {
@@ -138,8 +130,8 @@ export function InvoiceForm() {
     setIsCreatingInvoice(true);
 
     await createInvoiceService(invoice, products_sold, {}, (res) => {
-      setInvoiceNumber(res.data.document.invoice_number);
-      if (res.code === 201) {
+      if (res?.code === 201) {
+        setInvoiceNumber(res.data.document.invoice_number);
         clearInvoice();
         refreshProductsStandard(cashRegister?.inventories);
         form.reset({
@@ -147,12 +139,28 @@ export function InvoiceForm() {
           invoiceStatus: 'pending',
           paymentMethod: 'cash',
         });
-        handlePrint();
         setIsOpen(false);
       }
       setIsCreatingInvoice(false);
     });
   }
+
+  useEffect(() => {
+    if (watchPaymentMethod !== 'cash') {
+      form.setValue('moneyReceived', String(total_money));
+    }
+  }, [watchPaymentMethod, form, totalPay]);
+
+  useEffect(() => {
+    setMoneyReceived(Number(watchmoneyReceived));
+  }, [watchmoneyReceived]);
+
+  useEffect(() => {
+    if (width > 768 && invoiceNumber !== undefined) {
+      handlePrint();
+      setInvoiceNumber(undefined);
+    }
+  }, [invoiceNumber, width]);
 
   return (
     <>
