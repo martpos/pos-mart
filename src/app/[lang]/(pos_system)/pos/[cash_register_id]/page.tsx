@@ -129,7 +129,7 @@ export default function Page() {
 
   return (
     <>
-      <div className="flex h-[calc(100dvh-110px)] md:pl-[24px]">
+      <div className="flex h-[calc(100vh-110px)] md:pl-[24px]">
         <div className="flex-1 max-md:hidden flex flex-col gap-4 pt-4 md:pr-4">
           <ProductsHeader />
           <InputSearchProducts />
