@@ -8,7 +8,7 @@ export default function LayoutManagementPOS({ children }: { children: React.Reac
     <div className="min-h-screen w-full">
       <HeaderAccount />
       <ValidatePath
-        routes={['/box', '/dashboard', '/pos', '/inventories', '/inventory', 'cahs_registers']}
+        routes={['/box', '/cash-registers', '/dashboard', '/pos', '/inventories']}
         invalid={children}
       >
         <NavigationTabs tabs={DEFAULT_TAPS}>{children}</NavigationTabs>
