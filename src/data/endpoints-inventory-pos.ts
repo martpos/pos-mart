@@ -17,5 +17,6 @@ export const ENDPOINT_PRODUCT_STANDARDS = mre(BASE_URL_INVENTORY_POS, 'product-s
 
 //server pos cash register
 export const ENDPOINT_CASH_REGISTER = mre(BASE_URL_CASH_REGISTER_POS, 'cash-registers');
+export const ENDPOINT_CASH_REGISTERS = mre(BASE_URL_CASH_REGISTER_POS, 'cash-registers');
 export const ENDPOINT_CASH_CLOSING = mre(BASE_URL_CASH_REGISTER_POS, 'cash-closings');
 export const ENDPOINT_INVOICE = mre(BASE_URL_CASH_REGISTER_POS, 'invoices');
