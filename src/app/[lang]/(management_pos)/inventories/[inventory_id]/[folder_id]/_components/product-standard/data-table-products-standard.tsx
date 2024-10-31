@@ -11,7 +11,14 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
 import { useProductsByFolderStore } from '@/store';
 import {
   ColumnDef,
@@ -45,7 +52,12 @@ interface DataTableProps<TData, TValue> {
   };
 }
 
-export function DataTable<TData, TValue>({ columns, data, pagination, isLoadingData }: DataTableProps<TData, TValue>) {
+export function DataTable<TData, TValue>({
+  columns,
+  data,
+  pagination,
+  isLoadingData,
+}: DataTableProps<TData, TValue>) {
   const { getProductsStandard } = useProductsByFolderStore();
   const { folder_id }: { folder_id: string } = useParams();
   const { width } = useWindowSize();
@@ -73,9 +85,12 @@ export function DataTable<TData, TValue>({ columns, data, pagination, isLoadingD
     globalFilterFn: (row, _columnId, filterValue) => {
       const nameValue = row.getValue('name');
       const barcodeValue = row.getValue('barcode');
-      const nameMatch = typeof nameValue === 'string' && nameValue.toLowerCase().includes(filterValue.toLowerCase());
+      const nameMatch =
+        typeof nameValue === 'string' &&
+        nameValue.toLowerCase().includes(filterValue.toLowerCase());
       const barcodeMatch =
-        typeof barcodeValue === 'string' && barcodeValue.toLowerCase().includes(filterValue.toLowerCase());
+        typeof barcodeValue === 'string' &&
+        barcodeValue.toLowerCase().includes(filterValue.toLowerCase());
       return nameMatch || barcodeMatch;
     },
     state: {
@@ -165,7 +180,9 @@ export function DataTable<TData, TValue>({ columns, data, pagination, isLoadingD
                   {headerGroup.headers.map((header) => {
                     return (
                       <TableHead className="whitespace-nowrap" key={header.id}>
-                        {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
+                        {header.isPlaceholder
+                          ? null
+                          : flexRender(header.column.columnDef.header, header.getContext())}
                       </TableHead>
                     );
                   })}
@@ -198,10 +215,18 @@ export function DataTable<TData, TValue>({ columns, data, pagination, isLoadingD
         <div className="flex-1 text-sm text-muted-foreground">
           Page {pagination.currentPage} of {pagination.totalPages}
         </div>
-        <Button variant="outline" onClick={() => pagination.prevPage()} disabled={!pagination.canPrevPage}>
+        <Button
+          variant="outline"
+          onClick={() => pagination.prevPage()}
+          disabled={!pagination.canPrevPage}
+        >
           Previous
         </Button>
-        <Button variant="outline" onClick={() => pagination.nextPage()} disabled={!pagination.canNextPage}>
+        <Button
+          variant="outline"
+          onClick={() => pagination.nextPage()}
+          disabled={!pagination.canNextPage}
+        >
           Next
         </Button>
       </div>

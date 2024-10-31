@@ -1,7 +1,6 @@
-import { Button } from '@/components';
-import React from 'react';
+import { ButtonCreateBox, TableCashRegisters } from './_components';
 
-export default function page() {
+export default async function PageCashRegisters() {
   return (
     <div className="flex flex-col pb-7 gap-7 w-full h-full">
       <header className="border-b dark:border-muted/50 py-[55px]">
@@ -11,11 +10,14 @@ export default function page() {
               <h1 className="text-3xl font-semibold tracking-tight">Cash Registers</h1>
             </div>
             <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-              <Button size="lg">Create Box</Button>
+              <ButtonCreateBox />
             </div>
           </div>
         </div>
       </header>
+      <div className="container flex flex-col gap-7 mx-auto px-4 lg:px-20">
+        <TableCashRegisters />
+      </div>
     </div>
   );
 }

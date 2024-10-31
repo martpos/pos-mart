@@ -16,9 +16,6 @@ export function TableProductsStandard() {
     dataProductsStandard,
   } = useProductsByFolderStore();
   const { folder_id }: { folder_id: string } = useParams();
-  useEffect(() => {
-    console.log(dataProductsStandard);
-  }, [dataProductsStandard]);
 
   return (
     <div className="flex-col w-full flex gap-3 min-h-[600px]">
@@ -33,25 +30,23 @@ export function TableProductsStandard() {
           No Products Created
         </div>
       )}
-      {dataProductsStandard?.code === 200 && (
-        <DataTable
-          isLoadingData={isLoadingProductsStandard}
-          columns={columns}
-          data={productsStandard!}
-          pagination={{
-            currentPage: paginationProductsStandard?.current_page || 1,
-            totalPages: paginationProductsStandard?.total_page || 1,
-            canNextPage: paginationProductsStandard?.canNextPage || false,
-            canPrevPage: paginationProductsStandard?.canPrevPage || false,
-            nextPage: () => {
-              nextPageProductsStandard(folder_id);
-            },
-            prevPage: () => {
-              prevPageProductsStandard(folder_id);
-            },
-          }}
-        />
-      )}
+      <DataTable
+        isLoadingData={isLoadingProductsStandard}
+        columns={columns}
+        data={productsStandard!}
+        pagination={{
+          currentPage: paginationProductsStandard?.current_page || 1,
+          totalPages: paginationProductsStandard?.total_page || 1,
+          canNextPage: paginationProductsStandard?.canNextPage || false,
+          canPrevPage: paginationProductsStandard?.canPrevPage || false,
+          nextPage: () => {
+            nextPageProductsStandard(folder_id);
+          },
+          prevPage: () => {
+            prevPageProductsStandard(folder_id);
+          },
+        }}
+      />
     </div>
   );
 }

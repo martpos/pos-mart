@@ -56,10 +56,19 @@ export function DialogForm(props: DialogFormProps) {
           })}
           className="flex flex-col gap-5"
         >
-          <div className="flex py-2 flex-col gap-3">
+          <div className="flex py-4 flex-col gap-3">
             {form?.inputs &&
               form?.inputs.map((input) => {
-                const { label, options, placeholder, register: key, required, type, value, default_message } = input;
+                const {
+                  label,
+                  options,
+                  placeholder,
+                  register: key,
+                  required,
+                  type,
+                  value,
+                  default_message,
+                } = input;
 
                 return (
                   <div key={label} className="flex flex-col gap-1 w-full">
@@ -83,10 +92,14 @@ export function DialogForm(props: DialogFormProps) {
                       className={`${errors[key!] ? 'border-red-500 focus-visible:ring-0' : ''}`}
                     />
                     {errors?.[key!] && (
-                      <span className="text-xs h-[10px] w-full text-red-500">{errors[key!]!.message as string}</span>
+                      <span className="text-xs h-[10px] w-full text-red-500">
+                        {errors[key!]!.message as string}
+                      </span>
                     )}
                     {default_message && !errors?.[key!] && (
-                      <span className="text-xs h-[10px] text-muted-foreground w-full">{default_message}</span>
+                      <span className="text-xs h-[10px] text-muted-foreground w-full">
+                        {default_message}
+                      </span>
                     )}
                   </div>
                 );
@@ -96,12 +109,21 @@ export function DialogForm(props: DialogFormProps) {
           <div className="flex gap-3 w-full md:justify-end max-md:justify-between">
             <DialogClose className="hidden" ref={closedButtonRef} />
             <DialogClose asChild>
-              <Button variant="secondary" className="w-full flex items-center gap-1" type="button">
+              <Button
+                onClick={reset}
+                variant="secondary"
+                className="w-full flex items-center gap-1"
+                type="button"
+              >
                 {dialog.buttons?.closed ?? 'Cancel'}
               </Button>
             </DialogClose>
             <Button className="w-full flex items-center gap-1" type="submit">
-              {isSubmit ? <Loader className="w-5 h-5 animate-spin stroke-1" /> : dialog?.buttons?.success}
+              {isSubmit ? (
+                <Loader className="w-5 h-5 animate-spin stroke-1" />
+              ) : (
+                (dialog?.buttons?.success ?? 'Action')
+              )}
             </Button>
           </div>
         </form>
