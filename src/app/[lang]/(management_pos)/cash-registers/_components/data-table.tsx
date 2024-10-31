@@ -76,7 +76,7 @@ export function DataTable<TData, TValue>({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex max-md:flex-col items-center gap-3">
-        <InputSearch placeholder="Search Box" />
+        <InputSearch focusStyles={false} placeholder="Search Box" />
         <div className="flex max-md:w-full items-center gap-3">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
