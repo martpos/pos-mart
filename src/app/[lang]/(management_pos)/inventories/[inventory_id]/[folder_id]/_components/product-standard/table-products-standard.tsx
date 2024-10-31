@@ -4,7 +4,6 @@ import { useProductsByFolderStore } from '@/store';
 import { useParams } from 'next/navigation';
 import { columns } from './table-columns-product-standard';
 import { DataTable } from './data-table-products-standard';
-import { useEffect } from 'react';
 
 export function TableProductsStandard() {
   const {
