@@ -16,12 +16,12 @@ export function SidebarSection({
           <Sidebar
             links={[
               {
-                label: 'Information Box',
+                label: 'General',
                 href: `/${lang}/cash-registers/${cash_register_id}`,
               },
               {
                 label: 'Cash Closings',
-                href: ``,
+                href: `/${lang}/cash-registers/${cash_register_id}/cash-closings`,
               },
               {
                 label: 'Assigned Inventories',

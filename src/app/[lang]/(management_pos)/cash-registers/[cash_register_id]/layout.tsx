@@ -25,10 +25,10 @@ export default function LayoutCashRegisterID({
                 </Badge>
               </div>
               <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-                <Button variant="outline">Open Box</Button>
-                <Button asChild>
+                <Button size="lg" variant="outline" asChild>
                   <Link href={`/${lang}/pos/${cash_register_id}`}>Go To POS</Link>
                 </Button>
+                <Button size="lg">Open Box</Button>
               </div>
             </div>
           </div>
