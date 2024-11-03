@@ -1,3 +1,5 @@
+import { TableInvoices } from './_components';
+
 export default function PageSalesHistory() {
   return (
     <div className="flex-col w-full flex gap-7">
@@ -7,6 +9,7 @@ export default function PageSalesHistory() {
           Record of all invoices generated in the cash register.
         </p>
       </div>
+      <TableInvoices />
     </div>
   );
 }
