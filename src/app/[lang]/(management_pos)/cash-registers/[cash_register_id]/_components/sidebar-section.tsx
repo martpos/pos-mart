@@ -25,11 +25,11 @@ export function SidebarSection({
               },
               {
                 label: 'Assigned Inventories',
-                href: ``,
+                href: `/${lang}/cash-registers/${cash_register_id}/assigned-inventories`,
               },
               {
                 label: 'Sales History',
-                href: ``,
+                href: `/${lang}/cash-registers/${cash_register_id}/sales-history`,
               },
             ]}
           />
