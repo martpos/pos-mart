@@ -1,34 +1,23 @@
 'use client';
 
-import { ResponsePaginateDocumentCashRegisters } from '@/models';
+import { useCashRegistersStore } from '@/store/cash-registers';
 import { columns } from './coloms-table';
 import { DataTable } from './data-table';
 
 export function TableCashRegisters() {
-  // Data paginate cash registers
-  const data: ResponsePaginateDocumentCashRegisters[] = [
-    {
-      name: 'Box 1',
-      inventories: ['1', '2'],
-      created_at: new Date('2022-01-01'),
-      mmid: 'cr-1',
-      updated_at: new Date('2022-01-01'),
-    },
-  ];
+  const { cashRegisters, isLoadingCashRegisters, dataCashRegisters } = useCashRegistersStore();
 
   return (
-    <div>
-      <DataTable
-        isLoadingData={false}
-        pagination={{
-          canNextPage: false,
-          canPrevPage: false,
-          currentPage: 1,
-          totalPages: 1,
-        }}
-        columns={columns}
-        data={data}
-      />
-    </div>
+    <DataTable
+      isLoadingData={isLoadingCashRegisters}
+      pagination={{
+        canNextPage: dataCashRegisters?.data?.pagination?.can_next_page,
+        canPrevPage: dataCashRegisters?.data?.pagination?.can_prev_page,
+        currentPage: dataCashRegisters?.data?.pagination?.current_page,
+        totalPages: dataCashRegisters?.data?.pagination?.total_page,
+      }}
+      columns={columns}
+      data={dataCashRegisters?.code === 404 ? [] : cashRegisters?.docs || []}
+    />
   );
 }

@@ -74,9 +74,20 @@ export function DataTable<TData, TValue>({
   }, [width]);
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex max-md:flex-col items-center gap-3">
-        <InputSearch focusStyles={false} placeholder="Search Box" />
+    <div className="flex flex-col gap-5">
+      <div className="flex max-md:flex-col items-center gap-5">
+        <InputSearch
+          onSubmit={(value) => {
+            // getCashRegisters({
+            //   search: value,
+            // });
+          }}
+          clear={() => {
+            // getCashRegisters();
+          }}
+          focusStyles={false}
+          placeholder="Search Box"
+        />
         <div className="flex max-md:w-full items-center gap-3">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>

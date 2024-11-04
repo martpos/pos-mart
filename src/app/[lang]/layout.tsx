@@ -16,7 +16,7 @@ export default async function RootLang({ children, params: { lang } }: Readonly<
   const dict = await getDictionary(lang);
 
   return (
-    <html lang={lang ?? langDetected}>
+    <html suppressHydrationWarning lang={lang ?? langDetected}>
       <body id="t" className={GeistSans.className}>
         <Provider dict={dict!} lang={lang}>
           {children}

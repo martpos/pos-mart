@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -10,10 +11,14 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
+import {
+  useACashRegisterStore,
+  useCashRegistersStore,
+  useUpdateCashRegisterStore,
+} from '@/store/cash-registers';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Loader } from 'lucide-react';
-import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
@@ -28,21 +33,31 @@ const formSchema = z.object({
     }),
 });
 
-export function FormEditNameBox({ name }: { name?: string }) {
-  const { refresh } = useRouter();
-  const [isLoading, setIsLoading] = useState(false);
+export function FormEditNameBox() {
+  const { refreshCashRegisters } = useCashRegistersStore();
+  const { cashRegister, refreshACashRegister } = useACashRegisterStore();
+  const { updateCashRegister, isUpdatingCashRegister } = useUpdateCashRegisterStore();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: name || '',
-    },
   });
 
-  async function onSubmit(_values: z.infer<typeof formSchema>) {
-    setIsLoading(true);
+  useEffect(() => {
+    if (cashRegister?.name) {
+      form.setValue('name', cashRegister?.name);
+    }
+  }, [cashRegister]);
 
-    setIsLoading(false);
-    refresh();
+  const nameWatch = form.watch('name');
+
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    if (cashRegister?.mmid) {
+      await updateCashRegister(cashRegister?.mmid, {
+        name: values.name,
+        pin: null,
+      });
+      await refreshACashRegister(cashRegister?.mmid);
+      await refreshCashRegisters();
+    }
   }
 
   return (
@@ -55,14 +70,20 @@ export function FormEditNameBox({ name }: { name?: string }) {
             <FormItem>
               <FormLabel>Name</FormLabel>
               <FormControl>
-                <Input className="bg-background" {...field} />
+                <Input disabled={!cashRegister?.name} className="bg-background" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
-        <Button className="flex gap-1" disabled={isLoading} type="submit">
-          {isLoading && <Loader className="w-4 h-4 stroke-1 animate-spin" />}
+        <Button
+          className="flex gap-1"
+          disabled={
+            isUpdatingCashRegister || !cashRegister?.name || nameWatch === cashRegister.name
+          }
+          type="submit"
+        >
+          {isUpdatingCashRegister && <Loader className="w-4 h-4 stroke-1 animate-spin" />}
           Save
         </Button>
       </form>

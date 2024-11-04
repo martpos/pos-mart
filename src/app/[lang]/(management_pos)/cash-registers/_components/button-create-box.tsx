@@ -1,8 +1,12 @@
 'use client';
 
 import { Button, DialogForm } from '@/components';
+import { useCashRegistersStore, useCreateCashRegisterStore } from '@/store/cash-registers';
 
 export function ButtonCreateBox() {
+  const { createCashRegister } = useCreateCashRegisterStore();
+  const { refreshCashRegisters } = useCashRegistersStore();
+
   return (
     <DialogForm
       dialog={{
@@ -11,6 +15,7 @@ export function ButtonCreateBox() {
             Create Box
           </Button>
         ),
+
         title: 'Create Cash Register',
         description: 'Manage sales with a cash register',
         buttons: {
@@ -19,8 +24,10 @@ export function ButtonCreateBox() {
       }}
       form={{
         async handleSubmit(data) {
-          //Logic: Send data API
-          console.log('Form Data Create Box:', data);
+          await createCashRegister({
+            name: data.name,
+          });
+          refreshCashRegisters();
         },
         inputs: [
           {

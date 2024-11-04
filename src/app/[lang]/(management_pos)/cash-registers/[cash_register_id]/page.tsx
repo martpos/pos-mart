@@ -1,6 +1,6 @@
 import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { FormEditNameBox } from './_components';
+import { FormEditNameBox, ButtonDeleteCashRegister } from './_components';
 import { Button, Checkbox, Input, Label } from '@/components';
 
 export default function page({
@@ -23,7 +23,7 @@ export default function page({
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <FormEditNameBox name={'Box 1'} />
+          <FormEditNameBox />
         </CardContent>
       </Card>
 
@@ -62,7 +62,7 @@ export default function page({
           <CardDescription>This action is irreversible, continue with caution.</CardDescription>
         </CardHeader>
         <CardContent>
-          <Button variant="destructive">Delete</Button>
+          <ButtonDeleteCashRegister />
         </CardContent>
       </Card>
     </div>
