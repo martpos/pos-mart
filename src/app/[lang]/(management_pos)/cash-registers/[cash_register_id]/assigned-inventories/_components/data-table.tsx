@@ -2,13 +2,14 @@
 
 import {
   ColumnDef,
-  flexRender,
   ColumnFiltersState,
-  getFilteredRowModel,
+  flexRender,
   getCoreRowModel,
+  getFilteredRowModel,
   useReactTable,
 } from '@tanstack/react-table';
 
+import { Button, InputSearch } from '@/components';
 import {
   Table,
   TableBody,
@@ -18,7 +19,6 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import React from 'react';
-import { Button, InputSearch } from '@/components';
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
