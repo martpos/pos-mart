@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
 import { Dispatch, SetStateAction, useEffect, useMemo, useRef, useState } from 'react';
+import { useWindowSize } from 'usehooks-ts';
 
 export interface Tab {
   name: string;
@@ -15,7 +16,7 @@ interface SlideTabsProps {
   tabs: Tab[];
 }
 
-export const SlideTabs = ({ tabs: tabsArray }: SlideTabsProps) => {
+export const TabsNav = ({ tabs: tabsArray }: SlideTabsProps) => {
   const [position, setPosition] = useState<Position>({
     left: 0,
     width: 0,
@@ -30,7 +31,7 @@ export const SlideTabs = ({ tabs: tabsArray }: SlideTabsProps) => {
   });
   const pathname = usePathname();
   const { lang } = useParams();
-
+  const { width } = useWindowSize();
   const tabs = useMemo(() => tabsArray, [tabsArray]);
 
   useEffect(() => {
@@ -50,7 +51,7 @@ export const SlideTabs = ({ tabs: tabsArray }: SlideTabsProps) => {
         });
       }
     }
-  }, [activeTab]);
+  }, [activeTab, width]);
 
   return (
     <ul
@@ -61,7 +62,7 @@ export const SlideTabs = ({ tabs: tabsArray }: SlideTabsProps) => {
         }));
         setHoveredTab(null);
       }}
-      className="relative mx-auto max-md:px-3 flex w-full"
+      className="relative flex w-fit"
     >
       {tabs.map((tab) => (
         <Tab

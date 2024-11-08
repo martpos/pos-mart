@@ -1,3 +1,4 @@
+import { TabsNav } from '@/components/tabs-nav';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -13,9 +14,9 @@ export default async function LayoutInventoryID({
   params,
 }: {
   children: React.ReactNode;
-  params: Promise<{ lang: string }>;
+  params: Promise<{ lang: string; inventory_id: string }>;
 }) {
-  const { lang } = await params;
+  const { lang, inventory_id } = await params;
 
   return (
     <div>
@@ -37,9 +38,22 @@ export default async function LayoutInventoryID({
           <h1>Name Inventory</h1>
           <p>Description inventory</p>
         </div>
-        <nav></nav>
+        <nav>
+          <TabsNav
+            tabs={[
+              {
+                name: 'Folders',
+                href: `/inventories/${inventory_id}`,
+              },
+              {
+                name: 'Settings',
+                href: `/inventories/${inventory_id}/settings`,
+              },
+            ]}
+          />
+        </nav>
       </header>
-      <div>{children}</div>
+      <section>{children}</section>
     </div>
   );
 }
