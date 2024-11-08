@@ -10,9 +10,7 @@ export function CardInventory({ inventory }: { inventory: AdapterInventory }) {
     <Card className="w-full flex flex-col">
       <CardHeader className="flex-grow-0">
         <div className="flex items-center justify-between">
-          <CardTitle className="text-lg leading-5 font-bold line-clamp-2">
-            {inventory.name}
-          </CardTitle>
+          <CardTitle className="text-lg leading-5 line-clamp-2">{inventory.name}</CardTitle>
           <Badge
             translate="no"
             variant="outline"

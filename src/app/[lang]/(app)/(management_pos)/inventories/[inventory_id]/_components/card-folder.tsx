@@ -22,7 +22,7 @@ export function CardFolder({ folder: { name, created_at } }: { folder: Folder })
       <div className="flex relative gap-2 items-center">
         <Folder className="w-9 h-9 stroke-1 fill-yellow-500/90 text-yellow-500 " />
         <div className="text-sm flex flex-col">
-          <span>{name}</span>
+          <span className="font-medium">{name}</span>
           <span className="text-muted-foreground text-xs whitespace-nowrap text-ellipsis w-full overflow-hidden">
             Created <TimeAgo dateString={created_at} /> ago
           </span>
