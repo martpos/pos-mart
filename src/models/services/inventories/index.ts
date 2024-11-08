@@ -1,1 +1,1 @@
-export * from './inventories.models';
+export * from './entity';

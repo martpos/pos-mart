@@ -1,0 +1,49 @@
+import { AppSidebar } from '@/components/app-sidebar';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbList,
+  BreadcrumbPage,
+} from '@/components/ui/breadcrumb';
+import { Separator } from '@/components/ui/separator';
+import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
+import { cookies } from 'next/headers';
+import Image from 'next/image';
+
+export default async function Layout({ children }: { children: React.ReactNode }) {
+  const cookieStore = await cookies();
+  const defaultOpen = cookieStore.get('sidebar:state')?.value === 'true';
+
+  return (
+    <SidebarProvider defaultOpen={defaultOpen}>
+      <AppSidebar />
+      <SidebarInset>
+        <nav className="flex bg-background z-50 sticky top-0 max-md:hidden h-12 shrink-0 items-center gap-2 border-b px-4">
+          <SidebarTrigger className="-ml-1" />
+          <Separator orientation="vertical" className="mr-2 h-4" />
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbPage>App</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+        </nav>
+        <nav className="flex z-50 sticky top-0 md:hidden justify-between items-center bg-sidebar border-b h-12 px-4">
+          <Image
+            src={'/mart-logo-dark.svg'}
+            className="dark:invert"
+            alt="size-4"
+            width={25}
+            height={25}
+            priority
+          />
+          <SidebarTrigger />
+        </nav>
+        <main className="flex transition-[width,height] p-4 md:p-6 flex-1 flex-col gap-4">
+          {children}
+        </main>
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}
