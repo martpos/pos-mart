@@ -33,7 +33,7 @@ export default async function LayoutInventoryID({
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
-      <header className="flex flex-col gap-5 justify-between w-full py-8">
+      <header className="flex flex-col gap-5 justify-between w-full py-8 pb-5">
         <div>
           <h1>Name Inventory</h1>
           <p>Description inventory</p>

@@ -36,6 +36,13 @@ export const TabsNav = ({ tabs: tabsArray }: SlideTabsProps) => {
 
   useEffect(() => {
     const activeTab = tabs.find((tab) => `/${lang}${tab.href}` === pathname)?.name || null;
+    if (!activeTab) {
+      setBorderPosition({
+        left: 0,
+        width: 0,
+        opacity: 0,
+      });
+    }
     setActiveTab(activeTab);
   }, [pathname, lang, tabs]);
 

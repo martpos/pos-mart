@@ -11,12 +11,13 @@ interface Folder {
   mmid: string;
 }
 
-export function CardFolder({ folder: { name, created_at } }: { folder: Folder }) {
+export function CardFolder({ folder: { name, created_at, mmid } }: { folder: Folder }) {
   const { inventory_id, lang }: { inventory_id: string; lang: string } = useParams();
 
   return (
     <Link
-      href={`/${lang}/inventories/${inventory_id}`}
+      scroll={false}
+      href={`/${lang}/inventories/${inventory_id}/${mmid}`}
       className="flex transition-all hover:bg-accent rounded-md cursor-pointer bg-card group px-3 p-2 w-full overflow-hidden text-ellipsis justify-between h-[55px] items-center"
     >
       <div className="flex relative gap-2 items-center">
