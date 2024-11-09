@@ -36,7 +36,9 @@ import { Button } from '@/components/ui/button';
 
 export function Actions({ product }: { product: DocumentPaginationProductStandardResponse }) {
   const { width } = useWindowSize();
-  const [side, setSide] = useState(width <= 500 ? 'bottom' : 'right');
+  const [side, setSide] = useState<'top' | 'bottom' | 'left' | 'right' | null | undefined>(
+    width <= 500 ? 'bottom' : 'right',
+  );
   const refSheetProductStandard = useRef<HTMLButtonElement | null>(null);
   const refAlertDialogDeleteProductStandard = useRef<HTMLButtonElement | null>(null);
   const refSheetCloseModalProductStandard = useRef<HTMLButtonElement | null>(null);
