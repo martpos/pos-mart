@@ -1,14 +1,15 @@
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { FolderOpen, Pen, Plus, Search } from 'lucide-react';
+import { TableProductsStandards } from './_components';
 
 export default function LayoutFolderID({ children }: { children: React.ReactNode }) {
   return (
-    <div className="space-y-3">
+    <div className="space-y-3 w-full">
       <Separator />
       <div className="flex gap-5 pt-2 justify-between">
         <div className="flex gap-1 ">
@@ -22,7 +23,7 @@ export default function LayoutFolderID({ children }: { children: React.ReactNode
           <Pen />
         </Button>
       </div>
-      <Tabs className="space-y-5" defaultValue="standards">
+      <Tabs className="space-y-3" defaultValue="standards">
         <TabsList>
           <TabsTrigger value="standards">Standards</TabsTrigger>
           <TabsTrigger disabled value="bulk">
@@ -58,7 +59,7 @@ export default function LayoutFolderID({ children }: { children: React.ReactNode
             </CardHeader>
           </Card>
         </div>
-        <TabsContent value="standards">
+        <TabsContent className="w-full" value="standards">
           <div className="space-y-5 w-full">
             <div className="flex gap-5 items-center justify-between">
               <div className="relative w-full">
@@ -70,11 +71,7 @@ export default function LayoutFolderID({ children }: { children: React.ReactNode
                 Create Product
               </Button>
             </div>
-            <Card className="w-full h-[300px]">
-              <CardContent className="flex p-0 items-center justify-center text-sm w-full h-full text-muted-foreground">
-                No Prodcuts Standard
-              </CardContent>
-            </Card>
+            <TableProductsStandards />
           </div>
         </TabsContent>
       </Tabs>

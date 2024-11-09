@@ -17,8 +17,8 @@ export default async function Layout({ children }: { children: React.ReactNode }
   return (
     <SidebarProvider defaultOpen={defaultOpen}>
       <AppSidebar />
-      <SidebarInset>
-        <nav className="flex bg-background z-50 sticky top-0 max-md:hidden h-12 shrink-0 items-center gap-2 border-b px-4">
+      <SidebarInset className="overflow-x-hidden">
+        <nav className="flex w-full bg-background z-50 fixed top-0 max-md:hidden h-12 shrink-0 items-center gap-2 border-b px-4">
           <SidebarTrigger className="-ml-1" />
           <Separator orientation="vertical" className="mr-2 h-4" />
           <Breadcrumb>
@@ -29,7 +29,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
             </BreadcrumbList>
           </Breadcrumb>
         </nav>
-        <nav className="flex z-50 sticky top-0 md:hidden justify-between items-center bg-sidebar border-b h-12 px-4">
+        <nav className="flex w-full z-50 fixed top-0 md:hidden justify-between items-center bg-sidebar border-b h-12 px-4">
           <Image
             src={'/mart-logo-dark.svg'}
             className="dark:invert"
@@ -40,9 +40,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
           />
           <SidebarTrigger />
         </nav>
-        <div className="flex transition-[width,height] p-4 md:p-6 flex-1 flex-col gap-4">
-          {children}
-        </div>
+        <div className="flex p-4 md:p-6 mt-[48px] flex-1 w-full flex-col gap-4">{children}</div>
       </SidebarInset>
     </SidebarProvider>
   );
