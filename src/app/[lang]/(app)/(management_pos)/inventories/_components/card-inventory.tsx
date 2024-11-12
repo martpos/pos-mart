@@ -1,11 +1,17 @@
+'use client';
+
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowRight, Calendar, Info, ListChecks } from 'lucide-react';
 import { format } from 'date-fns';
 import { Button } from '@/components/ui/button';
 import { AdapterInventory } from '@/adapters';
+import { useParams } from 'next/navigation';
+import Link from 'next/link';
 
 export function CardInventory({ inventory }: { inventory: AdapterInventory }) {
+  const { lang }: { lang: string } = useParams();
+
   return (
     <Card className="w-full flex flex-col">
       <CardHeader className="flex-grow-0">
@@ -43,9 +49,11 @@ export function CardInventory({ inventory }: { inventory: AdapterInventory }) {
         </div>
       </CardContent>
       <CardFooter className="mt-auto">
-        <Button size="sm" className="w-full">
-          Manage
-          <ArrowRight className="ml-2 h-4 w-4" />
+        <Button asChild size="sm" className="w-full">
+          <Link href={`/${lang}/inventories/${inventory.mmid}`}>
+            Manage
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </Link>
         </Button>
       </CardFooter>
     </Card>

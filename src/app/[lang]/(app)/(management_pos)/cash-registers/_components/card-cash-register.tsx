@@ -1,11 +1,17 @@
+'use client';
+
 import { AdapterCashRegister } from '@/adapters';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { format } from 'date-fns';
 import { ArrowRight, Boxes, Calendar, ListChecks } from 'lucide-react';
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
 
 export function CardCashRegister({ cash_register }: { cash_register: AdapterCashRegister }) {
+  const { lang }: { lang: string } = useParams();
+
   return (
     <Card className="w-full flex flex-col">
       <CardHeader className="flex-grow-0">
@@ -45,9 +51,11 @@ export function CardCashRegister({ cash_register }: { cash_register: AdapterCash
         </div>
       </CardContent>
       <CardFooter className="mt-auto">
-        <Button size="sm" className="w-full">
-          Manage
-          <ArrowRight className="ml-2 h-4 w-4" />
+        <Button asChild size="sm" className="w-full">
+          <Link href={`/${lang}/cash-registers/${cash_register.mmid}`}>
+            Manage
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </Link>
         </Button>
       </CardFooter>
     </Card>
