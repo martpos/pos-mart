@@ -28,9 +28,6 @@ export default function PageCashRegisters() {
           <p>Manage your boxes</p>
         </div>
         <div className="flex max-sm:flex-col gap-3">
-          <Button className="max-sm:w-full" variant="outline">
-            Go To POS
-          </Button>
           <Dialog>
             <DialogTrigger asChild>
               <Button className="max-sm:w-full">Create Cash Register</Button>

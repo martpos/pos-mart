@@ -40,7 +40,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
           />
           <SidebarTrigger />
         </nav>
-        <div className="flex p-4 md:p-6 mt-[48px] flex-1 w-full flex-col gap-4">{children}</div>
+        <div className="flex-1 w-full px-4 pb-4 md:pb-6 md:px-6 pt-[48px]">{children}</div>
       </SidebarInset>
     </SidebarProvider>
   );
