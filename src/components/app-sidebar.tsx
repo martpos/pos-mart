@@ -26,7 +26,10 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from '@/components/ui/sidebar';
+import clsx from 'clsx';
 import Image from 'next/image';
+import Link from 'next/link';
+import { useParams, usePathname } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import {
   DropdownMenu,
@@ -37,11 +40,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from './ui/dropdown-menu';
-import Link from 'next/link';
-import { useParams } from 'next/navigation';
 
 // Menu items.
-const items = [
+const itemsMenu = [
   {
     title: 'POS',
     url: '/pos',
@@ -81,6 +82,7 @@ const items = [
 
 export function AppSidebar() {
   const { lang }: { lang: string } = useParams();
+  const pathname = usePathname();
 
   return (
     <Sidebar collapsible="icon">
@@ -111,19 +113,29 @@ export function AppSidebar() {
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Application</SidebarGroupLabel>
+          <SidebarGroupLabel>APP</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {items.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton tooltip={item.title} asChild>
-                    <Link href={`/${lang}${item.url}`}>
-                      <item.icon />
-                      <span>{item.title}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
+              {itemsMenu.map((item) => {
+                const isActive = `/${lang}${item.url}` === pathname;
+
+                return (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton tooltip={item.title} asChild>
+                      <Link
+                        className={clsx({
+                          'text-primary bg-secondary': isActive,
+                          'text-primary/70': !isActive,
+                        })}
+                        href={`/${lang}${item.url}`}
+                      >
+                        <item.icon />
+                        <span>{item.title}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
