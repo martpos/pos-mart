@@ -69,8 +69,8 @@ const itemsMenu = [
     icon: Building,
   },
   {
-    title: 'Plan Usage',
-    url: '/plan-usage',
+    title: 'Plan',
+    url: '/plan',
     icon: CreditCard,
   },
   {
