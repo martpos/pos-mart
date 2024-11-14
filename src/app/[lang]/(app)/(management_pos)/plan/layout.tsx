@@ -21,7 +21,7 @@ export default function LayoutPlan({ children }: { children: React.ReactNode }) 
                 },
                 {
                   name: 'Usage',
-                  href: '',
+                  href: '/plan/usage',
                 },
               ]}
             />

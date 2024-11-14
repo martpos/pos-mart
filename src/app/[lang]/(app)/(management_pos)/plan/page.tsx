@@ -1,18 +1,26 @@
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { ChartNoAxesColumn, ExternalLink } from 'lucide-react';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { ChartNoAxesColumn, Check, ExternalLink, X } from 'lucide-react';
 import Link from 'next/link';
-export default function PageBilling() {
+import { CURRENT_PLAN, DETAILS_PLAN } from './_data';
+
+export default async function PageBilling({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+
   return (
     <div className="space-y-5">
       <Card>
         <CardHeader>
           <div className="flex gap-5 justify-between">
-            <CardTitle>Plan Free</CardTitle>
+            <CardTitle className="capitalize">Plan {CURRENT_PLAN}</CardTitle>
             <div className="flex items-center gap-5">
-              <Button className="w-fit" size="sm" variant="outline">
-                View Usage
-              </Button>
               <Button className="w-fit" size="sm">
                 Upgrade to Pro
               </Button>
@@ -37,7 +45,44 @@ export default function PageBilling() {
             </span>
           </div>
         </CardContent>
-        <CardFooter></CardFooter>
+        <CardFooter />
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle className="capitalize">Details Plan {CURRENT_PLAN}</CardTitle>
+          <CardDescription>Details of your current plan</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ul className="space-y-1">
+            {DETAILS_PLAN.features.map(({ feature, limit }) => {
+              return (
+                <li
+                  className="text-sm capitalize flex items-center text-muted-foreground"
+                  key={Math.random()}
+                >
+                  <Check className="w-4 mr-1 h-4" />{' '}
+                  {limit !== Infinity && <strong className="mr-1">{limit}</strong>} {feature}
+                </li>
+              );
+            })}
+            {DETAILS_PLAN.no_features.map((feature) => {
+              return (
+                <li
+                  className="text-sm line-through capitalize flex items-center text-muted-foreground/70"
+                  key={Math.random()}
+                >
+                  <X className="w-4 mr-1 h-4" />
+                  {feature}
+                </li>
+              );
+            })}
+          </ul>
+        </CardContent>
+        <CardFooter>
+          <Button asChild className="w-fit" size="sm">
+            <Link href={`/${lang}/plan/usage`}>View Usage</Link>
+          </Button>
+        </CardFooter>
       </Card>
     </div>
   );
