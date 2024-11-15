@@ -108,7 +108,7 @@ export default function page() {
                   <ChartTooltip content={<ChartTooltipContent />} />
                   <ChartLegend content={<ChartLegendContent />} />
                   <CartesianGrid vertical={false} />
-                  <Bar dataKey="sales" radius={4} />
+                  <Bar className="fill-foreground" dataKey="sales" radius={4} />
                 </BarChart>
               </ChartContainer>
             </CardContent>
