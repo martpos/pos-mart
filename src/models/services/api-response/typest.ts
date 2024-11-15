@@ -17,14 +17,14 @@ export interface Pagination<T = any> {
 }
 
 export interface ResponseDataDocument<T = any> extends ResponseData {
-  data: {
+  data?: {
     document: T;
     [key: string]: any;
   };
 }
 
 export interface ResponseDataPagination<T = any> extends ResponseData {
-  data: {
+  data?: {
     pagination: Pagination<T>;
     [key: string]: any;
   };

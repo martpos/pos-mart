@@ -1,11 +1,25 @@
 import { API_URLS } from '@/config/api-urls';
+import { Cookies } from '@/utilities';
 import axios from 'axios';
 import type { NextRequest } from 'next/server';
 
-function constructTargetUrl(apiSlug: string, endpoints: string[], searchParams: URLSearchParams) {
+const TOKEN_COOKIE_NAME = '_Secure-mart-auth.session.token';
+
+function constructTargetUrl(
+  apiSlug: string,
+  endpoints: string[],
+  searchParams: URLSearchParams,
+): string {
   const targetBaseUrl = API_URLS[apiSlug];
-  const targetEndpoint = endpoints.map((endpoint) => endpoint.replace(apiSlug, '')).join('/');
-  return `${targetBaseUrl}${targetEndpoint}?${searchParams.toString()}`;
+  const targetEndpoint = endpoints
+    .map((endpoint) => {
+      if (endpoint !== apiSlug) {
+        return endpoint;
+      }
+    })
+    .join('/');
+  const url = `${targetBaseUrl}/${targetEndpoint}`.replace(/\/+/g, '/');
+  return `${url}?${searchParams.toString()}`;
 }
 
 export async function GET(
@@ -16,6 +30,9 @@ export async function GET(
   const searchParams = req.nextUrl.searchParams;
   const apiSlug = api_slug_and_endpoints[0];
   const headers = new Headers(req.headers);
+
+  const { get } = await Cookies();
+  const token = get(TOKEN_COOKIE_NAME)?.value;
 
   let headersList = {};
 
@@ -33,6 +50,7 @@ export async function GET(
     const response = await axios.get(targetUrl, {
       headers: {
         ...headersList,
+        Authorization: token,
         host: undefined,
         gateway_authorization: undefined,
       },

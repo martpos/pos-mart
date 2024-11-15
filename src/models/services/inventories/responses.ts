@@ -13,5 +13,5 @@ export type EntityResponseInventoryPagination = {
   inventory: EntityInventoryPagination;
 };
 
-export type ResponseInventory = ResponseDataDocument<Inventory | null>;
-export type ResponseInventoryPagination = ResponseDataPagination<Inventory | null>;
+export type ResponseInventory = ResponseDataDocument<Inventory>;
+export type ResponseInventoryPagination = ResponseDataPagination<Inventory>;
