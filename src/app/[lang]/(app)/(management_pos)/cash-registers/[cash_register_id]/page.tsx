@@ -9,7 +9,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 export default async function PageGeneralCashRegister({
   params,
 }: {
-  params: { cash_register_id: string };
+  params: Promise<{ cash_register_id: string }>;
 }) {
   const { cash_register_id } = await params;
 
