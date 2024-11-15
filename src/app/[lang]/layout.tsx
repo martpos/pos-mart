@@ -9,6 +9,7 @@ import { dir } from 'i18next';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import '../globals.css';
+import { Toaster } from '@/components/ui/sonner';
 
 export const metadata: Metadata = {
   title: 'Mart POS',
@@ -49,6 +50,7 @@ export default async function RootLang({ children, params }: Readonly<Props>) {
         <link rel="manifest" href="/site.webmanifest" />
       </head>
       <body className={GeistSans.className}>
+        <Toaster />
         <TranslationsProvider namespaces={namespaces} locale={lang} resources={resources}>
           <ThemeProvider
             attribute="class"
