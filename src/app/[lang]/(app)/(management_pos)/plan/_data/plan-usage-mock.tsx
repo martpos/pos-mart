@@ -1,7 +1,7 @@
 import { PLANS } from '@/data';
-import { PlanUsage } from '@/models/plan';
+import { PlanType, PlanUsage } from '@/models/plan';
 
-export const CURRENT_PLAN = 'free';
+export const CURRENT_PLAN: PlanType = 'free';
 
 export const DETAILS_PLAN = PLANS[CURRENT_PLAN];
 
