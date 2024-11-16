@@ -1,4 +1,4 @@
-import { CreateInventory } from '@/models/services';
+import { CreateInventory, ResponseInventory } from '@/models/services';
 import { createInventoryService } from '@/services';
 import { create } from 'zustand';
 
@@ -7,7 +7,10 @@ type State = {
 };
 
 type Actions = {
-  createInventory: (inventory: CreateInventory) => void;
+  createInventory: (
+    inventory: CreateInventory,
+    callback?: (data: ResponseInventory) => void,
+  ) => void;
 };
 
 const initialState: State = {
@@ -16,9 +19,13 @@ const initialState: State = {
 
 export const useCreateInventoryStore = create<State & Actions>((set) => ({
   ...initialState,
-  async createInventory(inventory) {
-    await createInventoryService(inventory, () => {
-      set({ isCreatingInventory: true });
+  async createInventory(inventory, callback) {
+    set({ isCreatingInventory: true });
+    await createInventoryService(inventory, (data) => {
+      if (callback) {
+        callback(data);
+      }
+      set({ isCreatingInventory: false });
     });
   },
 }));

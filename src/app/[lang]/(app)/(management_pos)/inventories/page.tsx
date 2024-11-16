@@ -1,18 +1,7 @@
-import { Button } from '@/components/ui/button';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Search } from 'lucide-react';
 import { Metadata } from 'next';
-import { ListInventories } from './_components';
+import { ButtonCreateInventory, ListInventories } from './_components';
 
 export const metadata: Metadata = {
   title: 'Inventories',
@@ -26,36 +15,7 @@ export default function PageInventory() {
           <h1>Inventories</h1>
           <p>Manage your products</p>
         </div>
-        <Dialog>
-          <DialogTrigger asChild>
-            <Button className="max-sm:w-full">Create Inventory</Button>
-          </DialogTrigger>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Create Inventory</DialogTitle>
-              <DialogDescription>Create an inventory to manage your products</DialogDescription>
-            </DialogHeader>
-            <form>
-              <div className="grid gap-4 py-4">
-                <div>
-                  <Label htmlFor="name">Name</Label>
-                  <Input id="name" placeholder="Name inventory" className="col-span-3" />
-                </div>
-                <div>
-                  <Label htmlFor="description">Description</Label>
-                  <Input
-                    id="description"
-                    placeholder="Description inventory"
-                    className="col-span-3"
-                  />
-                </div>
-              </div>
-              <DialogFooter>
-                <Button type="button">Create</Button>
-              </DialogFooter>
-            </form>
-          </DialogContent>
-        </Dialog>
+        <ButtonCreateInventory />
       </header>
       <div className="space-y-5">
         <div className="relative">
