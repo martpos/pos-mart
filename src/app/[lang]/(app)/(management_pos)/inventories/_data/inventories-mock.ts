@@ -1,6 +1,6 @@
-import { AdapterInventory } from '@/adapters';
+import { Inventory } from '@/models/services';
 
-export const DATA_INVENTORY_MOCK: AdapterInventory[] = [
+export const DATA_INVENTORY_MOCK: Inventory[] = [
   {
     mmid: '550e8400-e29b-41d4-a716-446655440000',
     name: 'Office Supplies Inventory',
