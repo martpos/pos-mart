@@ -5,11 +5,11 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { ArrowRight, Calendar, Info, ListChecks } from 'lucide-react';
 import { format } from 'date-fns';
 import { Button } from '@/components/ui/button';
-import { AdapterInventory } from '@/adapters';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
+import { Inventory } from '@/models/services';
 
-export function CardInventory({ inventory }: { inventory: AdapterInventory }) {
+export function CardInventory({ inventory }: { inventory: Inventory }) {
   const { lang }: { lang: string } = useParams();
 
   return (
