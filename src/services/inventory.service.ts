@@ -7,26 +7,8 @@ import {
   ResponseInventoryPagination,
   UpdateInventory,
 } from '@/models/services';
-import { Cookies } from '@/utilities';
 import { toast } from 'sonner';
 import { instanceGateway } from './instances';
-
-const TOKEN_COOKIE_NAME = '_Secure-mart-auth.session.token';
-
-export async function AxiosAuthorizeTokenInterceptor() {
-  const { get } = await Cookies();
-  const token = get(TOKEN_COOKIE_NAME)?.value;
-
-  instanceGateway.interceptors.request.use((config) => {
-    if (token) {
-      config.headers.Authorization = token;
-    }
-
-    console.log(config);
-
-    return config;
-  });
-}
 
 export const createInventoryService = async (
   data: CreateInventory,

@@ -1,15 +1,15 @@
 import { TranslationsProvider } from '@/components';
 import { ThemeProvider } from '@/components/theme-provider';
+import { Toaster } from '@/components/ui/sonner';
 import '@/config/env';
 import initTranslations from '@/i18n';
 import i18nConfig from '@/i18n-config';
-import { AxiosAuthorizeTokenInterceptor } from '@/interceptors/axios-authorize-token.interceptor';
+import { InterceptorsClient } from '@/interceptors-client';
 import { GeistSans } from 'geist/font/sans';
 import { dir } from 'i18next';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import '../globals.css';
-import { Toaster } from '@/components/ui/sonner';
 
 export const metadata: Metadata = {
   title: 'Mart POS',
@@ -31,8 +31,6 @@ export function generateStaticParams() {
 const namespaces = ['home'];
 
 export default async function RootLang({ children, params }: Readonly<Props>) {
-  AxiosAuthorizeTokenInterceptor();
-
   const { lang } = await params;
   const { resources } = await initTranslations(lang, namespaces);
 
@@ -50,6 +48,7 @@ export default async function RootLang({ children, params }: Readonly<Props>) {
         <link rel="manifest" href="/site.webmanifest" />
       </head>
       <body className={GeistSans.className}>
+        <InterceptorsClient />
         <Toaster />
         <TranslationsProvider namespaces={namespaces} locale={lang} resources={resources}>
           <ThemeProvider

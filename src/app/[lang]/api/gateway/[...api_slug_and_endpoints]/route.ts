@@ -1,9 +1,6 @@
 import { API_URLS } from '@/config/api-urls';
-import { Cookies } from '@/utilities';
 import axios from 'axios';
 import type { NextRequest } from 'next/server';
-
-const TOKEN_COOKIE_NAME = '_Secure-mart-auth.session.token';
 
 function constructTargetUrl(
   apiSlug: string,
@@ -31,9 +28,6 @@ export async function GET(
   const apiSlug = api_slug_and_endpoints[0];
   const headers = new Headers(req.headers);
 
-  const { get } = await Cookies();
-  const token = get(TOKEN_COOKIE_NAME)?.value;
-
   let headersList = {};
 
   headers.forEach((value, key) => {
@@ -44,13 +38,14 @@ export async function GET(
     return Response.json({ message: 'Invalid API', code: 404 }, { status: 404 });
   }
 
+  console.log(headersList);
+
   const targetUrl = constructTargetUrl(apiSlug, api_slug_and_endpoints, searchParams);
 
   try {
     const response = await axios.get(targetUrl, {
       headers: {
         ...headersList,
-        Authorization: token,
         host: undefined,
         gateway_authorization: undefined,
       },
@@ -92,7 +87,11 @@ export async function POST(
 
   try {
     const response = await axios.post(targetUrl, body, {
-      headers: { ...headersList, host: undefined, gateway_authorization: undefined },
+      headers: {
+        ...headersList,
+        host: undefined,
+        gateway_authorization: undefined,
+      },
     });
 
     return Response.json(response.data, { status: response.status });
