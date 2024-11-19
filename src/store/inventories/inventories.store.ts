@@ -15,6 +15,7 @@ type Actions = {
   getInventories: () => void;
   resetInventories: () => void;
   refreshInventories: () => void;
+  updateLocalInventory: (data: Inventory, inventory_id: string) => void;
 };
 
 const initialState: State = {
@@ -23,7 +24,7 @@ const initialState: State = {
   paginationInventories: undefined,
 };
 
-export const useInventoriesStore = create<State & Actions>((set) => ({
+export const useInventoriesStore = create<State & Actions>((set, get) => ({
   ...initialState,
   resetInventories: () => set(initialState),
   async getInventories() {
@@ -56,5 +57,27 @@ export const useInventoriesStore = create<State & Actions>((set) => ({
       inventories: [],
       paginationInventories: DEFAULT_PAGINATION,
     });
+  },
+  updateLocalInventory(data, inventory_id) {
+    const { inventories, paginationInventories } = get();
+
+    if (!inventories) return;
+
+    const updatedInventories = inventories.map((inventory) =>
+      inventory.mmid === inventory_id ? { ...inventory, ...data } : inventory,
+    );
+
+    set({
+      inventories: updatedInventories,
+    });
+
+    if (paginationInventories) {
+      set({
+        paginationInventories: {
+          ...paginationInventories,
+          docs: updatedInventories,
+        },
+      });
+    }
   },
 }));

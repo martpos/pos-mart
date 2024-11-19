@@ -1,21 +1,91 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { useInventoryStore } from '@/store';
+import { useInventoriesStore, useInventoryStore, useUpdateInventoryStore } from '@/store';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
 import { SkeletonCardEditInventory } from './skeletons';
+import { useParams } from 'next/navigation';
+
+const formSchema = z.object({
+  name: z.string().min(2, { message: 'Name is required' }).max(150, { message: '' }),
+  description: z.string().max(255, { message: '' }).optional(),
+});
 
 export function CardEditInventory() {
-  const { inventory, isLoadingInventory } = useInventoryStore();
+  const { inventory, isLoadingInventory, setInventory } = useInventoryStore();
+  const { isUpdatingInventory, updateInventory } = useUpdateInventoryStore();
+  const { updateLocalInventory } = useInventoriesStore();
+  const [hasChanges, setHasChanges] = useState(false);
+  const { inventory_id }: { inventory_id: string } = useParams();
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      name: '',
+      description: '',
+    },
+  });
+
+  function onSubmit(values: z.infer<typeof formSchema>) {
+    updateInventory(
+      {
+        name: values.name,
+        description: values.description,
+      },
+      inventory_id,
+      (data) => {
+        if (!data.is_error && inventory) {
+          setInventory({
+            ...inventory,
+            name: values.name,
+            description: values.description,
+          });
+          updateLocalInventory(
+            {
+              ...inventory,
+              name: values.name,
+              description: values.description,
+              updated_at: new Date().toString(),
+            },
+            inventory_id,
+          );
+        }
+      },
+    );
+  }
+
+  useEffect(() => {
+    if (inventory) {
+      form.reset({
+        name: inventory.name,
+        description: inventory.description || '',
+      });
+    }
+  }, [inventory]);
+
+  useEffect(() => {
+    const subscription = form.watch((values) => {
+      const isNameChanged = values.name !== inventory?.name;
+      const isDescriptionChanged = values.description !== inventory?.description;
+      setHasChanges(isNameChanged || isDescriptionChanged);
+    });
+    return () => subscription.unsubscribe();
+  }, [form.watch, inventory]);
 
   return isLoadingInventory ? (
     <SkeletonCardEditInventory />
@@ -26,30 +96,42 @@ export function CardEditInventory() {
         <CardDescription>Edit your basic inventory information.</CardDescription>
       </CardHeader>
       <CardContent>
-        <form>
-          <div className="grid w-full items-center gap-4">
-            <div className="flex flex-col space-y-1.5">
-              <Label htmlFor="name">Name</Label>
-              <Input
-                defaultValue={inventory?.name || 'Inventory'}
-                id="name"
-                placeholder="Name inventory"
-              />
-            </div>
-            <div className="flex flex-col space-y-1.5">
-              <Label htmlFor="description">Description</Label>
-              <Input
-                defaultValue={inventory?.description || 'No Description'}
-                id="description"
-                placeholder="Description inventory"
-              />
-            </div>
-          </div>
-        </form>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5 w-full">
+            <FormField
+              control={form.control}
+              name="name"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Name</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Name Inventory" {...field} />
+                  </FormControl>
+                  <FormDescription>Name inventory is obligatory</FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="description"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Description</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Description Inventory" {...field} />
+                  </FormControl>
+                  <FormDescription>Opcional description inventory</FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <Button disabled={!hasChanges || isUpdatingInventory} type="submit">
+              Save changes
+            </Button>
+          </form>
+        </Form>
       </CardContent>
-      <CardFooter className="flex justify-between">
-        <Button>Save changes</Button>
-      </CardFooter>
     </Card>
   );
 }

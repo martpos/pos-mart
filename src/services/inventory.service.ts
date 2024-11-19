@@ -84,17 +84,35 @@ export const getInventoriesService = async (): Promise<ResponseInventoryPaginati
 export const updateInventoryService = async (
   data: UpdateInventory,
   inventory_id: string,
-): Promise<ResponseInventory> => {
-  const res = await instanceGateway.put<EntityResponseInventory>(
-    `/inv/inventory/${inventory_id}`,
-    data,
+  callback?: (data: ResponseInventory) => void,
+): Promise<void> => {
+  toast.promise(
+    instanceGateway.put<EntityResponseInventory>(`/inv/inventory/${inventory_id}`, data),
+    {
+      loading: 'Updating Inventory...',
+      success(res) {
+        if (callback) {
+          callback({
+            code: res.data.code,
+            message: res.data.message,
+            is_error: false,
+            data: { document: craeteAddaptedInventory(res.data.inventory) },
+          });
+        }
+        return res.data.message;
+      },
+      error(err) {
+        if (callback) {
+          callback({
+            code: err.response?.data?.code || 500,
+            message: err.response?.data?.message || 'Server error',
+            is_error: true,
+          });
+        }
+        return err.response.data.message;
+      },
+    },
   );
-  return {
-    code: res.data.code,
-    message: res.data.message,
-    is_error: false,
-    data: { document: craeteAddaptedInventory(res.data.inventory) },
-  };
 };
 
 export const deleteInventoryService = async (inventory_id: string): Promise<ResponseInventory> => {
