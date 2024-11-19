@@ -42,6 +42,7 @@ export default async function RootLang({ children, params }: Readonly<Props>) {
   return (
     <html suppressHydrationWarning lang={lang} dir={dir(lang)}>
       <head>
+        {/* <script src="https://unpkg.com/react-scan/dist/auto.global.js" async /> */}
         <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="shortcut icon" href="/favicon.ico" />
