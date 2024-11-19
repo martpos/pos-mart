@@ -41,15 +41,24 @@ export const createInventoryService = async (
 };
 
 export const getInventoryService = async (inventory_id: string): Promise<ResponseInventory> => {
-  const res = await instanceGateway.get<EntityResponseInventory>(
-    `/inv/inventory/i/${inventory_id}`,
-  );
-  return {
-    code: res.data.code,
-    message: res.data.message,
-    is_error: false,
-    data: { document: craeteAddaptedInventory(res.data.inventory) },
-  };
+  try {
+    const res = await instanceGateway.get<EntityResponseInventory>(
+      `/inv/inventory/i/${inventory_id}`,
+    );
+    return {
+      code: res.data.code,
+      message: res.data.message,
+      is_error: false,
+      data: { document: craeteAddaptedInventory(res.data.inventory) },
+    };
+  } catch (error: any) {
+    return {
+      code: error.response?.data?.code || 500,
+      message: error.response?.data?.message || 'Server error',
+      is_error: true,
+      data: undefined,
+    };
+  }
 };
 
 export const getInventoriesService = async (): Promise<ResponseInventoryPagination> => {

@@ -8,9 +8,11 @@ import { Button } from '@/components/ui/button';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { Inventory } from '@/models/services';
+import { useInventoryStore } from '@/store';
 
 export function CardInventory({ inventory }: { inventory: Inventory }) {
   const { lang }: { lang: string } = useParams();
+  const { setInventory } = useInventoryStore();
 
   return (
     <Card className="w-full flex flex-col">
@@ -30,7 +32,7 @@ export function CardInventory({ inventory }: { inventory: Inventory }) {
         <div className="grid gap-4">
           <div className="flex items-start space-x-2 text-sm">
             <Info className="h-4 w-4 mt-0.5 flex-shrink-0" />
-            <span className="text-muted-foreground line-clamp-2">
+            <span className="text-muted-foreground break-all text-sm line-clamp-2">
               {inventory.description || 'No Description'}
             </span>
           </div>
@@ -50,7 +52,10 @@ export function CardInventory({ inventory }: { inventory: Inventory }) {
       </CardContent>
       <CardFooter className="mt-auto">
         <Button asChild size="sm" className="w-full">
-          <Link href={`/${lang}/inventories/${inventory.mmid}`}>
+          <Link
+            onClick={() => setInventory(inventory)}
+            href={`/${lang}/inventories/${inventory.mmid}`}
+          >
             Manage
             <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
