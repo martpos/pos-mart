@@ -11,18 +11,25 @@ import {
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useInventoryStore } from '@/store';
+import { useInventoriesStore, useInventoryStore } from '@/store';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useEffect } from 'react';
 
 export function Header() {
   const { lang, inventory_id }: { lang: string; inventory_id: string } = useParams();
-  const { inventory, getInventory, isLoadingInventory } = useInventoryStore();
+  const { inventory, getInventory, isLoadingInventory, refreshInventory } = useInventoryStore();
+  const { updateLocalInventory } = useInventoriesStore();
 
   useEffect(() => {
     if (inventory === undefined) {
       getInventory(inventory_id);
+    } else {
+      refreshInventory(inventory_id, (res) => {
+        if (res.data) {
+          updateLocalInventory(res.data.document, inventory_id);
+        }
+      });
     }
   }, [inventory_id]);
 

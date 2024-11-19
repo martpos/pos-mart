@@ -10,6 +10,7 @@ import { dir } from 'i18next';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import '../globals.css';
+import { NuqsAdapter } from 'nuqs/adapters/next/app';
 
 export const metadata: Metadata = {
   title: 'Mart POS',
@@ -57,7 +58,7 @@ export default async function RootLang({ children, params }: Readonly<Props>) {
             enableSystem
             disableTransitionOnChange
           >
-            {children}
+            <NuqsAdapter>{children}</NuqsAdapter>
           </ThemeProvider>
         </TranslationsProvider>
       </body>
