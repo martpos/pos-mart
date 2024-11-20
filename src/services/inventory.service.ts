@@ -115,14 +115,32 @@ export const updateInventoryService = async (
   );
 };
 
-export const deleteInventoryService = async (inventory_id: string): Promise<ResponseInventory> => {
-  const res = await instanceGateway.delete<EntityResponseInventory>(
-    `/inv/inventory/${inventory_id}`,
-  );
-  return {
-    code: res.data.code,
-    message: res.data.message,
-    is_error: false,
-    data: { document: craeteAddaptedInventory(res.data.inventory) },
-  };
+export const deleteInventoryService = async (
+  inventory_id: string,
+  callback?: (data: ResponseInventory) => void,
+): Promise<void> => {
+  toast.promise(instanceGateway.delete<EntityResponseInventory>(`/inv/inventory/${inventory_id}`), {
+    loading: 'Deleting Inventory...',
+    success(res) {
+      if (callback) {
+        callback({
+          code: res.data.code,
+          message: res.data.message,
+          is_error: false,
+          data: { document: craeteAddaptedInventory(res.data.inventory) },
+        });
+      }
+      return res.data.message;
+    },
+    error(err) {
+      if (callback) {
+        callback({
+          code: err.response?.data?.code || 500,
+          message: err.response?.data?.message || 'Server error',
+          is_error: true,
+        });
+      }
+      return err.response.data.message;
+    },
+  });
 };

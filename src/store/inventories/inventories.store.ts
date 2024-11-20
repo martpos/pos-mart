@@ -16,6 +16,7 @@ type Actions = {
   resetInventories: () => void;
   refreshInventories: () => void;
   updateLocalInventory: (data: Inventory, inventory_id: string) => void;
+  deleteLocalInventory: (inventory_id: string) => boolean;
 };
 
 const initialState: State = {
@@ -79,5 +80,29 @@ export const useInventoriesStore = create<State & Actions>((set, get) => ({
         },
       });
     }
+  },
+  deleteLocalInventory(inventory_id) {
+    const { inventories, paginationInventories } = get();
+
+    if (!inventories) return false;
+
+    const updatedInventories = inventories.filter((inventory) => inventory.mmid !== inventory_id);
+
+    const isDeleted = updatedInventories.length < inventories.length;
+
+    if (isDeleted) {
+      set({ inventories: updatedInventories });
+
+      if (paginationInventories) {
+        set({
+          paginationInventories: {
+            ...paginationInventories,
+            docs: updatedInventories,
+          },
+        });
+      }
+    }
+
+    return isDeleted;
   },
 }));

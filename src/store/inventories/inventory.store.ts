@@ -11,7 +11,7 @@ type State = {
 type Actions = {
   getInventory: (inventory_id: string) => void;
   refreshInventory: (inventory_id: string, callback?: (data: ResponseInventory) => void) => void;
-  setInventory: (inventory: Inventory) => void;
+  setInventory: (inventory: Inventory | undefined) => void;
   resetInventory: () => void;
 };
 
@@ -23,9 +23,21 @@ const initialState: State = {
 
 export const useInventoryStore = create<State & Actions>((set) => ({
   ...initialState,
-  setInventory: (inventory: Inventory) => {
-    set({ inventory: undefined, isLoadingInventory: false });
-    set({ inventory });
+  setInventory: (inventory) => {
+    set({ inventory: undefined, dataInventory: undefined, isLoadingInventory: false });
+    set({
+      inventory,
+      dataInventory: {
+        code: 200,
+        is_error: false,
+        message: 'Inventory found',
+        data: inventory
+          ? {
+              document: inventory,
+            }
+          : undefined,
+      },
+    });
   },
   getInventory: async (inventory_id: string) => {
     set({ isLoadingInventory: true });
