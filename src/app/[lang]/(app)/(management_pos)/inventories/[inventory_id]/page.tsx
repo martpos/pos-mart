@@ -1,10 +1,21 @@
+'use client';
+
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { FolderSearch, Plus } from 'lucide-react';
 import { CardFolder } from './_components';
 import { DATA_FOLDER_MOCK } from './_data';
+import { useEffect } from 'react';
+import { getInventoryFoldersService } from '@/services/folder.service';
+import { useParams } from 'next/navigation';
 
 export default function PageInventoryID() {
+  const { inventory_id }: { inventory_id: string } = useParams();
+
+  useEffect(() => {
+    getInventoryFoldersService(inventory_id);
+  }, []);
+
   return (
     <div>
       <div className="space-y-5">
