@@ -2,13 +2,12 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { useDeleteInventoryStore, useInventoriesStore, useInventoryStore } from '@/store';
+import { useDeleteInventoryStore, useInventoriesStore } from '@/store';
 import { useParams, useRouter } from 'next/navigation';
 
 export function CardDeleteInventory() {
   const { deleteInventory, isDeletingInventory } = useDeleteInventoryStore();
   const { deleteLocalInventory } = useInventoriesStore();
-  const { setInventory } = useInventoryStore();
   const { inventory_id, lang }: { inventory_id: string; lang: string } = useParams();
   const { push } = useRouter();
 
@@ -28,7 +27,6 @@ export function CardDeleteInventory() {
             deleteInventory(inventory_id, () => {
               deleteLocalInventory(inventory_id);
               push(`/${lang}/inventories`);
-              setInventory(undefined);
             });
           }}
           variant="destructive"
