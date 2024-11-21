@@ -1,15 +1,24 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
-import { useInventoryStore } from '@/store';
+import { useInventoriesStore, useInventoryStore } from '@/store';
 import Link from 'next/link';
 import { PackageX } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { useParams } from 'next/navigation';
+import { useEffect } from 'react';
 
 export function MiddlewareProviderInventory({ children }: { children: React.ReactNode }) {
   const { dataInventory } = useInventoryStore();
-  const { lang }: { lang: string } = useParams();
+  const { deleteLocalInventory } = useInventoriesStore();
+  const { lang, inventory_id }: { lang: string; inventory_id: string } = useParams();
+
+  useEffect(() => {
+    if (dataInventory?.code === 404) {
+      deleteLocalInventory(inventory_id);
+    }
+  }, [dataInventory, inventory_id]);
 
   if (dataInventory?.code === 404) {
     return (
