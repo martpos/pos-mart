@@ -3,13 +3,13 @@
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-  DialogFooter,
-  DialogClose,
 } from '@/components/ui/dialog';
 import {
   Form,
@@ -34,7 +34,7 @@ const formSchema = z.object({
 export function ButtonCreateInventory() {
   const { createInventory, isCreatingInventory } = useCreateInventoryStore();
   const [isOpenDialog, setIsOpenDialog] = useState(false);
-  const { refreshInventories } = useInventoriesStore();
+  const { addLocalInventory } = useInventoriesStore();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -49,10 +49,10 @@ export function ButtonCreateInventory() {
         name: values.name,
         description: values.description,
       },
-      (data) => {
-        if (!data.is_error) {
+      (res) => {
+        if (res.code === 201 && res.data) {
           form.reset();
-          refreshInventories();
+          addLocalInventory(res.data.document);
           setIsOpenDialog(false);
         }
       },

@@ -31,7 +31,7 @@ export function ExplorerInventory() {
           }}
           type="text"
           placeholder="Search..."
-          className={clsx('pl-10', {
+          className={clsx('pl-10 bg-card', {
             'pr-10': search !== '' || search !== null,
           })}
         />

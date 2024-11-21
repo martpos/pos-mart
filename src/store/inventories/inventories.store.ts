@@ -17,6 +17,7 @@ type Actions = {
   refreshInventories: () => void;
   updateLocalInventory: (data: Inventory, inventory_id: string) => void;
   deleteLocalInventory: (inventory_id: string) => boolean;
+  addLocalInventory: (data: Inventory) => void;
 };
 
 const initialState: State = {
@@ -70,39 +71,49 @@ export const useInventoriesStore = create<State & Actions>((set, get) => ({
 
     set({
       inventories: updatedInventories,
+      paginationInventories: {
+        ...(paginationInventories || DEFAULT_PAGINATION),
+        docs: updatedInventories,
+      },
     });
-
-    if (paginationInventories) {
-      set({
-        paginationInventories: {
-          ...paginationInventories,
-          docs: updatedInventories,
-        },
-      });
-    }
   },
   deleteLocalInventory(inventory_id) {
     const { inventories, paginationInventories } = get();
 
-    if (!inventories) return false;
+    if (!inventories || !paginationInventories) return false;
 
     const updatedInventories = inventories.filter((inventory) => inventory.mmid !== inventory_id);
 
     const isDeleted = updatedInventories.length < inventories.length;
 
     if (isDeleted) {
-      set({ inventories: updatedInventories });
+      const updatedTotalItems = paginationInventories.total_items - 1;
 
-      if (paginationInventories) {
-        set({
-          paginationInventories: {
-            ...paginationInventories,
-            docs: updatedInventories,
-          },
-        });
-      }
+      set({
+        inventories: updatedInventories,
+        paginationInventories: {
+          ...paginationInventories,
+          docs: updatedInventories,
+          total_items: updatedTotalItems,
+        },
+      });
     }
 
     return isDeleted;
+  },
+  addLocalInventory(data) {
+    const { inventories, paginationInventories } = get();
+
+    const updatedInventories = [...(inventories || []), data];
+    const updatedTotalItems = (paginationInventories?.total_items || 0) + 1;
+
+    set({
+      inventories: updatedInventories,
+      paginationInventories: {
+        ...(paginationInventories || DEFAULT_PAGINATION),
+        docs: updatedInventories,
+        total_items: updatedTotalItems,
+      },
+    });
   },
 }));
