@@ -30,5 +30,7 @@ export interface Folder {
   inventory_id: string;
 }
 
-export type UpdateFolder = Pick<Folder, 'name' | 'description'>;
-export type CreateFolder = Pick<Folder, 'name' | 'description'>;
+export interface UpdateFolder extends Pick<Folder, 'name' | 'description' | 'inventory_id'> {
+  folder_id: string;
+}
+export type CreateFolder = Pick<Folder, 'name' | 'description' | 'inventory_id'>;

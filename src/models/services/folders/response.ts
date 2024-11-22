@@ -4,7 +4,7 @@ import { EntityFolder, EntityFolderPagination, Folder } from './entity';
 export type EntityResponseFolder = {
   code: number;
   message: string;
-  inventory: EntityFolder;
+  folder: EntityFolder;
 };
 
 export type EntityResponseFolderPagination = {

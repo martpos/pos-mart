@@ -1,6 +1,13 @@
-import { EntityResponseFolderPagination, ResponseFolderPagination } from '@/models/services';
+import {
+  CreateFolder,
+  EntityResponseFolder,
+  EntityResponseFolderPagination,
+  ResponseFolder,
+  ResponseFolderPagination,
+} from '@/models/services';
 import { instanceGateway } from './instances';
-import { craeteAddaptedFolderPagination } from '@/adapters';
+import { craeteAddaptedFolder, craeteAddaptedFolderPagination } from '@/adapters';
+import { toast } from 'sonner';
 
 const BASE_URL = '/inv/folder';
 
@@ -26,7 +33,41 @@ export const getInventoryFoldersService = async (
     };
   }
 };
+
 export const getFolderService = async (): Promise<void> => {};
-export const createFolderService = async (): Promise<void> => {};
+
+export const createFolderService = (
+  data: CreateFolder,
+  callback?: (res: ResponseFolder) => void,
+) => {
+  toast.promise(instanceGateway.post<EntityResponseFolder>(`${BASE_URL}`, data), {
+    loading: 'Creating folder...',
+    success(res) {
+      if (callback) {
+        callback({
+          code: res.data.code,
+          message: res.data.message,
+          is_error: false,
+          data: {
+            document: craeteAddaptedFolder(res.data.folder),
+          },
+        });
+      }
+      return res.data.message;
+    },
+    error(err) {
+      if (callback) {
+        callback({
+          code: err.response.data.code,
+          message: err.response.data.message,
+          is_error: true,
+          data: undefined,
+        });
+      }
+      return err.response.data.message;
+    },
+  });
+};
+
 export const deleteFolderService = async (): Promise<void> => {};
 export const updateFolderService = async (): Promise<void> => {};
