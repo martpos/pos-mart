@@ -18,7 +18,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
     <SidebarProvider defaultOpen={defaultOpen}>
       <AppSidebar />
       <SidebarInset className="overflow-x-hidden">
-        <nav className="flex w-full bg-background z-50 fixed top-0 max-md:hidden h-12 shrink-0 items-center gap-2 border-b px-4">
+        <nav className="flex w-full z-50 fixed top-0 bg-sidebar max-md:hidden h-12 shrink-0 items-center gap-2 border-b px-4">
           <SidebarTrigger className="-ml-1" />
           <Separator orientation="vertical" className="mr-2 h-4" />
           <Breadcrumb>
