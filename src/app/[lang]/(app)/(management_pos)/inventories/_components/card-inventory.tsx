@@ -12,7 +12,7 @@ import { useFoldersStore, useInventoryStore } from '@/store';
 
 export function CardInventory({ inventory }: { inventory: Inventory }) {
   const { lang }: { lang: string } = useParams();
-  const { setInventory } = useInventoryStore();
+  const { setInventory, last_inventory_id } = useInventoryStore();
   const { resetFolders } = useFoldersStore();
 
   return (
@@ -55,7 +55,9 @@ export function CardInventory({ inventory }: { inventory: Inventory }) {
         <Button asChild size="sm" className="w-full">
           <Link
             onClick={() => {
-              resetFolders();
+              if (last_inventory_id !== inventory.mmid) {
+                resetFolders();
+              }
               setInventory(inventory);
             }}
             href={`/${lang}/inventories/${inventory.mmid}`}

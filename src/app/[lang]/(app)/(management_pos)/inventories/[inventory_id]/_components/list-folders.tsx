@@ -1,15 +1,15 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
+import { Folder } from '@/models/services';
 import { useFoldersStore } from '@/store';
 import { useParams, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { CardFolder } from './card-folder';
-import { Folder } from '@/models/services';
 
 export function ListFolders() {
   const { inventory_id }: { inventory_id: string } = useParams();
-  const { getFolders, isLoadingFolders, paginationFolders } = useFoldersStore();
+  const { getFolders, isLoadingFolders, paginationFolders, refreshFolders } = useFoldersStore();
   const searchParams = useSearchParams();
   const search = searchParams.get('search');
   const [filteredFolders, setFilteredFolders] = useState<Folder[] | undefined>(undefined);
@@ -17,6 +17,8 @@ export function ListFolders() {
   useEffect(() => {
     if (paginationFolders === undefined) {
       getFolders(inventory_id);
+    } else {
+      refreshFolders(inventory_id);
     }
   }, [inventory_id]);
 
@@ -68,9 +70,13 @@ export function ListFolders() {
     );
   }
 
+  const sortedFolders = [...filteredFolders].sort(
+    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+  );
+
   return (
     <div className="border rounded-md overflow-hidden">
-      {filteredFolders.map((folder) => {
+      {sortedFolders.map((folder) => {
         return <CardFolder key={folder.mmid} folder={folder} />;
       })}
     </div>

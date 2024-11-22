@@ -4,9 +4,10 @@
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import clsx from 'clsx';
-import { Plus, Search, X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { useQueryState } from 'nuqs';
 import { useEffect, useRef } from 'react';
+import { ButtonCreateFolder } from './button-create-folder';
 import { ListFolders } from './list-folders';
 
 export function ExplorerFolder() {
@@ -52,10 +53,7 @@ export function ExplorerFolder() {
             </Button>
           )}
         </div>
-        <Button className="flex gap-1 items-center">
-          <Plus />
-          Create Folder
-        </Button>
+        <ButtonCreateFolder />
       </div>
       <ListFolders />
     </div>

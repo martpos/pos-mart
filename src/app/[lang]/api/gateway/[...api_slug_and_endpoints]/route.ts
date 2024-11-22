@@ -38,8 +38,6 @@ export async function GET(
     return Response.json({ message: 'Invalid API', code: 404 }, { status: 404 });
   }
 
-  console.log(headersList);
-
   const targetUrl = constructTargetUrl(apiSlug, api_slug_and_endpoints, searchParams);
 
   try {

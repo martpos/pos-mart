@@ -6,6 +6,7 @@ type State = {
   inventory: Inventory | undefined;
   dataInventory: ResponseInventory | undefined;
   isLoadingInventory: boolean;
+  last_inventory_id: string | undefined;
 };
 
 type Actions = {
@@ -19,12 +20,18 @@ const initialState: State = {
   inventory: undefined,
   isLoadingInventory: true,
   dataInventory: undefined,
+  last_inventory_id: undefined,
 };
 
 export const useInventoryStore = create<State & Actions>((set) => ({
   ...initialState,
   setInventory: (inventory) => {
-    set({ inventory: undefined, dataInventory: undefined, isLoadingInventory: false });
+    set({
+      inventory: undefined,
+      dataInventory: undefined,
+      isLoadingInventory: false,
+      last_inventory_id: inventory?.mmid,
+    });
     set({
       inventory,
       dataInventory: {
@@ -40,7 +47,10 @@ export const useInventoryStore = create<State & Actions>((set) => ({
     });
   },
   getInventory: async (inventory_id: string) => {
-    set({ isLoadingInventory: true });
+    set({
+      isLoadingInventory: true,
+      last_inventory_id: inventory_id,
+    });
     const res = await getInventoryService(inventory_id);
 
     set({ dataInventory: res });
@@ -51,6 +61,7 @@ export const useInventoryStore = create<State & Actions>((set) => ({
     set({ isLoadingInventory: false });
   },
   refreshInventory: async (inventory_id: string, callback) => {
+    set({ last_inventory_id: inventory_id });
     const res = await getInventoryService(inventory_id);
     set({ dataInventory: res });
     if (res.data && callback) {
