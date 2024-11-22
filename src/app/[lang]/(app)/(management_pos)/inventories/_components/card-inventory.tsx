@@ -8,11 +8,12 @@ import { Button } from '@/components/ui/button';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { Inventory } from '@/models/services';
-import { useInventoryStore } from '@/store';
+import { useFoldersStore, useInventoryStore } from '@/store';
 
 export function CardInventory({ inventory }: { inventory: Inventory }) {
   const { lang }: { lang: string } = useParams();
   const { setInventory } = useInventoryStore();
+  const { resetFolders } = useFoldersStore();
 
   return (
     <Card className="w-full flex flex-col">
@@ -53,7 +54,10 @@ export function CardInventory({ inventory }: { inventory: Inventory }) {
       <CardFooter className="mt-auto">
         <Button asChild size="sm" className="w-full">
           <Link
-            onClick={() => setInventory(inventory)}
+            onClick={() => {
+              resetFolders();
+              setInventory(inventory);
+            }}
             href={`/${lang}/inventories/${inventory.mmid}`}
           >
             Manage

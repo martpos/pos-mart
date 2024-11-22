@@ -22,7 +22,7 @@ type Actions = {
 
 const initialState: State = {
   folders: undefined,
-  isLoadingFolders: false,
+  isLoadingFolders: true,
   paginationFolders: undefined,
 };
 

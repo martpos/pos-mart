@@ -60,7 +60,7 @@ export function Header() {
       ) : (
         <div className="flex flex-col gap-2">
           <h1>{inventory?.name || 'Inventory'}</h1>
-          <p>{inventory?.description || 'No Description'}</p>
+          <p className="h-[0.875rem]">{inventory?.description || 'No Description'}</p>
         </div>
       )}
       <nav>
