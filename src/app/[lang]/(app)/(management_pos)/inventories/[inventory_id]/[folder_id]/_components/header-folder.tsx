@@ -37,7 +37,7 @@ export function HeaderFolder() {
         }
       });
     }
-  }, [folder_id]);
+  }, []);
 
   return (
     <div className="flex gap-5 w-full relative justify-between">

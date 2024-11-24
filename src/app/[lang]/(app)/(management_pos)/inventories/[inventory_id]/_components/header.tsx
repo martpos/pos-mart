@@ -31,7 +31,7 @@ export function Header() {
         }
       });
     }
-  }, [inventory_id]);
+  }, []);
 
   return (
     <header className="flex flex-col gap-5 justify-between w-full py-8 pb-5">

@@ -20,7 +20,7 @@ export function ListFolders() {
     } else {
       refreshFolders(inventory_id);
     }
-  }, [inventory_id]);
+  }, []);
 
   useEffect(() => {
     if (search && paginationFolders) {
