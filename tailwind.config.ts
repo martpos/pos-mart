@@ -61,6 +61,10 @@ const config: Config = {
           border: 'hsl(var(--sidebar-border))',
           ring: 'hsl(var(--sidebar-ring))',
         },
+        folder: {
+          background: 'hsl(var(--folder-background))',
+          border: 'hsl(var(--folder-border))',
+        },
       },
       borderRadius: {
         lg: 'var(--radius)',

@@ -8,6 +8,7 @@ import {
 import { instanceGateway } from './instances';
 import { craeteAddaptedFolder, craeteAddaptedFolderPagination } from '@/adapters';
 import { toast } from 'sonner';
+import { AxiosError } from 'axios';
 
 const BASE_URL = '/inv/folder';
 
@@ -34,7 +35,34 @@ export const getInventoryFoldersService = async (
   }
 };
 
-export const getFolderService = async (): Promise<void> => {};
+export const getFolderService = async (folder_id: string): Promise<ResponseFolder> => {
+  try {
+    const res = await instanceGateway.get<EntityResponseFolder>(`${BASE_URL}/${folder_id}`);
+    return {
+      code: res.data.code,
+      message: res.data.message,
+      is_error: false,
+      data: {
+        document: craeteAddaptedFolder(res.data.folder),
+      },
+    };
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      return {
+        code: error.response?.data.code || 500,
+        message: error.response?.data?.message || 'Server error ',
+        is_error: true,
+        data: undefined,
+      };
+    }
+    return {
+      code: 500,
+      message: 'Server error on get folder',
+      is_error: true,
+      data: undefined,
+    };
+  }
+};
 
 export const createFolderService = (
   data: CreateFolder,
