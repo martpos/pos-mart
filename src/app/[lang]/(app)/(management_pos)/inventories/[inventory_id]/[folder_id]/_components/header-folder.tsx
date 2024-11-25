@@ -22,16 +22,17 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useDeleteFolderStore, useFoldersStore, useFolderStore } from '@/store';
-import clsx from 'clsx';
 import { FolderClosed, FolderOpen, MoreHorizontal } from 'lucide-react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { ModalUpdateFolder } from './modal-edit-folder';
 
 export function HeaderFolder() {
   const { folder, getFolder, refreshFolder } = useFolderStore();
   const { updateLocalFolder, deleteLocalFolder } = useFoldersStore();
   const [isOpenDialogDelete, setIsOpenDialogDelete] = useState(false);
+  const [isOpenDialogUpdate, setIsOpenDialogUpdate] = useState(false);
   const { deleteFolder, isDeletingFolder } = useDeleteFolderStore();
   const router = useRouter();
 
@@ -69,14 +70,13 @@ export function HeaderFolder() {
           ) : (
             <Skeleton className="w-full max-w-32 h-4" />
           )}
-          <p
-            className={clsx('text-xs m-0', {
-              'text-muted-foreground': !folder,
-              'text-green-500': folder,
-            })}
-          >
-            {folder ? 'Open' : 'Opening...'}
-          </p>
+          {folder ? (
+            <p className="text-xs m-0 text-ellipsis overflow-hidden whitespace-nowrap pr-8 leading-none text-muted-foreground ">
+              {folder.description || 'No description'}
+            </p>
+          ) : (
+            <Skeleton className="w-full relative top-1 max-w-20 p" />
+          )}
         </div>
       </div>
       <div className="flex gap-5 items-center">
@@ -107,6 +107,11 @@ export function HeaderFolder() {
           </AlertDialogContent>
         </AlertDialog>
 
+        <ModalUpdateFolder
+          isOpenDialog={isOpenDialogUpdate}
+          setIsOpenDialog={setIsOpenDialogUpdate}
+        />
+
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button disabled={!folder} className="bg-card" variant="outline" size={'icon'}>
@@ -116,7 +121,9 @@ export function HeaderFolder() {
           <DropdownMenuContent align="end">
             <DropdownMenuLabel>Actions</DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Edit Folder</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setIsOpenDialogUpdate(true)}>
+              Edit Folder
+            </DropdownMenuItem>
             <DropdownMenuItem
               disabled={isDeletingFolder}
               onClick={() => setIsOpenDialogDelete(true)}
