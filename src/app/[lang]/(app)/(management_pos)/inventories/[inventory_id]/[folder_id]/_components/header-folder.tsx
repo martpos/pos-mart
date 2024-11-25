@@ -1,6 +1,16 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -11,16 +21,20 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useFoldersStore, useFolderStore } from '@/store';
+import { useDeleteFolderStore, useFoldersStore, useFolderStore } from '@/store';
 import clsx from 'clsx';
 import { FolderClosed, FolderOpen, MoreHorizontal } from 'lucide-react';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
-import { useEffect } from 'react';
+import { useParams, useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 export function HeaderFolder() {
   const { folder, getFolder, refreshFolder } = useFolderStore();
-  const { updateLocalFolder } = useFoldersStore();
+  const { updateLocalFolder, deleteLocalFolder } = useFoldersStore();
+  const [isOpenDialogDelete, setIsOpenDialogDelete] = useState(false);
+  const { deleteFolder, isDeletingFolder } = useDeleteFolderStore();
+  const router = useRouter();
+
   const {
     folder_id,
     inventory_id,
@@ -66,6 +80,33 @@ export function HeaderFolder() {
         </div>
       </div>
       <div className="flex gap-5 items-center">
+        <AlertDialog open={isOpenDialogDelete} onOpenChange={setIsOpenDialogDelete}>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Are you sure you want to delete this folder?</AlertDialogTitle>
+              <AlertDialogDescription>
+                By deleting this folder all products created in this folder will be permanently
+                deleted.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogAction
+                onClick={() => {
+                  deleteFolder(folder_id, (res) => {
+                    if (res.code === 200 && res.data) {
+                      deleteLocalFolder(res.data.document.mmid);
+                      router.push(`/${lang}/inventories/${inventory_id}`);
+                    }
+                  });
+                }}
+              >
+                Yes, delete
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button disabled={!folder} className="bg-card" variant="outline" size={'icon'}>
@@ -76,7 +117,12 @@ export function HeaderFolder() {
             <DropdownMenuLabel>Actions</DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem>Edit Folder</DropdownMenuItem>
-            <DropdownMenuItem>Delete Folder</DropdownMenuItem>
+            <DropdownMenuItem
+              disabled={isDeletingFolder}
+              onClick={() => setIsOpenDialogDelete(true)}
+            >
+              Delete Folder
+            </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem asChild>
               <Link href={`/${lang}/inventories/${inventory_id}`}>Close Folder</Link>

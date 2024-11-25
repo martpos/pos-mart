@@ -4,6 +4,7 @@ import {
   EntityResponseFolderPagination,
   ResponseFolder,
   ResponseFolderPagination,
+  UpdateFolder,
 } from '@/models/services';
 import { instanceGateway } from './instances';
 import { craeteAddaptedFolder, craeteAddaptedFolderPagination } from '@/adapters';
@@ -97,5 +98,67 @@ export const createFolderService = (
   });
 };
 
-export const deleteFolderService = async (): Promise<void> => {};
-export const updateFolderService = async (): Promise<void> => {};
+export const deleteFolderService = async (
+  folder_id: string,
+  callback: (res: ResponseFolder) => void,
+) => {
+  toast.promise(instanceGateway.delete(`${BASE_URL}/${folder_id}`), {
+    loading: 'Deleting folder...',
+    success(res) {
+      if (callback) {
+        callback({
+          code: res.data.code,
+          message: res.data.message,
+          is_error: false,
+          data: {
+            document: craeteAddaptedFolder(res.data.folder),
+          },
+        });
+      }
+      return res.data.message;
+    },
+    error(err) {
+      if (callback) {
+        callback({
+          code: err.response.data.code,
+          message: err.response.data.message,
+          is_error: true,
+          data: undefined,
+        });
+      }
+      return err.response.data.message;
+    },
+  });
+};
+export const updateFolderService = async (
+  data: UpdateFolder,
+  callback?: (res: ResponseFolder) => void,
+) => {
+  toast.promise(instanceGateway.put<EntityResponseFolder>(`${BASE_URL}`, data), {
+    loading: 'Updating folder...',
+    success(res) {
+      if (callback) {
+        callback({
+          code: res.data.code,
+          message: res.data.message,
+          is_error: false,
+          data: {
+            document: craeteAddaptedFolder(res.data.folder),
+          },
+        });
+      }
+      return res.data.message;
+    },
+    error(err) {
+      if (callback) {
+        callback({
+          code: err.response.data.code,
+          message: err.response.data.message,
+          is_error: true,
+          data: undefined,
+        });
+      }
+      return err.response.data.message;
+    },
+  });
+};
