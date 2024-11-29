@@ -1,19 +1,19 @@
 import {
-  CreateProductStandardType,
-  EditProductStandardType,
+  CreateProductStandard,
   OptionsDocumentResponse,
   OptionsPaginationResponse,
-  productStandardDocumentResponse,
-  productStandardPaginationResponse,
+  ResponseProductStandardPagination,
+  ResponseProductStandard,
+  UpdateProductStandard,
 } from '@/models/services';
 import { queryString } from '@/utilities';
 import { toast } from 'sonner';
 import { instanceGateway as instance } from './instances';
 
 export const createProductStandardService = async (
-  product: CreateProductStandardType,
+  product: CreateProductStandard,
   options?: OptionsDocumentResponse,
-  callback?: (data: productStandardDocumentResponse) => void,
+  callback?: (data: ResponseProductStandard) => void,
 ): Promise<void> => {
   const query = queryString([
     { name: 'select', value: options?.select?.join(',') || undefined },
@@ -34,7 +34,6 @@ export const createProductStandardService = async (
   form.append('inventory_id', product.inventory_id);
   form.append('account_id', product.account_id);
 
-  // Optional fields
   if (product.description !== undefined && product.description !== null) {
     form.append('description', product.description);
   }
@@ -52,7 +51,6 @@ export const createProductStandardService = async (
     form.append('category', product.category);
   }
 
-  // Handling files
   if (product.main_image) {
     form.append('main_image', product.main_image);
   }
@@ -63,7 +61,7 @@ export const createProductStandardService = async (
     });
   }
 
-  const promise = instance.post<productStandardDocumentResponse>(`/${query}`, form, {
+  const promise = instance.post<ResponseProductStandard>(`/${query}`, form, {
     headers: {
       'Content-Type': 'multipart/form-data',
     },
@@ -89,8 +87,8 @@ export const createProductStandardService = async (
 export const getProductsStandardByFolderService = async (
   folder_id: string,
   options?: OptionsPaginationResponse,
-  callback?: (data: productStandardPaginationResponse) => void,
-): Promise<productStandardPaginationResponse> => {
+  callback?: (data: ResponseProductStandardPagination) => void,
+): Promise<ResponseProductStandardPagination> => {
   const query = queryString([
     { name: 'select', value: options?.select?.join(',') || undefined },
     { name: 'lang', value: options?.language || 'en' },
@@ -102,7 +100,7 @@ export const getProductsStandardByFolderService = async (
   ]);
 
   try {
-    const res = await instance.get<productStandardPaginationResponse>(
+    const res = await instance.get<ResponseProductStandardPagination>(
       `/folder/${folder_id}?${query}`,
     );
     if (callback) {
@@ -120,8 +118,8 @@ export const getProductsStandardByFolderService = async (
 export const getProductsStandardFromMultipleInventories = async (
   inventories_id: string[] | undefined,
   options?: OptionsPaginationResponse,
-  callback?: (data: productStandardPaginationResponse) => void,
-): Promise<productStandardPaginationResponse> => {
+  callback?: (data: ResponseProductStandardPagination) => void,
+): Promise<ResponseProductStandardPagination> => {
   const query = queryString([
     { name: 'select', value: options?.select?.join(',') || undefined },
     { name: 'lang', value: options?.language || 'en' },
@@ -134,7 +132,7 @@ export const getProductsStandardFromMultipleInventories = async (
   ]);
 
   try {
-    const res = await instance.get<productStandardPaginationResponse>(
+    const res = await instance.get<ResponseProductStandardPagination>(
       `/multipleInventories?${query}`,
     );
     if (callback) {
@@ -151,10 +149,10 @@ export const getProductsStandardFromMultipleInventories = async (
 
 export const updateProductStandardService = async (
   product_id: string,
-  product: EditProductStandardType,
+  product: UpdateProductStandard,
 
   options?: OptionsDocumentResponse,
-  callback?: (data: productStandardDocumentResponse) => void,
+  callback?: (data: ResponseProductStandard) => void,
 ): Promise<void> => {
   const query = queryString([
     { name: 'select', value: options?.select?.join(',') || undefined },
@@ -198,11 +196,9 @@ export const updateProductStandardService = async (
     form.append('temporary_discount', JSON.stringify(temporary_discount));
   }
 
-  const promise = instance.put<productStandardDocumentResponse>(
-    `/product/${product_id}${query}`,
-    form,
-    { headers: { 'Content-Type': 'multipart/form-data' } },
-  );
+  const promise = instance.put<ResponseProductStandard>(`/product/${product_id}${query}`, form, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
 
   toast.promise(promise, {
     loading: 'Updating Product Standard',
@@ -224,14 +220,14 @@ export const updateProductStandardService = async (
 export const deleteProductStandardService = async (
   product_id: string,
   options?: OptionsDocumentResponse,
-  callback?: (data: productStandardDocumentResponse) => void,
+  callback?: (data: ResponseProductStandard) => void,
 ): Promise<void> => {
   const query = queryString([
     { name: 'select', value: options?.select?.join(',') || undefined },
     { name: 'lang', value: options?.language || 'en' },
     { name: 'response_type', value: options?.response_type || 'message' },
   ]);
-  toast.promise(instance.delete<productStandardDocumentResponse>(`/${product_id}${query}`), {
+  toast.promise(instance.delete<ResponseProductStandard>(`/${product_id}${query}`), {
     loading: 'Deleting Product, Please Wait...',
     success(res) {
       if (callback) {
@@ -251,7 +247,7 @@ export const deleteProductStandardService = async (
 export const getProductStandardService = async (
   product_id: string,
   options?: OptionsDocumentResponse,
-): Promise<productStandardDocumentResponse> => {
+): Promise<ResponseProductStandard> => {
   const query = queryString([
     { name: 'select', value: options?.select?.join(',') || undefined },
     { name: 'lang', value: options?.language || 'en' },
@@ -259,9 +255,7 @@ export const getProductStandardService = async (
   ]);
 
   try {
-    const res = await instance.get<productStandardDocumentResponse>(
-      `/product/${product_id}${query}`,
-    );
+    const res = await instance.get<ResponseProductStandard>(`/product/${product_id}${query}`);
     return res.data;
   } catch (error: any) {
     return error.response.data;

@@ -1,9 +1,6 @@
 import { ResponseDataDocument, ResponseDataPagination } from '../api-response';
-import {
-  DocumentPaginationProductStandardResponse,
-  DocumentProductStandardResponse,
-} from './entity';
+import { EntityProductStandard, EntityPaginationProductStandard } from './entity';
 
-export type productStandardDocumentResponse = ResponseDataDocument<DocumentProductStandardResponse>;
-export type productStandardPaginationResponse =
-  ResponseDataPagination<DocumentPaginationProductStandardResponse>;
+export type ResponseProductStandard = ResponseDataDocument<EntityProductStandard>;
+export type ResponseProductStandardPagination =
+  ResponseDataPagination<EntityPaginationProductStandard>;

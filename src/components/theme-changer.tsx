@@ -22,7 +22,6 @@ export function ThemeChanger() {
 
   return (
     <fieldset className="space-y-4">
-      <legend className="text-sm font-medium leading-none text-foreground">Choose a theme</legend>
       <RadioGroup
         className="flex gap-3"
         onValueChange={(e) => {

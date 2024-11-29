@@ -14,7 +14,7 @@ export enum ProductStandardStatus {
   DISCONTINUED = 'discontinued',
 }
 
-export interface ProductStandardEntity {
+export interface EntityProductStandard {
   mmid: string;
   name: string;
   category: string | null;
@@ -38,7 +38,7 @@ export interface ProductStandardEntity {
 }
 
 //Operations
-export interface CreateProductStandardType {
+export interface CreateProductStandard {
   name: string;
   initial_price: number;
   final_price: number;
@@ -63,7 +63,7 @@ export interface UpdatedMainImageProductStandard {
   type_action_image: 'remove' | 'upload';
 }
 
-export interface EditProductStandardType {
+export interface UpdateProductStandard {
   name: string;
   description: string;
   initial_price: number;
@@ -78,10 +78,8 @@ export interface EditProductStandardType {
   main_image?: UpdatedMainImageProductStandard;
 }
 
-export type DocumentProductStandardResponse = ProductStandardEntity;
-
-export type DocumentPaginationProductStandardResponse = Pick<
-  ProductStandardEntity,
+export type EntityPaginationProductStandard = Pick<
+  EntityProductStandard,
   | 'name'
   | 'category'
   | 'available_quantity'
@@ -99,6 +97,6 @@ export type DocumentPaginationProductStandardResponse = Pick<
   | 'low_stock_threshold'
 >;
 
-export interface ProductStandardPagination extends DocumentPaginationProductStandardResponse {}
+export interface ProductStandardPagination extends EntityPaginationProductStandard {}
 
-export interface ProductStandard extends ProductStandardEntity {}
+export interface ProductStandard extends EntityProductStandard {}
