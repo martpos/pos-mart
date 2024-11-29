@@ -58,7 +58,7 @@ export default async function RootLang({ children, params }: Readonly<Props>) {
         <TranslationsProvider namespaces={namespaces} locale={lang} resources={resources}>
           <ThemeProvider
             attribute="class"
-            defaultTheme="dark"
+            defaultTheme="system"
             enableSystem
             disableTransitionOnChange
           >

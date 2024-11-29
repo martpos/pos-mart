@@ -1,23 +1,30 @@
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { User } from 'lucide-react';
 import { LanguageChanger } from '@/components';
 import { ThemeChanger } from '@/components/theme-changer';
-export default function page() {
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import initTranslations from '@/i18n';
+import { User } from 'lucide-react';
+
+const namespaces = ['settings'];
+
+export default async function PageSettings({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  const { t } = await initTranslations(lang, namespaces);
+
   return (
     <div>
       <header className="flex max-sm:flex-col gap-5 justify-between w-full py-8">
         <div>
-          <h1>Settings</h1>
-          <p>Personalize settings app</p>
+          <h1>{t('header.title')}</h1>
+          <p>{t('header.subtitle')}</p>
         </div>
       </header>
       <div className="space-y-5">
         <Card>
           <CardHeader>
-            <CardTitle>Authenticate</CardTitle>
-            <CardDescription>You are logged in with your mart account</CardDescription>
+            <CardTitle>{t('cards.authenticate.title')}</CardTitle>
+            <CardDescription>{t('cards.authenticate.description')}</CardDescription>
           </CardHeader>
           <CardContent>
             <Alert>
@@ -29,8 +36,8 @@ export default function page() {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle>Language</CardTitle>
-            <CardDescription>Change the language of the app</CardDescription>
+            <CardTitle>{t('cards.language.title')}</CardTitle>
+            <CardDescription>{t('cards.language.description')}</CardDescription>
           </CardHeader>
           <CardContent>
             <LanguageChanger />
@@ -38,14 +45,22 @@ export default function page() {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle>Theme preferences</CardTitle>
-            <CardDescription>Change the theme of the app</CardDescription>
+            <CardTitle>{t('cards.theme.title')}</CardTitle>
+            <CardDescription>{t('cards.theme.description')}</CardDescription>
           </CardHeader>
           <CardContent>
             <ThemeChanger />
           </CardContent>
         </Card>
-        <Button>Log out</Button>
+        <Card>
+          <CardHeader>
+            <CardTitle>{t('cards.logout.title')}</CardTitle>
+            <CardDescription>{t('cards.logout.description')}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button>{t('cards.logout.button')}</Button>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );

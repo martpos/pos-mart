@@ -1,0 +1,25 @@
+{
+  "header": {
+    "title": "Settings",
+    "subtitle": "Manage your account settings and preferences"
+  },
+  "cards": {
+    "authenticate": {
+      "title": "Authenticate",
+      "description": "You are logged in with your mart account"
+    },
+    "language": {
+      "title": "Language",
+      "description": "Manage your language preferences"
+    },
+    "theme": {
+      "title": "Theme",
+      "description": "Manage your theme preferences"
+    },
+    "logout": {
+      "title": "Sign out of Mart POS",
+      "description": "Log out of your account",
+      "button": "Log out"
+    }
+  }
+}
