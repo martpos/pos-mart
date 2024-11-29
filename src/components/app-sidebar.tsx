@@ -25,6 +25,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  useSidebar,
 } from '@/components/ui/sidebar';
 import clsx from 'clsx';
 import Image from 'next/image';
@@ -83,29 +84,45 @@ const itemsMenu = [
 export function AppSidebar() {
   const { lang }: { lang: string } = useParams();
   const pathname = usePathname();
+  const { open } = useSidebar();
 
   return (
     <Sidebar collapsible="icon">
-      <SidebarHeader>
+      <SidebarHeader
+        className={clsx('trasition-all', {
+          'p-0': open,
+        })}
+      >
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton
               size="lg"
-              className="data-[state=open]:bg-sidebar-accent active:bg-transparent cursor-default hover:bg-transparent data-[state=open]:text-sidebar-accent-foreground"
+              className={clsx(
+                'data-[state=open]:bg-sidebar-accent rounded-none h-12 active:bg-transparent cursor-default -space-x-1 hover:bg-transparent data-[state=open]:text-sidebar-accent-foreground',
+                {
+                  'border-b': open,
+                },
+              )}
             >
               <div className="flex aspect-square size-8 items-center justify-center rounded-lg text-sidebar-primary-foreground">
                 <Image
-                  src={'/mart-logo-dark.svg'}
                   className="dark:invert"
+                  src={'/favicon.svg'}
                   alt="size-4"
-                  width={21}
-                  height={22}
+                  width={24}
+                  height={24}
                   priority
                 />
               </div>
               <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-semibold">Mart POS</span>
-                <span className="truncate text-xs">Admin</span>
+                <Image
+                  src={'/mart-pos-logotipo-ligth.svg'}
+                  alt="size-4"
+                  className="invert dark:invert-0"
+                  width={100}
+                  height={80}
+                  priority
+                />
               </div>
             </SidebarMenuButton>
           </SidebarMenuItem>

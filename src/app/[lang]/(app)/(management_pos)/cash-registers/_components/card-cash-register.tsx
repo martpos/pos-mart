@@ -16,9 +16,7 @@ export function CardCashRegister({ cash_register }: { cash_register: AdapterCash
     <Card className="w-full flex flex-col">
       <CardHeader className="flex-grow-0">
         <div className="flex items-center justify-between">
-          <CardTitle className="text-lg leading-5 font-bold line-clamp-2">
-            {cash_register.name}
-          </CardTitle>
+          <CardTitle className="line-clamp-2">{cash_register.name}</CardTitle>
           <Badge
             variant="outline"
             translate="no"

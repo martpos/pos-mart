@@ -19,7 +19,7 @@ export function CardInventory({ inventory }: { inventory: Inventory }) {
     <Card className="w-full flex flex-col">
       <CardHeader className="flex-grow-0">
         <div className="flex items-center justify-between">
-          <CardTitle className="text-lg leading-5 line-clamp-2">{inventory.name}</CardTitle>
+          <CardTitle className="line-clamp-2">{inventory.name}</CardTitle>
           <Badge
             translate="no"
             variant="outline"

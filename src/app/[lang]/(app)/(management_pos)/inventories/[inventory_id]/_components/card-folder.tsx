@@ -20,7 +20,7 @@ export function CardFolder({ folder }: { folder: Folder }) {
       className="flex transition-all cursor-pointer bg-card border-b last:border-b-0 group px-3 p-2 w-full text-ellipsis justify-between items-center"
     >
       <div className="flex relative gap-2 items-center">
-        <FolderIcon className="w-6 h-6 fill-folder-background stroke-folder-border stroke-[1px]" />
+        <FolderIcon className="w-6 h-6 fill-folder-background stroke-folder-border !stroke-[1px]" />
         <span className="font-medium m-o text-sm">{folder.name}</span>
       </div>
     </Link>

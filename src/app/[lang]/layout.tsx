@@ -5,13 +5,13 @@ import '@/config/env';
 import initTranslations from '@/i18n';
 import i18nConfig from '@/i18n-config';
 import { InterceptorsClient } from '@/interceptors-client';
-import { GeistSans } from 'geist/font/sans';
 import { dir } from 'i18next';
 import { Metadata } from 'next';
+import { Inter } from 'next/font/google';
 import { notFound } from 'next/navigation';
-import '../globals.css';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
 import { StrictMode } from 'react';
+import '../globals.css';
 
 export const metadata: Metadata = {
   title: 'Mart POS',
@@ -23,6 +23,8 @@ interface Props {
     lang: string;
   }>;
 }
+
+const inter = Inter({ subsets: ['latin'] });
 
 export function generateStaticParams() {
   return i18nConfig.locales.map((lang) => ({
@@ -50,7 +52,7 @@ export default async function RootLang({ children, params }: Readonly<Props>) {
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
       </head>
-      <body className={GeistSans.className}>
+      <body className={inter.className}>
         <InterceptorsClient />
         <Toaster />
         <TranslationsProvider namespaces={namespaces} locale={lang} resources={resources}>

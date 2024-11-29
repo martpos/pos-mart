@@ -58,9 +58,9 @@ export function HeaderFolder() {
     <div className="flex gap-5 w-full relative justify-between">
       <div className="flex gap-1 items-center w-[calc(100%-64px)]">
         {folder ? (
-          <FolderOpen className="min-w-9 w-9 h-9 stroke-folder-border stroke-[1px] fill-folder-background" />
+          <FolderOpen className="min-w-9 w-9 h-9 stroke-folder-border !stroke-[1px] fill-folder-background" />
         ) : (
-          <FolderClosed className="min-w-9 w-9 h-9 stroke-folder-border stroke-[1px] fill-folder-background" />
+          <FolderClosed className="min-w-9 w-9 h-9 stroke-folder-border !stroke-[1px] fill-folder-background" />
         )}
         <div className="flex flex-col w-full justify-center">
           {folder ? (
@@ -91,18 +91,20 @@ export function HeaderFolder() {
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction
-                onClick={() => {
-                  deleteFolder(folder_id, (res) => {
-                    if (res.code === 200 && res.data) {
-                      deleteLocalFolder(res.data.document.mmid);
-                      router.push(`/${lang}/inventories/${inventory_id}`);
-                    }
-                  });
-                }}
-              >
-                Yes, delete
-              </AlertDialogAction>
+              <Button asChild variant="destructive">
+                <AlertDialogAction
+                  onClick={() => {
+                    deleteFolder(folder_id, (res) => {
+                      if (res.code === 200 && res.data) {
+                        deleteLocalFolder(res.data.document.mmid);
+                        router.push(`/${lang}/inventories/${inventory_id}`);
+                      }
+                    });
+                  }}
+                >
+                  Yes, delete
+                </AlertDialogAction>
+              </Button>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
