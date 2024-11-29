@@ -16,7 +16,6 @@ export enum ProductStandardStatus {
 
 export interface ProductStandardEntity {
   mmid: string;
-  ref: string;
   name: string;
   category: string | null;
   initial_price: number;
@@ -99,3 +98,7 @@ export type DocumentPaginationProductStandardResponse = Pick<
   | 'main_image'
   | 'low_stock_threshold'
 >;
+
+export interface ProductStandardPagination extends DocumentPaginationProductStandardResponse {}
+
+export interface ProductStandard extends ProductStandardEntity {}
