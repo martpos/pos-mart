@@ -25,16 +25,28 @@ import { useCreateInventoryStore, useInventoriesStore } from '@/store';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
 
-const formSchema = z.object({
-  name: z.string().min(2, { message: 'Name is required' }).max(150, { message: '' }),
-  description: z.string().max(255, { message: '' }).optional(),
-});
 export function ButtonCreateInventory() {
   const { createInventory, isCreatingInventory } = useCreateInventoryStore();
+  const { t } = useTranslation();
   const [isOpenDialog, setIsOpenDialog] = useState(false);
   const { addLocalInventory } = useInventoriesStore();
+
+  const formSchema = z.object({
+    name: z
+      .string({
+        required_error: t('modal-create-inventory.input-name.zod-required'),
+      })
+      .min(2, { message: t('modal-create-inventory.input-name.zod-required') })
+      .max(120, { message: t('modal-create-inventory.input-name.zod-max') }),
+    description: z
+      .string()
+      .max(255, { message: t('modal-create-inventory.input-description.zod-max') })
+      .optional(),
+  });
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -62,12 +74,12 @@ export function ButtonCreateInventory() {
   return (
     <Dialog open={isOpenDialog} onOpenChange={setIsOpenDialog}>
       <DialogTrigger asChild>
-        <Button className="max-sm:w-full">Create Inventory</Button>
+        <Button className="max-sm:w-full">{t('inventories.button-create')}</Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Create Inventory</DialogTitle>
-          <DialogDescription>Create an inventory to manage your products</DialogDescription>
+          <DialogTitle>{t('modal-create-inventory.title')}</DialogTitle>
+          <DialogDescription>{t('modal-create-inventory.description')}</DialogDescription>
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5 w-full">
@@ -76,11 +88,16 @@ export function ButtonCreateInventory() {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Name</FormLabel>
+                  <FormLabel>{t('modal-create-inventory.input-name.label')}</FormLabel>
                   <FormControl>
-                    <Input placeholder="Name Inventory" {...field} />
+                    <Input
+                      placeholder={t('modal-create-inventory.input-name.placeholder')}
+                      {...field}
+                    />
                   </FormControl>
-                  <FormDescription>Name inventory is obligatory</FormDescription>
+                  <FormDescription>
+                    {t('modal-create-inventory.input-name.description')}
+                  </FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
@@ -90,11 +107,16 @@ export function ButtonCreateInventory() {
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Description</FormLabel>
+                  <FormLabel>{t('modal-create-inventory.input-description.label')}</FormLabel>
                   <FormControl>
-                    <Input placeholder="Description Inventory" {...field} />
+                    <Input
+                      placeholder={t('modal-create-inventory.input-description.placeholder')}
+                      {...field}
+                    />
                   </FormControl>
-                  <FormDescription>Opcional description inventory</FormDescription>
+                  <FormDescription>
+                    {t('modal-create-inventory.input-description.description')}
+                  </FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
@@ -107,11 +129,11 @@ export function ButtonCreateInventory() {
                     type="button"
                     variant="secondary"
                   >
-                    Cancel
+                    {t('modal-create-inventory.button-cancel')}
                   </Button>
                 </DialogClose>
                 <Button disabled={isCreatingInventory} type="submit">
-                  Create
+                  {t('modal-create-inventory.button-create')}
                 </Button>
               </div>
             </DialogFooter>

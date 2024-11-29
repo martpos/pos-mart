@@ -1,0 +1,36 @@
+{
+  "inventories": {
+    "title": "Inventories",
+    "description": "Manage your products",
+    "search-placeholder": "Search inventory...",
+    "search-no-maching": "No matching inventory was found for your search.",
+    "search-no-found": "No inventories found",
+    "search-no-more": "No more inventories",
+    "button-create": "Create Inventory"
+  },
+  "card-inventory": {
+    "button-manage": "Manage",
+    "info-description": "No Description",
+    "info-created_at": "Created At",
+    "info-updated_at": "Last Updated"
+  },
+  "modal-create-inventory": {
+    "title": "Create Inventory",
+    "description": "Create a new inventory",
+    "button-create": "Create",
+    "button-cancel": "Cancel",
+    "input-name": {
+      "label": "Name",
+      "placeholder": "Name Inventory",
+      "description": "Name is required",
+      "zod-required": "Name inventory is required",
+      "zod-max": "Name inventory is too long"
+    },
+    "input-description": {
+      "label": "Description",
+      "placeholder": "Description",
+      "description": "(Optional) Description",
+      "zod-max": "Description inventory is too long"
+    }
+  }
+}

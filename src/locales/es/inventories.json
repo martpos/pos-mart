@@ -1,0 +1,36 @@
+{
+  "inventories": {
+    "title": "Inventarios",
+    "description": "Administra tus inventarios",
+    "search-placeholder": "Buscar inventario...",
+    "search-no-maching": "No se encontraron coincidencias",
+    "search-no-found": "No se encontraron inventarios",
+    "search-no-more": "No hay más inventarios",
+    "button-create": "Crear Inventario"
+  },
+  "card-inventory": {
+    "button-manage": "Administrar",
+    "info-description": "Sin Descripción",
+    "info-created_at": "Creado el",
+    "info-updated_at": "Ultima Actualización"
+  },
+  "modal-create-inventory": {
+    "title": "Crear Inventario",
+    "description": "Crea un nuevo inventario",
+    "button-create": "Crear",
+    "button-cancel": "Cancelar",
+    "input-name": {
+      "label": "Nombre",
+      "placeholder": "Nombre del Inventario",
+      "description": "Nombre es requerido",
+      "zod-required": "Nombre del inventario es requerido",
+      "zod-max": "Nombre del inventario es demasiado largo"
+    },
+    "input-description": {
+      "label": "Descripción",
+      "placeholder": "Descripción del Inventario",
+      "description": "(Opcional) Descripción",
+      "zod-max": "Descripción del inventario es demasiado larga"
+    }
+  }
+}

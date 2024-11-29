@@ -7,6 +7,7 @@ import { CardInventory } from './card-inventory';
 import { useSearchParams } from 'next/navigation';
 import { Inventory } from '@/models/services';
 import { CardInventorySkeleton } from './card-inventory-skeleton';
+import { useTranslation } from 'react-i18next';
 
 export function ListInventories() {
   const { isLoadingInventories, getInventories, paginationInventories } = useInventoriesStore();
@@ -15,6 +16,7 @@ export function ListInventories() {
   const [filteredInventories, setFilteredInventories] = useState<Inventory[] | undefined>(
     undefined,
   );
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (!paginationInventories) {
@@ -51,7 +53,7 @@ export function ListInventories() {
   if (search && !filteredInventories.length) {
     return (
       <div className="w-full h-[300px] flex items-center justify-center border rounded-md bg-card text-sm text-muted-foreground">
-        No matching inventory was found for your search.
+        {t('inventories.search-no-maching')}
       </div>
     );
   }
@@ -59,7 +61,7 @@ export function ListInventories() {
   if (paginationInventories.total_items === 0) {
     return (
       <div className="w-full h-[300px] flex items-center justify-center border rounded-md bg-card text-sm text-muted-foreground">
-        No inventories found
+        {t('inventories.search-no-found')}
       </div>
     );
   }
@@ -67,7 +69,7 @@ export function ListInventories() {
   if (paginationInventories.docs.length === 0) {
     return (
       <div className="w-full h-[300px] flex items-center justify-center border rounded-md bg-card text-sm text-muted-foreground">
-        No more inventories
+        {t('inventories.search-no-more')}
       </div>
     );
   }

@@ -8,10 +8,12 @@ import { useQueryState } from 'nuqs';
 import { useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import clsx from 'clsx';
+import { useTranslation } from 'react-i18next';
 
 export function ExplorerInventory() {
   const [search, setSearch] = useQueryState('search');
   const searchRef = useRef<HTMLInputElement>(null);
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (search?.length === 0 && search !== null) {
@@ -30,7 +32,7 @@ export function ExplorerInventory() {
             setSearch(e.target.value);
           }}
           type="text"
-          placeholder="Search inventories..."
+          placeholder={t('inventories.search-placeholder')}
           className={clsx('pl-10 bg-card', {
             'pr-10': search !== '' || search !== null,
           })}

@@ -1,19 +1,22 @@
 'use client';
 
 import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, Calendar, Info, ListChecks } from 'lucide-react';
-import { format } from 'date-fns';
 import { Button } from '@/components/ui/button';
-import { useParams } from 'next/navigation';
-import Link from 'next/link';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Inventory } from '@/models/services';
 import { useFoldersStore, useInventoryStore } from '@/store';
+import { getLocaleFormat } from '@/utilities';
+import { format } from 'date-fns';
+import { ArrowRight, Calendar, Info, ListChecks } from 'lucide-react';
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
+import { useTranslation } from 'react-i18next';
 
 export function CardInventory({ inventory }: { inventory: Inventory }) {
   const { lang }: { lang: string } = useParams();
   const { setInventory, last_inventory_id } = useInventoryStore();
   const { resetFolders } = useFoldersStore();
+  const { t } = useTranslation();
 
   return (
     <Card className="w-full flex flex-col">
@@ -34,19 +37,25 @@ export function CardInventory({ inventory }: { inventory: Inventory }) {
           <div className="flex items-start space-x-2 text-sm">
             <Info className="h-4 w-4 mt-0.5 flex-shrink-0" />
             <span className="text-muted-foreground break-all text-sm line-clamp-2">
-              {inventory.description || 'No Description'}
+              {inventory.description || t('card-inventory.info-description')}
             </span>
           </div>
           <div className="flex items-center space-x-2 text-sm">
             <Calendar className="h-4 w-4 flex-shrink-0" />
             <span className="text-muted-foreground">
-              Created At {format(new Date(inventory.created_at), "d 'de' MMMM 'de' yyyy")}
+              {t('card-inventory.info-created_at')}:{' '}
+              {format(new Date(inventory.created_at), 'd  MMM Y', {
+                locale: getLocaleFormat(lang),
+              })}
             </span>
           </div>
           <div className="flex items-center space-x-2 text-sm">
             <ListChecks className="h-4 w-4 flex-shrink-0" />
             <span className="text-muted-foreground">
-              Last Updated: {format(new Date(inventory.updated_at), "d 'de' MMMM 'de' yyyy")}
+              {t('card-inventory.info-updated_at')}:{' '}
+              {format(new Date(inventory.updated_at), 'd  MMM Y', {
+                locale: getLocaleFormat(lang),
+              })}
             </span>
           </div>
         </div>
@@ -62,7 +71,7 @@ export function CardInventory({ inventory }: { inventory: Inventory }) {
             }}
             href={`/${lang}/inventories/${inventory.mmid}`}
           >
-            Manage
+            {t('card-inventory.button-manage')}
             <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
         </Button>
