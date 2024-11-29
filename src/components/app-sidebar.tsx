@@ -26,6 +26,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
+  SidebarRail,
 } from '@/components/ui/sidebar';
 import clsx from 'clsx';
 import Image from 'next/image';
@@ -41,50 +42,54 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from './ui/dropdown-menu';
+import { useTranslation } from 'react-i18next';
+import { TFunction } from 'i18next';
 
-// Menu items.
-const itemsMenu = [
-  {
-    title: 'POS',
-    url: '/pos',
-    icon: Home,
-  },
-  {
-    title: 'Dashboard',
-    url: '/dashboard',
-    icon: LayoutDashboard,
-  },
-  {
-    title: 'Inventories',
-    url: '/inventories',
-    icon: Box,
-  },
-  {
-    title: 'Cash Registers',
-    url: '/cash-registers',
-    icon: Monitor,
-  },
-  {
-    title: 'My Business',
-    url: '/my-business',
-    icon: Building,
-  },
-  {
-    title: 'Plan',
-    url: '/plan',
-    icon: CreditCard,
-  },
-  {
-    title: 'Settings',
-    url: '/settings',
-    icon: Settings,
-  },
-];
+function itemsMenuGroupApp(t: TFunction<'translation', undefined>) {
+  return [
+    {
+      title: t('sidebar.content.app.pos'),
+      url: '/pos',
+      icon: Home,
+    },
+    {
+      title: t('sidebar.content.app.dashboard'),
+      url: '/dashboard',
+      icon: LayoutDashboard,
+    },
+    {
+      title: t('sidebar.content.app.inventories'),
+      url: '/inventories',
+      icon: Box,
+    },
+    {
+      title: t('sidebar.content.app.cash-registers'),
+      url: '/cash-registers',
+      icon: Monitor,
+    },
+    {
+      title: t('sidebar.content.app.my-business'),
+      url: '/my-business',
+      icon: Building,
+    },
+    {
+      title: t('sidebar.content.app.plan'),
+      url: '/plan',
+      icon: CreditCard,
+    },
+    {
+      title: t('sidebar.content.app.settings'),
+      url: '/settings',
+      icon: Settings,
+    },
+  ];
+}
 
 export function AppSidebar() {
   const { lang }: { lang: string } = useParams();
   const pathname = usePathname();
   const { open } = useSidebar();
+  const { t } = useTranslation();
 
   return (
     <Sidebar collapsible="icon">
@@ -130,10 +135,10 @@ export function AppSidebar() {
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>APP</SidebarGroupLabel>
+          <SidebarGroupLabel>{t('sidebar.content.app.title')}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {itemsMenu.map((item) => {
+              {itemsMenuGroupApp(t).map((item) => {
                 const isActive = `/${lang}${item.url}` === pathname;
 
                 return (
@@ -154,6 +159,16 @@ export function AppSidebar() {
                 );
               })}
             </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+        <SidebarGroup>
+          <SidebarGroupLabel>{t('sidebar.content.recent-activity.title')}</SidebarGroupLabel>
+          <SidebarGroupContent>
+            {open && (
+              <span className="text-xs border border-dashed rounded-md flex items-center justify-center px-5 text-muted-foreground  text-center w-full h-[60px]">
+                {t('sidebar.content.recent-activity.message')}
+              </span>
+            )}
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
@@ -199,30 +214,31 @@ export function AppSidebar() {
                 <DropdownMenuGroup>
                   <DropdownMenuItem>
                     <Sparkles />
-                    Upgrade to Pro
+                    {t('sidebar.footer.upgrade-to-pro')}
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
                   <DropdownMenuItem>
                     <BadgeCheck />
-                    My Account
+                    {t('sidebar.footer.my-account')}
                   </DropdownMenuItem>
                   <DropdownMenuItem>
                     <CreditCard />
-                    Plan Usage
+                    {t('sidebar.footer.plan-usage')}
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem>
                   <LogOut />
-                  Log out
+                  {t('sidebar.footer.log-out')}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
+      <SidebarRail title={t('sidebar.rail.title')} />
     </Sidebar>
   );
 }

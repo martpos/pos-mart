@@ -1,0 +1,34 @@
+{
+  "sidebar": {
+    "insed": {
+      "breadcrumb": {
+        "app": "App"
+      }
+    },
+    "content": {
+      "app": {
+        "title": "APP",
+        "pos": "POS",
+        "dashboard": "Panel de control",
+        "inventories": "Inventarios",
+        "cash-registers": "Cajas registradoras",
+        "my-business": "Mi negocio",
+        "plan": "Plan",
+        "settings": "Configuración"
+      },
+      "recent-activity": {
+        "title": "ACTIVIDAD RECENTE",
+        "message": "¡No hay actividad reciente!"
+      }
+    },
+    "footer": {
+      "my-account": "Mi cuenta",
+      "plan-usage": "Plan de uso",
+      "upgrade-to-pro": "Actualizar a Pro",
+      "log-out": "Cerrar sesión"
+    },
+    "rail": {
+      "title": "Ocultar barra lateral"
+    }
+  }
+}
