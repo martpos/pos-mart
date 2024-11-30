@@ -14,9 +14,11 @@ import {
 } from '@/components/ui/select';
 import { useFolderProductsStandardStore } from '@/store/products-standard';
 import { ColumnFiltersState, Table } from '@tanstack/react-table';
-import { Search } from 'lucide-react';
-import { useParams } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import clsx from 'clsx';
+import { Search, X } from 'lucide-react';
+import { useParams, useSearchParams } from 'next/navigation';
+import { useQueryState } from 'nuqs';
+import { useEffect, useRef } from 'react';
 
 export function TableNavProductsStandard<TData>({
   table,
@@ -29,21 +31,31 @@ export function TableNavProductsStandard<TData>({
     useFolderProductsStandardStore();
   const searchRef = useRef<HTMLInputElement>(null);
   const { folder_id }: { folder_id: string } = useParams();
-  const [searchValue, setSearchValue] = useState<string>('');
+  const [search, setSearch] = useQueryState('search');
+  const searchParams = useSearchParams();
+  const page = Number(searchParams.get('page')) || 1;
 
   useEffect(() => {
-    if (table.getFilteredRowModel().rows.length === 0) {
+    if (search?.length === 0 && search !== null) {
+      setSearch(null);
+    }
+  }, [search]);
+
+  useEffect(() => {
+    if (search && table.getFilteredRowModel().rows.length === 0) {
       getFolderProductsStandard(folder_id, {
         search: searchRef.current?.value || '',
       });
     }
-  }, [columnFilters]);
+  }, [search, columnFilters]);
 
   useEffect(() => {
-    if (searchValue === '') {
-      refreshFolderProductsStandard(folder_id);
+    if (search?.length === 0 && search !== null) {
+      refreshFolderProductsStandard(folder_id, { page });
+      setSearch(null);
     }
-  }, [searchValue]);
+    table.getColumn('name')?.setFilterValue(search);
+  }, [search]);
 
   return (
     <div className="grid grid-cols-2 md:grid-cols-7 gap-3">
@@ -68,15 +80,34 @@ export function TableNavProductsStandard<TData>({
         <Search className="absolute w-5 h-5 left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground" />
         <Input
           ref={searchRef}
-          value={(table.getColumn('name')?.getFilterValue() as string) ?? ''}
+          value={search || ''}
           onChange={(event) => {
-            table.getColumn('name')?.setFilterValue(event.target.value);
-            setSearchValue(event.target.value);
+            setSearch(event.target.value);
           }}
           type="text"
           placeholder="Search..."
-          className="pl-10 bg-card w-full"
+          className={clsx('pl-10 bg-card w-full', {
+            'pr-10': search !== '' || search !== null,
+          })}
         />
+        {search && search?.length > 0 && (
+          <Button
+            size="icon"
+            className="h-7 w-7 flex items-center justify-center absolute cursor-pointer right-2 top-1/2 transform -translate-y-1/2 text-muted-foreground"
+            variant="ghost"
+            onClick={() => {
+              getFolderProductsStandard(folder_id, {
+                page,
+              });
+              setSearch(null);
+              if (searchRef.current) {
+                searchRef.current.focus();
+              }
+            }}
+          >
+            <X />
+          </Button>
+        )}
       </div>
       <Button className="flex gap-1 md:col-span-2 xl:col-span-1 items-center">
         Create Product

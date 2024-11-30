@@ -3,11 +3,24 @@
 import { Button } from '@/components/ui/button';
 import { useFolderProductsStandardStore } from '@/store/products-standard';
 import { useParams } from 'next/navigation';
+import { useQueryState } from 'nuqs';
 
 export function TablePaginationProductsStandard() {
-  const { nextPageProductsStandard, paginationFolderProductsStandard, prevPageProductsStandard } =
-    useFolderProductsStandardStore();
+  const {
+    nextPageProductsStandard,
+    paginationFolderProductsStandard,
+    prevPageProductsStandard,
+    getFolderProductsStandard,
+    dataFolderProductsStandard,
+  } = useFolderProductsStandardStore();
   const { folder_id }: { folder_id: string } = useParams();
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const [page, setPage] = useQueryState('page');
+
+  const nextPage = (paginationFolderProductsStandard?.current_page || 1) + 1;
+  const prevPage = (paginationFolderProductsStandard?.current_page || 1) - 1;
+
+  console.log(dataFolderProductsStandard);
 
   return (
     <div className="flex items-center justify-end space-x-2">
@@ -15,24 +28,58 @@ export function TablePaginationProductsStandard() {
         Page {paginationFolderProductsStandard?.current_page || 1} of{' '}
         {paginationFolderProductsStandard?.total_page || 1}
       </div>
-      <div className="space-x-2">
+      {dataFolderProductsStandard?.code === 404 ? (
         <Button
           variant="outline"
           size="sm"
-          onClick={() => prevPageProductsStandard(folder_id)}
-          disabled={!paginationFolderProductsStandard?.canPrevPage}
+          onClick={() => {
+            getFolderProductsStandard(folder_id, {
+              page: 1,
+            });
+            setPage('1');
+          }}
         >
-          Previous
+          Go Page 1
         </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => nextPageProductsStandard(folder_id)}
-          disabled={!paginationFolderProductsStandard?.canNextPage}
-        >
-          Next
-        </Button>
-      </div>
+      ) : (
+        <div className="space-x-2">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              getFolderProductsStandard(folder_id, {
+                page: 1,
+              });
+              setPage('1');
+            }}
+            disabled={paginationFolderProductsStandard?.current_page === 1}
+          >
+            Go Page 1
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              prevPageProductsStandard(folder_id);
+              setPage(prevPage.toString());
+            }}
+            disabled={!paginationFolderProductsStandard?.canPrevPage}
+          >
+            Previous
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              nextPageProductsStandard(folder_id);
+              setPage(nextPage.toString());
+            }}
+            disabled={!paginationFolderProductsStandard?.canNextPage}
+          >
+            Next
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

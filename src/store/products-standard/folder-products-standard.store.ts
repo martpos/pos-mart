@@ -16,6 +16,7 @@ type State = {
   paginationFolderProductsStandard: Pagination<ProductStandardPagination> | undefined;
   isLoadingFolderProductsStandard: boolean;
   isSearchProductsStandard: boolean;
+  dataFolderProductsStandard: ResponseProductStandardPagination | undefined;
 };
 
 type Actions = {
@@ -42,6 +43,7 @@ const initialState: State = {
   isLoadingFolderProductsStandard: true,
   paginationFolderProductsStandard: undefined,
   isSearchProductsStandard: false,
+  dataFolderProductsStandard: undefined,
 };
 
 export const useFolderProductsStandardStore = create<State & Actions>((set, get) => ({
@@ -59,6 +61,7 @@ export const useFolderProductsStandardStore = create<State & Actions>((set, get)
         paginationFolderProductsStandard: res.data.pagination,
         isLoadingFolderProductsStandard: false,
         isSearchProductsStandard: false,
+        dataFolderProductsStandard: res,
       });
       return;
     }
@@ -67,6 +70,7 @@ export const useFolderProductsStandardStore = create<State & Actions>((set, get)
       paginationFolderProductsStandard: DEFAULT_PAGINATION,
       isLoadingFolderProductsStandard: false,
       isSearchProductsStandard: false,
+      dataFolderProductsStandard: res,
     });
   },
   async refreshFolderProductsStandard(folder_id, options, callback) {
@@ -75,12 +79,14 @@ export const useFolderProductsStandardStore = create<State & Actions>((set, get)
       set({
         folderProductsStandard: res.data.pagination?.docs || [],
         paginationFolderProductsStandard: res.data.pagination,
+        dataFolderProductsStandard: res,
       });
       return;
     }
     set({
       folderProductsStandard: [],
       paginationFolderProductsStandard: DEFAULT_PAGINATION,
+      dataFolderProductsStandard: res,
     });
   },
   updateLocalFolderProductsStandard(data, product_standard_id) {
