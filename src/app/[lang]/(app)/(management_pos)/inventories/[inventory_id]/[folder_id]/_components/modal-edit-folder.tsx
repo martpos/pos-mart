@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -23,7 +24,7 @@ import { Input } from '@/components/ui/input';
 import { useFoldersStore, useFolderStore, useUpdateFolderStore } from '@/store';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useParams } from 'next/navigation';
-import { Dispatch, SetStateAction } from 'react';
+import { Dispatch, SetStateAction, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
@@ -82,6 +83,15 @@ export function ModalUpdateFolder({
       },
     );
   }
+
+  useEffect(() => {
+    if (folder) {
+      form.reset({
+        name: folder?.name || '',
+        description: folder?.description || '',
+      });
+    }
+  }, [folder]);
 
   return (
     <Dialog open={isOpenDialog} onOpenChange={setIsOpenDialog}>
