@@ -2,17 +2,23 @@
 
 import { Folder } from '@/models/services';
 import { useFolderStore } from '@/store';
+import { useFolderProductsStandardStore } from '@/store/products-standard';
 import { FolderIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 
 export function CardFolder({ folder }: { folder: Folder }) {
-  const { inventory_id, lang }: { inventory_id: string; lang: string } = useParams();
-  const { setFolder } = useFolderStore();
+  const { inventory_id, lang }: { inventory_id: string; lang: string; folder_id: string } =
+    useParams();
+  const { setFolder, last_folder_id } = useFolderStore();
+  const { resetFolderProductsStandard } = useFolderProductsStandardStore();
 
   return (
     <Link
       onClick={() => {
+        if (last_folder_id !== folder.mmid) {
+          resetFolderProductsStandard();
+        }
         setFolder(folder);
       }}
       scroll={false}
