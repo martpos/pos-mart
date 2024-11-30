@@ -10,6 +10,8 @@ import { queryString } from '@/utilities';
 import { toast } from 'sonner';
 import { instanceGateway as instance } from './instances';
 
+const BASE_URL = '/inv/product-standards';
+
 export const createProductStandardService = async (
   product: CreateProductStandard,
   options?: OptionsDocumentResponse,
@@ -61,7 +63,7 @@ export const createProductStandardService = async (
     });
   }
 
-  const promise = instance.post<ResponseProductStandard>(`/${query}`, form, {
+  const promise = instance.post<ResponseProductStandard>(`${BASE_URL}/${query}`, form, {
     headers: {
       'Content-Type': 'multipart/form-data',
     },
@@ -101,12 +103,14 @@ export const getProductsStandardByFolderService = async (
 
   try {
     const res = await instance.get<ResponseProductStandardPagination>(
-      `/folder/${folder_id}?${query}`,
+      `${BASE_URL}/folder/${folder_id}?${query}`,
     );
     if (callback) {
       callback(res?.data);
     }
-    return res?.data;
+    return {
+      ...res?.data,
+    };
   } catch (err: any) {
     if (callback) {
       callback(err?.response?.data);
@@ -133,7 +137,7 @@ export const getProductsStandardFromMultipleInventories = async (
 
   try {
     const res = await instance.get<ResponseProductStandardPagination>(
-      `/multipleInventories?${query}`,
+      `${BASE_URL}/multipleInventories?${query}`,
     );
     if (callback) {
       callback(res?.data);
@@ -196,9 +200,13 @@ export const updateProductStandardService = async (
     form.append('temporary_discount', JSON.stringify(temporary_discount));
   }
 
-  const promise = instance.put<ResponseProductStandard>(`/product/${product_id}${query}`, form, {
-    headers: { 'Content-Type': 'multipart/form-data' },
-  });
+  const promise = instance.put<ResponseProductStandard>(
+    `${BASE_URL}/product/${product_id}${query}`,
+    form,
+    {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    },
+  );
 
   toast.promise(promise, {
     loading: 'Updating Product Standard',
@@ -227,7 +235,7 @@ export const deleteProductStandardService = async (
     { name: 'lang', value: options?.language || 'en' },
     { name: 'response_type', value: options?.response_type || 'message' },
   ]);
-  toast.promise(instance.delete<ResponseProductStandard>(`/${product_id}${query}`), {
+  toast.promise(instance.delete<ResponseProductStandard>(`${BASE_URL}/${product_id}${query}`), {
     loading: 'Deleting Product, Please Wait...',
     success(res) {
       if (callback) {
@@ -255,7 +263,9 @@ export const getProductStandardService = async (
   ]);
 
   try {
-    const res = await instance.get<ResponseProductStandard>(`/product/${product_id}${query}`);
+    const res = await instance.get<ResponseProductStandard>(
+      `${BASE_URL}/product/${product_id}${query}`,
+    );
     return res.data;
   } catch (error: any) {
     return error.response.data;

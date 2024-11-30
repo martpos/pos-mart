@@ -7,5 +7,5 @@ export const DEFAULT_PAGINATION: Pagination = {
   current_page: 1,
   limit: 10,
   total_items: 0,
-  total_page: 0,
+  total_page: 1,
 };
