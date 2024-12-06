@@ -19,7 +19,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { TableNavProductsStandard } from './table-nav.-products-standatd';
+import { TableNavProductsStandard } from './table-nav-products-standatd';
 import { TablePaginationProductsStandard } from './table-pagination-products-satndard';
 import { useFolderProductsStandardStore } from '@/store/products-standard';
 import { TableSkeleton } from '@/components/table-skeleton';

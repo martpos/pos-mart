@@ -18,7 +18,10 @@ import clsx from 'clsx';
 import { Search, X } from 'lucide-react';
 import { useParams, useSearchParams } from 'next/navigation';
 import { useQueryState } from 'nuqs';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { DialogCreateProductStandard } from './dialog-create-product-standar';
+import { DrawerCreateProductStandard } from './drawer-create-product-standard';
+import { useWindowSize } from 'usehooks-ts';
 
 export function TableNavProductsStandard<TData>({
   table,
@@ -31,9 +34,11 @@ export function TableNavProductsStandard<TData>({
     useFolderProductsStandardStore();
   const searchRef = useRef<HTMLInputElement>(null);
   const { folder_id }: { folder_id: string } = useParams();
+  const [isOpenDialogCreatePS, setIsOpenDialogCreatePS] = useState(false);
   const [search, setSearch] = useQueryState('search');
   const searchParams = useSearchParams();
   const page = Number(searchParams.get('page')) || 1;
+  const { width } = useWindowSize();
 
   useEffect(() => {
     if (search?.length === 0 && search !== null) {
@@ -109,9 +114,17 @@ export function TableNavProductsStandard<TData>({
           </Button>
         )}
       </div>
-      <Button className="flex gap-1 md:col-span-2 xl:col-span-1 items-center">
-        Create Product
-      </Button>
+      {width > 768 ? (
+        <DialogCreateProductStandard
+          isOpenDialog={isOpenDialogCreatePS}
+          setIsOpenDialog={setIsOpenDialogCreatePS}
+        />
+      ) : (
+        <DrawerCreateProductStandard
+          isOpenDrawer={isOpenDialogCreatePS}
+          setIsOpenDrawer={setIsOpenDialogCreatePS}
+        />
+      )}
     </div>
   );
 }

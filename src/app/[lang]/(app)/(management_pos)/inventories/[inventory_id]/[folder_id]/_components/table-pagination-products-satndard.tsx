@@ -14,19 +14,21 @@ export function TablePaginationProductsStandard() {
     dataFolderProductsStandard,
   } = useFolderProductsStandardStore();
   const { folder_id }: { folder_id: string } = useParams();
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [page, setPage] = useQueryState('page');
 
   const nextPage = (paginationFolderProductsStandard?.current_page || 1) + 1;
   const prevPage = (paginationFolderProductsStandard?.current_page || 1) - 1;
 
-  console.log(dataFolderProductsStandard);
+  const pageNotFound = page || 1;
 
   return (
     <div className="flex items-center justify-end space-x-2">
       <div className="flex-1 text-sm text-muted-foreground">
-        Page {paginationFolderProductsStandard?.current_page || 1} of{' '}
-        {paginationFolderProductsStandard?.total_page || 1}
+        Page{' '}
+        {paginationFolderProductsStandard?.current_page === 0
+          ? pageNotFound
+          : paginationFolderProductsStandard?.current_page}{' '}
+        of {paginationFolderProductsStandard?.total_page || 1}
       </div>
       {dataFolderProductsStandard?.code === 404 ? (
         <Button
