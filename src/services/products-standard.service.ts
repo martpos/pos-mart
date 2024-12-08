@@ -34,7 +34,6 @@ export const createProductStandardService = async (
   form.append('additional_fees', product.additional_fees.toString());
   form.append('folder_id', product.folder_id);
   form.append('inventory_id', product.inventory_id);
-  form.append('account_id', product.account_id);
 
   if (product.description !== undefined && product.description !== null) {
     form.append('description', product.description);
@@ -65,7 +64,7 @@ export const createProductStandardService = async (
 
   const promise = instance.post<ResponseProductStandard>(`${BASE_URL}/${query}`, form, {
     headers: {
-      'Content-Type': 'multipart/form-data',
+      'content-Type': 'multipart/form-data',
     },
   });
 
