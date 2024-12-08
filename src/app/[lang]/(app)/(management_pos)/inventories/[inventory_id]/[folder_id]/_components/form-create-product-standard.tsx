@@ -1,5 +1,6 @@
 'use client';
 
+import { CropImageModal } from '@/components';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -15,8 +16,10 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Textarea } from '@/components/ui/textarea';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { useCharacterLimit } from '@/hooks/use-character-limit';
 import { useImageUpload } from '@/hooks/use-image-upload';
+import { getImageFile } from '@/utilities';
 import { yupResolver } from '@hookform/resolvers/yup';
 import clsx from 'clsx';
 import { format } from 'date-fns';
@@ -27,68 +30,24 @@ import {
   CircleCheck,
   DollarSign,
   ImageIcon,
+  Info,
   Pencil,
   Percent,
   Tag,
-  X,
 } from 'lucide-react';
 import Image from 'next/image';
 import { ChangeEvent, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
-
-const formStandardSchema = yup.object().shape({
-  name: yup.string().required('Name is required'),
-  category: yup.string().optional(),
-  initial_price: yup
-    .number()
-    .transform((value) => (isNaN(value) ? 0 : value))
-    .min(0.01, 'Initial price must be greater than zero')
-    .required('Initial price is required'),
-  iva: yup
-    .number()
-    .transform((value) => (isNaN(value) ? 0 : value))
-    .min(0, 'IVA must be at least 0%')
-    .max(100, 'IVA cannot exceed 100%'),
-  final_price: yup
-    .number()
-    .transform((value) => (isNaN(value) ? 0 : value))
-    .min(0.01, 'Final price must be greater than zero')
-    .required('Final price is required')
-    .test(
-      'is-greater-than-initial',
-      'Final price must be greater than the initial price',
-      function (value) {
-        const { initial_price } = this.parent;
-        return value >= initial_price;
-      },
-    ),
-  available_quantity: yup
-    .number()
-    .transform((value) => (isNaN(value) ? 0 : value))
-    .min(1, 'Available quantity must be at least 1')
-    .required('Available quantity is required'),
-  low_stock_threshold: yup
-    .number()
-    .transform((value) => (isNaN(value) ? 0 : value))
-    .min(1, 'Low stock has to be greater than 1')
-    .required('Low stock is required'),
-  barcode: yup.string().required('Barcode is required').max(215, 'Barcode must be 215 characters'),
-  description: yup.string().optional().max(180, 'Description must be 180 characters'),
-  discount_amount: yup
-    .number()
-    .transform((value) => (isNaN(value) ? 0 : value))
-    .positive('Discount amount must be greater than 0')
-    .when('$hasDiscount', (hasDiscount, schema) => {
-      return hasDiscount
-        ? schema.required('Discount amount is required when discount is applied')
-        : schema.optional();
-    }),
-});
+import { createProductStandardYupSchema } from '../schemas';
+import { createProductStandardService } from '@/services';
+import { useParams } from 'next/navigation';
+import { useFolderProductsStandardStore } from '@/store/products-standard';
 
 export function FormCreateProductStandard() {
   const [expirationDate, setExpirationDate] = useState<Date | undefined>(new Date());
   const [hasDiscount, setHasDiscount] = useState(false);
+  const [croppedImage, setCroppedImage] = useState<string | null>(null);
   const {
     previewUrl,
     fileInputRef,
@@ -99,26 +58,70 @@ export function FormCreateProductStandard() {
   } = useImageUpload();
   const maxLength = 180;
   const { characterCount, handleChange, maxLength: limit } = useCharacterLimit({ maxLength });
+  const { folder_id, inventory_id }: { folder_id: string; inventory_id: string } = useParams();
+  const { refreshFolderProductsStandard } = useFolderProductsStandardStore();
 
-  const form = useForm<yup.InferType<typeof formStandardSchema>>({
-    resolver: yupResolver(formStandardSchema),
+  const form = useForm<yup.InferType<typeof createProductStandardYupSchema>>({
+    resolver: yupResolver(createProductStandardYupSchema),
     context: { hasDiscount },
     defaultValues: {
       name: '',
       category: '',
-      initial_price: undefined,
-      iva: undefined,
-      final_price: undefined,
-      available_quantity: undefined,
-      low_stock_threshold: undefined,
+      initial_price: 0,
+      iva: 0,
+      final_price: 0,
+      available_quantity: 1,
+      low_stock_threshold: 5,
       barcode: '',
-      discount_amount: undefined,
+      discount_amount: 1,
       description: '',
     },
   });
 
-  async function onSubmit(values: yup.InferType<typeof formStandardSchema>) {
-    console.log(values);
+  async function onSubmit(values: yup.InferType<typeof createProductStandardYupSchema>) {
+    console.log('create products values:', {
+      ...values,
+      product_imagen: await getImageFile(croppedImage, fileName),
+      expiration_date: hasDiscount ? expirationDate : undefined,
+      has_discount: hasDiscount,
+      discount_amount: hasDiscount ? values.discount_amount : 0,
+    });
+
+    const main_image = await getImageFile(croppedImage, fileName);
+
+    await createProductStandardService(
+      {
+        name: values.name,
+        initial_price: values.initial_price,
+        final_price: values.final_price,
+        iva: values.iva || 0,
+        available_quantity: values.available_quantity,
+        low_stock_threshold: values.low_stock_threshold,
+        barcode: values.barcode,
+        description: values.description,
+        category: values.category,
+        main_image: main_image,
+        additional_images: null,
+        folder_id: folder_id,
+        inventory_id: inventory_id,
+        temporary_discount: hasDiscount
+          ? {
+              discount_amount: hasDiscount ? values.discount_amount || 0 : 0,
+              expiration_date: hasDiscount ? expirationDate || new Date() : new Date(),
+            }
+          : null,
+        additional_fees: 0,
+      },
+      {},
+      (res) => {
+        console.log('Product created successfully');
+        console.log(res);
+
+        if (res.code === 201) {
+          refreshFolderProductsStandard(folder_id);
+        }
+      },
+    );
   }
 
   const description = form.watch('description');
@@ -137,18 +140,18 @@ export function FormCreateProductStandard() {
             <Button
               type="button"
               variant="outline"
-              className="relative size-24 overflow-hidden"
+              className="relative size-24 overflow-hidden p-0"
               onClick={handleThumbnailClick}
               aria-label={previewUrl ? 'Change image' : 'Upload image'}
             >
               {previewUrl ? (
                 <Image
-                  className="h-full w-full object-cover"
-                  src={previewUrl}
-                  alt="Preview of uploaded image"
+                  className="aspect-square w-full h-full object-cover"
+                  src={croppedImage || previewUrl}
+                  alt="Preview of uploaded image product standard"
                   width={40}
                   height={40}
-                  style={{ objectFit: 'cover' }}
+                  priority
                 />
               ) : (
                 <div aria-hidden="true">
@@ -157,21 +160,32 @@ export function FormCreateProductStandard() {
               )}
             </Button>
             {previewUrl && (
-              <Button
-                type="button"
-                onClick={handleRemove}
-                size="icon"
-                variant="destructive"
-                className="absolute -right-2 -top-2 size-6 rounded-full border-2 border-background"
-                aria-label="Remove image"
+              <CropImageModal
+                handleRemove={() => {
+                  setCroppedImage(null);
+                  handleRemove();
+                }}
+                onCroppedImage={setCroppedImage}
+                image={previewUrl!}
+                asChild
               >
-                <X size={16} />
-              </Button>
+                <Button
+                  type="button"
+                  size="icon"
+                  className="absolute -right-2 -top-2 size-6 rounded-full border-2 border-background"
+                  aria-label="Remove image"
+                >
+                  <Pencil className="!w-3 !h-3" />
+                </Button>
+              </CropImageModal>
             )}
             <input
               type="file"
               ref={fileInputRef}
-              onChange={handleFileChange}
+              onChange={(e) => {
+                handleFileChange(e);
+                setCroppedImage(null);
+              }}
               className="hidden"
               accept="image/*"
               aria-label="Upload image file"
@@ -304,7 +318,7 @@ export function FormCreateProductStandard() {
                   <div className="relative">
                     <Input
                       type="number"
-                      min={0}
+                      min={1}
                       placeholder="Available Quantity"
                       className="peer ps-9 tabular-nums"
                       {...field}
@@ -328,7 +342,7 @@ export function FormCreateProductStandard() {
                   <div className="relative">
                     <Input
                       type="number"
-                      min={0}
+                      min={5}
                       placeholder="Low Stock"
                       className="peer ps-9 tabular-nums"
                       {...field}
@@ -401,10 +415,41 @@ export function FormCreateProductStandard() {
               id="hasDiscount"
               checked={hasDiscount}
               onCheckedChange={(checked) => {
+                if (checked) {
+                  form.setValue('discount_amount', 0);
+                } else {
+                  form.setValue('discount_amount', 1);
+                }
                 setHasDiscount(checked as boolean);
               }}
             />
             <Label htmlFor="hasDiscount">Apply Discount Temporary</Label>
+            <TooltipProvider delayDuration={0}>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Info className="w-[0.85rem] cursor-pointer h-[0.85rem] text-muted-foreground" />
+                </TooltipTrigger>
+                <TooltipContent className="py-3">
+                  <div className="flex gap-3">
+                    <Info
+                      className="mt-0.5 shrink-0 opacity-60"
+                      size={16}
+                      strokeWidth={2}
+                      aria-hidden="true"
+                    />
+                    <div className="space-y-1">
+                      <p className="text-sm mb-0 font-medium">Discount Temporary</p>
+                      <p className="text-xs max-w-sm mb-0 text-muted-foreground">
+                        Temporary discounts allow you to apply a discount to a product for a limited
+                        time. This discount is automatically applied to all sales of the product
+                        while it is active, until the set deadline. It is ideal for specific
+                        promotions or sales.
+                      </p>
+                    </div>
+                  </div>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
           </div>
           {hasDiscount && (
             <div className="flex flex-col space-y-4">

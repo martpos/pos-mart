@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import {
   Drawer,
   DrawerContent,
+  DrawerDescription,
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
@@ -27,6 +28,7 @@ export function DrawerCreateProductStandard({
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>Create Product Standard</DrawerTitle>
+          <DrawerDescription />
         </DrawerHeader>
         <ScrollArea enableHorizontalDrag={false} className="flex max-h-[70vh] flex-col">
           <FormCreateProductStandard />

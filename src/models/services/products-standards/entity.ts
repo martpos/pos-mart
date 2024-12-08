@@ -49,7 +49,6 @@ export interface CreateProductStandard {
   additional_fees: number;
   folder_id: string;
   inventory_id: string;
-  account_id: string;
   description?: string | null;
   temporary_discount?: ProductStandardTemporaryDiscount | null;
   category?: string | null;

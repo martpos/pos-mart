@@ -39,6 +39,7 @@ export function DialogCreateProductStandard({
               </Button>
             </DialogClose>
           </DialogTitle>
+          <DialogDescription />
           <ScrollArea enableHorizontalDrag={false} className="flex max-h-full flex-col">
             <DialogDescription className="p-5" asChild>
               <FormCreateProductStandard />
