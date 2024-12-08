@@ -122,7 +122,11 @@ export function FormCreateProductStandard({
         if (res && res.code === 201) {
           if (res.data) {
             const doc = res.data.document;
-            addLocalFolderProductsStandard({ ...doc });
+            addLocalFolderProductsStandard({
+              ...doc,
+              final_price_plus_iva:
+                doc.iva > 0 ? doc.final_price + doc.final_price * (doc.iva / 100) : doc.final_price,
+            });
             setIsOpenDialog(false);
           }
         }
