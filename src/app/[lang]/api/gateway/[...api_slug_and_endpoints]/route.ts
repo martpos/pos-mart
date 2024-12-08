@@ -71,17 +71,30 @@ export async function POST(
     headersList = { ...headersList, [key]: value };
   });
 
+  const contentType = headers
+    .get('content-type')
+    ?.match(/multipart\/form-data|aplication\/json/)?.[0];
+
   if (!API_URLS[apiSlug]) {
     return Response.json({ message: 'Invalid API', code: 404 }, { status: 404 });
   }
 
   const targetUrl = constructTargetUrl(apiSlug, api_slug_and_endpoints, searchParams);
 
-  const input = await req.body!.getReader().read();
-  const decoder = new TextDecoder();
-  let bodyString = decoder.decode(input.value);
-  bodyString = bodyString.replace(/'([^']*)'/g, '"$1"');
-  const body = JSON.parse(bodyString);
+  let body: any = {};
+
+  if (contentType === 'multipart/form-data') {
+    const form = await req.formData();
+    body = form;
+  }
+
+  if (contentType === 'application/json') {
+    const input = await req.body!.getReader().read();
+    const decoder = new TextDecoder();
+    let bodyString = decoder.decode(input.value);
+    bodyString = bodyString.replace(/'([^']*)'/g, '"$1"');
+    body = JSON.parse(bodyString);
+  }
 
   try {
     const response = await axios.post(targetUrl, body, {
