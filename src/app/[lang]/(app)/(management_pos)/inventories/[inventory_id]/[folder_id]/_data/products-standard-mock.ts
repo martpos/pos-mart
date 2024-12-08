@@ -1,9 +1,6 @@
-import {
-  DocumentPaginationProductStandardResponse,
-  ProductStandardStatus,
-} from '@/models/services';
+import { EntityPaginationProductStandard, ProductStandardStatus } from '@/models/services';
 
-export const DATA_PRODUCTS_STANDARD_MOCK: DocumentPaginationProductStandardResponse[] = [
+export const DATA_PRODUCTS_STANDARD_MOCK: EntityPaginationProductStandard[] = [
   {
     name: 'Producto 1',
     category: 'Electrónica',

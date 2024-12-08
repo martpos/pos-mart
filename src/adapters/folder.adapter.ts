@@ -22,6 +22,8 @@ export function craeteAddaptedFolderPagination(data: EntityFolderPagination): Pa
       limit: data.limit,
       can_next_page: data.hasNextPage,
       can_prev_page: data.hasPrevPage,
+      canNextPage: data.hasNextPage,
+      canPrevPage: data.hasPrevPage,
     };
   } catch (error) {
     console.error('Error adapterInventoryPagination:', error);
@@ -33,6 +35,8 @@ export function craeteAddaptedFolderPagination(data: EntityFolderPagination): Pa
       limit: 0,
       can_next_page: false,
       can_prev_page: false,
+      canNextPage: false,
+      canPrevPage: false,
     };
   }
 }

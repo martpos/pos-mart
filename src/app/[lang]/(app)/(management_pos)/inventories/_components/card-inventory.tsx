@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Inventory } from '@/models/services';
 import { useFoldersStore, useInventoryStore } from '@/store';
-import { getLocaleFormat } from '@/utilities';
+import { getLocaleFormat } from '@/utilities/locales';
 import { format } from 'date-fns';
 import { ArrowRight, Calendar, Info, ListChecks } from 'lucide-react';
 import Link from 'next/link';
