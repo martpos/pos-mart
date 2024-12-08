@@ -101,14 +101,20 @@
   }
 }
 
+@layer utilities {
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    @apply appearance-none; /* Usa la clase de Tailwind */
+  }
+}
+
 body {
   overflow-y: scroll;
 }
 
 /* Estilos para la barra de desplazamiento */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 5px;
 }
 
 ::-webkit-scrollbar-track {
