@@ -74,13 +74,13 @@ export const createProductStandardService = async (
       if (callback) {
         callback(res?.data);
       }
-      return res?.data?.message;
+      return res?.data?.message || 'Product Standard created successfully';
     },
     error: (err) => {
       if (callback) {
         callback(err?.response?.data);
       }
-      return err?.response?.data?.message;
+      return err?.response?.data?.message || 'Error creating Product Standard';
     },
   });
 };

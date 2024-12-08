@@ -31,7 +31,7 @@ export function DrawerCreateProductStandard({
           <DrawerDescription />
         </DrawerHeader>
         <ScrollArea enableHorizontalDrag={false} className="flex max-h-[70vh] flex-col">
-          <FormCreateProductStandard />
+          <FormCreateProductStandard setIsOpenDialog={setIsOpenDrawer} />
         </ScrollArea>
       </DrawerContent>
     </Drawer>

@@ -19,6 +19,10 @@ import { Textarea } from '@/components/ui/textarea';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { useCharacterLimit } from '@/hooks/use-character-limit';
 import { useImageUpload } from '@/hooks/use-image-upload';
+import {
+  useCreateProductStandardStore,
+  useFolderProductsStandardStore,
+} from '@/store/products-standard';
 import { getImageFile } from '@/utilities';
 import { yupResolver } from '@hookform/resolvers/yup';
 import clsx from 'clsx';
@@ -31,21 +35,29 @@ import {
   DollarSign,
   ImageIcon,
   Info,
+  Loader,
   Pencil,
   Percent,
   Tag,
 } from 'lucide-react';
 import Image from 'next/image';
-import { ChangeEvent, useEffect, useState } from 'react';
+import { useParams } from 'next/navigation';
+import { ChangeEvent, Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
 import { createProductStandardYupSchema } from '../schemas';
-import { createProductStandardService } from '@/services';
-import { useParams } from 'next/navigation';
-import { useFolderProductsStandardStore } from '@/store/products-standard';
 
-export function FormCreateProductStandard() {
-  const [expirationDate, setExpirationDate] = useState<Date | undefined>(new Date());
+export function FormCreateProductStandard({
+  setIsOpenDialog,
+}: {
+  setIsOpenDialog: Dispatch<SetStateAction<boolean>>;
+}) {
+  const defaultExpirationDate = () => {
+    const today = new Date();
+    today.setDate(today.getDate() + 1);
+    return today;
+  };
+  const [expirationDate, setExpirationDate] = useState<Date | undefined>(defaultExpirationDate());
   const [hasDiscount, setHasDiscount] = useState(false);
   const [croppedImage, setCroppedImage] = useState<string | null>(null);
   const {
@@ -59,7 +71,8 @@ export function FormCreateProductStandard() {
   const maxLength = 180;
   const { characterCount, handleChange, maxLength: limit } = useCharacterLimit({ maxLength });
   const { folder_id, inventory_id }: { folder_id: string; inventory_id: string } = useParams();
-  const { refreshFolderProductsStandard } = useFolderProductsStandardStore();
+  const { addLocalFolderProductsStandard } = useFolderProductsStandardStore();
+  const { createProductStandard, isCreatingProductStandard } = useCreateProductStandardStore();
 
   const form = useForm<yup.InferType<typeof createProductStandardYupSchema>>({
     resolver: yupResolver(createProductStandardYupSchema),
@@ -79,17 +92,9 @@ export function FormCreateProductStandard() {
   });
 
   async function onSubmit(values: yup.InferType<typeof createProductStandardYupSchema>) {
-    console.log('create products values:', {
-      ...values,
-      product_imagen: await getImageFile(croppedImage, fileName),
-      expiration_date: hasDiscount ? expirationDate : undefined,
-      has_discount: hasDiscount,
-      discount_amount: hasDiscount ? values.discount_amount : 0,
-    });
-
     const main_image = await getImageFile(croppedImage, fileName);
 
-    await createProductStandardService(
+    createProductStandard(
       {
         name: values.name,
         initial_price: values.initial_price,
@@ -114,11 +119,12 @@ export function FormCreateProductStandard() {
       },
       {},
       (res) => {
-        console.log('Product created successfully');
-        console.log(res);
-
-        if (res.code === 201) {
-          refreshFolderProductsStandard(folder_id);
+        if (res && res.code === 201) {
+          if (res.data) {
+            const doc = res.data.document;
+            addLocalFolderProductsStandard({ ...doc });
+            setIsOpenDialog(false);
+          }
         }
       },
     );
@@ -138,6 +144,7 @@ export function FormCreateProductStandard() {
         <div>
           <div className="relative inline-flex">
             <Button
+              disabled={isCreatingProductStandard}
               type="button"
               variant="outline"
               className="relative size-24 overflow-hidden p-0"
@@ -151,7 +158,8 @@ export function FormCreateProductStandard() {
                   alt="Preview of uploaded image product standard"
                   width={40}
                   height={40}
-                  priority
+                  priority={true}
+                  quality={100}
                 />
               ) : (
                 <div aria-hidden="true">
@@ -170,6 +178,7 @@ export function FormCreateProductStandard() {
                 asChild
               >
                 <Button
+                  disabled={isCreatingProductStandard}
                   type="button"
                   size="icon"
                   className="absolute -right-2 -top-2 size-6 rounded-full border-2 border-background"
@@ -412,6 +421,7 @@ export function FormCreateProductStandard() {
         <div className="space-y-4">
           <div className="flex items-center space-x-2">
             <Checkbox
+              disabled={isCreatingProductStandard}
               id="hasDiscount"
               checked={hasDiscount}
               onCheckedChange={(checked) => {
@@ -483,6 +493,7 @@ export function FormCreateProductStandard() {
                 <Popover>
                   <PopoverTrigger asChild>
                     <Button
+                      disabled={isCreatingProductStandard}
                       variant={'outline'}
                       className={clsx(
                         'w-full justify-start text-left font-normal',
@@ -497,9 +508,16 @@ export function FormCreateProductStandard() {
                     <Calendar
                       mode="single"
                       selected={expirationDate}
-                      onSelect={setExpirationDate}
+                      onSelect={(date) => {
+                        setExpirationDate(date);
+                      }}
                       initialFocus
-                      disabled={(date) => date < new Date()}
+                      disabled={(date) => {
+                        const today = new Date();
+                        today.setHours(0, 0, 0, 0);
+                        date.setHours(0, 0, 0, 0);
+                        return date <= today;
+                      }}
                     />
                   </PopoverContent>
                 </Popover>
@@ -508,8 +526,9 @@ export function FormCreateProductStandard() {
           )}
         </div>
         <div className="flex gap-3 items-center">
-          <Button type="submit" className="w-full flex gap-1">
-            Create Product
+          <Button disabled={isCreatingProductStandard} type="submit" className="w-full flex gap-1">
+            {isCreatingProductStandard && <Loader className="w-4 h-4 animate-spin" />}
+            {isCreatingProductStandard ? 'Creating...' : 'Create Product'}
           </Button>
         </div>
       </form>
