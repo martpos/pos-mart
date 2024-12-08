@@ -73,7 +73,7 @@ export async function POST(
 
   const contentType = headers
     .get('content-type')
-    ?.match(/multipart\/form-data|aplication\/json/)?.[0];
+    ?.match(/multipart\/form-data|application\/json/)?.[0];
 
   if (!API_URLS[apiSlug]) {
     return Response.json({ message: 'Invalid API', code: 404 }, { status: 404 });
@@ -89,10 +89,7 @@ export async function POST(
   }
 
   if (contentType === 'application/json') {
-    const input = await req.body!.getReader().read();
-    const decoder = new TextDecoder();
-    let bodyString = decoder.decode(input.value);
-    bodyString = bodyString.replace(/'([^']*)'/g, '"$1"');
+    const bodyString = await req.text();
     body = JSON.parse(bodyString);
   }
 
@@ -107,6 +104,7 @@ export async function POST(
 
     return Response.json(response.data, { status: response.status });
   } catch (error) {
+    console.log(error);
     return handleError(error);
   }
 }
