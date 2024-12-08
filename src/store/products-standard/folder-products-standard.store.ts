@@ -58,7 +58,12 @@ export const useFolderProductsStandardStore = create<State & Actions>((set, get)
     if (res.data) {
       set({
         folderProductsStandard: res.data.pagination?.docs || [],
-        paginationFolderProductsStandard: res.data.pagination,
+        paginationFolderProductsStandard: {
+          ...res.data.pagination,
+          docs: res.data.pagination?.docs.sort(
+            (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+          ),
+        },
         isLoadingFolderProductsStandard: false,
         isSearchProductsStandard: false,
         dataFolderProductsStandard: res,
@@ -142,7 +147,9 @@ export const useFolderProductsStandardStore = create<State & Actions>((set, get)
       folderProductsStandard: updatedProducts,
       paginationFolderProductsStandard: {
         ...(paginationFolderProductsStandard || DEFAULT_PAGINATION),
-        docs: updatedProducts,
+        docs: updatedProducts.sort(
+          (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+        ),
         total_items: updatedTotalItems,
       },
     });
