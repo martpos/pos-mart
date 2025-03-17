@@ -1,6 +1,8 @@
 import { LanguageChanger } from '@/components';
 import { ComponentExampleLang } from '@/components/component-example-lang';
+import { Button } from '@/components/ui/button';
 import initTranslations from '@/i18n';
+import Link from 'next/link';
 
 const i18nNamespaces = ['home'];
 
@@ -21,6 +23,9 @@ export default async function page({
       <br />
       Client Component {<ComponentExampleLang />}
       <LanguageChanger />
+      <Button asChild>
+        <Link href={`/${lang}/pos`}>Enter POS</Link>
+      </Button>
     </div>
   );
 }
