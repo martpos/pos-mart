@@ -25,7 +25,9 @@ export interface query {
  */
 export function queryString(querys: query[]): string {
   const query = querys
-    .map(({ name, value, render = true }) => (render && value !== undefined && value !== '' ? `${name}=${value}` : ''))
+    .map(({ name, value, render = true }) =>
+      render && value !== undefined && value !== '' ? `${name}=${value}` : '',
+    )
     .filter(Boolean)
     .join('&');
   return '?' + query;

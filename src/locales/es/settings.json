@@ -1,0 +1,25 @@
+{
+  "header": {
+    "title": "Configuraciónes",
+    "subtitle": "Gestiona tus preferencias de configuración y cuenta"
+  },
+  "cards": {
+    "authenticate": {
+      "title": "Autenticado",
+      "description": "Estás conectado con tu cuenta mart"
+    },
+    "language": {
+      "title": "Idioma",
+      "description": "Gestiona tus preferencias de idioma"
+    },
+    "theme": {
+      "title": "Tema",
+      "description": "Gestiona tus preferencias de tema"
+    },
+    "logout": {
+      "title": "Salir de Mart POS",
+      "description": "Cerrar sesión de tu cuenta",
+      "button": "Cerrar sesión"
+    }
+  }
+}

@@ -8,7 +8,9 @@ interface Props {
 }
 
 export function TimeAgo({ dateString }: Props) {
-  const [timeAgo, setTimeAgo] = useState<{ time: number; name: string } | string>(calculateTimeAgo(dateString));
+  const [timeAgo, setTimeAgo] = useState<{ time: number; name: string } | string>(
+    calculateTimeAgo(dateString),
+  );
 
   useEffect(() => {
     const updateInterval = () => {

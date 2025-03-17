@@ -1,1 +1,2 @@
-export * from './folders.models';
+export * from './entity';
+export * from './response';
